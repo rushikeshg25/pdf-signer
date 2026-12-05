@@ -56,6 +56,20 @@
     "verified_outputs": 192
   },
   {
+    "label": "endurance",
+    "profile": "small",
+    "engine": "go-pdfsign",
+    "workers": 8,
+    "repeats": 1,
+    "docs_s_median": 1337.5747469297417,
+    "docs_s_min": 1337.5747469297417,
+    "docs_s_max": 1337.5747469297417,
+    "p95_ms_median": 11.302458,
+    "peak_rss_mib": 128.15234375,
+    "total_operations": 2407759,
+    "verified_outputs": 64
+  },
+  {
     "label": "matrix",
     "profile": "image",
     "engine": "go-pdfsign",

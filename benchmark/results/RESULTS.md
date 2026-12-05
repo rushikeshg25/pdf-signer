@@ -8,6 +8,7 @@ Generated from `runs.jsonl`; median/min/max are across trials, not confidence in
 | confirm | small | openpdf | 4 | 3 | 1584.99 | 1368.19–1729.11 | 3.76 | 449.7 | 96 |
 | confirm | small | pdfbox | 4 | 3 | 1404.75 | 1378.25–1602.53 | 3.58 | 361.0 | 96 |
 | confirm | small | pyhanko | 8 | 3 | 104.92 | 100.88–108.50 | 169.49 | 564.1 | 192 |
+| endurance | small | go-pdfsign | 8 | 1 | 1337.57 | 1337.57–1337.57 | 11.30 | 128.2 | 64 |
 | matrix | image | go-pdfsign | 4 | 3 | 78.83 | 35.12–83.03 | 161.84 | 175.0 | 48 |
 | matrix | image | openpdf | 4 | 3 | 46.65 | 38.01–92.32 | 238.88 | 558.9 | 48 |
 | matrix | image | pdfbox | 4 | 3 | 62.20 | 35.97–72.03 | 171.10 | 500.2 | 48 |

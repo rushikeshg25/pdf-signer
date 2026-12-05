@@ -50,5 +50,6 @@
   "runner_binary_sha256": {
     ".deps/go-bench": "247ecf216f7292cb575a857eb69cb08961d00804bc2c885cdadcc04357c3e1aa",
     ".deps/classes/Bench.class": "96232ae671bc0fb192de3771e95ebdb66eb43ba89ece7a696060cc7e720407a4"
-  }
+  },
+  "benchmark_source_commit": "49a31bfafad67c67a9a901aeb5ea7e156b2369f9"
 }

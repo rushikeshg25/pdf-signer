@@ -47,9 +47,32 @@ It is therefore **not an API response-latency comparison**.
 
 ## Thirty-minute sustained run
 
-The selected Go configuration is undergoing a 30-minute timed run after a
-30-second warm-up. The final throughput, operation count, memory peak, and
-independent output-check result will be added when that run finishes.
+The selected Go configuration completed **1,800.09 timed seconds** after a
+30-second warm-up, using eight workers and the same small-report corpus:
+
+| Metric | Result |
+|---|---:|
+| Timed signing operations | **2,407,759** |
+| Sustained throughput | **1,337.57 operations/s** |
+| Service latency p50 / p95 / p99 | 5.00 / 11.30 / 18.18 ms |
+| Peak sampled process RSS | 128.2 MiB |
+| Reported signing errors | 0 |
+| Retained output slots passing both validators | 64 / 64 |
+
+The power snapshot reported AC connected before the run and disconnected after
+it. The transition time was not captured. This is a **mixed-power endurance
+observation**, not an AC-only capacity estimate or an endurance comparison with
+the other engines. The lower rate than the short confirmation trials cannot be
+attributed to a single cause from this data. Memory includes the harness's
+retained per-operation latency samples.
+
+Across the sweep, confirmation, and endurance phases, **85 accepted trials**
+completed **3,231,134 timed signing operations**, with zero reported signing errors.
+All **2,464 retained output slots** passed independent verification; overwritten
+intermediate outputs were not individually checked.
+
+See the [endurance validation records](results/validation/endurance-small-go-pdfsign-w8-r1.json)
+and [resource telemetry](results/telemetry/endurance-small-go-pdfsign-w8-r1.json).
 
 ## Initial workload and concurrency sweep
 
