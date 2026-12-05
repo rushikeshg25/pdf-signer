@@ -1,0 +1,21 @@
+{
+  "rule": "Highest median small-corpus throughput across the three matrix trials",
+  "choices": [
+    [
+      "openpdf",
+      4
+    ],
+    [
+      "pdfbox",
+      4
+    ],
+    [
+      "go-pdfsign",
+      8
+    ],
+    [
+      "pyhanko",
+      8
+    ]
+  ]
+}

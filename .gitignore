@@ -1,0 +1,6 @@
+.venv/
+.deps/
+.cache/
+work/
+__pycache__/
+*.class

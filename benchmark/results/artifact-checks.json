@@ -1,0 +1,140 @@
+{
+  "signed_samples": [
+    {
+      "intact": true,
+      "valid": true,
+      "trusted": true,
+      "bottom_line": true,
+      "coverage": "ENTIRE_FILE",
+      "digest": "sha256",
+      "mechanism": "sha256_rsa",
+      "file": "go-pdfsign.pdf",
+      "sha256": "082ef85e03e83800b6aaa26b2f7efa73d0bb9f250c1fc7aae6f14a1042d8799c",
+      "bytes": 159588,
+      "poppler_valid": true,
+      "tampering_rejected": true,
+      "truncation_rejected": true
+    },
+    {
+      "intact": true,
+      "valid": true,
+      "trusted": true,
+      "bottom_line": true,
+      "coverage": "ENTIRE_FILE",
+      "digest": "sha256",
+      "mechanism": "sha256_rsa",
+      "file": "openpdf.pdf",
+      "sha256": "3c391a193d86a95bf4edc416a297fb745a38fe096a83333943bb4fb2ae62e9f5",
+      "bytes": 186900,
+      "poppler_valid": true,
+      "tampering_rejected": true,
+      "truncation_rejected": true
+    },
+    {
+      "intact": true,
+      "valid": true,
+      "trusted": true,
+      "bottom_line": true,
+      "coverage": "ENTIRE_FILE",
+      "digest": "sha256",
+      "mechanism": "sha256_rsa",
+      "file": "pdfbox.pdf",
+      "sha256": "8eeccab7dd288b39ad7ff0986badc9db9351cddf641f12f78c8c3eede291d748",
+      "bytes": 186086,
+      "poppler_valid": true,
+      "tampering_rejected": true,
+      "truncation_rejected": true
+    },
+    {
+      "intact": true,
+      "valid": true,
+      "trusted": true,
+      "bottom_line": true,
+      "coverage": "ENTIRE_FILE",
+      "digest": "sha256",
+      "mechanism": "sha256_rsa",
+      "file": "pyhanko.pdf",
+      "sha256": "e95904495c3ea2bdf8ef1a486f88e13082c184ae1c3ff99fcea111dc31b159c5",
+      "bytes": 186296,
+      "poppler_valid": true,
+      "tampering_rejected": true,
+      "truncation_rejected": true
+    }
+  ],
+  "rendering": [
+    {
+      "engine": "openpdf",
+      "page": 1,
+      "pixel_identical": true,
+      "png_sha256": "e6427f3df043975a32d33af6c9818b32f0216e4f54ef26ef1d8359042c9556ab"
+    },
+    {
+      "engine": "pdfbox",
+      "page": 1,
+      "pixel_identical": true,
+      "png_sha256": "e6427f3df043975a32d33af6c9818b32f0216e4f54ef26ef1d8359042c9556ab"
+    },
+    {
+      "engine": "go-pdfsign",
+      "page": 1,
+      "pixel_identical": true,
+      "png_sha256": "e6427f3df043975a32d33af6c9818b32f0216e4f54ef26ef1d8359042c9556ab"
+    },
+    {
+      "engine": "pyhanko",
+      "page": 1,
+      "pixel_identical": true,
+      "png_sha256": "e6427f3df043975a32d33af6c9818b32f0216e4f54ef26ef1d8359042c9556ab"
+    },
+    {
+      "engine": "openpdf",
+      "page": 20,
+      "pixel_identical": true,
+      "png_sha256": "2c6784797fbf3234472c3750f674208daaeb1e4fe97df4bd5e20e9a7c616693a"
+    },
+    {
+      "engine": "pdfbox",
+      "page": 20,
+      "pixel_identical": true,
+      "png_sha256": "2c6784797fbf3234472c3750f674208daaeb1e4fe97df4bd5e20e9a7c616693a"
+    },
+    {
+      "engine": "go-pdfsign",
+      "page": 20,
+      "pixel_identical": true,
+      "png_sha256": "2c6784797fbf3234472c3750f674208daaeb1e4fe97df4bd5e20e9a7c616693a"
+    },
+    {
+      "engine": "pyhanko",
+      "page": 20,
+      "pixel_identical": true,
+      "png_sha256": "2c6784797fbf3234472c3750f674208daaeb1e4fe97df4bd5e20e9a7c616693a"
+    }
+  ],
+  "malformed_input": [
+    {
+      "engine": "openpdf",
+      "nonzero_exit": true,
+      "exit_code": 1,
+      "no_nonempty_output": true
+    },
+    {
+      "engine": "pdfbox",
+      "nonzero_exit": true,
+      "exit_code": 1,
+      "no_nonempty_output": true
+    },
+    {
+      "engine": "go-pdfsign",
+      "nonzero_exit": true,
+      "exit_code": 1,
+      "no_nonempty_output": true
+    },
+    {
+      "engine": "pyhanko",
+      "nonzero_exit": true,
+      "exit_code": 1,
+      "no_nonempty_output": true
+    }
+  ]
+}
