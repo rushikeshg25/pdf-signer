@@ -3,6 +3,14 @@
 A project for high-performance PDF signing, with reproducible benchmarks and
 independent signature verification.
 
+## Understand the design
+
+- [Interactive PDF signing explainer](docs/pdf-signing-explained.html): byte ranges,
+  CMS, certificate trust, tampering, engine internals, and the measured comparisons.
+  Download the HTML file and open it in a browser; it has no runtime dependencies.
+- [Updated implementation plan](docs/PLAN.md): compatibility gates, a single-file
+  Go CLI, bounded batch processing, performance checks, and release criteria.
+
 ## Benchmarks
 
 The current development phase compares signing engines before selecting the
@@ -24,6 +32,9 @@ from AC to battery during that run. See the findings for validation and limits.
 
 ```text
 pdf-signer/
+├── docs/
+│   ├── pdf-signing-explained.html
+│   └── PLAN.md
 ├── benchmark/
 │   ├── runners/          # Java, Go, and Python signing adapters
 │   ├── scripts/          # Corpus generation, trials, and verification
