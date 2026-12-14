@@ -9,19 +9,43 @@ const errors = [];
 page.on('pageerror', error => errors.push(error.message));
 const source = await readFile(new URL('../internal/demo/web/sample.pdf', import.meta.url));
 await mkdir('work/browser', { recursive: true });
+page.setDefaultTimeout(12000);
+await page.addInitScript(() => {
+  window.__shifts = [];
+  window.__csp = [];
+  new PerformanceObserver(list => {
+    for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__shifts.push(entry.value);
+  }).observe({ type: 'layout-shift', buffered: true });
+  document.addEventListener('securitypolicyviolation', event => window.__csp.push(event.violatedDirective));
+});
+async function anchors() {
+  return page.locator('.workspace, .receipt-panel, .queue-region, .batch-actions, .progress').evaluateAll(nodes => nodes.map(node => {
+    const { x, y, width, height } = node.getBoundingClientRect();
+    return [x, y, width, height].map(value => Math.round(value));
+  }));
+}
+async function stable(expected, stage) {
+  assert.deepEqual(await anchors(), expected, `layout moved during ${stage}`);
+}
+
 try {
   await page.goto(base);
   await page.getByText('Local signer ready', { exact: true }).waitFor();
+  const initial = await anchors();
   await page.screenshot({ path: 'work/browser/demo-desktop.png', fullPage: true });
   await page.getByRole('button', { name: 'How it works' }).click();
-  await page.getByRole('dialog').waitFor();
+  await page.getByRole('heading', { name: 'Signed. Then verified.' }).waitFor();
   await page.getByRole('button', { name: 'Got it' }).click();
   await page.getByRole('button', { name: 'Try a sample PDF' }).click();
   await page.getByText('1 of 12 files', { exact: true }).waitFor();
+  await stable(initial, 'adding a file');
+  await page.route('**/api/sign', async route => { await new Promise(resolve => setTimeout(resolve, 1500)); await route.continue(); });
   await page.getByRole('button', { name: 'Sign documents', exact: true }).click();
   const link = page.getByRole('link', { name: 'Download', exact: true });
   await link.waitFor();
   assert.equal(await page.locator('.file-state.success').count(), 1);
+  await stable(initial, 'delayed signing success');
+  await page.unroute('**/api/sign');
   const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
   await download.saveAs('work/browser/demo-signed.pdf');
   const signed = await readFile('work/browser/demo-signed.pdf');
@@ -38,19 +62,43 @@ try {
   await page.locator('#files').setInputFiles({ name: '<bad>.pdf', mimeType: 'application/pdf', buffer: Buffer.from('invalid PDF') });
   await page.getByRole('button', { name: 'Sign documents', exact: true }).click();
   await page.locator('.file-state.error').waitFor();
+  await stable(initial, 'invalid PDF');
   assert.equal(await page.getByRole('link', { name: 'Download', exact: true }).count(), 0);
   assert.equal(await page.locator('.file-name').textContent(), '<bad>.pdf');
   await page.getByRole('button', { name: 'Clear queue', exact: true }).click();
   // Delay a real route to make cancellation deterministic; no success is mocked.
-  await page.route('**/api/sign', async route => { await new Promise(resolve => setTimeout(resolve, 300)); await route.abort(); });
+  await page.route('**/api/sign', async route => { await new Promise(resolve => setTimeout(resolve, 2500)); await route.abort(); });
   await page.locator('#files').setInputFiles({ name: 'cancel.pdf', mimeType: 'application/pdf', buffer: source });
   await page.getByRole('button', { name: 'Sign documents', exact: true }).click();
   await page.getByRole('button', { name: 'Cancel batch', exact: true }).click();
   await page.getByText('Cancelled. Retry when ready.', { exact: true }).waitFor();
   await page.unroute('**/api/sign');
+  await stable(initial, 'cancellation');
+  await page.getByRole('button', { name: 'Retry remaining', exact: true }).click();
+  await page.locator('.file-state.success').waitFor();
+  await stable(initial, 'retry');
+  await page.getByRole('radio', { name: 'Unsigned', exact: true }).click();
+  await page.getByText('No files in this view', { exact: true }).waitFor();
+  await stable(initial, 'filter');
+  await page.getByRole('radio', { name: 'All files', exact: true }).click();
+  const shifts = await page.evaluate(() => window.__shifts.reduce((sum, value) => sum + value, 0));
+  assert.ok(shifts < 0.001, `unexpected cumulative layout shift: ${shifts}`);
+  assert.deepEqual(await page.evaluate(() => window.__csp), [], 'CSP violations');
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, `layout overflows at ${width}px`);
+    const controls = await page.locator('.batch-actions').evaluate(node => {
+      const outer = node.getBoundingClientRect();
+      return [...node.querySelectorAll('button')].every(button => {
+        const rect = button.getBoundingClientRect();
+        return rect.left >= outer.left - 1 && rect.right <= outer.right + 1;
+      });
+    });
+    assert.ok(controls, `actions overflow at ${width}px`);
+  }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: 'work/browser/demo-mobile.png', fullPage: true });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'mobile layout overflows');
   assert.deepEqual(errors, [], 'browser runtime errors');
-  console.log('Browser passed: real signing/download, report, invalid PDF, cancellation, desktop/mobile, and no runtime errors.');
+  console.log(`Browser passed: signing/download, report, error, cancellation/retry, filters, 320–1440px layouts, CSP, no runtime errors; CLS=${shifts}.`);
 } finally { await browser.close(); }
