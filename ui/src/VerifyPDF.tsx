@@ -57,7 +57,7 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
   }
   const reset = () => { setFile(undefined); setResult(undefined); setError(''); };
   return <div className="workbench verify-workbench">
-    <section className="workspace" aria-labelledby="verify-title">
+    <section id="verify-documents" className="workspace" aria-labelledby="verify-title" tabIndex={-1}>
       <div className="section-heading"><h2 id="verify-title">Verify an existing PDF</h2><FileCheck2 size={18} aria-hidden="true" /></div>
       <div className={`dropzone ${dragging ? 'dragging' : ''}`}
         onDragOver={event => { event.preventDefault(); if (!blocked) setDragging(true); }}

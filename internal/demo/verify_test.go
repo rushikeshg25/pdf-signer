@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"regexp"
 	"testing"
 
 	"github.com/rushikeshg25/pdf-signer/internal/signing"
@@ -36,6 +37,14 @@ func TestVerifyUploadedDocuments(t *testing.T) {
 		t.Fatal("tamper fixture did not change")
 	}
 	unsupported := bytes.Replace(signed.Body.Bytes(), []byte("adbe.pkcs7.detached"), []byte("unsupported.profile"), 1)
+	missingFlags := bytes.Replace(signed.Body.Bytes(), []byte("/SigFlags"), []byte("/NotFlags"), 1)
+	if bytes.Equal(missingFlags, signed.Body.Bytes()) {
+		t.Fatal("missing-flags fixture did not change")
+	}
+	badRange := regexp.MustCompile(`/ByteRange\s*\[0`).ReplaceAll(signed.Body.Bytes(), []byte("/ByteRange [1"))
+	if bytes.Equal(badRange, signed.Body.Bytes()) {
+		t.Fatal("byte-range fixture did not change")
+	}
 	for _, tc := range []struct {
 		name   string
 		data   []byte
@@ -48,6 +57,8 @@ func TestVerifyUploadedDocuments(t *testing.T) {
 		{"later bytes", append(bytes.Clone(signed.Body.Bytes()), []byte("\n% after signing\n")...), "modified", 200},
 		{"unsupported profile", unsupported, "unsupported", 200},
 		{"malformed", []byte("not a PDF"), "", 422},
+		{"missing signature flags", missingFlags, "", 422},
+		{"invalid byte range", badRange, "invalid", 200},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			w := httptest.NewRecorder()

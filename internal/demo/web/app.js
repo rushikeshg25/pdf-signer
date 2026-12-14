@@ -22929,8 +22929,10 @@ function p0({ token: e, maxBytes: t }) {
 	return /* @__PURE__ */ (0, X.jsxs)("div", {
 		className: "workbench verify-workbench",
 		children: [/* @__PURE__ */ (0, X.jsxs)("section", {
+			id: "verify-documents",
 			className: "workspace",
 			"aria-labelledby": "verify-title",
+			tabIndex: -1,
 			children: [
 				/* @__PURE__ */ (0, X.jsxs)("div", {
 					className: "section-heading",
@@ -23178,7 +23180,7 @@ function h0() {
 		className: "app-shell",
 		children: [
 			/* @__PURE__ */ (0, X.jsx)("a", {
-				href: "#documents",
+				href: t === "sign" ? "#documents" : "#verify-documents",
 				className: "skip-link",
 				children: "Skip to documents"
 			}),

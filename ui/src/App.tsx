@@ -31,7 +31,7 @@ export default function App() {
   const completed = signer.items.length > 0 && success.length === signer.items.length;
   const resetKey = signer.items.map(item => item.id).join(',');
   return <div className="app-shell">
-    <a href="#documents" className="skip-link">Skip to documents</a>
+    <a href={mode === 'sign' ? '#documents' : '#verify-documents'} className="skip-link">Skip to documents</a>
     <header className="topbar">
       <a className="brand" href="/" aria-label="PDF signer home"><span className="brand-mark"><ShieldCheck /></span><span>pdf-signer</span></a>
       <div className="connection" role="status"><span className={signer.info ? 'status-dot online' : 'status-dot'} /><span className="connection-label">{signer.connection}</span></div>

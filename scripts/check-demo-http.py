@@ -77,6 +77,11 @@ def check(base):
             require(verification['status'] == 'valid' and len(verification['signatures']) == index + 1, 'external/multiple signatures rejected')
             require(all(item['certificate_sha256'] != info['fingerprint'] for item in verification['signatures']), 'expected embedded external certificates')
             require(sum(item['covers_current_document'] for item in verification['signatures']) == 1, 'revision coverage was misreported')
+        signer.prefer_pss = True
+        output = io.BytesIO()
+        signers.PdfSigner(signers.PdfSignatureMetadata(field_name='PSS', md_algorithm='sha256'), signer=signer).sign_pdf(
+            IncrementalPdfFileWriter(io.BytesIO(source)), output=output)
+        require(verify_upload(output.getvalue())['status'] == 'unsupported', 'RSA-PSS must not be reported as tampering')
     changed = signed.replace(b'TEST DATA ONLY', b'ALTERED DATA!!', 1)
     require(changed != signed and not inspect(changed, vc)['intact'], 'tampering was accepted')
     require(verify_upload(changed)['status'] == 'invalid', 'uploaded tampering was accepted')

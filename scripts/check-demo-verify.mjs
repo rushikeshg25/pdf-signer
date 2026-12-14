@@ -18,6 +18,9 @@ try {
   await page.getByRole('button', { name: 'Try a sample PDF' }).click();
   await page.getByText('1 of 12 files', { exact: true }).waitFor();
   await page.getByRole('radio', { name: 'Verify PDF', exact: true }).click();
+  await page.getByRole('link', { name: 'Skip to documents' }).focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'verify-documents');
   const anchors = () => page.locator('.verify-workbench .workspace, .verify-result, .verify-workbench .batch-actions').evaluateAll(nodes => nodes.map(node => { const r = node.getBoundingClientRect(); return [r.x + scrollX, r.y + scrollY, r.width, r.height].map(Math.round); }));
   const positions = await anchors();
   async function check(name, buffer, title) {

@@ -58,6 +58,13 @@ func Inspect(file io.ReaderAt, size int64) (result Inspection, err error) {
 		result.Signatures = append(result.Signatures, inspectSignature(file, size, sig))
 	}
 	if len(result.Signatures) == 0 {
+		// The upstream iterator can skip fields when /SigFlags is absent or
+		// the signature dictionary is incomplete. Do not call those unsigned.
+		for _, field := range doc.FormFields() {
+			if field.Type == "Sig" {
+				return Inspection{}, errors.New("cannot inspect this PDF's signature fields")
+			}
+		}
 		return result, nil
 	}
 	result.Status = "modified"
@@ -152,6 +159,26 @@ func inspectSignature(file io.ReaderAt, size int64, sig *pdf.Signature) Signatur
 	digest := cms.Signers[0].DigestAlgorithm.Algorithm.String()
 	if digest != "2.16.840.1.101.3.4.2.1" && digest != "2.16.840.1.101.3.4.2.2" && digest != "2.16.840.1.101.3.4.2.3" {
 		result.Status, result.Message = "unsupported", "Only SHA-256, SHA-384, and SHA-512 digests are supported."
+		return result
+	}
+	// Keep the supported signature algorithms explicit. In particular, this
+	// CMS dependency does not implement RSA-PSS; that is not evidence of tampering.
+	algorithm := cms.Signers[0].DigestEncryptionAlgorithm.Algorithm.String()
+	expectedDigest := ""
+	switch algorithm {
+	case "1.2.840.113549.1.1.1", "1.2.840.10045.2.1": // RSA or legacy EC key OID
+	case "1.2.840.113549.1.1.11", "1.2.840.10045.4.3.2":
+		expectedDigest = "2.16.840.1.101.3.4.2.1"
+	case "1.2.840.113549.1.1.12", "1.2.840.10045.4.3.3":
+		expectedDigest = "2.16.840.1.101.3.4.2.2"
+	case "1.2.840.113549.1.1.13", "1.2.840.10045.4.3.4":
+		expectedDigest = "2.16.840.1.101.3.4.2.3"
+	default:
+		result.Status, result.Message = "unsupported", "This signature algorithm is not supported."
+		return result
+	}
+	if expectedDigest != "" && digest != expectedDigest {
+		result.Message = "Signature and digest algorithms disagree."
 		return result
 	}
 	if len(cms.Signers[0].AuthenticatedAttributes) > 0 {

@@ -47,7 +47,7 @@ is closed. Saved downloads remain on disk; clearing the queue does not delete th
 ## Limits and local access
 
 - Each PDF must be nonempty and no larger than 8 MiB. The browser queue holds at
-  most 12 PDFs; the server admits at most two active signing requests.
+  most 12 PDFs; signing and verification share a limit of two active requests.
 - Default binding is `127.0.0.1:8080`. Requests must use localhost or a loopback
   address. Origin checks and a process-specific request token protect signing
   requests from other web pages. The token is not a user-authentication system.
@@ -138,7 +138,10 @@ revisions; this demo does not decide whether later changes were permitted.
 This is offline integrity verification, not a trust decision. Certificate trust,
 revocation, trusted timestamps, and complete PAdES policy compliance are not
 checked. Supported containers are `adbe.pkcs7.detached` and `ETSI.CAdES.detached`
-with SHA-256, SHA-384, or SHA-512 and one CMS signer per field. Other profiles are
-reported as unsupported. The limits are 8 MiB per PDF, 32 signature fields, and
+with RSA PKCS#1 v1.5 or ECDSA, SHA-256/384/512, and one CMS signer per field.
+Other profiles or algorithms (including RSA-PSS) are reported as unsupported.
+Signature fields that cannot be enumerated, including empty signature fields or
+fields without signature flags, produce an inspection error rather than an unsigned
+result. The limits are 8 MiB per PDF, 32 signature fields, and
 1 MiB per signature container. Use trusted local PDFs; these bounds do not make
 the PDF parser a sandbox.
