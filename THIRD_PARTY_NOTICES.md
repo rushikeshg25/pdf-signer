@@ -28,4 +28,4 @@ The demo vendors unmodified Liquid Glass UI components by Bilal Abdullah Gürşe
 https://github.com/bilalgursen/liquid-glass. The file hashes are recorded in
 `ui/liquid-glass.lock.json`; the license is in `LICENSES/liquid-glass/LICENSE`.
 React, React DOM, UI SDK, and Lucide are bundled in the demo. Their license
-notices are included in the generated `internal/demo/web/app.js` bundle.
+notices are preserved under `LICENSES/` and included in release archives and images.

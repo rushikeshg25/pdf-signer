@@ -1,7 +1,8 @@
 # Demo UI
 
 The demo is a real signing flow with a disposable test identity. It is embedded in
-our Go binary; Node is needed only for browser tests, not to build or run the app.
+our Go binary; the checked-in frontend bundle lets Go-only builds run without Node. Editing the
+React frontend requires Node 22.21 or newer and npm.
 
 ```sh
 go build -trimpath -o work/pdf-signer ./cmd/pdf-signer
@@ -13,12 +14,12 @@ Open **http://127.0.0.1:8080**. If that port is occupied, use
 
 ## Present the demo
 
-1. Click **Try a sample PDF**, or choose trusted unsigned PDFs.
+1. Click **Try a sample**, or choose trusted unsigned PDFs.
 2. Click **Sign documents**. The UI sends files sequentially to the existing Go
    engine, which verifies each output before returning it.
 3. Download a signed PDF. Its original content is preserved; the signature is
    embedded and invisible. Open your reader's signature panel to inspect it.
-4. Use **Download result report** for a JSON record of the current queue.
+4. Use **Export report** for a JSON record of the current queue.
 5. Open **How it works** to explain integrity versus certificate trust.
 
 The receipt reports engine signing time, including built-in verification. It does
@@ -76,3 +77,42 @@ downloads go under ignored `work/browser/`. Browser tests cover real signing,
 downloads, result reports, invalid PDF handling, cancellation, and mobile overflow.
 The CI workflow also runs an independent HTTP signature check with pyHanko and
 Poppler. These checks establish behavior on synthetic inputs, not arbitrary PDFs.
+
+## Develop the glass frontend
+
+The demo uses React 19, Tailwind CSS 4, and the original
+[Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) components. Glass
+buttons, a signing action, queue tabs, grouped tools, badge, popovers, and a small
+receipt card cover the existing workflow. Queue filters do not change which
+files are signed: **Sign documents** signs every remaining file in the queue.
+
+```sh
+npm ci
+npm run check:ui
+npm run build:ui
+npm run test:ui-source
+go build -trimpath -o work/pdf-signer ./cmd/pdf-signer
+```
+
+Edit `ui/src/App.tsx`, `ui/src/styles.css`, or `ui/src/useSigner.ts`. Rebuild and
+restart the Go demo after changes. Commit both source and generated
+`internal/demo/web/app.js` / `app.css`; CI checks they match. Docker uses these
+same embedded assets. No Node runtime, CDN, or external font is required.
+
+Do not edit `ui/src/components/liquid-glass/`. Those files are copied verbatim
+from the revision recorded in `ui/liquid-glass.lock.json`. Customization uses the
+library's documented props and page CSS. The source check verifies every file's
+hash. Dependency versions are pinned; upstream upgrades need fresh visual and
+browser checks. The library supplies its own no-WebGL and reduced-motion modes.
+
+The queue scrolls within reserved space. Feedback, signing controls, and receipt
+numbers also retain their space as state changes. Browser checks measure layout
+shifts and anchor positions during delayed signing, errors, retry, and filtering,
+as well as narrow layouts. This is tested behavior, not a guarantee across every
+browser, zoom level, or graphics driver.
+
+The local Content Security Policy permits inline styles because Liquid Glass
+injects component styles and calculated geometry. Scripts and network requests
+remain same-origin only; there is no inline script or eval allowance. PDF bytes
+and filenames are never inserted as HTML. The API's host, origin, token, upload,
+and verification checks remain in force.
