@@ -53,6 +53,24 @@ jobs:
       - run: pip install -r benchmark/requirements.lock
       - run: go build -trimpath -o benchmark/work/pdf-signer ./cmd/pdf-signer
       - run: python scripts/check-quickstart.py --binary benchmark/work/pdf-signer
+      - run: python scripts/check-demo-http.py --binary benchmark/work/pdf-signer
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Check browser demo
+        run: |
+          mkdir -p work
+          benchmark/work/pdf-signer demo --listen 127.0.0.1:18765 > work/demo-server.log 2>&1 &
+          demo_pid=$!
+          trap 'kill "$demo_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 50); do
+            if curl --fail --silent http://127.0.0.1:18765/healthz > /dev/null; then break; fi
+            sleep 0.1
+          done
+          npm run test:browser
       - run: python -O benchmark/implementation/compatibility.py --binary benchmark/work/pdf-signer --output benchmark/work/compatibility.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
