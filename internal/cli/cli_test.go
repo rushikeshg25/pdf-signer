@@ -8,6 +8,7 @@ import (
 	"github.com/rushikeshg25/pdf-signer/internal/testutil"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -34,6 +35,26 @@ func TestSignCommand(t *testing.T) {
 	out.Reset()
 	if code := Run(context.Background(), args, &out, &diag); code != 1 {
 		t.Fatalf("overwrite code %d", code)
+	}
+}
+
+func TestCommandHelpAndUnexpectedArguments(t *testing.T) {
+	for _, tc := range []struct {
+		args     []string
+		code     int
+		contains string
+	}{
+		{[]string{"-h"}, 0, "Usage:"},
+		{[]string{"help", "sign"}, 0, "source PDF path"},
+		{[]string{"help", "batch"}, 0, "maximum admitted jobs"},
+		{[]string{"help", "missing"}, 2, "unknown help topic"},
+		{[]string{"--help", "unexpected"}, 2, "unexpected arguments"},
+		{[]string{"version", "unexpected"}, 2, "unexpected arguments"},
+	} {
+		var out, diag bytes.Buffer
+		if code := Run(context.Background(), tc.args, &out, &diag); code != tc.code || !strings.Contains(diag.String(), tc.contains) {
+			t.Errorf("%v: code=%d diagnostic=%q", tc.args, code, &diag)
+		}
 	}
 }
 

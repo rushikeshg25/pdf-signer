@@ -68,12 +68,24 @@ func record(r signing.Result, err error) Record {
 // Run returns 0 for success, 1 for an operation failure, 2 for usage/setup errors,
 // and 130 for cancellation. JSON results go to stdout; diagnostics go to stderr.
 func Run(ctx context.Context, args []string, out, diagnostic io.Writer) int {
-	if len(args) == 0 || args[0] == "help" || args[0] == "--help" {
+	if len(args) > 1 && args[0] == "help" {
+		if len(args) == 2 && (args[1] == "sign" || args[1] == "batch") {
+			return Run(ctx, []string{args[1], "--help"}, out, diagnostic)
+		}
+		fmt.Fprintln(diagnostic, "unknown help topic; use help sign or help batch")
+		return 2
+	}
+	if len(args) == 0 || args[0] == "help" || args[0] == "--help" || args[0] == "-h" {
+		if len(args) > 1 {
+			fmt.Fprintln(diagnostic, "unexpected arguments after help")
+			return 2
+		}
 		fmt.Fprintln(diagnostic, "Usage: pdf-signer sign [options]\n       pdf-signer batch [options]\n       pdf-signer version\nRun a command with --help for options.")
 		return 0
 	}
 	if args[0] == "version" {
 		if len(args) != 1 {
+			fmt.Fprintln(diagnostic, "unexpected arguments after version")
 			return 2
 		}
 		if _, err := fmt.Fprintln(out, Version); err != nil {
