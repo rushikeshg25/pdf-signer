@@ -6,6 +6,9 @@ replaces an existing output.
 
 ## Start here
 
+New to PDF signing? Follow the [first-signature walkthrough](docs/QUICKSTART.md)
+with a synthetic PDF and disposable test certificate.
+
 Use **Go 1.27.4**, as pinned in [go.mod](go.mod), on Linux or macOS. Output directories
 must exist. Supply an unencrypted PKCS#8 or PKCS#1 RSA key and its matching,
 leaf-first PEM certificate chain.
@@ -75,6 +78,7 @@ the new tool measurements. Do not compare their headline rates as a regression t
 
 ## Learn, build, and verify
 
+- [Documentation index](docs/README.md): command reference, JSON contract, internals, and operations.
 - [Usage guide](docs/USAGE.md): commands, identity policy, limits, cancellation, and durability.
 - [Build and verification guide](docs/BUILDING.md): deterministic archives and checksums.
 - [Interactive signing explainer](docs/pdf-signing-explained.html): download the HTML and open it locally.
