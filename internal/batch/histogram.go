@@ -10,6 +10,14 @@ type Histogram struct {
 	count   uint64
 }
 
+// Merge combines worker-local counters without retaining individual samples.
+func (h *Histogram) Merge(other *Histogram) {
+	for i, n := range other.buckets {
+		h.buckets[i] += n
+	}
+	h.count += other.count
+}
+
 func (h *Histogram) Add(milliseconds float64) {
 	i := 0
 	if milliseconds > 0.001 {

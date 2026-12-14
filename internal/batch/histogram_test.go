@@ -23,4 +23,10 @@ func TestHistogramQuantilesBoundObservedValues(t *testing.T) {
 	if tiny.Quantile(.5) != .001 {
 		t.Fatal("sub-microsecond samples must round up")
 	}
+	var merged Histogram
+	merged.Merge(&h)
+	merged.Merge(&h)
+	if merged.count != 2*h.count || merged.Quantile(.95) != h.Quantile(.95) {
+		t.Fatal("merge changed distribution")
+	}
 }
