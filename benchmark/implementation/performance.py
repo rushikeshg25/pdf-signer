@@ -16,6 +16,8 @@ import time
 from pathlib import Path
 
 import psutil
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'benchmark/scripts'))
 from validate import validate_folder
@@ -50,6 +52,12 @@ def measure(command, output, affinity):
 def run(args):
     args.results.mkdir(parents=True, exist_ok=False)
     runner, binary = args.runner.resolve(), args.binary.resolve()
+    cert=x509.load_pem_x509_certificate((args.keys/'cert.pem').read_bytes())
+    inputs={'files':[{'file':p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+        for p in sorted(args.corpus.glob('*.pdf'))], 'certificate_sha256':cert.fingerprint(hashes.SHA256()).hex(),
+        'certificate_not_before':cert.not_valid_before_utc.isoformat(),'certificate_not_after':cert.not_valid_after_utc.isoformat(),
+        'identity':'Caller-supplied test identity; private key excluded'}
+    (args.results/'inputs.json').write_text(json.dumps(inputs,indent=2)+'\n')
     env = {'captured_utc': dt.datetime.now(dt.timezone.utc).isoformat(), 'kernel': platform.release(),
         'architecture': platform.machine(), 'cpu': next(l.split(':',1)[1].strip() for l in Path('/proc/cpuinfo').read_text().splitlines() if l.startswith('model name')),
         'logical_cpus': psutil.cpu_count(), 'affinity': args.affinity, 'power_before': power(),

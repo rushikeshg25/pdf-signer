@@ -16,11 +16,12 @@
     "pdf-signer-dev-linux-amd64.tar.gz": "3de49ab9261b0a3a80595f954faaa9796b4a37ae88f9e8870c8bf40cae860915"
   },
   "ci": {
-    "commit": "b40f57032e269325b1dd5d05209680211cdb6e1e",
-    "url": "https://github.com/rushikeshg25/pdf-signer/actions/runs/49227790842",
+    "commit": "8e0d2d6f9aa68dfcd4f19019ced238821971e6da",
+    "url": "https://github.com/rushikeshg25/pdf-signer/actions/runs/49228315082",
     "linux": "passed",
     "macos": "passed",
-    "independent_compatibility": "passed"
+    "independent_compatibility": "passed",
+    "reproducible_archives_linux_and_macos": "passed"
   },
   "limits": [
     "CI is tied to the recorded code commit; check the pull request for the final documentation/benchmark commit status.",

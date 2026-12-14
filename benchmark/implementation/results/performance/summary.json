@@ -1,0 +1,18 @@
+{
+  "adapter": {
+    "median_docs_s": 1219.5663898806426,
+    "min_docs_s": 1185.7724418837759,
+    "max_docs_s": 1237.0219540281985
+  },
+  "sign-only": {
+    "median_docs_s": 1221.4576150494916,
+    "min_docs_s": 1204.2391852824471,
+    "max_docs_s": 1248.8022892885458
+  },
+  "sign_only_to_adapter_ratio": 1.0015507357242224,
+  "investigate_below_90_percent": false,
+  "power_after": {
+    "ac": true,
+    "percent": 68.90835898650249
+  }
+}

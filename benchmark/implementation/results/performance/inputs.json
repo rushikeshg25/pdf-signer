@@ -1,0 +1,49 @@
+{
+  "files": [
+    {
+      "file": "small-00.pdf",
+      "bytes": 152155,
+      "sha256": "f0ac9a41f1e793ab63a9f6a5a699b18cffb0f701c88c6480ae03c1ccd5d61924"
+    },
+    {
+      "file": "small-01.pdf",
+      "bytes": 152155,
+      "sha256": "bd9ee463f3a7c2d3031ecb73c5463371b953db17433fb75d0ff802be8804822d"
+    },
+    {
+      "file": "small-02.pdf",
+      "bytes": 152155,
+      "sha256": "ba0882c399ec6420d270c3ec4816d8d2b676986b6cbaed5196a953b8c98381f3"
+    },
+    {
+      "file": "small-03.pdf",
+      "bytes": 152155,
+      "sha256": "1a961410e88b48b4237382e537d3b46a70c72b2f129d90b912d90e2ae7841a02"
+    },
+    {
+      "file": "small-04.pdf",
+      "bytes": 152155,
+      "sha256": "3c22e9c0d99c032cf96cfcf578d8a147f1ba99734f79978e5b3f8ce5b43b49f1"
+    },
+    {
+      "file": "small-05.pdf",
+      "bytes": 152155,
+      "sha256": "e7e7e53d656c76f460087794142680f9f198e0fcb97f0124a05aef3a750c55df"
+    },
+    {
+      "file": "small-06.pdf",
+      "bytes": 152155,
+      "sha256": "c6aa942d99d08971c584c7144c1ac00ef287c64b7e3bc11d3925095aa3f89e3f"
+    },
+    {
+      "file": "small-07.pdf",
+      "bytes": 152155,
+      "sha256": "b6c673eeaae626a6619809337b8250330bf5e935a28bf3ec80a4a564bcb6d750"
+    }
+  ],
+  "all_match_original_corpus_hashes": true,
+  "certificate_sha256": "bf231d4308240c63ba54be35161e77a15d68497871020cfbe00e9c27741338d0",
+  "certificate_not_before": "2026-12-04T10:01:07+00:00",
+  "certificate_not_after": "2027-12-05T10:01:07+00:00",
+  "identity": "RSA-2048 disposable benchmark test identity; private key excluded"
+}
