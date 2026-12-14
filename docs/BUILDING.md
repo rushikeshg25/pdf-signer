@@ -8,13 +8,16 @@ go mod download
 go mod verify
 go test -race ./...
 go vet ./...
+python3 -m unittest discover -s scripts/tests
 python3 scripts/build-release.py --version dev-local --output work/release-a
 python3 scripts/build-release.py --version dev-local --output work/release-b
 cmp work/release-a/SHA256SUMS work/release-b/SHA256SUMS
 (cd work/release-a && sha256sum -c SHA256SUMS)
 ```
 
-The build script requires the exact Go version in `go.mod`. It disables CGO and
+The build script requires the exact Go version in `go.mod`. It sets `GOWORK=off`
+and runs Go commands from the repository root, so a caller's workspace cannot
+redirect dependency resolution. It disables CGO and
 embedded VCS metadata, trims build paths, clears the build ID, and embeds the
 explicit version string. The tar archive uses sorted filenames, fixed ownership,
 fixed permissions, and zero timestamps. Reproducibility assumes identical source,
@@ -43,3 +46,7 @@ comparison runner separately:
 
 The script pins local build inputs; it is not a complete supply-chain attestation
 or a substitute for reviewing dependencies and release artifacts.
+
+Python regression tests use the standard library. The release test also invokes
+Go, selected by `TEST_GO` (default `go`). For contribution and review expectations,
+see [CONTRIBUTING.md](../CONTRIBUTING.md).
