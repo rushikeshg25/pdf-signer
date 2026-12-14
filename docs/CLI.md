@@ -12,7 +12,8 @@ pdf-signer help [sign|batch]
 ```
 
 `--help` and `-h` show root help. `sign --help` and `batch --help` show command help.
-Unknown commands/topics and unexpected trailing arguments return code 2.
+Unknown commands/topics, extra root-help arguments, and extra version arguments
+return code 2.
 `version` prints the embedded build version; a normal development build prints `dev`.
 
 ## Shared signing options
