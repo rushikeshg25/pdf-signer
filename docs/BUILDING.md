@@ -9,6 +9,7 @@ go mod verify
 go test -race ./...
 go vet ./...
 python3 -m unittest discover -s scripts/tests
+python3 scripts/check-doc-links.py
 python3 scripts/build-release.py --version dev-local --output work/release-a
 python3 scripts/build-release.py --version dev-local --output work/release-b
 cmp work/release-a/SHA256SUMS work/release-b/SHA256SUMS
@@ -36,6 +37,22 @@ publication require suitable filesystems on either platform.
 CI runs race tests and vet on Linux and macOS, plus independent pyHanko/Poppler
 compatibility checks on Linux. Test identities are generated temporarily. Only
 sanitized validation reports are uploaded as CI artifacts; private keys are not.
+CI also runs Python regressions and local guide-link checks on both platforms.
+The Linux job checks the quickstart and runs compatibility validation under
+Python optimization to ensure its evidence gates remain active.
+
+With OpenSSL 3 and Poppler installed, check the quickstart locally:
+
+```sh
+go build -trimpath -o work/pdf-signer ./cmd/pdf-signer
+python3 scripts/check-quickstart.py --binary work/pdf-signer
+```
+
+The quickstart check uses temporary keys and PDFs, verifies all three signatures
+with Poppler, and checks source preservation, overwrite refusal, and JSON results.
+It removes only the temporary directory it created. The link checker covers local
+inline Markdown file links in the root guides and `docs/*.md`; it does not fetch
+remote URLs or check anchors.
 
 The original benchmark remains a separate module. Build the implementation's
 comparison runner separately:

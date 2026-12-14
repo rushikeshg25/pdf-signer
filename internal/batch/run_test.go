@@ -136,3 +136,13 @@ func TestCompleteManifestSummary(t *testing.T) {
 		}
 	}
 }
+
+func TestCancelledJobCannotProduceSuccessfulSummary(t *testing.T) {
+	signer := signFunc(func(context.Context, string, string) (signing.Result, error) {
+		return signing.Result{}, context.Canceled
+	})
+	s, err := Run(context.Background(), strings.NewReader(jobs(1)), ".", 1, 10, signer, func(Outcome) error { return nil })
+	if err == nil || s.Status != "error" || s.Error == "" || !s.ManifestComplete || s.Cancelled != 1 || s.Succeeded != 0 {
+		t.Fatalf("cancelled job was reported as successful: %+v %v", s, err)
+	}
+}

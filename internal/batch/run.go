@@ -134,6 +134,9 @@ func Run(ctx context.Context, reader io.Reader, base string, workers, maxJobs in
 	if summary.Failed > 0 {
 		err = errors.Join(err, fmt.Errorf("%d jobs failed", summary.Failed))
 	}
+	if summary.Cancelled > 0 {
+		err = errors.Join(err, fmt.Errorf("%d jobs cancelled", summary.Cancelled))
+	}
 	summary.Status = "ok"
 	if err != nil {
 		summary.Status = "error"

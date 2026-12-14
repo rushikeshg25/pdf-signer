@@ -40,6 +40,21 @@ for identity, input checks, signing/verification, publication, manifests, and ba
 execution. The comparison runner is a separate development module. No HTTP service,
 database, distributed queue, or key-management service was added.
 
+## Documentation and reliability follow-up
+
+The follow-up adds a [documentation index](README.md), an executable synthetic
+quickstart, command/JSON references, signing internals, and operational recovery
+guides. Batch summaries now report overall status and whether manifest parsing
+reached EOF; zero failed jobs alone no longer resembles successful completion.
+Cancelled jobs also prevent an overall successful result.
+
+Regression coverage checks malformed leading PEM blocks, invalid UTF-8 manifests,
+the exact 64 KiB line boundary, malformed PDF field types, help routing, foreign
+Go workspaces during release builds, and Python optimization of evidence checks.
+CI adds Python regressions, guide links, and quickstart validation. These changes
+have fresh correctness checks; the long performance results remain measurements
+of their recorded earlier source, not a new throughput claim for this follow-up.
+
 ## Next: establish real product requirements
 
 1. Obtain publishable or private-local samples from the actual PDF generator.
