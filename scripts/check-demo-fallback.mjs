@@ -14,7 +14,7 @@ try {
   assert.equal(await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2')), false);
   await page.getByRole('button', { name: 'Try a sample PDF' }).click();
   await page.getByText('1 of 12 files', { exact: true }).waitFor();
-  const actionPosition = () => page.locator('.batch-actions').evaluate(node => { const r = node.getBoundingClientRect(); return [r.x + scrollX, r.y + scrollY, r.width, r.height]; });
+  const actionPosition = () => page.locator('.workbench:not(.verify-workbench) .batch-actions').evaluate(node => { const r = node.getBoundingClientRect(); return [r.x + scrollX, r.y + scrollY, r.width, r.height]; });
   const actionsBefore = await actionPosition();
   await page.getByRole('button', { name: 'Sign PDFs', exact: true }).click();
   await page.getByRole('link', { name: 'Download', exact: true }).waitFor();

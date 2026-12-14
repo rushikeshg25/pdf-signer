@@ -19,7 +19,7 @@ await page.addInitScript(() => {
   document.addEventListener('securitypolicyviolation', event => window.__csp.push(event.violatedDirective));
 });
 async function anchors() {
-  return page.locator('.workspace, .receipt-panel, .queue-region, .batch-actions, .progress').evaluateAll(nodes => nodes.map(node => {
+  return page.locator('.workbench:not(.verify-workbench) .workspace, .workbench:not(.verify-workbench) .receipt-panel, .queue-region, .workbench:not(.verify-workbench) .batch-actions, .workbench:not(.verify-workbench) .progress').evaluateAll(nodes => nodes.map(node => {
     const { x, y, width, height } = node.getBoundingClientRect();
     return [x, y, width, height].map(value => Math.round(value));
   }));
@@ -64,7 +64,7 @@ try {
   await page.locator('.file-state.error').waitFor();
   await stable(initial, 'invalid PDF');
   assert.equal(await page.getByRole('link', { name: 'Download', exact: true }).count(), 0);
-  assert.equal(await page.locator('.file-name').textContent(), '<bad>.pdf');
+  assert.equal(await page.locator('.queue .file-name').textContent(), '<bad>.pdf');
   await page.getByRole('button', { name: 'Clear queue', exact: true }).click();
   // Delay a real route to make cancellation deterministic; no success is mocked.
   await page.route('**/api/sign', async route => { await new Promise(resolve => setTimeout(resolve, 2500)); await route.abort(); });
@@ -91,7 +91,7 @@ try {
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, `layout overflows at ${width}px`);
-    const controls = await page.locator('.batch-actions').evaluate(node => {
+    const controls = await page.locator('.workbench:not(.verify-workbench) .batch-actions').evaluate(node => {
       const outer = node.getBoundingClientRect();
       return [...node.querySelectorAll('button')].every(button => {
         const rect = button.getBoundingClientRect();
@@ -99,7 +99,7 @@ try {
       });
     });
     assert.ok(controls, `actions overflow at ${width}px`);
-    const labelFits = await page.locator('.sign-slot button > span.box-content').evaluate(label => {
+    const labelFits = await page.locator('.workbench:not(.verify-workbench) .sign-slot button > span.box-content').evaluate(label => {
       const box = label.getBoundingClientRect();
       const text = label.lastElementChild.getBoundingClientRect();
       return text.left >= box.left && text.right <= box.right;

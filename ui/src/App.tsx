@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { ArrowDownToLine, FileText, Fingerprint, Plus, ShieldCheck, Trash2, X, Upload, CircleHelp, Check, LockKeyhole } from 'lucide-react';
 import { GlassActionButton, GlassBadge, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator, GlassCard, GlassTabs } from '@/components/liquid-glass';
 import { GlassPopover, GlassPopoverTrigger, GlassPopoverContent, GlassPopoverTitle, GlassPopoverDescription, GlassPopoverClose } from '@/components/liquid-glass/glass-popover';
+import VerifyPDF from './VerifyPDF';
 import { useSigner, size, type Item } from './useSigner';
 
 function DocumentRow({ item, running, remove }: { item: Item; running: boolean; remove: () => void }) {
@@ -19,6 +20,7 @@ function DocumentRow({ item, running, remove }: { item: Item; running: boolean; 
 
 export default function App() {
   const signer = useSigner();
+  const [mode, setMode] = useState('sign');
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [filter, setFilter] = useState('all');
@@ -40,7 +42,8 @@ export default function App() {
       </div>
     </header>
     <main>
-      <div className="intro"><div><h1>Make it signed.</h1><p>Your PDFs. A real signature. All local.</p></div><span className="local-label"><LockKeyhole /> Private by design</span></div>
+      <div className="intro"><div><h1>Make it signed.</h1><p>Your PDFs. A real signature. All local.</p></div><GlassTabs aria-label="PDF task" value={mode} onValueChange={setMode} options={[{ value: 'sign', label: 'Sign PDFs' }, { value: 'verify', label: 'Verify PDF' }]} /></div>
+      <div hidden={mode !== 'sign'}>
       <div className="workbench">
         <section id="documents" className="workspace" aria-labelledby="workspace-title" tabIndex={-1}>
           <div className="section-heading"><h2 id="workspace-title">Documents</h2><span id="queue-count">{signer.items.length} of 12 files</span></div>
@@ -82,7 +85,9 @@ export default function App() {
           </div>
         </aside>
       </div>
-      <footer><span><LockKeyhole /> Keys stay in memory. Uploads are removed after signing.</span><span>Local demo</span></footer>
+      </div>
+      <div hidden={mode !== 'verify'}><VerifyPDF token={signer.info?.token} maxBytes={signer.info?.max_bytes} /></div>
+      <footer><span><LockKeyhole /> Keys stay in memory. Uploads are not retained.</span><span>Local demo</span></footer>
     </main>
   </div>;
 }

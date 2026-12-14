@@ -2030,7 +2030,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function ti(e, t, n, r, a, o) {
 		var s = 0;
 		if (r = e, typeof e == "function") Qr(e) && (s = 1);
-		else if (typeof e == "string") s = Q(e, n, te.current) ? 26 : e === "html" || e === "head" || e === "body" ? 27 : 5;
+		else if (typeof e == "string") s = Z(e, n, te.current) ? 26 : e === "html" || e === "head" || e === "body" ? 27 : 5;
 		else e: switch (e) {
 			case k: return e = Zr(31, n, t, a), e.elementType = k, e.lanes = o, e;
 			case y: return ni(n.children, a, o, t);
@@ -4265,7 +4265,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function kc(e, t) {
 		if (t.type !== "stylesheet" || t.state.loading & 4) e.flags &= -16777217;
-		else if (e.flags |= 16777216, !$(t)) {
+		else if (e.flags |= 16777216, !Kf(t)) {
 			if (Tu()) e.flags |= 8192;
 			else throw ya = ha, pa;
 		}
@@ -4983,7 +4983,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 											o = a.getElementsByTagName("title")[0], (!o || o[nt] || o[Ye] || o.namespaceURI === "http://www.w3.org/2000/svg" || o.hasAttribute("itemprop")) && (o = a.createElement(r), a.head.insertBefore(o, a.querySelector("head > title"))), Ld(o, r, n), o[Ye] = e, ct(o), r = o;
 											break e;
 										case "link":
-											var s = Z("link", "href", a).get(r + (n.href || ""));
+											var s = Wf("link", "href", a).get(r + (n.href || ""));
 											if (s) {
 												for (var c = 0; c < s.length; c++) if (o = s[c], o.getAttribute("href") === (n.href == null || n.href === "" ? null : n.href) && o.getAttribute("rel") === (n.rel == null ? null : n.rel) && o.getAttribute("title") === (n.title == null ? null : n.title) && o.getAttribute("crossorigin") === (n.crossOrigin == null ? null : n.crossOrigin)) {
 													s.splice(c, 1);
@@ -4993,7 +4993,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 											o = a.createElement(r), Ld(o, r, n), a.head.appendChild(o);
 											break;
 										case "meta":
-											if (s = Z("meta", "content", a).get(r + (n.content || ""))) {
+											if (s = Wf("meta", "content", a).get(r + (n.content || ""))) {
 												for (c = 0; c < s.length; c++) if (o = s[c], o.getAttribute("content") === (n.content == null ? null : "" + n.content) && o.getAttribute("name") === (n.name == null ? null : n.name) && o.getAttribute("property") === (n.property == null ? null : n.property) && o.getAttribute("http-equiv") === (n.httpEquiv == null ? null : n.httpEquiv) && o.getAttribute("charset") === (n.charSet == null ? null : n.charSet)) {
 													s.splice(c, 1);
 													break t;
@@ -5006,9 +5006,9 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 									o[Ye] = e, ct(o), r = o;
 								}
 								e.stateNode = r;
-							} else Wf(a, e.type, e.stateNode);
+							} else Gf(a, e.type, e.stateNode);
 						} else e.stateNode = zf(a, r, e.memoizedProps);
-					} else o === r ? r === null && e.stateNode !== null && Uc(e, e.memoizedProps, n.memoizedProps) : (o === null ? n.stateNode !== null && (n = n.stateNode, n.parentNode.removeChild(n)) : o.count--, r === null ? Wf(a, e.type, e.stateNode) : zf(a, r, e.memoizedProps));
+					} else o === r ? r === null && e.stateNode !== null && Uc(e, e.memoizedProps, n.memoizedProps) : (o === null ? n.stateNode !== null && (n = n.stateNode, n.parentNode.removeChild(n)) : o.count--, r === null ? Gf(a, e.type, e.stateNode) : zf(a, r, e.memoizedProps));
 				}
 				break;
 			case 27:
@@ -5328,7 +5328,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function Dl(e, t, n) {
 		switch (e.tag) {
 			case 26:
-				El(e, t, n), e.flags & Tl && e.memoizedState !== null && Gf(n, fl, e.memoizedState, e.memoizedProps);
+				El(e, t, n), e.flags & Tl && e.memoizedState !== null && Q(n, fl, e.memoizedState, e.memoizedProps);
 				break;
 			case 5:
 				El(e, t, n);
@@ -5696,7 +5696,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 								case 5:
 								case 27:
 									var c = Ll;
-									if (s ? $(s) : c.stateNode.complete) {
+									if (s ? Kf(s) : c.stateNode.complete) {
 										zl = 0, Bl = null;
 										var l = c.sibling;
 										if (l !== null) Ll = l;
@@ -5802,7 +5802,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function Ru(e, t, n, r, a, o, s, c, l) {
 		e.cancelPendingCommit = null;
 		do
-			Hu();
+			X();
 		while (au !== 0);
 		if (Fl & 6) throw Error(i(327));
 		if (t !== null) {
@@ -5817,7 +5817,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					Fl = s, L.p = a, I.T = r;
 				}
 			}
-			au = 1, zu(), Bu(), X();
+			au = 1, zu(), Bu(), Vu();
 		}
 	}
 	function zu() {
@@ -5887,11 +5887,11 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			au = 3;
 		}
 	}
-	function X() {
+	function Vu() {
 		if (au === 4 || au === 3) {
 			au = 0, he();
 			var e = ou, t = su, n = cu, r = du;
-			t.subtreeFlags & 10256 || t.flags & 10256 ? au = 5 : (au = 0, su = ou = null, Vu(e, e.pendingLanes));
+			t.subtreeFlags & 10256 || t.flags & 10256 ? au = 5 : (au = 0, su = ou = null, Hu(e, e.pendingLanes));
 			var i = e.pendingLanes;
 			if (i === 0 && (iu = null), Ge(n), t = t.stateNode, we && typeof we.onCommitFiberRoot == "function") try {
 				we.onCommitFiberRoot(Ce, t, void 0, (t.current.flags & 128) == 128);
@@ -5907,14 +5907,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					I.T = t, L.p = i;
 				}
 			}
-			cu & 3 && Hu(), id(e), i = e.pendingLanes, n & 261930 && i & 42 ? e === pu ? fu++ : (fu = 0, pu = e) : fu = 0, ad(0, !1);
+			cu & 3 && X(), id(e), i = e.pendingLanes, n & 261930 && i & 42 ? e === pu ? fu++ : (fu = 0, pu = e) : fu = 0, ad(0, !1);
 		}
 	}
-	function Vu(e, t) {
+	function Hu(e, t) {
 		(e.pooledCacheLanes &= t) === 0 && (t = e.pooledCache, t != null && (e.pooledCache = null, $i(t)));
 	}
-	function Hu() {
-		return zu(), Bu(), X(), Uu();
+	function X() {
+		return zu(), Bu(), Vu(), Uu();
 	}
 	function Uu() {
 		if (au !== 5) return !1;
@@ -5931,7 +5931,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			} catch {}
 			return !0;
 		} finally {
-			L.p = a, I.T = r, Vu(e, t);
+			L.p = a, I.T = r, Hu(e, t);
 		}
 	}
 	function Wu(e, t, n) {
@@ -6062,12 +6062,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function ld(e, t) {
 		if (au !== 0 && au !== 5) return e.callbackNode = null, e.callbackPriority = 0, null;
 		var n = e.callbackNode;
-		if (Hu() && e.callbackNode !== n) return null;
+		if (X() && e.callbackNode !== n) return null;
 		var r = Rl;
 		return r = Pe(e, e === Il ? r : 0, e.cancelPendingCommit !== null || e.timeoutHandle !== -1), r === 0 ? null : (_u(e, r, t), cd(e, J()), e.callbackNode != null && e.callbackNode === n ? ld.bind(null, e) : null);
 	}
 	function ud(e, t) {
-		if (Hu()) return null;
+		if (X()) return null;
 		_u(e, t, !0);
 	}
 	function dd() {
@@ -7442,7 +7442,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		e.crossOrigin ??= t.crossOrigin, e.referrerPolicy ??= t.referrerPolicy, e.integrity ??= t.integrity;
 	}
 	var Uf = null;
-	function Z(e, t, n) {
+	function Wf(e, t, n) {
 		if (Uf === null) {
 			var r = /* @__PURE__ */ new Map(), i = Uf = /* @__PURE__ */ new Map();
 			i.set(n, r);
@@ -7459,10 +7459,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 		return r;
 	}
-	function Wf(e, t, n) {
+	function Gf(e, t, n) {
 		e = e.ownerDocument || e, e.head.insertBefore(n, t === "title" ? e.querySelector("head > title") : null);
 	}
-	function Q(e, t, n) {
+	function Z(e, t, n) {
 		if (n === 1 || t.itemProp != null) return !1;
 		switch (e) {
 			case "meta":
@@ -7477,10 +7477,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 		return !1;
 	}
-	function $(e) {
+	function Kf(e) {
 		return !(e.type === "stylesheet" && !(e.state.loading & 3));
 	}
-	function Gf(e, t, n, r) {
+	function Q(e, t, n, r) {
 		if (n.type === "stylesheet" && (typeof r.media != "string" || !1 !== matchMedia(r.media).matches) && !(n.state.loading & 4)) {
 			if (n.instance === null) {
 				var i = Nf(r.href), a = t.querySelector(Pf(i));
@@ -7497,7 +7497,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			e.stylesheets === null && (e.stylesheets = /* @__PURE__ */ new Map()), e.stylesheets.set(n, t), (t = n.state.preload) && !(n.state.loading & 3) && (e.count++, n = Jf.bind(e), t.addEventListener("load", n), t.addEventListener("error", n));
 		}
 	}
-	var Kf = 0;
+	var $ = 0;
 	function qf(e, t) {
 		return e.stylesheets && e.count === 0 && Xf(e, e.stylesheets), 0 < e.count || 0 < e.imgCount ? function(n) {
 			var r = setTimeout(function() {
@@ -7506,13 +7506,13 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					e.unsuspend = null, t();
 				}
 			}, 6e4 + t);
-			0 < e.imgBytes && Kf === 0 && (Kf = 62500 * Bd());
+			0 < e.imgBytes && $ === 0 && ($ = 62500 * Bd());
 			var i = setTimeout(function() {
 				if (e.waitingForImages = !1, e.count === 0 && (e.stylesheets && Xf(e, e.stylesheets), e.unsuspend)) {
 					var t = e.unsuspend;
 					e.unsuspend = null, t();
 				}
-			}, (e.imgBytes > Kf ? 50 : 800) + t);
+			}, (e.imgBytes > $ ? 50 : 800) + t);
 			return e.unsuspend = n, function() {
 				e.unsuspend = null, clearTimeout(r), clearTimeout(i);
 			};
@@ -8162,6 +8162,26 @@ var L = N(I), R = {
 };
 R.node;
 var z = N(R), B = {
+	name: "file-check-corner",
+	size: 24,
+	node: [
+		["path", {
+			d: "M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6",
+			key: "g5mvt7"
+		}],
+		["path", {
+			d: "M14 2v5a1 1 0 0 0 1 1h5",
+			key: "wfsgrz"
+		}],
+		["path", {
+			d: "m14 20 2 2 4-4",
+			key: "15kota"
+		}]
+	],
+	aliases: ["file-check-2"]
+};
+B.node;
+var ee = N(B), V = {
 	name: "file-text",
 	size: 24,
 	node: [
@@ -8187,8 +8207,8 @@ var z = N(R), B = {
 		}]
 	]
 };
-B.node;
-var ee = N(B), V = {
+V.node;
+var H = N(V), te = {
 	name: "fingerprint-pattern",
 	size: 24,
 	node: [
@@ -8231,8 +8251,8 @@ var ee = N(B), V = {
 	],
 	aliases: ["fingerprint"]
 };
-V.node;
-var H = N(V), te = {
+te.node;
+var U = N(te), W = {
 	name: "lock-keyhole",
 	size: 24,
 	node: [
@@ -8256,8 +8276,8 @@ var H = N(V), te = {
 		}]
 	]
 };
-te.node;
-var U = N(te), W = {
+W.node;
+var ne = N(W), re = {
 	name: "plus",
 	size: 24,
 	node: [["path", {
@@ -8268,8 +8288,8 @@ var U = N(te), W = {
 		key: "s699le"
 	}]]
 };
-W.node;
-var ne = N(W), re = {
+re.node;
+var ie = N(re), G = {
 	name: "shield-check",
 	size: 24,
 	node: [["path", {
@@ -8280,8 +8300,8 @@ var ne = N(W), re = {
 		key: "dzmm74"
 	}]]
 };
-re.node;
-var ie = N(re), G = {
+G.node;
+var ae = N(G), oe = {
 	name: "trash",
 	size: 24,
 	node: [
@@ -8308,8 +8328,8 @@ var ie = N(re), G = {
 	],
 	aliases: ["trash-2"]
 };
-G.node;
-var ae = N(G), oe = {
+oe.node;
+var se = N(oe), K = {
 	name: "upload",
 	size: 24,
 	node: [
@@ -8327,8 +8347,8 @@ var ae = N(G), oe = {
 		}]
 	]
 };
-oe.node;
-var se = N(oe), K = {
+K.node;
+var ce = N(K), le = {
 	name: "x",
 	size: 24,
 	node: [["path", {
@@ -8339,21 +8359,21 @@ var se = N(oe), K = {
 		key: "d8bk6v"
 	}]]
 };
-K.node;
-var ce = N(K), le = v(), ue = 4, de = (e, t) => !!(e.compareDocumentPosition(t) & ue), fe = (e, t) => de(e, t) ? -1 : 1, q = 16, pe = 32;
-function me(e) {
-	let t = e.length < q ? null : e[0].el.parentNode;
+le.node;
+var ue = N(le), de = v(), fe = 4, q = (e, t) => !!(e.compareDocumentPosition(t) & fe), pe = (e, t) => q(e, t) ? -1 : 1, me = 16, he = 32;
+function J(e) {
+	let t = e.length < me ? null : e[0].el.parentNode;
 	for (; t && !e.every(({ el: e }) => t.contains(e));) t = t.parentNode;
 	if (t) {
-		let n = new Map(e.map((e) => [e.el, e])), r = [], i = e[0].el.ownerDocument.createTreeWalker(t, 1), a = e.length * pe;
+		let n = new Map(e.map((e) => [e.el, e])), r = [], i = e[0].el.ownerDocument.createTreeWalker(t, 1), a = e.length * he;
 		for (let o = t; o && a--; o = i.nextNode()) {
 			let t = n.get(o);
 			if (t && r.push(t) === e.length) return r;
 		}
 	}
-	return e.sort((e, t) => fe(e.el, t.el));
+	return e.sort((e, t) => pe(e.el, t.el));
 }
-function he() {
+function ge() {
 	let e = /* @__PURE__ */ new Map(), t, n = [], r = !1, i, a = /* @__PURE__ */ new Set(), o = (t) => e.get(t.key) === t;
 	function s(e, n) {
 		i ??= new MutationObserver(() => t = void 0);
@@ -8361,7 +8381,7 @@ function he() {
 		for (let { el: t } of e) for (let e = t.parentNode; e && !a.has(e) && (a.add(e), i.observe(e, { childList: !0 }), !e.contains(r)); e = e.parentNode);
 	}
 	function c() {
-		let n = [...e.values()], r = me(n.filter((e) => e.el.isConnected));
+		let n = [...e.values()], r = J(n.filter((e) => e.el.isConnected));
 		return r.length < n.length ? r : (typeof MutationObserver < "u" && (i?.disconnect(), a.clear(), s(r, r)), t = r);
 	}
 	function l(e) {
@@ -8373,7 +8393,7 @@ function he() {
 				let t = 0, n = r.length;
 				for (; t < n;) {
 					let i = t + n >> 1;
-					de(r[i].el, e.el) ? t = i + 1 : n = i;
+					q(r[i].el, e.el) ? t = i + 1 : n = i;
 				}
 				r.splice(t, 0, e);
 			}
@@ -8394,36 +8414,36 @@ function he() {
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/trusted.js
-var J = (e) => e.isTrusted;
+var Y = (e) => e.isTrusted;
 // node_modules/@ui-sdk/core/dist/foundation/forms/value.js
-function ge(e, t) {
+function _e(e, t) {
 	setTimeout(() => {
 		e.defaultPrevented || t();
 	});
 }
-var Y = /* @__PURE__ */ new Set();
-function _e(e) {
-	for (let t = e; t; t = t.parentElement) if (Y.has(t)) return !0;
+var ve = /* @__PURE__ */ new Set();
+function ye(e) {
+	for (let t = e; t; t = t.parentElement) if (ve.has(t)) return !0;
 	return !1;
 }
-function ve(e, t) {
+function be(e, t) {
 	return e !== void 0 && t === void 0;
 }
 // node_modules/@ui-sdk/core/dist/foundation/forms/form.js
-var ye = /* @__PURE__ */ new WeakMap();
-function be(e) {
-	return e ? ye.get(e)?.internals : void 0;
-}
-var xe = /* @__PURE__ */ new Map();
+var xe = /* @__PURE__ */ new WeakMap();
 function Se(e) {
-	if (typeof document > "u") return "";
-	if (!xe.has(e)) {
-		let t = e === "select" ? document.createElement("select") : Object.assign(document.createElement("input"), { type: e });
-		t.name = "message", t.required = !0, xe.set(e, t.validationMessage);
-	}
-	return xe.get(e);
+	return e ? xe.get(e)?.internals : void 0;
 }
-var Ce = /* @__PURE__ */ new Set([
+var Ce = /* @__PURE__ */ new Map();
+function we(e) {
+	if (typeof document > "u") return "";
+	if (!Ce.has(e)) {
+		let t = e === "select" ? document.createElement("select") : Object.assign(document.createElement("input"), { type: e });
+		t.name = "message", t.required = !0, Ce.set(e, t.validationMessage);
+	}
+	return Ce.get(e);
+}
+var Te = /* @__PURE__ */ new Set([
 	"text",
 	"search",
 	"url",
@@ -8436,37 +8456,37 @@ var Ce = /* @__PURE__ */ new Set([
 	"time",
 	"datetime-local",
 	"number"
-]), we = /* @__PURE__ */ new WeakSet(), Te = (e) => Array.from(e.getRootNode().querySelectorAll("button, input[type=submit], input[type=image]")).find((t) => t.form === e && (t.type === "submit" || t.type === "image")), Ee = (e) => e.filter((e) => e instanceof HTMLInputElement && Ce.has(e.type));
-function De(e) {
+]), Ee = /* @__PURE__ */ new WeakSet(), De = (e) => Array.from(e.getRootNode().querySelectorAll("button, input[type=submit], input[type=image]")).find((t) => t.form === e && (t.type === "submit" || t.type === "image")), Oe = (e) => e.filter((e) => e instanceof HTMLInputElement && Te.has(e.type));
+function ke(e) {
 	if (!e) return;
-	let t = Te(e);
-	t ? t.disabled || t.click() : Ee(Array.from(e.elements)).filter((e) => !we.has(e)).length <= 1 && e.requestSubmit();
+	let t = De(e);
+	t ? t.disabled || t.click() : Oe(Array.from(e.elements)).filter((e) => !Ee.has(e)).length <= 1 && e.requestSubmit();
 }
-function Oe(e, t = ["input", "change"]) {
-	e && !_e(e) && queueMicrotask(() => {
+function Ae(e, t = ["input", "change"]) {
+	e && !ye(e) && queueMicrotask(() => {
 		e.isConnected && (t.includes("input") && e.dispatchEvent(new Event("input", {
 			bubbles: !0,
 			composed: !0
 		})), t.includes("change") && e.dispatchEvent(new Event("change", { bubbles: !0 })));
 	});
 }
-function ke(e) {
+function je(e) {
 	for (let t = e.parentElement; t; t = t.parentElement) if (t instanceof HTMLFieldSetElement && t.disabled && !t.querySelector(":scope > legend")?.contains(e)) return !0;
 	return !1;
 }
-var Ae = "position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none";
-function je(e, t) {
+var Me = "position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none";
+function Ne(e, t) {
 	let n = [], r = (n) => {
-		n.target === e.form && ge(n, () => {
+		n.target === e.form && _e(n, () => {
 			t.reset(), t.write();
 		});
 	};
 	e.ownerDocument.addEventListener("reset", r, !0), n.push(() => e.ownerDocument.removeEventListener("reset", r, !0));
 	let i = () => t.focus();
-	return e.addEventListener("focus", i), n.push(() => e.removeEventListener("focus", i)), n.push(Ne(e, t.disabled)), () => n.forEach((e) => e());
+	return e.addEventListener("focus", i), n.push(() => e.removeEventListener("focus", i)), n.push(Fe(e, t.disabled)), () => n.forEach((e) => e());
 }
-var Me = /* @__PURE__ */ new WeakMap();
-function Ne(e, t) {
+var Pe = /* @__PURE__ */ new WeakMap();
+function Fe(e, t) {
 	let n, r, i = !0, a = () => {
 		if (r) {
 			r.disconnect();
@@ -8475,17 +8495,17 @@ function Ne(e, t) {
 				attributeFilter: ["disabled"]
 			});
 		}
-		let i = ke(e);
+		let i = je(e);
 		i !== n && t(n = i);
 	}, o = () => {
-		i && (typeof MutationObserver < "u" && (r = new MutationObserver(a)), a(), Me.set(e, a));
+		i && (typeof MutationObserver < "u" && (r = new MutationObserver(a)), a(), Pe.set(e, a));
 	};
 	return e.isConnected ? o() : queueMicrotask(o), () => {
-		i = !1, r?.disconnect(), Me.delete(e);
+		i = !1, r?.disconnect(), Pe.delete(e);
 	};
 }
-var Pe = (e) => e.disabled || e.formDisabled, Fe = (e, t) => Ne(e, (e) => t.set({ formDisabled: e }));
-function Ie(e, t) {
+var Ie = (e) => e.disabled || e.formDisabled, Le = (e, t) => Fe(e, (e) => t.set({ formDisabled: e }));
+function Re(e, t) {
 	let n = () => {
 		let n = t.checked();
 		e.checked !== n && (e.checked = n);
@@ -8493,51 +8513,51 @@ function Ie(e, t) {
 		e.indeterminate !== r && (e.indeterminate = r);
 	};
 	n();
-	let r = [t.subscribe(n), je(e, {
+	let r = [t.subscribe(n), Ne(e, {
 		...t,
 		write: n
 	})], i = (e) => {
 		let n = t.control?.();
-		n && !ze(n) && (e.preventDefault(), t.focus(), t.activate?.(e));
+		n && !Ve(n) && (e.preventDefault(), t.focus(), t.activate?.(e));
 	};
 	return e.addEventListener("click", i), r.push(() => e.removeEventListener("click", i)), queueMicrotask(() => {
 		let n = t.control?.();
-		n && !ze(n) && r.push(He(n, () => Ve(e)));
+		n && !Ve(n) && r.push(We(n, () => Ue(e)));
 	}), () => r.forEach((e) => e());
 }
-function Le(e, t) {
-	let n = ye.get(e);
+function ze(e, t) {
+	let n = xe.get(e);
 	return n ? n.bind(e, n.internals, t) : () => {};
 }
-var Re = 0;
-function ze(e) {
-	return e instanceof HTMLButtonElement || e instanceof HTMLInputElement || e instanceof HTMLSelectElement || e instanceof HTMLTextAreaElement || e instanceof HTMLMeterElement || e instanceof HTMLOutputElement || e instanceof HTMLProgressElement || ye.has(e);
-}
-function Be(e, t = e) {
-	return be(e) ? He(t, () => Ve(e), e) : () => {};
-}
+var Be = 0;
 function Ve(e) {
+	return e instanceof HTMLButtonElement || e instanceof HTMLInputElement || e instanceof HTMLSelectElement || e instanceof HTMLTextAreaElement || e instanceof HTMLMeterElement || e instanceof HTMLOutputElement || e instanceof HTMLProgressElement || xe.has(e);
+}
+function He(e, t = e) {
+	return Se(e) ? We(t, () => Ue(e), e) : () => {};
+}
+function Ue(e) {
 	let t = [], n = e.closest("label");
 	return n?.control === e && t.push(n), e.id && e.getRootNode().querySelectorAll(`label[for="${CSS.escape(e.id)}"]`).forEach((r) => {
 		r !== n && r.control === e && t.push(r);
-	}), t.sort(fe);
+	}), t.sort(pe);
 }
-function He(e, t, n = e) {
+function We(e, t, n = e) {
 	let r, i = () => {
 		let n = e.getAttribute("aria-labelledby");
 		if (e.hasAttribute("aria-label") || n !== null && n !== r) return;
 		let i = t();
-		for (let e of i) e.id ||= `ui-sdk-label-${++Re}`;
+		for (let e of i) e.id ||= `ui-sdk-label-${++Be}`;
 		let a = i.map((e) => e.id).join(" ");
 		a ? (r = a, n !== a && e.setAttribute("aria-labelledby", a)) : (r !== void 0 && e.removeAttribute("aria-labelledby"), r = void 0);
 	};
 	return queueMicrotask(i), n.addEventListener("focusin", i), () => n.removeEventListener("focusin", i);
 }
-function Ue(e) {
+function Ge(e) {
 	e();
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/details.js
-var We = [
+var Ke = [
 	"escape-key",
 	"outside-press",
 	"focus-out",
@@ -8545,10 +8565,10 @@ var We = [
 	"back",
 	"swipe"
 ];
-function Ge(e) {
-	return We.includes(e);
+function qe(e) {
+	return Ke.includes(e);
 }
-var Ke = /* @__PURE__ */ new Set([
+var Je = /* @__PURE__ */ new Set([
 	"image-load",
 	"image-error",
 	"imperative",
@@ -8559,26 +8579,26 @@ var Ke = /* @__PURE__ */ new Set([
 	"timeout",
 	"resize",
 	"page-hide"
-]), qe;
-function Je(e, t) {
-	if (qe === "agent") return qe;
-	if (Ke.has(e)) return "programmatic";
+]), Ye;
+function Xe(e, t) {
+	if (Ye === "agent") return Ye;
+	if (Je.has(e)) return "programmatic";
 	if (t) {
 		let e = t();
-		return e === "programmatic" && qe ? qe : e;
+		return e === "programmatic" && Ye ? Ye : e;
 	}
-	return qe ?? "programmatic";
+	return Ye ?? "programmatic";
 }
-function Ye(e, t) {
-	let n = qe;
-	qe = e;
+function Ze(e, t) {
+	let n = Ye;
+	Ye = e;
 	try {
 		return t();
 	} finally {
-		qe = n;
+		Ye = n;
 	}
 }
-function Xe(e, t, n = !0) {
+function Qe(e, t, n = !0) {
 	if (!n) return {
 		...e,
 		source: t
@@ -8596,48 +8616,48 @@ function Xe(e, t, n = !0) {
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/platform/announce.js
-var Ze = /* @__PURE__ */ c({
-	announce: () => tt,
-	prepareAnnouncements: () => et,
-	setAnnouncer: () => Qe
+var $e = /* @__PURE__ */ c({
+	announce: () => rt,
+	prepareAnnouncements: () => nt,
+	setAnnouncer: () => et
 });
-function Qe(e) {
-	rt = e;
+function et(e) {
+	at = e;
 }
-function $e(e, t) {
-	let n = nt.get(e);
-	n || nt.set(e, n = {});
+function tt(e, t) {
+	let n = it.get(e);
+	n || it.set(e, n = {});
 	let r = n[t];
 	if (r?.isConnected) return r;
 	let i = e.createElement("div");
 	return i.setAttribute("role", t === "assertive" ? "alert" : "status"), i.setAttribute("aria-live", t), i.setAttribute("aria-atomic", "true"), i.setAttribute("data-ui-sdk-announcer", t === "assertive" ? "assertive" : ""), i.style.cssText = "position:fixed;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap", e.body.append(i), n[t] = i, i;
 }
-function et(e) {
-	!rt && e.body && ($e(e, "polite"), $e(e, "assertive"));
+function nt(e) {
+	!at && e.body && (tt(e, "polite"), tt(e, "assertive"));
 }
-function tt(e, { priority: t = "polite", doc: n = typeof document > "u" ? void 0 : document } = {}) {
+function rt(e, { priority: t = "polite", doc: n = typeof document > "u" ? void 0 : document } = {}) {
 	if (!e) return;
-	if (rt) return rt(e, t);
+	if (at) return at(e, t);
 	if (!n?.body) return;
-	let r = $e(n, t);
-	r.textContent = "", clearTimeout(it[t]), it[t] = setTimeout(() => {
+	let r = tt(n, t);
+	r.textContent = "", clearTimeout(ot[t]), ot[t] = setTimeout(() => {
 		r.textContent = e;
 	}, 100);
 }
-var nt, rt, it, at = o((() => {
-	nt = /* @__PURE__ */ new WeakMap(), it = {};
-})), ot = "Loading", st = 1e3, ct = /* @__PURE__ */ new WeakSet(), lt = (e) => (ct.add(e), e), ut = (e) => !!e && typeof e.then == "function" && !ct.has(e), dt = /* @__PURE__ */ Symbol("canceled action");
-function ft(e, t, n) {
+var it, at, ot, st = o((() => {
+	it = /* @__PURE__ */ new WeakMap(), ot = {};
+})), ct = "Loading", lt = 1e3, ut = /* @__PURE__ */ new WeakSet(), dt = (e) => (ut.add(e), e), ft = (e) => !!e && typeof e.then == "function" && !ut.has(e), pt = /* @__PURE__ */ Symbol("canceled action");
+function mt(e, t, n) {
 	let r = (e) => {
 		n.failed(e);
-	}, i = () => Ye(t, n.done), a;
+	}, i = () => Ze(t, n.done), a;
 	try {
 		a = e({ source: t });
 	} catch (e) {
 		return r(e);
 	}
-	if (a !== dt) {
-		if (!ut(a)) return i();
+	if (a !== pt) {
+		if (!ft(a)) return i();
 		n.pending(!0), a.then(() => {
 			n.pending(!1), i();
 		}, (e) => {
@@ -8645,29 +8665,29 @@ function ft(e, t, n) {
 		});
 	}
 }
-function pt(e, t) {
+function ht(e, t) {
 	let n = () => {
-		let t = e.options().pendingAnnouncement ?? ot;
-		Promise.resolve().then(() => (at(), Ze)).then(({ announce: e }) => i && e(t), () => {});
+		let t = e.options().pendingAnnouncement ?? ct;
+		Promise.resolve().then(() => (st(), $e)).then(({ announce: e }) => i && e(t), () => {});
 	}, r, i = !1, a = e.store.subscribe(() => {
 		let e = t();
-		e !== i && (i = e, clearTimeout(r), e && (r = setTimeout(n, st)));
+		e !== i && (i = e, clearTimeout(r), e && (r = setTimeout(n, lt)));
 	});
 	e.onDestroy(() => {
 		i = !1, clearTimeout(r), a();
 	});
 }
 // node_modules/@ui-sdk/core/dist/foundation/platform/button.js
-function mt(e) {
+function gt(e) {
 	return e.tagName === "BUTTON" ? "button" : e.matches("a[href]") ? "link" : "other";
 }
-function ht(e) {
+function _t(e) {
 	return {
 		role: (t, n) => e(t, n) === "other" ? "button" : void 0,
 		roles: ["button"]
 	};
 }
-function gt(e, t) {
+function vt(e, t) {
 	let n = e === "button", r = e === "unknown", i = n || r, a = t.disabled && !t.focusable, o = a && !i ? "-1" : e === "other" ? "0" : void 0;
 	return {
 		type: i ? t.type : void 0,
@@ -8676,57 +8696,57 @@ function gt(e, t) {
 		tabindex: t.tabindex ?? o
 	};
 }
-function _t(e, t) {
-	J(e) ? Ye("keyboard", () => t.click()) : t.click();
-}
-function vt(e, t) {
-	e.target === t && mt(t) === "other" && (e.key === "Enter" ? (e.preventDefault(), e.repeat || _t(e, t)) : e.key === " " && e.preventDefault());
-}
 function yt(e, t) {
-	e.target === t && e.key === " " && mt(t) === "other" && _t(e, t);
+	Y(e) ? Ze("keyboard", () => t.click()) : t.click();
+}
+function bt(e, t) {
+	e.target === t && gt(t) === "other" && (e.key === "Enter" ? (e.preventDefault(), e.repeat || yt(e, t)) : e.key === " " && e.preventDefault());
+}
+function xt(e, t) {
+	e.target === t && e.key === " " && gt(t) === "other" && yt(e, t);
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/keep.js
-var bt = /* @__PURE__ */ new WeakMap(), xt, St = !1, Ct = 0;
-function wt(e) {
-	Ct++;
+var St = /* @__PURE__ */ new WeakMap(), Ct, wt = !1, Tt = 0;
+function Et(e) {
+	Tt++;
 	try {
 		e();
 	} finally {
-		Ct--;
+		Tt--;
 	}
 }
-function Tt(e) {
-	let t = xt, n = { starts: [] };
-	xt = n;
+function Dt(e) {
+	let t = Ct, n = { starts: [] };
+	Ct = n;
 	let r;
 	try {
 		r = e();
 	} finally {
-		xt = t;
+		Ct = t;
 	}
-	return bt.set(r, n), t ? t.starts.push(() => (kt(r), () => At(r))) : !St && typeof document < "u" && kt(r), r;
+	return St.set(r, n), t ? t.starts.push(() => (jt(r), () => Mt(r))) : !wt && typeof document < "u" && jt(r), r;
 }
-function Et(e) {
-	let t = St;
-	St = !0;
+function Ot(e) {
+	let t = wt;
+	wt = !0;
 	try {
 		return e();
 	} finally {
-		St = t;
+		wt = t;
 	}
 }
-function Dt(e) {
-	xt && xt.starts.push(e);
+function kt(e) {
+	Ct && Ct.starts.push(e);
 }
-function Ot(e, t) {
-	let n = xt, r = { starts: [] };
-	xt = r;
+function At(e, t) {
+	let n = Ct, r = { starts: [] };
+	Ct = r;
 	try {
 		t();
 	} finally {
-		xt = n;
+		Ct = n;
 	}
-	let i = bt.get(e);
+	let i = St.get(e);
 	if (i) {
 		i.starts.push(...r.starts);
 		for (let e of i.stops ? r.starts : []) {
@@ -8735,8 +8755,8 @@ function Ot(e, t) {
 		}
 	}
 }
-function kt(e) {
-	let t = bt.get(e);
+function jt(e) {
+	let t = St.get(e);
 	if (!t || t.stops) return;
 	let n = t.stops = [];
 	for (let e of t.starts) {
@@ -8744,44 +8764,44 @@ function kt(e) {
 		t && n.push(t);
 	}
 }
-function At(e) {
-	let t = bt.get(e), n = t?.stops;
+function Mt(e) {
+	let t = St.get(e), n = t?.stops;
 	n && (t.stops = void 0, n.forEach((e) => e()));
 }
-function jt(e) {
-	At(e), bt.delete(e);
+function Nt(e) {
+	Mt(e), St.delete(e);
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/controller.js
-var Mt = /* @__PURE__ */ Symbol.for("ui-sdk.controller.attach"), Nt = /* @__PURE__ */ Symbol.for("ui-sdk.controller.detach");
-function Pt(e, t) {
-	e?.[Mt]?.(t);
-}
-function Ft(e, t) {
-	e?.[Nt]?.(t);
-}
+var Pt = /* @__PURE__ */ Symbol.for("ui-sdk.controller.attach"), Ft = /* @__PURE__ */ Symbol.for("ui-sdk.controller.detach");
 function It(e, t) {
+	e?.[Pt]?.(t);
+}
+function Lt(e, t) {
+	e?.[Ft]?.(t);
+}
+function Rt(e, t) {
 	let n = e.options().controller, r = !1;
-	Dt(() => (r = !0, Pt(n, t), () => {
-		r = !1, Ft(n, t);
+	kt(() => (r = !0, It(n, t), () => {
+		r = !1, Lt(n, t);
 	})), e.onOptions(({ controller: e }) => {
-		e !== n && (Ft(n, t), n = e, r && Pt(e, t));
+		e !== n && (Lt(n, t), n = e, r && It(e, t));
 	});
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/derive.js
-var Lt = /* @__PURE__ */ new WeakMap();
-function Rt(e, t) {
-	let n = Lt.get(e);
-	n || Lt.set(e, n = []), n.push(t);
+var zt = /* @__PURE__ */ new WeakMap();
+function Bt(e, t) {
+	let n = zt.get(e);
+	n || zt.set(e, n = []), n.push(t);
 }
-function zt(e, t, n) {
-	Rt(e.store, {
+function Vt(e, t, n) {
+	Bt(e.store, {
 		from: "options",
 		keys: t,
 		derive: n
 	});
 }
-function Bt(e, t, n, r) {
-	let i = Lt.get(e);
+function Ht(e, t, n, r) {
+	let i = zt.get(e);
 	if (!i) return n;
 	let a = n ?? {};
 	for (let o of i) {
@@ -8796,17 +8816,17 @@ function Bt(e, t, n, r) {
 	return n || Object.keys(a).length ? a : void 0;
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/after-bind.js
-var Vt = /* @__PURE__ */ new Set();
-function Ht(e) {
-	Vt.add(e), queueMicrotask(() => {
-		Vt.delete(e) && e();
+var Ut = /* @__PURE__ */ new Set();
+function Wt(e) {
+	Ut.add(e), queueMicrotask(() => {
+		Ut.delete(e) && e();
 	});
 }
-function Ut() {
-	for (let e of Vt) Vt.delete(e), e();
+function Gt() {
+	for (let e of Ut) Ut.delete(e), e();
 }
 // node_modules/@ui-sdk/core/dist/foundation/platform/style.js
-function Wt(e, t, n) {
+function Kt(e, t, n) {
 	let r = e.style.getPropertyValue(t), i = e.style.getPropertyPriority(t);
 	e.style.setProperty(t, n);
 	let a = e.style.getPropertyValue(t);
@@ -8814,10 +8834,10 @@ function Wt(e, t, n) {
 		e.style.getPropertyValue(t) === a && (r ? e.style.setProperty(t, r, i) : e.style.removeProperty(t));
 	};
 }
-function Gt(e) {
+function qt(e) {
 	if (typeof CSS < "u" && CSS.registerProperty) {
-		for (let t of e) if (!$t.has(t)) {
-			$t.add(t);
+		for (let t of e) if (!tn.has(t)) {
+			tn.add(t);
 			try {
 				CSS.registerProperty({
 					name: t,
@@ -8828,51 +8848,51 @@ function Gt(e) {
 		}
 	}
 }
-function Kt(e) {
-	if (tn.has(e)) return tn.get(e);
+function Jt(e) {
+	if (rn.has(e)) return rn.get(e);
 	let t;
 	for (let n = e; n && !t; n = n.defaultView?.frameElement?.ownerDocument) t = n.head?.querySelector("meta[property=\"csp-nonce\"]");
 	let n = t ? t.nonce || t.getAttribute("nonce") || "" : null;
-	return tn.set(e, n), n;
+	return rn.set(e, n), n;
 }
-function qt(e, t, n) {
+function Yt(e, t, n) {
 	if (!e.head) return;
 	let r = e.defaultView;
-	Kt(e) === "" && r && "adoptedStyleSheets" in e ? Yt(e, r, t, n) : Jt(e, t, n);
+	Jt(e) === "" && r && "adoptedStyleSheets" in e ? Zt(e, r, t, n) : Xt(e, t, n);
 }
-function Jt(e, t, n) {
+function Xt(e, t, n) {
 	let r = e.getElementById(t);
 	if (r) {
-		if (nn.get(r) === n) return;
-		r.textContent !== n && (r.textContent = n), nn.set(r, n);
+		if (an.get(r) === n) return;
+		r.textContent !== n && (r.textContent = n), an.set(r, n);
 		return;
 	}
 	let i = e.createElement("style");
 	i.id = t;
-	let a = Kt(e);
-	a && (i.nonce = a), i.textContent = n, nn.set(i, n);
+	let a = Jt(e);
+	a && (i.nonce = a), i.textContent = n, an.set(i, n);
 	let o = e.head.querySelectorAll(":scope > style[id^=\"ui-sdk-\"]");
 	o.length ? o[o.length - 1].after(i) : e.head.prepend(i);
 }
-function Yt(e, t, n, r) {
-	let i = en().get(e);
-	i || en().set(e, i = /* @__PURE__ */ new Map());
+function Zt(e, t, n, r) {
+	let i = nn().get(e);
+	i || nn().set(e, i = /* @__PURE__ */ new Map());
 	let a = i.get(n);
 	a || i.set(n, a = {
 		sheet: new t.CSSStyleSheet(),
 		css: ""
 	}), a.css !== r && (a.sheet.replaceSync(r), a.css = r), e.adoptedStyleSheets.includes(a.sheet) || (e.adoptedStyleSheets = [...e.adoptedStyleSheets, a.sheet]);
 }
-function Xt(e) {
-	qt(e, "ui-sdk-hidden", "@layer ui-sdk { :where([data-slot][hidden]:not([hidden=\"until-found\"])) { display: none !important } }");
+function Qt(e) {
+	Yt(e, "ui-sdk-hidden", "@layer ui-sdk { :where([data-slot][hidden]:not([hidden=\"until-found\"])) { display: none !important } }");
 }
-function Zt(e) {
-	typeof window < "u" && (performance.getEntriesByType("paint").length ? rn ? rn.push(e) : (rn = [e], (window.requestIdleCallback ?? setTimeout)(() => {
-		let e = rn;
-		rn = void 0, e.forEach((e) => e());
+function $t(e) {
+	typeof window < "u" && (performance.getEntriesByType("paint").length ? on ? on.push(e) : (on = [e], (window.requestIdleCallback ?? setTimeout)(() => {
+		let e = on;
+		on = void 0, e.forEach((e) => e());
 	})) : e());
 }
-function Qt(e) {
+function en(e) {
 	let t, n = requestAnimationFrame(() => {
 		t = setTimeout(e);
 	});
@@ -8880,35 +8900,35 @@ function Qt(e) {
 		cancelAnimationFrame(n), clearTimeout(t);
 	};
 }
-var $t, en, tn, nn, rn, an = o((() => {
-	$t = /* @__PURE__ */ new Set(), en = () => globalThis[/* @__PURE__ */ Symbol.for("ui-sdk.styles@1")] ??= /* @__PURE__ */ new WeakMap(), tn = /* @__PURE__ */ new WeakMap(), nn = /* @__PURE__ */ new WeakMap();
+var tn, nn, rn, an, on, sn = o((() => {
+	tn = /* @__PURE__ */ new Set(), nn = () => globalThis[/* @__PURE__ */ Symbol.for("ui-sdk.styles@1")] ??= /* @__PURE__ */ new WeakMap(), rn = /* @__PURE__ */ new WeakMap(), an = /* @__PURE__ */ new WeakMap();
 }));
 // node_modules/@ui-sdk/core/dist/foundation/kernel/events.js
-function on(e, t, n, r) {
+function cn(e, t, n, r) {
 	return e.addEventListener(t, n, r), () => e.removeEventListener(t, n, r);
 }
-function sn(e) {
+function ln(e) {
 	let t = "nativeEvent" in e ? e.nativeEvent : e;
 	return t.isComposing === !0 || t.keyCode === 229;
 }
-var cn = o((() => {}));
-an(), cn();
-var ln = /* @__PURE__ */ new WeakSet();
-function un(e, t) {
-	return Object.is(e, t) ? !0 : !Array.isArray(e) || !Array.isArray(t) || e.length !== t.length || ln.has(e) || ln.has(t) ? !1 : e.every((e, n) => Object.is(e, t[n]));
+var un = o((() => {}));
+sn(), un();
+var dn = /* @__PURE__ */ new WeakSet();
+function fn(e, t) {
+	return Object.is(e, t) ? !0 : !Array.isArray(e) || !Array.isArray(t) || e.length !== t.length || dn.has(e) || dn.has(t) ? !1 : e.every((e, n) => Object.is(e, t[n]));
 }
-var dn = (e) => {
+var pn = (e) => {
 	if (typeof e != "object" || !e) return !1;
 	let t = Object.getPrototypeOf(e);
 	return t === Object.prototype || t === null;
 };
-function fn(e, t) {
-	return pn(e, t, void 0);
+function mn(e, t) {
+	return hn(e, t, void 0);
 }
-function pn(e, t, n) {
+function hn(e, t, n) {
 	if (Object.is(e, t)) return !0;
 	let r = Array.isArray(e) && Array.isArray(t);
-	if (!r && !(dn(e) && dn(t))) return !1;
+	if (!r && !(pn(e) && pn(t))) return !1;
 	if (n) {
 		for (let r = 0; r < n.length; r += 2) if (n[r] === e && n[r + 1] === t) return !0;
 	}
@@ -8917,19 +8937,19 @@ function pn(e, t, n) {
 	try {
 		if (r) {
 			let n = e, r = t;
-			if (n.length !== r.length || ln.has(n) || ln.has(r)) return !1;
-			for (let e = 0; e < n.length; e++) if (!pn(n[e], r[e], i)) return !1;
+			if (n.length !== r.length || dn.has(n) || dn.has(r)) return !1;
+			for (let e = 0; e < n.length; e++) if (!hn(n[e], r[e], i)) return !1;
 			return !0;
 		}
 		let n = e, a = t, o = Object.keys(n);
 		if (o.length !== Object.keys(a).length) return !1;
-		for (let e of o) if (!(e in a) || !pn(n[e], a[e], i)) return !1;
+		for (let e of o) if (!(e in a) || !hn(n[e], a[e], i)) return !1;
 		return !0;
 	} finally {
 		i.length -= 2;
 	}
 }
-function mn(e, t) {
+function gn(e, t) {
 	let n = e, r = 0, i = 0, a, o, s = !1, c, l = /* @__PURE__ */ new Set(), u = /* @__PURE__ */ new Map(), d, f = {
 		get() {
 			return c ?? p();
@@ -8944,7 +8964,7 @@ function mn(e, t) {
 				}
 			}
 			let i = [];
-			for (let t in e) un(n[t], e[t]) || i.push(t);
+			for (let t in e) fn(n[t], e[t]) || i.push(t);
 			if (!i.length) return;
 			let o = n;
 			n = {
@@ -8985,7 +9005,7 @@ function mn(e, t) {
 		if (!e) return n;
 		if (o?.state === n && o.over === e) return o.result;
 		let t = n;
-		for (let r in e) if (!un(n[r], e[r])) {
+		for (let r in e) if (!fn(n[r], e[r])) {
 			t = {
 				...n,
 				...e
@@ -9005,7 +9025,7 @@ function mn(e, t) {
 		for (let [t, n] of u) (!e.length || e.some((e) => !Object.hasOwn(t, e))) && n.forEach(o);
 		d?.(e, t, o);
 	}
-	return hn.set(f, {
+	return _n.set(f, {
 		state: () => n,
 		renders: () => r,
 		writes: () => i,
@@ -9013,27 +9033,27 @@ function mn(e, t) {
 		skipping: u
 	}), f;
 }
-var hn = /* @__PURE__ */ new WeakMap();
-function gn(e, t, n) {
-	return _n(hn.get(e).skipping, t, n);
+var _n = /* @__PURE__ */ new WeakMap();
+function vn(e, t, n) {
+	return yn(_n.get(e).skipping, t, n);
 }
-function _n(e, t, n) {
+function yn(e, t, n) {
 	let r = e.get(t);
 	return r || e.set(t, r = /* @__PURE__ */ new Set()), r.add(n), () => {
 		r.delete(n), !r.size && e.get(t) === r && e.delete(t);
 	};
 }
-var vn = (e) => hn.get(e).state(), yn = (e) => hn.get(e).renders(), bn = (e, t) => {
-	hn.set(e, hn.get(t));
-}, xn = (e) => hn.get(e).touch(), Sn = (e) => typeof e == "object" && !!e && !Array.isArray(e), Cn = /* @__PURE__ */ new WeakMap();
-function wn(e) {
-	let t = Cn.get(e);
+var bn = (e) => _n.get(e).state(), xn = (e) => _n.get(e).renders(), Sn = (e, t) => {
+	_n.set(e, _n.get(t));
+}, Cn = (e) => _n.get(e).touch(), wn = (e) => typeof e == "object" && !!e && !Array.isArray(e), Tn = /* @__PURE__ */ new WeakMap();
+function En(e) {
+	let t = Tn.get(e);
 	if (t) return t;
 	let n = {
 		selectors: /* @__PURE__ */ new Map(),
 		selecting: /* @__PURE__ */ new Map()
 	};
-	return Cn.set(e, n), e.setFanout((t, r, i) => {
+	return Tn.set(e, n), e.setFanout((t, r, i) => {
 		let a = e.get();
 		for (let e of t) {
 			let t = n.selecting.get(e);
@@ -9043,46 +9063,46 @@ function wn(e) {
 		}
 	}), n;
 }
-function Tn(e) {
-	let t = Object.entries(e).filter(([, e]) => Sn(e) || typeof e == "function" || e.length > 0), n = (e, t) => Sn(e) ? e.values(t) : typeof e == "function" ? e(t) : e, r = (e, r) => {
-		let i = Fn(e, r);
+function Dn(e) {
+	let t = Object.entries(e).filter(([, e]) => wn(e) || typeof e == "function" || e.length > 0), n = (e, t) => wn(e) ? e.values(t) : typeof e == "function" ? e(t) : e, r = (e, r) => {
+		let i = Ln(e, r);
 		return t.map(([e, t]) => [e, n(t, i)]);
 	};
 	return {
 		reading(t, r) {
-			let i = Fn(t, r);
-			return new Map(Object.entries(e).flatMap(([e, t]) => Sn(t) ? [] : [[e, n(t, i)]]));
+			let i = Ln(t, r);
+			return new Map(Object.entries(e).flatMap(([e, t]) => wn(t) ? [] : [[e, n(t, i)]]));
 		},
 		selection(e, t) {
 			let n = r(e, t);
 			return n.length ? JSON.stringify(n) : "";
 		},
 		subscribe(t, n, i) {
-			let a = [gn(t.store, e, n)];
+			let a = [vn(t.store, e, n)];
 			for (let [o, s] of r(t, i)) {
-				let r = e[o], i = Sn(r) ? r.moved : On;
-				a.push(...s.map((e) => En(t.store, o, e, n, i))), i !== On && a.push(Dn(t.store, o, i, n));
+				let r = e[o], i = wn(r) ? r.moved : An;
+				a.push(...s.map((e) => On(t.store, o, e, n, i))), i !== An && a.push(kn(t.store, o, i, n));
 			}
 			return () => a.forEach((e) => e());
 		}
 	};
 }
-function En(e, t, n, r, i = On) {
-	let a = Dn(e, t, i, () => {}), o = _n(wn(e).selectors, `${String(t)}:${n}`, r);
+function On(e, t, n, r, i = An) {
+	let a = kn(e, t, i, () => {}), o = yn(En(e).selectors, `${String(t)}:${n}`, r);
 	return () => {
 		o(), a();
 	};
 }
-function Dn(e, t, n, r) {
-	let { selecting: i } = wn(e), a = i.get(t);
+function kn(e, t, n, r) {
+	let { selecting: i } = En(e), a = i.get(t);
 	a || i.set(t, a = /* @__PURE__ */ new Map());
-	let o = _n(a, n, r);
+	let o = yn(a, n, r);
 	return () => {
 		o(), !a.size && i.get(t) === a && i.delete(t);
 	};
 }
-function On(e, t, n) {
-	if (e == null ? e = Mn(t, e) : t ??= Mn(e, t), kn(e) && kn(t)) {
+function An(e, t, n) {
+	if (e == null ? e = Pn(t, e) : t ??= Pn(e, t), jn(e) && jn(t)) {
 		for (let r in e) Object.hasOwn(t, r) && Object.is(e[r], t[r]) || n(r);
 		for (let r in t) Object.hasOwn(e, r) || n(r);
 		return;
@@ -9093,12 +9113,12 @@ function On(e, t, n) {
 	for (; i < e.length - r && i < t.length - r && e[e.length - 1 - i] === t[t.length - 1 - i];) i++;
 	for (let a of [e, t]) for (let e = r; e < a.length - i; e++) n(a[e]);
 }
-var kn = (e) => !!e && Object.getPrototypeOf(e) === Object.prototype, An = [], jn = {}, Mn = (e, t) => Array.isArray(e) ? An : kn(e) ? jn : t, Nn = (e) => e.owner, Pn = (e) => Nn(e).slots[e.slot], Fn = (e, t) => ({
+var jn = (e) => !!e && Object.getPrototypeOf(e) === Object.prototype, Mn = [], Nn = {}, Pn = (e, t) => Array.isArray(e) ? Mn : jn(e) ? Nn : t, Fn = (e) => e.owner, In = (e) => Fn(e).slots[e.slot], Ln = (e, t) => ({
 	id: e.id,
 	key: e.key,
 	props: t,
 	api: e.api
-}), In = (e, t = e.props) => ({
+}), Rn = (e, t = e.props) => ({
 	el: e.el,
 	id: e.id,
 	key: e.key,
@@ -9106,36 +9126,36 @@ var kn = (e) => !!e && Object.getPrototypeOf(e) === Object.prototype, An = [], j
 	store: e.store,
 	api: e.api
 });
-function Ln(e) {
+function zn(e) {
 	let { parts: t } = e.owner, n = `${e.slot}:${e.key}`;
 	t.has(n) || t.set(n, e), e.leases++;
 	let r = !0;
 	return () => {
 		if (!r || (r = !1, --e.leases)) return;
 		let { owner: t } = e;
-		t.released.length || queueMicrotask(() => zn(t)), t.released.push(e);
+		t.released.length || queueMicrotask(() => Vn(t)), t.released.push(e);
 	};
 }
-function Rn(e) {
+function Bn(e) {
 	let { owner: t } = e;
-	t.released.length || queueMicrotask(() => zn(t)), t.released.push(e);
+	t.released.length || queueMicrotask(() => Vn(t)), t.released.push(e);
 }
-function zn(e) {
+function Vn(e) {
 	for (let t of e.released) {
 		let n = `${t.slot}:${t.key}`;
 		!t.leases && e.parts.get(n) === t && e.parts.delete(n);
 	}
 	e.released = [];
 }
-function Bn(e, t = e.props, n = e.store.get()) {
-	let r = Pn(e), i = Fn(e, t), a = r.attrs?.(n, i), o = r.role, s = typeof o == "function" ? o(n, i) : o, { name: c } = Nn(e), l = {
+function Hn(e, t = e.props, n = e.store.get()) {
+	let r = In(e), i = Ln(e, t), a = r.attrs?.(n, i), o = r.role, s = typeof o == "function" ? o(n, i) : o, { name: c } = Fn(e), l = {
 		"data-slot": e.slot === "root" ? c : `${c}-${e.slot}`,
 		...o === void 0 ? void 0 : { role: s },
 		...a
 	};
-	return o !== void 0 && (l.role = s), or(e, l);
+	return o !== void 0 && (l.role = s), cr(e, l);
 }
-var Vn = /* @__PURE__ */ new Set([
+var Un = /* @__PURE__ */ new Set([
 	"aria-label",
 	"aria-labelledby",
 	"aria-description",
@@ -9147,61 +9167,61 @@ var Vn = /* @__PURE__ */ new Set([
 	"inputmode",
 	"enterkeyhint"
 ]);
-function Hn(e, t) {
+function Wn(e, t) {
 	let n;
-	for (let r in e) e[r] !== void 0 && Vn.has(r) && t(r) && ((n ??= { ...e })[r] = void 0);
+	for (let r in e) e[r] !== void 0 && Un.has(r) && t(r) && ((n ??= { ...e })[r] = void 0);
 	return n ?? e;
 }
-var Un = (e) => typeof e == "string" && e.split(/\s+/).every((e) => e.startsWith("ui-sdk-"));
-function Wn(e, t = e.props, n = e.store.get()) {
-	return Pn(e).state?.(n, Fn(e, t)) ?? {};
+var Gn = (e) => typeof e == "string" && e.split(/\s+/).every((e) => e.startsWith("ui-sdk-"));
+function Kn(e, t = e.props, n = e.store.get()) {
+	return In(e).state?.(n, Ln(e, t)) ?? {};
 }
-function Gn(e, t = e.props, n = e.store.get()) {
-	return Pn(e).present?.(n, Fn(e, t)) ?? !0;
+function qn(e, t = e.props, n = e.store.get()) {
+	return In(e).present?.(n, Ln(e, t)) ?? !0;
 }
-var Kn = (e) => Pn(e).direct?.names, qn = (e, t = e.props) => Pn(e).selects?.selection(e, t) ?? "", Jn = {};
-function Yn(e, t, n = e.props) {
-	let r = Pn(e).selects, i = [Ln(e), r ? r.subscribe(e, t, n) : gn(e.store, Jn, t)];
+var Jn = (e) => In(e).direct?.names, Yn = (e, t = e.props) => In(e).selects?.selection(e, t) ?? "", Xn = {};
+function Zn(e, t, n = e.props) {
+	let r = In(e).selects, i = [zn(e), r ? r.subscribe(e, t, n) : vn(e.store, Xn, t)];
 	return () => i.forEach((e) => e());
 }
-function Xn(e) {
-	let { on: t, press: n } = Pn(e), r = {};
+function Qn(e) {
+	let { on: t, press: n } = In(e), r = {};
 	for (let n in t) {
 		let i = t[n];
 		r[n] = (t) => {
-			t.defaultPrevented || mr(t) || (Nn(e).sleeping?.wake(), i(t, In(e)));
+			t.defaultPrevented || gr(t) || (Fn(e).sleeping?.wake(), i(t, Rn(e)));
 		};
 	}
 	return typeof n == "function" && !r.click && (r.click = (t) => {
-		t.defaultPrevented || (Nn(e).sleeping?.wake(), n(In(e), t));
+		t.defaultPrevented || (Fn(e).sleeping?.wake(), n(Rn(e), t));
 	}), r;
 }
-function Zn(e, t) {
-	e.props !== t && (e.props = t, Qn(e));
+function $n(e, t) {
+	e.props !== t && (e.props = t, er(e));
 }
-function Qn(e) {
+function er(e) {
 	e.propsListeners?.forEach((e) => e());
 }
-function $n(e, t) {
+function tr(e, t) {
 	let n = e.propsListeners ??= /* @__PURE__ */ new Set();
 	return n.add(t), () => {
 		n.delete(t);
 	};
 }
-var er = /* @__PURE__ */ new WeakMap();
-function tr(e) {
-	let t = Pn(e), n = er.get(t);
-	return n === void 0 && (n = !!t.attrs && "hidden" in t.attrs(e.store.get(), Fn(e, e.props)), er.set(t, n)), n;
+var nr = /* @__PURE__ */ new WeakMap();
+function rr(e) {
+	let t = In(e), n = nr.get(t);
+	return n === void 0 && (n = !!t.attrs && "hidden" in t.attrs(e.store.get(), Ln(e, e.props)), nr.set(t, n)), n;
 }
-function nr(e, t, n = { by: "core" }) {
+function ir(e, t, n = { by: "core" }) {
 	let r = e, { parts: i } = r.owner, a = `${e.slot}:${e.key}`;
 	!e.el && (i.get(a) ?? r) === r && (i.delete(a), i.set(a, r));
 	let o = {};
 	e.el = t, r.binding = o;
-	let s = [Ln(r)];
-	tr(e) && Xt(t.ownerDocument);
-	for (let [r, i] of Object.entries(Xn(e))) (n.by === "core" || n.attaches !== "all" && !n.attaches.includes(r)) && s.push(on(t, r, i));
-	let c = Pn(e);
+	let s = [zn(r)];
+	rr(e) && Qt(t.ownerDocument);
+	for (let [r, i] of Object.entries(Qn(e))) (n.by === "core" || n.attaches !== "all" && !n.attaches.includes(r)) && s.push(cn(t, r, i));
+	let c = In(e);
 	c.live && s.push(c.live.attach(e, t)), n.by === "framework" && c.direct && s.push(c.direct.attach(e, t));
 	let l = c.asleep?.(t, e);
 	l && s.push(l);
@@ -9209,19 +9229,19 @@ function nr(e, t, n = { by: "core" }) {
 		let n = c.bind?.(t, e);
 		n && s.push(n);
 	}, { sleeping: d } = r.owner;
-	return d && c.bind ? (d.binds.add(u), s.push(() => d.binds.delete(u))) : u(), c.attrs && typeof MutationObserver < "u" && s.push(cr(r, t)), () => {
-		s.forEach((e) => e()), r.binding === o && (e.el = r.binding = void 0, r.own !== void 0 && lr(r));
+	return d && c.bind ? (d.binds.add(u), s.push(() => d.binds.delete(u))) : u(), c.attrs && typeof MutationObserver < "u" && s.push(ur(r, t)), () => {
+		s.forEach((e) => e()), r.binding === o && (e.el = r.binding = void 0, r.own !== void 0 && dr(r));
 	};
 }
-function rr(e, t) {
+function ar(e, t) {
 	let n = e;
 	if (n.ref) return n.ref;
 	let r = null, i = () => {};
 	return n.ref = (n) => {
-		n !== r && (i(), r = n, i = n ? nr(e, n, t) : () => {});
+		n !== r && (i(), r = n, i = n ? ir(e, n, t) : () => {});
 	};
 }
-var ir = [
+var or = [
 	"aria-activedescendant",
 	"aria-controls",
 	"aria-describedby",
@@ -9232,28 +9252,28 @@ var ir = [
 	"aria-owns",
 	"for",
 	"headers"
-], ar = (e) => Pn(e).attrs?.(e.store.get(), Fn(e, {
+], sr = (e) => In(e).attrs?.(e.store.get(), Ln(e, {
 	...e.props,
 	id: void 0
 })).id;
-function or(e, t) {
+function cr(e, t) {
 	let { owner: n } = e;
-	if (!n.named?.size || !ir.some((e) => t[e])) return t;
-	let r = sr(n, e.store);
+	if (!n.named?.size || !or.some((e) => t[e])) return t;
+	let r = lr(n, e.store);
 	if (!r.size) return t;
 	let i = { ...t };
-	for (let e of ir) {
+	for (let e of or) {
 		let t = i[e];
 		t && (i[e] = t.split(" ").map((e) => r.get(e) ?? e).join(" "));
 	}
 	return i;
 }
-function sr(e, t) {
-	let n = yn(t);
+function lr(e, t) {
+	let n = xn(t);
 	if (e.aliases?.version === n) return e.aliases.map;
 	let r = /* @__PURE__ */ new Map();
 	for (let t of e.named) {
-		let e = ar(t);
+		let e = sr(t);
 		e !== void 0 && e !== t.own && r.set(e, t.own);
 	}
 	return e.aliases = {
@@ -9261,52 +9281,52 @@ function sr(e, t) {
 		map: r
 	}, r;
 }
-function cr(e, t) {
-	(t.hasAttribute("id") || e.own !== void 0) && lr(e);
-	let n = new MutationObserver(() => lr(e));
+function ur(e, t) {
+	(t.hasAttribute("id") || e.own !== void 0) && dr(e);
+	let n = new MutationObserver(() => dr(e));
 	return n.observe(t, { attributeFilter: ["id"] }), () => n.disconnect();
 }
-function lr(e) {
+function dr(e) {
 	let { owner: t } = e;
-	t.unread || (t.unread = /* @__PURE__ */ new Set(), Ht(() => ur(t, e.store))), t.unread.add(e);
+	t.unread || (t.unread = /* @__PURE__ */ new Set(), Wt(() => fr(t, e.store))), t.unread.add(e);
 }
-function ur(e, t) {
+function fr(e, t) {
 	let n = e.unread;
 	e.unread = void 0;
 	let r = e.renamed === !0;
 	e.renamed = void 0;
-	for (let e of n) r = pr(e, e.el && dr(e.el)) || r;
-	r && xn(t);
+	for (let e of n) r = hr(e, e.el && pr(e.el)) || r;
+	r && Cn(t);
 }
-var dr = (e) => e.localName === "form" ? e.getAttribute("id") : e.id;
-function fr(e, t) {
-	!e.el && typeof t == "string" && Pn(e).attrs && pr(e, t) && (Nn(e).renamed = !0);
+var pr = (e) => e.localName === "form" ? e.getAttribute("id") : e.id;
+function mr(e, t) {
+	!e.el && typeof t == "string" && In(e).attrs && hr(e, t) && (Fn(e).renamed = !0);
 }
-function pr(e, t) {
-	let n = ar(e), r = t && t !== n ? t : void 0;
+function hr(e, t) {
+	let n = sr(e), r = t && t !== n ? t : void 0;
 	if (r === e.own) return !1;
 	let { owner: i } = e;
 	return e.own = r, i.named ??= /* @__PURE__ */ new Set(), r === void 0 ? i.named.delete(e) : i.named.add(e), i.aliases = void 0, n !== void 0;
 }
-function mr(e) {
-	return (e.type === "keydown" || e.type === "keyup") && sn(e);
+function gr(e) {
+	return (e.type === "keydown" || e.type === "keyup") && ln(e);
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/watchers.js
-var hr = {}, gr = /* @__PURE__ */ new Set(), _r = /* @__PURE__ */ new WeakMap();
-function vr(e, t, n) {
+var _r = {}, vr = /* @__PURE__ */ new Set(), yr = /* @__PURE__ */ new WeakMap();
+function br(e, t, n) {
 	let r, i, a = () => {
-		r?.(), r = void 0, i && gr.delete(i), i = void 0;
+		r?.(), r = void 0, i && vr.delete(i), i = void 0;
 	};
-	Dt(() => {
-		if (hr.add) r = hr.add(e, t, n);
-		else if (typeof document < "u" && (gr.add(i = new WeakRef(e)), _r.set(e, () => r = hr.add?.(e, t, n)), gr.size % 1e3 == 0)) for (let e of gr) e.deref() || gr.delete(e);
+	kt(() => {
+		if (_r.add) r = _r.add(e, t, n);
+		else if (typeof document < "u" && (vr.add(i = new WeakRef(e)), yr.set(e, () => r = _r.add?.(e, t, n)), vr.size % 1e3 == 0)) for (let e of vr) e.deref() || vr.delete(e);
 		return a;
 	});
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/primitive.js
-function yr(e) {
+function xr(e) {
 	let t = e.slots((e) => e), n = e.name, r = e.label ?? n, i = (i) => {
-		let a = i, o = i.id, s = mn({
+		let a = i, o = i.id, s = gn({
 			...e.state(a),
 			...e.sync?.(a)
 		}, e.live ?? []), c = [], l = [], u = Object.create(t), d = /* @__PURE__ */ new Set();
@@ -9338,9 +9358,9 @@ function yr(e) {
 				el: void 0,
 				owner: p,
 				leases: 0
-			}), n && Rn(a);
+			}), n && Bn(a);
 			else if (n) return a;
-			return a.props = t, Qn(a), a;
+			return a.props = t, er(a), a;
 		}
 		function v(e, t) {
 			if (t === void 0) {
@@ -9365,12 +9385,12 @@ function yr(e) {
 			}
 		}, b;
 		function x() {
-			b = e.api(y), It(y, b);
+			b = e.api(y), Rt(y, b);
 		}
 		function S() {
 			let { sleeping: e } = p;
 			if (e) {
-				p.sleeping = void 0, Ot(T, x);
+				p.sleeping = void 0, At(T, x);
 				for (let t of [...e.binds]) t();
 			}
 		}
@@ -9378,7 +9398,7 @@ function yr(e) {
 			wake: S,
 			binds: /* @__PURE__ */ new Set()
 		} : x();
-		let C = !1, w = (t, n) => Bt(s, t, e.sync?.(t), n), T = {
+		let C = !1, w = (t, n) => Ht(s, t, e.sync?.(t), n), T = {
 			types: void 0,
 			name: n,
 			id: o,
@@ -9394,7 +9414,7 @@ function yr(e) {
 					...e,
 					id: o
 				}, s.get()), n = s.get();
-				for (let e in t) if (!un(n[e], t[e])) return {
+				for (let e in t) if (!fn(n[e], t[e])) return {
 					...n,
 					...t
 				};
@@ -9409,7 +9429,7 @@ function yr(e) {
 				}
 			},
 			setOptions(t) {
-				let n = vn(s);
+				let n = bn(s);
 				a = t.id === o ? t : {
 					...t,
 					id: o
@@ -9417,8 +9437,8 @@ function yr(e) {
 				let r = w(a, n), i;
 				try {
 					for (let e of l) i = e(a, r) ?? i;
-					let e = vn(s) === n ? r : w(a, vn(s));
-					e && Ye(i, () => s.set(e, !0));
+					let e = bn(s) === n ? r : w(a, bn(s));
+					e && Ze(i, () => s.set(e, !0));
 				} finally {}
 			},
 			startState: (t) => e.state({
@@ -9426,7 +9446,7 @@ function yr(e) {
 				id: o
 			}),
 			follow(e) {
-				let t, n, r = (r = vn(s), i) => {
+				let t, n, r = (r = bn(s), i) => {
 					if (i) return w({
 						...i,
 						id: o
@@ -9444,19 +9464,19 @@ function yr(e) {
 				return s.follow(r), r;
 			},
 			destroy() {
-				C || (C = !0, jt(T), wt(() => c.forEach((e) => e())));
+				C || (C = !0, Nt(T), Et(() => c.forEach((e) => e())));
 			}
 		};
-		return bn(T, s), vr(T, m, e), T;
-	}, a = (e) => Tt(() => i(e));
+		return Sn(T, s), br(T, m, e), T;
+	}, a = (e) => Dt(() => i(e));
 	return Object.defineProperty(a, "name", { value: n }), Object.assign(a, {
 		options: e.options,
 		slots: t
 	});
 }
-var br = /* @__PURE__ */ new WeakMap();
-function xr(e) {
-	let t = br.get(e);
+var Sr = /* @__PURE__ */ new WeakMap();
+function Cr(e) {
+	let t = Sr.get(e);
 	if (!t) {
 		let { options: n, slots: r = {} } = e;
 		t = {
@@ -9465,31 +9485,31 @@ function xr(e) {
 				...n
 			},
 			slots: Object.fromEntries(Object.entries(r).map(([e, t]) => [e, t.props ?? {}]))
-		}, br.set(e, t);
+		}, Sr.set(e, t);
 	}
 	return t;
 }
-var Sr = (e) => yn(e), Cr = (e) => `${e[0].toUpperCase()}${e.slice(1)}`, wr = (e, t) => `on${Cr(e)}${t}`;
-function Tr(e, t) {
+var wr = (e) => xn(e), Tr = (e) => `${e[0].toUpperCase()}${e.slice(1)}`, Er = (e, t) => `on${Tr(e)}${t}`;
+function Dr(e, t) {
 	let { store: n, options: r } = e, i = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map();
 	return e.onOptions((e, t) => {
 		if (!t) return;
 		let n;
-		for (let [e, r] of i) e in t && (un(t[e], r.value) && (n = r.source), i.delete(e));
+		for (let [e, r] of i) e in t && (fn(t[e], r.value) && (n = r.source), i.delete(e));
 		return n;
 	}), (s, c, l) => {
-		if (o.has(s) && un(o.get(s), c)) return !1;
+		if (o.has(s) && fn(o.get(s), c)) return !1;
 		let u = (a.get(s) ?? 0) + 1;
 		a.set(s, u);
 		let d = n.get()[s];
-		if (un(d, c)) return !1;
-		let { reason: f, event: p } = l, m = Xe(l, l.source ?? t(f, p));
+		if (fn(d, c)) return !1;
+		let { reason: f, event: p } = l, m = Qe(l, l.source ?? t(f, p));
 		m.source;
 		let h = r(), g = h[s] !== void 0, _ = o.has(s), v = o.get(s);
 		o.set(s, c);
 		try {
-			Ye(m.source, () => {
-				let e = wr(s, "Change"), t = h[e];
+			Ze(m.source, () => {
+				let e = Er(s, "Change"), t = h[e];
 				typeof t == "function" && t(c, m);
 				let r = a.get(s) !== u;
 				m.canceled || g || r || n.set({ [s]: c });
@@ -9497,101 +9517,101 @@ function Tr(e, t) {
 		} finally {
 			_ ? o.set(s, v) : o.delete(s);
 		}
-		return !m.canceled && (hr.change?.(e.id, s, c, m, d), g && i.set(s, {
+		return !m.canceled && (_r.change?.(e.id, s, c, m, d), g && i.set(s, {
 			value: c,
 			source: m.source
 		}), !0);
 	};
 }
-function Er(e, t, n, r) {
-	r.source ?? Je(r.reason), r.reason;
+function Or(e, t, n, r) {
+	r.source ?? Xe(r.reason), r.reason;
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/modality.js
-var Dr = "pointer", Or = !1, kr = !1, Ar = "mouse", jr = !1, Mr = () => jr = !1, Nr = null, Pr = () => Nr = null;
-function Fr(e) {
-	(e.key === "Enter" || e.key === " ") && (Nr = e.target, setTimeout(Pr));
-}
-function Ir(e) {
-	Fr(e);
-	let t = e.metaKey || e.ctrlKey || e.altKey || /^(Meta|Control|Alt|Shift)$/.test(e.key);
-	e.key !== "Tab" && t || (Dr = "keyboard");
-}
+var kr = "pointer", Ar = !1, jr = !1, Mr = "mouse", Nr = !1, Pr = () => Nr = !1, Fr = null, Ir = () => Fr = null;
 function Lr(e) {
-	if (Dr = "pointer", !("pointerType" in e)) {
-		jr || (Ar = "touch");
+	(e.key === "Enter" || e.key === " ") && (Fr = e.target, setTimeout(Ir));
+}
+function Rr(e) {
+	Lr(e);
+	let t = e.metaKey || e.ctrlKey || e.altKey || /^(Meta|Control|Alt|Shift)$/.test(e.key);
+	e.key !== "Tab" && t || (kr = "keyboard");
+}
+function zr(e) {
+	if (kr = "pointer", !("pointerType" in e)) {
+		Nr || (Mr = "touch");
 		return;
 	}
-	jr = !0, setTimeout(Mr);
+	Nr = !0, setTimeout(Pr);
 	let t = e.pointerType;
-	Ar = Br(e) ? "virtual" : t === "touch" || t === "pen" ? t : "mouse";
+	Mr = Hr(e) ? "virtual" : t === "touch" || t === "pen" ? t : "mouse";
 }
-function Rr() {
-	Or || typeof document > "u" || (Or = !0, document.addEventListener("keydown", Ir, !0), document.addEventListener("keyup", Fr, !0), document.addEventListener("pointerdown", Lr, !0), document.addEventListener("touchstart", Lr, {
+function Br() {
+	Ar || typeof document > "u" || (Ar = !0, document.addEventListener("keydown", Rr, !0), document.addEventListener("keyup", Lr, !0), document.addEventListener("pointerdown", zr, !0), document.addEventListener("touchstart", zr, {
 		capture: !0,
 		passive: !0
 	}), window.addEventListener("blur", (e) => {
 		e.target;
 	}));
 }
-function zr() {
-	Or || kr || (kr = !0, queueMicrotask(Rr));
+function Vr() {
+	Ar || jr || (jr = !0, queueMicrotask(Br));
 }
-function Br(e) {
+function Hr(e) {
 	return e.type === "pointermove" ? !1 : e.width === 0 && e.height === 0 && e.pressure === 0 || e.pointerType === "mouse" && e.width === 1 && e.height === 1 && e.pressure === 0 && e.detail === 0;
 }
-function Vr(e) {
-	return e.detail > 0 ? Ar : Nr && Nr.contains(e.target) ? "keyboard" : "virtual";
-}
-var Hr = () => Dr === "keyboard" ? "keyboard" : Ar;
 function Ur(e) {
-	if (Rr(), !e) return Hr();
-	if (!J(e)) return "programmatic";
+	return e.detail > 0 ? Mr : Fr && Fr.contains(e.target) ? "keyboard" : "virtual";
+}
+var Wr = () => kr === "keyboard" ? "keyboard" : Mr;
+function Gr(e) {
+	if (Br(), !e) return Wr();
+	if (!Y(e)) return "programmatic";
 	if (e.type.startsWith("key")) return "keyboard";
 	if (e.type.startsWith("touch")) return "touch";
-	if (e.type === "click") return Vr(e);
+	if (e.type === "click") return Ur(e);
 	let t = e.pointerType;
-	return t === "mouse" || t === "touch" || t === "pen" ? Br(e) ? "virtual" : t : "button" in e ? Ar : Hr();
+	return t === "mouse" || t === "touch" || t === "pen" ? Hr(e) ? "virtual" : t : "button" in e ? Mr : Wr();
 }
-function Wr(e) {
-	Rr();
+function Kr(e) {
+	Br();
 	try {
 		e.focus({ preventScroll: !0 });
 	} finally {}
 }
-function Gr(e) {
-	Rr();
+function qr(e) {
+	Br();
 	try {
 		e.focus({ preventScroll: !0 });
 	} finally {}
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/input-source.js
-var Kr = (e, t) => Je(e, t && (() => Ur(t)));
-function qr() {
-	return zr(), Kr;
+var Jr = (e, t) => Xe(e, t && (() => Gr(t)));
+function Yr() {
+	return Vr(), Jr;
 }
-function Jr(e, t = qr()) {
-	return Tr(e, t);
+function Xr(e, t = Yr()) {
+	return Dr(e, t);
 }
 // node_modules/@ui-sdk/core/dist/components/button/button.js
-function Yr(e) {
-	let { store: t, options: n } = e, r = qr(), i = (n, r, i) => {
-		un(t.get()[n], r) || (t.set({ [n]: r }), Er(e, n, r, {
+function Zr(e) {
+	let { store: t, options: n } = e, r = Yr(), i = (n, r, i) => {
+		fn(t.get()[n], r) || (t.set({ [n]: r }), Or(e, n, r, {
 			reason: "action",
 			source: i
 		}));
 	};
-	return pt(e, () => t.get().pending), { internal: { press(e, a = (t) => n().action?.(e, t)) {
+	return ht(e, () => t.get().pending), { internal: { press(e, a = (t) => n().action?.(e, t)) {
 		let o = t.get();
-		if (Pe(o) || o.pending) return e?.preventDefault();
+		if (Ie(o) || o.pending) return e?.preventDefault();
 		let s = r("action", e);
-		i("error", void 0, s), ft(a, s, {
+		i("error", void 0, s), mt(a, s, {
 			pending: (e) => i("pending", e, s),
 			done: () => {},
 			failed: (e) => i("error", e, s)
 		});
 	} } };
 }
-var Xr = Yr, Zr = /* @__PURE__ */ yr({
+var Qr = Zr, $r = /* @__PURE__ */ xr({
 	name: "button",
 	options: {
 		disabled: "boolean",
@@ -9614,59 +9634,59 @@ var Xr = Yr, Zr = /* @__PURE__ */ yr({
 		focusableWhenDisabled: !!e.focusableWhenDisabled,
 		type: e.type ?? "button"
 	}),
-	api: (e) => Xr(e),
+	api: (e) => Qr(e),
 	slots: (e) => ({ root: e({
-		...ht((e) => e.element),
+		..._t((e) => e.element),
 		focus: "tab-stop",
 		state: (e) => ({
-			disabled: Pe(e),
+			disabled: Ie(e),
 			pending: e.pending,
 			error: e.error
 		}),
 		attrs: (e) => ({
-			...gt(e.element, {
+			...vt(e.element, {
 				type: e.type,
-				disabled: Pe(e),
+				disabled: Ie(e),
 				focusable: e.focusableWhenDisabled
 			}),
-			...e.pending && !Pe(e) && { "aria-disabled": "true" },
+			...e.pending && !Ie(e) && { "aria-disabled": "true" },
 			"aria-busy": e.pending ? "true" : void 0,
-			"data-disabled": Pe(e) ? "" : void 0,
+			"data-disabled": Ie(e) ? "" : void 0,
 			"data-pending": e.pending ? "" : void 0
 		}),
 		press: ({ api: e }, t) => e.internal.press(t),
 		on: {
-			keydown: (e, { el: t }) => vt(e, t),
-			keyup: (e, { el: t }) => yt(e, t)
+			keydown: (e, { el: t }) => bt(e, t),
+			keyup: (e, { el: t }) => xt(e, t)
 		},
 		bind(e, { store: t }) {
-			return t.set({ element: mt(e) }), Fe(e, t);
+			return t.set({ element: gt(e) }), Le(e, t);
 		}
 	}) })
 });
 // node_modules/@ui-sdk/core/dist/foundation/platform/env.js
-function Qr() {
-	return ei && (/iP(hone|ad|od)/.test(navigator.platform) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function ei() {
+	return ni && (/iP(hone|ad|od)/.test(navigator.platform) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 }
-function $r(e) {
-	return !!e && ei && getComputedStyle(e).direction === "rtl";
+function ti(e) {
+	return !!e && ni && getComputedStyle(e).direction === "rtl";
 }
-var ei, ti = o((() => {
-	ei = typeof window < "u" && typeof document < "u";
-})), ni = g();
-ti();
-function ri() {
-	return ei && typeof HTMLElement.prototype.showPopover == "function";
+var ni, ri = o((() => {
+	ni = typeof window < "u" && typeof document < "u";
+})), ii = g();
+ri();
+function ai() {
+	return ni && typeof HTMLElement.prototype.showPopover == "function";
 }
-function ii(e) {
-	return e || (ei && !ri() ? document.body : null);
+function oi(e) {
+	return e || (ni && !ai() ? document.body : null);
 }
-function ai(e = document) {
+function si(e = document) {
 	let t = e.activeElement;
 	for (; t?.shadowRoot?.activeElement;) t = t.shadowRoot.activeElement;
 	return t;
 }
-function oi(e) {
+function ci(e) {
 	let t = [e], n = e;
 	for (; n;) {
 		let e = n.assignedSlot ?? n.parentNode ?? n.host;
@@ -9674,17 +9694,17 @@ function oi(e) {
 	}
 	return t;
 }
-function si(e, t) {
-	return oi(t).some((t) => e.contains(t));
+function li(e, t) {
+	return ci(t).some((t) => e.contains(t));
 }
-var ci;
-function li() {
-	return ci ??= ei && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+var ui;
+function di() {
+	return ui ??= ni && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
 }
-function ui() {
+function fi() {
 	return !1;
 }
-var di = {
+var pi = {
 	alt: "Alt",
 	option: "Alt",
 	opt: "Alt",
@@ -9716,13 +9736,13 @@ var di = {
 	pageup: "PageUp",
 	pagedown: "PageDown"
 };
-function fi(e, t = li()) {
+function mi(e, t = di()) {
 	return e.split("+").map((e) => {
 		let n = e.toLowerCase();
-		return n === "mod" ? t ? "Meta" : "Control" : di[n] ? di[n] : e.length === 1 ? e.toUpperCase() : e[0].toUpperCase() + e.slice(1);
+		return n === "mod" ? t ? "Meta" : "Control" : pi[n] ? pi[n] : e.length === 1 ? e.toUpperCase() : e[0].toUpperCase() + e.slice(1);
 	}).join("+");
 }
-var pi = {
+var hi = {
 	Meta: "⌘",
 	Control: "⌃",
 	Alt: "⌥",
@@ -9741,7 +9761,7 @@ var pi = {
 	PageDown: "⇟",
 	Home: "↖",
 	End: "↘"
-}, mi = {
+}, gi = {
 	Control: "Ctrl",
 	Delete: "Del",
 	Escape: "Esc",
@@ -9750,69 +9770,69 @@ var pi = {
 	ArrowLeft: "Left",
 	ArrowRight: "Right"
 };
-function hi(e, t = li()) {
-	let n = fi(e, t).split("+");
-	return `\u2066${t ? n.map((e) => pi[e] ?? e).join("") : n.map((e) => mi[e] ?? e).join("+")}\u2069`;
+function _i(e, t = di()) {
+	let n = mi(e, t).split("+");
+	return `\u2066${t ? n.map((e) => hi[e] ?? e).join("") : n.map((e) => gi[e] ?? e).join("+")}\u2069`;
 }
-function gi(e, t) {
+function vi(e, t) {
 	let n = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 	return t === "Space" ? n === " " : /^[A-Z0-9]$/.test(t) ? n === t.toLowerCase() || !/^[a-z0-9]$/.test(n) && e.code === (/\d/.test(t) ? `Digit${t}` : `Key${t}`) : n.toLowerCase() === t.toLowerCase();
 }
-var _i = [/* @__PURE__ */ new Map(), /* @__PURE__ */ new Map()];
-function vi(e, t, n = li()) {
-	let r = _i[+n], i = r.get(t);
-	return i || r.set(t, i = fi(t, n).split("+")), gi(e, i.at(-1)) && e.metaKey === i.includes("Meta") && e.ctrlKey === i.includes("Control") && e.altKey === i.includes("Alt") && e.shiftKey === i.includes("Shift");
+var yi = [/* @__PURE__ */ new Map(), /* @__PURE__ */ new Map()];
+function bi(e, t, n = di()) {
+	let r = yi[+n], i = r.get(t);
+	return i || r.set(t, i = mi(t, n).split("+")), vi(e, i.at(-1)) && e.metaKey === i.includes("Meta") && e.ctrlKey === i.includes("Control") && e.altKey === i.includes("Alt") && e.shiftKey === i.includes("Shift");
 }
-function yi(e) {
-	return /(^|\+)(Meta|Control|Alt)(\+|$)/.test(fi(e, !0));
+function xi(e) {
+	return /(^|\+)(Meta|Control|Alt)(\+|$)/.test(mi(e, !0));
 }
 // node_modules/@ui-sdk/core/dist/foundation/focus/collection.js
-var bi = (e, t) => e === "horizontal" || e === "vertical" ? e : t;
-function xi(e, t, n) {
-	if (t === "both") return Si(e, n) ?? (e === "Home" ? "first" : e === "End" ? "last" : void 0);
+var Si = (e, t) => e === "horizontal" || e === "vertical" ? e : t;
+function Ci(e, t, n) {
+	if (t === "both") return wi(e, n) ?? (e === "Home" ? "first" : e === "End" ? "last" : void 0);
 	let r = t === "vertical" ? "ArrowDown" : n ? "ArrowLeft" : "ArrowRight", i = t === "vertical" ? "ArrowUp" : n ? "ArrowRight" : "ArrowLeft";
 	if (e === r) return 1;
 	if (e === i) return -1;
 	if (e === "Home") return "first";
 	if (e === "End") return "last";
 }
-function Si(e, t) {
+function wi(e, t) {
 	if (e === "ArrowDown" || e === (t ? "ArrowLeft" : "ArrowRight")) return 1;
 	if (e === "ArrowUp" || e === (t ? "ArrowRight" : "ArrowLeft")) return -1;
 }
-function Ci(e, t = null) {
+function Ti(e, t = null) {
 	let n = e.filter((e) => e.focusable);
 	if (t !== null && n.some((e) => e.key === t)) return t;
 	let r = n.filter((e) => !e.disabled);
 	return (r.find((e) => e.preferred) ?? r[0] ?? n[0])?.key ?? null;
 }
-function wi(e, t) {
+function Ei(e, t) {
 	return e === "Home" || e === "End" ? !0 : e === "ArrowUp" || e === "ArrowDown" ? t.usesUpDown : e !== "ArrowLeft" && e !== "ArrowRight" || t.start === null || t.end === null ? !1 : t.start === t.end ? e === (t.rtl ? "ArrowRight" : "ArrowLeft") ? t.start > 0 : t.end < t.length : !0;
 }
-function Ti(e, t, n, r) {
+function Di(e, t, n, r) {
 	if (t === "first") return 0;
 	if (t === "last") return n - 1;
 	let i = e + t;
 	return r ? (i % n + n) % n : Math.max(0, Math.min(n - 1, i));
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/attrs.js
-function Ei(e) {
+function Oi(e) {
 	return {
 		"data-open": e ? "" : void 0,
 		"data-closed": e ? void 0 : ""
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/platform/scrollbar.js
-function Di(e, t) {
+function ki(e, t) {
 	let { x: n, y: r } = e, { borders: i } = t, a = n >= i.left && n < t.width - i.right && r >= i.top && r < t.height - i.bottom, o = n >= t.clientLeft && n < t.clientLeft + t.clientWidth && r >= t.clientTop && r < t.clientTop + t.clientHeight;
 	return a && !o;
 }
-function Oi(e, t) {
+function Ai(e, t) {
 	if (!(t instanceof Element)) return !1;
 	if (t === t.ownerDocument.documentElement) return e.clientX >= t.clientWidth || e.clientY >= t.clientHeight;
 	if (t.clientWidth === 0 && t.clientHeight === 0) return !1;
 	let n = t.getBoundingClientRect(), r = getComputedStyle(t);
-	return Di({
+	return ki({
 		x: e.clientX - n.left,
 		y: e.clientY - n.top
 	}, {
@@ -9831,54 +9851,54 @@ function Oi(e, t) {
 	});
 }
 // node_modules/@ui-sdk/core/dist/foundation/platform/layers.js
-cn();
-var ki = globalThis[/* @__PURE__ */ Symbol.for("ui-sdk.layers@2")] ??= {
+un();
+var ji = globalThis[/* @__PURE__ */ Symbol.for("ui-sdk.layers@2")] ??= {
 	stack: [],
 	listening: /* @__PURE__ */ new Map()
 };
-function Ai() {
-	return ki.persistent ??= /* @__PURE__ */ new Set();
+function Mi() {
+	return ji.persistent ??= /* @__PURE__ */ new Set();
 }
-function ji(e) {
-	for (let t of Ai()) if (si(t, e)) return !0;
+function Ni(e) {
+	for (let t of Mi()) if (li(t, e)) return !0;
 	return !1;
 }
-function Mi() {
-	return [...Ai()].filter((e) => e.isConnected);
-}
-function Ni() {
-	return ki.pushed ?? 0;
-}
-function Pi(e) {
-	return Fi().some((t) => (t.order ?? 0) > e);
+function Pi() {
+	return [...Mi()].filter((e) => e.isConnected);
 }
 function Fi() {
-	return ki.stack.filter((e) => e.active());
+	return ji.pushed ?? 0;
 }
-function Ii() {
-	return Fi();
+function Ii(e) {
+	return Li().some((t) => (t.order ?? 0) > e);
 }
 function Li() {
-	return ki.escapeAt ?? -1e400;
+	return ji.stack.filter((e) => e.active());
 }
-function Ri(e, t, n) {
-	return zi(e, oi(t), n);
+function Ri() {
+	return Li();
 }
-function zi(e, t, n) {
-	return t.some((t) => e.contains(t, n)) ? !0 : Fi().some((r) => r.parent === e && zi(r, t, n));
+function zi() {
+	return ji.escapeAt ?? -1e400;
 }
-function Bi(e, t) {
+function Bi(e, t, n) {
+	return Vi(e, ci(t), n);
+}
+function Vi(e, t, n) {
+	return t.some((t) => e.contains(t, n)) ? !0 : Li().some((r) => r.parent === e && Vi(r, t, n));
+}
+function Hi(e, t) {
 	let n = !1, r, i;
 	function a(e, t, n) {
 		let r = [], i = !1;
-		if (ji(t)) return {
+		if (Ni(t)) return {
 			dismissed: r,
 			consume: i
 		};
-		for (let a of [...ki.stack].reverse()) if (a.active()) {
-			if (Ri(a, t, e) || (a.modal !== !1 && (i = !0), r.push(a), a.shield)) break;
+		for (let a of [...ji.stack].reverse()) if (a.active()) {
+			if (Bi(a, t, e) || (a.modal !== !1 && (i = !0), r.push(a), a.shield)) break;
 		} else if (a.exiting?.()) {
-			if (Ri(a, t, e)) break;
+			if (Bi(a, t, e)) break;
 			if (a.modal === !1) continue;
 			a.overBackdrop?.(n.x, n.y) && (i = !0);
 			break;
@@ -9893,7 +9913,7 @@ function Bi(e, t) {
 		for (let t of r) t.onOutsidePress?.(e);
 		return i;
 	}
-	let s = on(t, "pointerdown", (e) => {
+	let s = cn(t, "pointerdown", (e) => {
 		n = !1;
 		let t = e.composedPath()[0];
 		if (e.pointerType === "touch") {
@@ -9904,7 +9924,7 @@ function Bi(e, t) {
 			};
 			return;
 		}
-		if (r = void 0, i = void 0, Oi(e, t)) return;
+		if (r = void 0, i = void 0, Ai(e, t)) return;
 		let o = {
 			x: e.clientX,
 			y: e.clientY
@@ -9920,10 +9940,10 @@ function Bi(e, t) {
 			c && (e.preventDefault(), n = !0);
 			for (let t of s) t.onOutsidePress?.(e);
 		}
-	}, { capture: !0 }), c = on(t, "pointerup", (e) => {
+	}, { capture: !0 }), c = cn(t, "pointerup", (e) => {
 		let t = i;
-		i = void 0, t && t.layer.active() && (Ri(t.layer, e.composedPath()[0], e) || o(e, t.target, t.point));
-	}, { capture: !0 }), l = on(t, "click", (e) => {
+		i = void 0, t && t.layer.active() && (Bi(t.layer, e.composedPath()[0], e) || o(e, t.target, t.point));
+	}, { capture: !0 }), l = cn(t, "click", (e) => {
 		if (n && e.detail) {
 			n = !1, e.preventDefault(), e.stopPropagation();
 			return;
@@ -9934,176 +9954,176 @@ function Bi(e, t) {
 			x: t.x,
 			y: t.y
 		}) && (e.preventDefault(), e.stopPropagation());
-	}, { capture: !0 }), u = on(e, "keydown", (t) => qi(e, t)), d = on(t, "blur", (e) => {
-		for (let t of Fi().reverse()) t.onBlur?.(e);
+	}, { capture: !0 }), u = cn(e, "keydown", (t) => Yi(e, t)), d = cn(t, "blur", (e) => {
+		for (let t of Li().reverse()) t.onBlur?.(e);
 	});
 	return () => {
 		if (s(), c(), u(), d(), !n) return l();
-		let e = () => (l(), r(), i()), r = on(t, "pointerdown", e, { capture: !0 }), i = on(t, "click", e, { capture: !0 });
+		let e = () => (l(), r(), i()), r = cn(t, "pointerdown", e, { capture: !0 }), i = cn(t, "click", e, { capture: !0 });
 	};
 }
-function Vi(e, t) {
-	return Ri(e, t);
+function Ui(e, t) {
+	return Bi(e, t);
 }
-function Hi(e) {
-	let t = oi(e);
-	return Fi().reverse().find((e) => t.some((t) => e.contains(t)));
-}
-function Ui(e) {
-	ki.closed = e, setTimeout(() => {
-		ki.closed === e && (ki.closed = void 0);
-	});
-}
-function Wi() {
-	return ki.closed;
+function Wi(e) {
+	let t = ci(e);
+	return Li().reverse().find((e) => t.some((t) => e.contains(t)));
 }
 function Gi(e) {
+	ji.closed = e, setTimeout(() => {
+		ji.closed === e && (ji.closed = void 0);
+	});
+}
+function Ki() {
+	return ji.closed;
+}
+function qi(e) {
 	let t = e.defaultView;
 	if (!t) return () => {};
-	let n = ki.listening.get(e);
-	n || ki.listening.set(e, n = {
+	let n = ji.listening.get(e);
+	n || ji.listening.set(e, n = {
 		layers: 0,
-		stop: Bi(e, t)
+		stop: Hi(e, t)
 	});
 	let r = n;
 	return r.layers++, () => {
-		--r.layers > 0 || (ki.listening.delete(e), r.stop());
+		--r.layers > 0 || (ji.listening.delete(e), r.stop());
 	};
 }
-function Ki(e) {
+function Ji(e) {
 	return e.el?.ownerDocument ?? document;
 }
-function qi(e, t, n) {
-	if (t.key !== "Escape" || t.defaultPrevented || sn(t)) return;
-	let r = Fi().filter((t) => Ki(t) === e).at(-1);
-	!r?.onEscape || n && r !== n || (ki.escapeAt = performance.now(), r.onEscape(t));
+function Yi(e, t, n) {
+	if (t.key !== "Escape" || t.defaultPrevented || ln(t)) return;
+	let r = Li().filter((t) => Ji(t) === e).at(-1);
+	!r?.onEscape || n && r !== n || (ji.escapeAt = performance.now(), r.onEscape(t));
 }
-function Ji(e, t) {
-	qi(Ki(e), t, e);
+function Xi(e, t) {
+	Yi(Ji(e), t, e);
 }
-function Yi(e) {
-	ki.pushed = (ki.pushed ?? 0) + 1, e.order = ki.pushed, ki.stack.push(e);
-	let t = Gi(Ki(e)), n = !1;
+function Zi(e) {
+	ji.pushed = (ji.pushed ?? 0) + 1, e.order = ji.pushed, ji.stack.push(e);
+	let t = qi(Ji(e)), n = !1;
 	return () => {
 		if (n) return;
 		n = !0;
-		let r = ki.stack.indexOf(e);
-		r !== -1 && ki.stack.splice(r, 1), t();
+		let r = ji.stack.indexOf(e);
+		r !== -1 && ji.stack.splice(r, 1), t();
 	};
 }
-cn(), ti(), an();
-var Xi = globalThis[/* @__PURE__ */ Symbol.for("ui-sdk.modal@2")] ??= {
+un(), ri(), sn();
+var Qi = globalThis[/* @__PURE__ */ Symbol.for("ui-sdk.modal@2")] ??= {
 	holders: /* @__PURE__ */ new WeakMap(),
 	thaw: /* @__PURE__ */ new WeakMap(),
 	inert: /* @__PURE__ */ new WeakMap()
 };
-function Zi(e = document, t) {
-	let n = {}, r = Xi.holders.get(e);
-	r || Xi.holders.set(e, r = /* @__PURE__ */ new Set()), r.size || Xi.thaw.set(e, $i(e)), r.add(n);
-	let i = t && Qr() ? ca(t) : void 0;
+function $i(e = document, t) {
+	let n = {}, r = Qi.holders.get(e);
+	r || Qi.holders.set(e, r = /* @__PURE__ */ new Set()), r.size || Qi.thaw.set(e, ta(e)), r.add(n);
+	let i = t && ei() ? ua(t) : void 0;
 	return () => {
-		r.delete(n) && (i?.(), r.size || (Xi.thaw.get(e)?.(), Xi.thaw.delete(e)));
+		r.delete(n) && (i?.(), r.size || (Qi.thaw.get(e)?.(), Qi.thaw.delete(e)));
 	};
 }
-function Qi({ scrollbar: e, gutter: t, padding: n }) {
+function ea({ scrollbar: e, gutter: t, padding: n }) {
 	let r = {
 		overflow: "hidden",
 		"scroll-behavior": "auto"
 	};
 	return e > 0 && (t ? r["scrollbar-gutter"] = "stable" : r["padding-right"] = `${n + e}px`), r;
 }
-function $i(e) {
-	let { scroller: t, gutter: n, padding: r } = ea.get(e) ?? ta(e), i = Qi({
+function ta(e) {
+	let { scroller: t, gutter: n, padding: r } = na.get(e) ?? ra(e), i = ea({
 		scrollbar: n,
 		gutter: typeof CSS < "u" && CSS.supports("scrollbar-gutter", "stable"),
 		padding: r
-	}), a = Object.entries(i).map(([e, n]) => Wt(t, e, n));
-	return n > 0 && a.push(Wt(e.documentElement, "--scrollbar-width", `${n}px`)), () => a.forEach((e) => e());
+	}), a = Object.entries(i).map(([e, n]) => Kt(t, e, n));
+	return n > 0 && a.push(Kt(e.documentElement, "--scrollbar-width", `${n}px`)), () => a.forEach((e) => e());
 }
-var ea = /* @__PURE__ */ new WeakMap();
-function ta(e) {
-	let t = e.defaultView ?? window, n = na(e, t), r = t.getComputedStyle(n);
+var na = /* @__PURE__ */ new WeakMap();
+function ra(e) {
+	let t = e.defaultView ?? window, n = ia(e, t), r = t.getComputedStyle(n);
 	return {
 		scroller: n,
-		gutter: ra(n, e, t, r),
+		gutter: aa(n, e, t, r),
 		padding: parseFloat(r.paddingRight) || 0
 	};
 }
-function na(e, t) {
+function ia(e, t) {
 	let { body: n, documentElement: r } = e;
 	return !n || t.getComputedStyle(r).overflowY === "visible" ? r : /auto|scroll/.test(t.getComputedStyle(n).overflowY) ? n : r;
 }
-function ra(e, t, n, r) {
+function aa(e, t, n, r) {
 	if (e === t.documentElement) return n.innerWidth - e.clientWidth;
 	let i = (parseFloat(r.borderLeftWidth) || 0) + (parseFloat(r.borderRightWidth) || 0);
 	return e.offsetWidth - e.clientWidth - i;
 }
-function ia(e, t) {
+function oa(e, t) {
 	let n = t.getComputedStyle(e), r = /auto|scroll/.test(n.overflowY) && e.scrollHeight > e.clientHeight, i = /auto|scroll/.test(n.overflowX) && e.scrollWidth > e.clientWidth;
 	return r || i;
 }
-function aa(e, t) {
+function sa(e, t) {
 	let { body: n, documentElement: r } = e.ownerDocument;
-	for (let i = e; i && i !== n && i !== r; i = i.parentElement) if (ia(i, t)) return !0;
+	for (let i = e; i && i !== n && i !== r; i = i.parentElement) if (oa(i, t)) return !0;
 	return !1;
 }
-function oa(e) {
+function ca(e) {
 	return e.fingers > 1 || e.zoomed ? "browser" : e.scroller || e.slider || e.selecting ? "element" : "page";
 }
-var sa = "@layer ui-sdk { [data-scroll-guard], [data-scroll-guard] * { overscroll-behavior: contain } }";
-function ca(e) {
+var la = "@layer ui-sdk { [data-scroll-guard], [data-scroll-guard] * { overscroll-behavior: contain } }";
+function ua(e) {
 	let t = e.ownerDocument, n = t.defaultView ?? window;
-	qt(t, "ui-sdk-scroll-guard", sa);
+	Yt(t, "ui-sdk-scroll-guard", la);
 	let r = !e.hasAttribute("data-scroll-guard");
 	r && e.setAttribute("data-scroll-guard", "");
-	let i = "browser", a = on(t, "touchstart", (e) => {
+	let i = "browser", a = cn(t, "touchstart", (e) => {
 		let r = e.target instanceof Element ? e.target : null;
-		i = oa({
+		i = ca({
 			fingers: e.touches.length,
 			zoomed: (n.visualViewport?.scale ?? 1) !== 1,
-			scroller: !!r && aa(r, n),
+			scroller: !!r && sa(r, n),
 			slider: !!r?.closest("input[type=\"range\"]"),
 			selecting: t.getSelection()?.type === "Range"
 		});
 	}, {
 		capture: !0,
 		passive: !0
-	}), o = on(t, "touchmove", (e) => {
+	}), o = cn(t, "touchmove", (e) => {
 		i === "page" && e.cancelable && e.preventDefault();
 	}, { passive: !1 });
 	return () => {
 		a(), o(), r && e.removeAttribute("data-scroll-guard");
 	};
 }
-var la = "[aria-live]:not([aria-live=\"off\"]):not([data-slot=\"carousel-content\"]),[role=\"status\"],[role=\"alert\"],[role=\"log\"],output";
-function ua(e) {
+var da = "[aria-live]:not([aria-live=\"off\"]):not([data-slot=\"carousel-content\"]),[role=\"status\"],[role=\"alert\"],[role=\"log\"],output";
+function fa(e) {
 	let t = e.parentNode;
 	return t instanceof ShadowRoot ? t.host : t;
 }
-function da(e) {
+function pa(e) {
 	let t = e[0]?.ownerDocument ?? document, n = [
 		...e,
-		...Array.from(t.querySelectorAll(la)),
-		...Mi()
+		...Array.from(t.querySelectorAll(da)),
+		...Pi()
 	], r = n.filter((e) => !n.some((t) => t !== e && t.contains(e))), i = /* @__PURE__ */ new Set();
-	for (let e of r) for (let t = e; t; t = ua(t)) i.add(t);
+	for (let e of r) for (let t = e; t; t = fa(t)) i.add(t);
 	let a = [];
-	for (let e of r) for (let n = e; n && n !== t.body; n = ua(n)) for (let e of Array.from(n.parentNode?.children ?? [])) {
+	for (let e of r) for (let n = e; n && n !== t.body; n = fa(n)) for (let e of Array.from(n.parentNode?.children ?? [])) {
 		if (i.has(e) || !(e instanceof HTMLElement)) continue;
-		let t = Xi.inert.get(e) ?? (e.inert ? 1e400 : 0);
-		t === 0 && (e.inert = !0), t !== 1e400 && Xi.inert.set(e, t + 1), a.push(e);
+		let t = Qi.inert.get(e) ?? (e.inert ? 1e400 : 0);
+		t === 0 && (e.inert = !0), t !== 1e400 && Qi.inert.set(e, t + 1), a.push(e);
 	}
 	return () => {
 		for (let e of a) {
-			let t = Xi.inert.get(e);
-			t !== void 0 && (t <= 1 ? (e.inert = !1, Xi.inert.delete(e)) : Xi.inert.set(e, t - 1));
+			let t = Qi.inert.get(e);
+			t !== void 0 && (t <= 1 ? (e.inert = !1, Qi.inert.delete(e)) : Qi.inert.set(e, t - 1));
 		}
 	};
 }
-function fa(e) {
-	let t = e, n = da(t), r = !1, i = (e) => {
+function ma(e) {
+	let t = e, n = pa(t), r = !1, i = (e) => {
 		let r = n;
-		t = e, n = da(e), r();
+		t = e, n = pa(e), r();
 	};
 	return Object.assign(() => {
 		r || (r = !0, n());
@@ -10114,7 +10134,7 @@ function fa(e) {
 	} });
 }
 // node_modules/@ui-sdk/core/dist/foundation/popups/popup-behavior.js
-var pa = {
+var ha = {
 	tab: "close",
 	blur: "always",
 	outsidePress: "pointerdown",
@@ -10125,21 +10145,21 @@ var pa = {
 	closeWatcher: !1,
 	blocking: !1,
 	movesFocus: !0
-}, ma = (e) => e.trapFocus ? "trap" : "flow", ha = {
-	menu: pa,
-	select: pa,
+}, ga = (e) => e.trapFocus ? "trap" : "flow", _a = {
+	menu: ha,
+	select: ha,
 	combobox: {
-		...pa,
+		...ha,
 		tab: "native"
 	},
 	popover: {
-		...pa,
-		tab: ma,
+		...ha,
+		tab: ga,
 		blur: "iframe"
 	},
 	dialog: {
-		...pa,
-		tab: ma,
+		...ha,
+		tab: ga,
 		blur: "never",
 		outsidePress: "click",
 		shield: !0,
@@ -10150,32 +10170,32 @@ var pa = {
 		blocking: (e) => e.inertAndLock
 	},
 	tooltip: {
-		...pa,
+		...ha,
 		tab: "native",
 		movesFocus: !1
 	},
 	hoverCard: {
-		...pa,
+		...ha,
 		tab: "flow"
 	},
 	navigationMenu: {
-		...pa,
+		...ha,
 		tab: "flow",
 		blur: "never"
 	}
 };
-function ga(e, t) {
-	let n = { ...ha[e] };
-	for (let e of Object.keys(pa)) {
+function va(e, t) {
+	let n = { ..._a[e] };
+	for (let e of Object.keys(ha)) {
 		let r = t[e];
 		r !== void 0 && Object.assign(n, { [e]: r });
 	}
 	return n;
 }
 // node_modules/@ui-sdk/core/dist/foundation/popups/popup-elements.js
-var _a = () => globalThis[/* @__PURE__ */ Symbol.for("ui-sdk.popup-elements@1")] ??= /* @__PURE__ */ new WeakMap();
-function va(e) {
-	let t = _a();
+var ya = () => globalThis[/* @__PURE__ */ Symbol.for("ui-sdk.popup-elements@1")] ??= /* @__PURE__ */ new WeakMap();
+function ba(e) {
+	let t = ya();
 	t.set(e, (t.get(e) ?? 0) + 1);
 	let n = !1;
 	return () => {
@@ -10185,31 +10205,31 @@ function va(e) {
 		r > 0 ? t.set(e, r) : t.delete(e);
 	};
 }
-function ya(e) {
-	let t = _a();
+function xa(e) {
+	let t = ya();
 	for (let n = e; n; n = n.parentNode ?? n.host ?? null) if (t.has(n)) return !0;
 	return !1;
 }
-function ba(e, t, n = `[data-slot="${e.getAttribute("data-slot")}"]`) {
+function Sa(e, t, n = `[data-slot="${e.getAttribute("data-slot")}"]`) {
 	return t.target.closest(n) === e;
 }
 // node_modules/@ui-sdk/core/dist/foundation/focus/tabbable.js
-var xa = "a[href],area[href],button,input:not([type='hidden']),select,textarea,iframe,summary,audio[controls],video[controls],[contenteditable]:not([contenteditable='false']),[tabindex]";
-function Sa(e) {
-	return !(e instanceof HTMLElement) || e.tabIndex < 0 || e.matches(":disabled") || e.closest("[inert]") || (e.checked ? [] : Ca(e)).some((e) => e.checked && Sa(e)) ? !1 : typeof e.checkVisibility == "function" ? e.checkVisibility({ visibilityProperty: !0 }) : e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden";
-}
-function Ca(e) {
-	return !(e instanceof HTMLInputElement) || e.type !== "radio" || !e.name ? [] : (e.form ? Array.from(e.form.elements) : Array.from(e.getRootNode().querySelectorAll(`input[name="${CSS.escape(e.name)}"]`))).filter((t) => t instanceof HTMLInputElement && t.type === "radio" && t.name === e.name && t.form === e.form);
-}
+var Ca = "a[href],area[href],button,input:not([type='hidden']),select,textarea,iframe,summary,audio[controls],video[controls],[contenteditable]:not([contenteditable='false']),[tabindex]";
 function wa(e) {
-	return Array.from(e.querySelectorAll(xa)).filter(Sa);
+	return !(e instanceof HTMLElement) || e.tabIndex < 0 || e.matches(":disabled") || e.closest("[inert]") || (e.checked ? [] : Ta(e)).some((e) => e.checked && wa(e)) ? !1 : typeof e.checkVisibility == "function" ? e.checkVisibility({ visibilityProperty: !0 }) : e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden";
 }
 function Ta(e) {
+	return !(e instanceof HTMLInputElement) || e.type !== "radio" || !e.name ? [] : (e.form ? Array.from(e.form.elements) : Array.from(e.getRootNode().querySelectorAll(`input[name="${CSS.escape(e.name)}"]`))).filter((t) => t instanceof HTMLInputElement && t.type === "radio" && t.name === e.name && t.form === e.form);
+}
+function Ea(e) {
+	return Array.from(e.querySelectorAll(Ca)).filter(wa);
+}
+function Da(e) {
 	let t = (e) => [...e.filter((e) => e.index > 0).sort((e, t) => e.index - t.index), ...e.filter((e) => e.index <= 0)].flatMap((e) => e.stops), n = (e, r) => {
 		for (let i of e) {
 			let e = i.hasAttribute("tabindex") ? i.tabIndex : 0;
 			if (i.hasAttribute("inert") || i.shadowRoot && e < 0) continue;
-			let a = i.matches(xa) && !i.shadowRoot?.delegatesFocus && Sa(i) ? [i] : [], o = i instanceof HTMLSlotElement ? i.assignedElements() : [];
+			let a = i.matches(Ca) && !i.shadowRoot?.delegatesFocus && wa(i) ? [i] : [], o = i instanceof HTMLSlotElement ? i.assignedElements() : [];
 			if (i.shadowRoot || o.length) {
 				let s = [];
 				n(i.shadowRoot?.children ?? o, s), r.push({
@@ -10224,34 +10244,34 @@ function Ta(e) {
 	}, r = [];
 	return n(e.children, r), r.flatMap((e) => e.stops);
 }
-function Ea(e, t) {
+function Oa(e, t) {
 	let n = (e) => {
 		for (let n = e; n && n !== t; n = n.parentElement) if (n.assignedSlot) return !0;
 		return !1;
 	};
 	return e.filter((e) => e.tabIndex > 0 && !n(e)).sort((e, t) => e.tabIndex - t.tabIndex);
 }
-function Da(e, t) {
-	return wa((e.ownerDocument ?? document).body).find((n) => !n.contains(e) && !t?.contains(n) && de(e, n));
+function ka(e, t) {
+	return Ea((e.ownerDocument ?? document).body).find((n) => !n.contains(e) && !t?.contains(n) && q(e, n));
 }
 // node_modules/@ui-sdk/core/dist/foundation/popups/frame-guards.js
-cn();
-var Oa = "position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;outline:none";
-function ka(e, t) {
+un();
+var Aa = "position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;outline:none";
+function ja(e, t) {
 	let n = e.ownerDocument, r, i = [], a = () => {
 		i.forEach((e) => e.remove()), i = [], r = void 0;
 	}, o = () => {
 		let e = n.createElement("span");
-		return e.tabIndex = 0, e.setAttribute("aria-hidden", "true"), e.style.cssText = Oa, e;
+		return e.tabIndex = 0, e.setAttribute("aria-hidden", "true"), e.style.cssText = Aa, e;
 	}, s = () => {
 		let a = n.activeElement;
 		!i.length && t() && a instanceof HTMLIFrameElement && e.contains(a) && (r = a, i = [o(), o()], a.before(i[0]), a.after(i[1]));
 	}, c = () => {
 		s(), setTimeout(s);
-	}, l = on(n.defaultView ?? window, "blur", c), u = on(n, "focusout", c), d = on(n, "focusin", (t) => {
+	}, l = cn(n.defaultView ?? window, "blur", c), u = cn(n, "focusout", c), d = cn(n, "focusin", (t) => {
 		let n = i.indexOf(t.target), o = r;
 		if (a(), n < 0 || !o) return;
-		let s = wa(e), c = n === 0 ? -1 : 1;
+		let s = Ea(e), c = n === 0 ? -1 : 1;
 		(s.at((s.indexOf(o) + c) % s.length) ?? e).focus({ preventScroll: !0 });
 	});
 	return () => {
@@ -10259,36 +10279,36 @@ function ka(e, t) {
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/motion/presence.js
-var Aa = /* @__PURE__ */ new WeakMap();
-function ja(e, t) {
-	Aa.get(e)?.();
-	let n = e.getAnimations?.({ subtree: !0 }).filter(Ma), r = n?.every((t) => Na(t) !== e);
-	if (e.setAttribute("data-starting-style", ""), n && r) for (let t of e.getAnimations({ subtree: !0 })) Ma(t) && !n.some((e) => Pa(t, e)) && t.finish();
+var Ma = /* @__PURE__ */ new WeakMap();
+function Na(e, t) {
+	Ma.get(e)?.();
+	let n = e.getAnimations?.({ subtree: !0 }).filter(Pa), r = n?.every((t) => Fa(t) !== e);
+	if (e.setAttribute("data-starting-style", ""), n && r) for (let t of e.getAnimations({ subtree: !0 })) Pa(t) && !n.some((e) => Ia(t, e)) && t.finish();
 	let i, a, o = requestAnimationFrame(() => a = setTimeout(() => {
-		e.removeAttribute("data-starting-style"), t && (i = za(e, t));
+		e.removeAttribute("data-starting-style"), t && (i = Va(e, t));
 	}));
 	return () => {
 		cancelAnimationFrame(o), clearTimeout(a), i?.(), e.removeAttribute("data-starting-style");
 	};
 }
-var Ma = (e) => "transitionProperty" in e, Na = (e) => e.effect?.target, Pa = (e, t) => Na(e) === Na(t) && e.transitionProperty === t.transitionProperty;
-function Fa(e) {
+var Pa = (e) => "transitionProperty" in e, Fa = (e) => e.effect?.target, Ia = (e, t) => Fa(e) === Fa(t) && e.transitionProperty === t.transitionProperty;
+function La(e) {
 	return e.split(",").map((e) => {
 		let t = parseFloat(e) || 0;
 		return e.trim().endsWith("ms") ? t / 1e3 : t;
 	});
 }
-function Ia(e) {
-	return Math.max(La(getComputedStyle(e)), La(getComputedStyle(e, "::backdrop")));
+function Ra(e) {
+	return Math.max(za(getComputedStyle(e)), za(getComputedStyle(e, "::backdrop")));
 }
-function La(e) {
+function za(e) {
 	let t = (e, t, n = "1") => {
-		let r = Fa(e), i = Fa(t), a = n.split(",").map((e) => e.trim() === "infinite" ? 1 : parseFloat(e) || 1);
+		let r = La(e), i = La(t), a = n.split(",").map((e) => e.trim() === "infinite" ? 1 : parseFloat(e) || 1);
 		return r.map((e, t) => (e * (a[t % a.length] ?? 1) + (i[t % i.length] ?? 0)) * 1e3);
 	};
 	return Math.max(0, ...t(e.transitionDuration, e.transitionDelay), ...t(e.animationDuration, e.animationDelay, e.animationIterationCount));
 }
-function Ra(e) {
+function Ba(e) {
 	let t = 0;
 	for (let n of e) {
 		let e = n.effect?.getComputedTiming(), r = Number(e?.endTime);
@@ -10296,28 +10316,28 @@ function Ra(e) {
 	}
 	return t;
 }
-function za(e, t) {
+function Va(e, t) {
 	let n = !1, r = e.getAnimations({ subtree: !0 }), i = () => {
 		n || (n = !0, clearTimeout(a), t());
-	}, a = r.length ? setTimeout(i, Math.max(Ia(e), Ra(r)) + 50) : void 0;
-	return r.length ? Promise.allSettled(r.map((e) => e.finished)).then(i) : Ue(i), () => {
+	}, a = r.length ? setTimeout(i, Math.max(Ra(e), Ba(r)) + 50) : void 0;
+	return r.length ? Promise.allSettled(r.map((e) => e.finished)).then(i) : Ge(i), () => {
 		n = !0, clearTimeout(a);
 	};
 }
-function Ba(e, t) {
+function Ha(e, t) {
 	e.toggleAttribute("data-open", t), e.toggleAttribute("data-closed", !t);
 }
-function Va(e, t) {
-	Aa.get(e)?.(), e.removeAttribute("data-starting-style"), e.setAttribute("data-ending-style", "");
+function Ua(e, t) {
+	Ma.get(e)?.(), e.removeAttribute("data-starting-style"), e.setAttribute("data-ending-style", "");
 	let n = e.hasAttribute("inert");
 	e.setAttribute("inert", "");
 	let r = e.ownerDocument?.defaultView?.MutationObserver, i = !1, a = r && new r(() => i = !0);
 	a?.observe(e, { attributeFilter: ["inert"] });
 	let o = 0, s = () => {
-		cancelAnimationFrame(o), Aa.delete(e), e.removeAttribute("data-ending-style"), i ||= !!a?.takeRecords().length, a?.disconnect(), i || e.toggleAttribute("inert", n);
-	}, c = !1, l = za(e, () => {
+		cancelAnimationFrame(o), Ma.delete(e), e.removeAttribute("data-ending-style"), i ||= !!a?.takeRecords().length, a?.disconnect(), i || e.toggleAttribute("inert", n);
+	}, c = !1, l = Va(e, () => {
 		if (!c) return s(), t();
-		Aa.set(e, s), o = requestAnimationFrame(() => {
+		Ma.set(e, s), o = requestAnimationFrame(() => {
 			o = requestAnimationFrame(s);
 		}), t();
 	});
@@ -10325,15 +10345,15 @@ function Va(e, t) {
 		l(), s();
 	};
 }
-cn(), ti(), an();
-function Ha(e) {
+un(), ri(), sn();
+function Wa(e) {
 	return {
 		consumeOutsidePress: e === !0 || e === "pointer",
 		trapFocus: e === !0 || e === "trap-focus",
 		inertAndLock: e === !0
 	};
 }
-var Ua = {
+var Ga = {
 	mouse: "pointer",
 	pen: "pointer",
 	touch: "touch",
@@ -10341,14 +10361,14 @@ var Ua = {
 	virtual: "keyboard",
 	programmatic: "imperative",
 	agent: "imperative"
-}, Wa = (e) => e ? Ua[Ur(e)] : "imperative";
-function Ga(e) {
+}, Ka = (e) => e ? Ga[Gr(e)] : "imperative";
+function qa(e) {
 	return e === "initial" || e === "hover" ? "none" : e === "touch" ? "popup" : "auto";
 }
-function Ka(e) {
+function Ja(e) {
 	return e.focusable && !e.consumed ? !1 : e.type !== "pointerdown" || "later";
 }
-var qa = /* @__PURE__ */ new Set([
+var Ya = /* @__PURE__ */ new Set([
 	"text",
 	"search",
 	"url",
@@ -10356,29 +10376,29 @@ var qa = /* @__PURE__ */ new Set([
 	"email",
 	"password"
 ]);
-function Ja(e) {
-	e.localName === "input" && qa.has(e.type) && e.value && e.getAttribute("aria-expanded") !== "true" && e.select();
+function Xa(e) {
+	e.localName === "input" && Ya.has(e.type) && e.value && e.getAttribute("aria-expanded") !== "true" && e.select();
 }
-function Ya(e, t) {
+function Za(e, t) {
 	for (let n of e) {
 		let e = n();
 		if (e && t(e)) return e;
 	}
 }
-function Xa(e, t, n) {
-	zt(e, t, (e, t) => "open" in e && e.open !== t.open ? n(!!e.open, t) : void 0);
+function Qa(e, t, n) {
+	Vt(e, t, (e, t) => "open" in e && e.open !== t.open ? n(!!e.open, t) : void 0);
 }
-function Za(e, t, n, r = "") {
+function $a(e, t, n, r = "") {
 	let i = e.trigger == null || e.trigger === r, a = e.open && i;
 	return {
 		id: i ? `${t}-trigger` : void 0,
 		"aria-haspopup": n,
 		"aria-expanded": String(a),
 		"aria-controls": i && e.mounted ? `${t}-content` : void 0,
-		...Ei(a)
+		...Oi(a)
 	};
 }
-function Qa(e) {
+function eo(e) {
 	let t = e.disabled && e.focusableWhenDisabled;
 	return {
 		disabled: e.disabled && !t ? "" : void 0,
@@ -10386,55 +10406,55 @@ function Qa(e) {
 		"data-disabled": e.disabled ? "" : void 0
 	};
 }
-function $a(e, t) {
+function to(e, t) {
 	return {
 		id: `${t}-content`,
 		tabindex: "-1",
 		hidden: e.mounted ? void 0 : "",
-		...Ei(e.open)
+		...Oi(e.open)
 	};
 }
-var eo = "a[href],button,input,select,textarea,summary,[tabindex],[contenteditable]";
-function to(e, t) {
+var no = "a[href],button,input,select,textarea,summary,[tabindex],[contenteditable]";
+function ro(e, t) {
 	return typeof e == "function" ? e() ?? void 0 : typeof e == "string" ? t.querySelector(e) ?? void 0 : e;
 }
-function no(e) {
+function io(e) {
 	return e.isConnected && !e.closest("[inert]");
 }
-function ro(e) {
+function ao(e) {
 	let t = e.getRangeAt(0).cloneRange();
 	return {
 		range: t,
 		backward: !t.collapsed && e.anchorNode === t.endContainer && e.anchorOffset === t.endOffset
 	};
 }
-function io() {
-	let e = ai();
-	return !e || e === e.ownerDocument.body || !no(e) || e.checkVisibility?.() === !1;
+function oo() {
+	let e = si();
+	return !e || e === e.ownerDocument.body || !io(e) || e.checkVisibility?.() === !1;
 }
-function ao(e, t) {
+function so(e, t) {
 	return e.x < t.left || e.x > t.right || e.y < t.top || e.y > t.bottom;
 }
-function oo(e) {
+function co(e) {
 	return e.getRootNode().activeElement;
 }
-var so = () => globalThis[/* @__PURE__ */ Symbol.for("ui-sdk.popover-reset@2")] ??= /* @__PURE__ */ new WeakMap();
-function co(e, t) {
-	let n = so().get(e);
-	n || so().set(e, n = {
+var lo = () => globalThis[/* @__PURE__ */ Symbol.for("ui-sdk.popover-reset@2")] ??= /* @__PURE__ */ new WeakMap();
+function uo(e, t) {
+	let n = lo().get(e);
+	n || lo().set(e, n = {
 		selectors: /* @__PURE__ */ new Set(),
 		css: ""
 	});
 	let r = n.selectors;
-	t.every((e) => r.has(e)) || (t.forEach((e) => r.add(e)), n.css = `@layer ui-sdk { :where(${[...r].map((e) => `${e}[popover]`).join(", ")}) { inset: auto; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: visible; color: inherit; background: none } }`), n.css && qt(e, "ui-sdk-popover-reset", n.css);
+	t.every((e) => r.has(e)) || (t.forEach((e) => r.add(e)), n.css = `@layer ui-sdk { :where(${[...r].map((e) => `${e}[popover]`).join(", ")}) { inset: auto; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: visible; color: inherit; background: none } }`), n.css && Yt(e, "ui-sdk-popover-reset", n.css);
 }
-var lo = /* @__PURE__ */ new WeakSet();
-function uo(e) {
-	ei && !lo.has(e) && (lo.add(e), Zt(() => {
-		co(document, e), Xt(document);
+var fo = /* @__PURE__ */ new WeakSet();
+function po(e) {
+	ni && !fo.has(e) && (fo.add(e), $t(() => {
+		uo(document, e), Qt(document);
 	}));
 }
-function fo(e) {
+function mo(e) {
 	let t = globalThis.CloseWatcher;
 	if (!t || !/Android/.test(navigator.userAgent)) return;
 	let n;
@@ -10444,22 +10464,22 @@ function fo(e) {
 		return;
 	}
 	return n.addEventListener("close", (t) => {
-		performance.now() - Li() < 100 || e(t);
+		performance.now() - zi() < 100 || e(t);
 	}), () => n?.destroy();
 }
-var po = /* @__PURE__ */ new WeakMap(), mo = /* @__PURE__ */ new WeakSet(), ho = /* @__PURE__ */ new WeakMap();
-function go(e, t) {
-	for (let n = e; n; n = n.parent) if (n === t || mo.has(n) && (n.order ?? 0) > (t.order ?? 0)) return !0;
+var ho = /* @__PURE__ */ new WeakMap(), go = /* @__PURE__ */ new WeakSet(), _o = /* @__PURE__ */ new WeakMap();
+function vo(e, t) {
+	for (let n = e; n; n = n.parent) if (n === t || go.has(n) && (n.order ?? 0) > (t.order ?? 0)) return !0;
 	return !1;
 }
-function _o(e) {
-	let t = ga(e.preset, e), n = () => typeof t.tab == "function" ? t.tab(e.modal()) : t.tab, { store: r } = e, i, a, o, s, c, l, u = r.get().open ? "initial" : "imperative", d = t.focusOnMount && r.get().open, f = !1, p = !1, m = !1, h = !0, g, _, v = r.get().open, y = () => void 0, b = [], x = e.returnTrigger ?? e.trigger, S, C, w, T, E = (t, n) => e.onOpenChangeComplete?.(t, n), D = (e) => e || !!a?.el && ei;
-	Xa({ store: r }, ["mounted"], (e) => D(e) === e ? { mounted: e } : void 0);
+function yo(e) {
+	let t = va(e.preset, e), n = () => typeof t.tab == "function" ? t.tab(e.modal()) : t.tab, { store: r } = e, i, a, o, s, c, l, u = r.get().open ? "initial" : "imperative", d = t.focusOnMount && r.get().open, f = !1, p = !1, m = !1, h = !0, g, _, v = r.get().open, y = () => void 0, b = [], x = e.returnTrigger ?? e.trigger, S, C, w, T, E = (t, n) => e.onOpenChangeComplete?.(t, n), D = (e) => e || !!a?.el && ni;
+	Qa({ store: r }, ["mounted"], (e) => D(e) === e ? { mounted: e } : void 0);
 	function O(e) {
 		g = e;
 		let t = e?.isContentEditable ? e.ownerDocument.getSelection() : null;
-		_ = t?.rangeCount && e.contains(t.anchorNode) ? ro(t) : void 0;
-		let n = g && Hi(g), r = n ? void 0 : Wi();
+		_ = t?.rangeCount && e.contains(t.anchorNode) ? ao(t) : void 0;
+		let n = g && Wi(g), r = n ? void 0 : Ki();
 		y = n?.returnTarget ?? (() => r);
 	}
 	let k = r.get().open;
@@ -10467,52 +10487,52 @@ function _o(e) {
 		let { open: n } = r.get();
 		if (n === k) return;
 		if (k = n, n) {
-			if (T?.(!0), e.onOpenChange?.(!0), s?.(), s = void 0, a) for (let e of [a.el, a.backdrop]) e && Ba(e, !0);
+			if (T?.(!0), e.onOpenChange?.(!0), s?.(), s = void 0, a) for (let e of [a.el, a.backdrop]) e && Ha(e, !0);
 			d = !0, f = !0, h = !0;
-			let t = ei ? ai() : null;
+			let t = ni ? si() : null;
 			O(t && t !== t.ownerDocument.body ? t : void 0);
 			let n = x();
-			v = u === "imperative" || m && !!g && !Hi(g) && !Wi() && !(n && si(n, g));
+			v = u === "imperative" || m && !!g && !Wi(g) && !Ki() && !(n && li(n, g));
 			let o = !!a;
-			r.set({ mounted: !0 }), i ? (o && B(), L()) : ei || (f = !1, E(!0));
+			r.set({ mounted: !0 }), i ? (o && B(), L()) : ni || (f = !1, E(!0));
 			return;
 		}
 		let p = t.movesFocus && h;
 		h = !0, d = !1, f = !1, u = "imperative", m = !1;
 		let b = T?.(!1), S = a?.el;
-		o && Ui(M());
+		o && Gi(M());
 		let C = y, w = _;
-		if (_ = void 0, !S || !ei) {
+		if (_ = void 0, !S || !ni) {
 			e.onOpenChange?.(!1, b), r.set({ mounted: !1 }), E(!1, b);
 			return;
 		}
-		let D = ai(), A = e.trigger(), j = !D || D === S.ownerDocument.body || si(S, D) || !!o && Vi(o, D) && !(A && si(A, D));
+		let D = si(), A = e.trigger(), j = !D || D === S.ownerDocument.body || li(S, D) || !!o && Ui(o, D) && !(A && li(A, D));
 		e.onOpenChange?.(!1, b), i?.config.onClose?.();
-		let N = Ni(), F = [S, ...a?.backdrop ? [a.backdrop] : []], I = F.length, R = F.map((e) => (Ba(e, !1), Va(e, () => {
+		let N = Fi(), F = [S, ...a?.backdrop ? [a.backdrop] : []], I = F.length, R = F.map((e) => (Ha(e, !1), Ua(e, () => {
 			--I > 0 || (s = void 0, r.set({ mounted: !1 }), B(), E(!1, b));
 		})));
 		if (I > 0 && (s = () => R.forEach((e) => e())), c?.(), c = void 0, l?.(), l = void 0, !p || !j) return;
 		if (p === !0) {
 			P(S, C, !1, w);
-			let e = ai();
+			let e = si();
 			setTimeout(() => {
-				e && !e.isConnected && io() && !Pi(N) && P(S, C);
+				e && !e.isConnected && oo() && !Ii(N) && P(S, C);
 			});
 			return;
 		}
 		if (p === "unless-moved") {
 			queueMicrotask(() => {
-				let e = ai();
-				e && e !== S.ownerDocument.body && !si(S, e) || Pi(N) || P(S, C, !1, w);
+				let e = si();
+				e && e !== S.ownerDocument.body && !li(S, e) || Ii(N) || P(S, C, !1, w);
 			});
 			return;
 		}
 		let z = () => {
 			ee(), clearTimeout(V), setTimeout(() => {
-				let e = ai();
+				let e = si();
 				e && e !== S.ownerDocument.body || P(S, C, !1, w);
 			});
-		}, ee = on(window, "pointerup", z, { capture: !0 }), V = setTimeout(z, 1e3);
+		}, ee = cn(window, "pointerup", z, { capture: !0 }), V = setTimeout(z, 1e3);
 	});
 	function A(t, n, r = y, i = !1) {
 		let a = () => r(n, i), o = () => N(t, i);
@@ -10531,11 +10551,11 @@ function _o(e) {
 		];
 	}
 	let j = !1;
-	function M(e = no, t = !1) {
+	function M(e = io, t = !1) {
 		if (!j) {
 			j = !0;
 			try {
-				return Ya(A(a?.el, e, y, t), e);
+				return Za(A(a?.el, e, y, t), e);
 			} finally {
 				j = !1;
 			}
@@ -10545,7 +10565,7 @@ function _o(e) {
 		let n = b[0]?.node;
 		if (n?.isConnected && !e?.contains(n)) {
 			for (let t of [...b.slice(1).map((e) => e.node), n.ownerDocument.body]) {
-				let r = wa(t).filter((t) => !e?.contains(t)), i = r.find((e) => de(n, e) && !n.contains(e)) ?? r.filter((e) => de(e, n)).pop();
+				let r = Ea(t).filter((t) => !e?.contains(t)), i = r.find((e) => q(n, e) && !n.contains(e)) ?? r.filter((e) => q(e, n)).pop();
 				if (i) return i;
 			}
 			return;
@@ -10554,46 +10574,46 @@ function _o(e) {
 		if (r === -1) return;
 		let { next: i, previous: a } = b[r], o = b[r + 1].node, s = (e) => !!e?.isConnected && e.parentNode === o, c = s(i) ? i.previousElementSibling === a : !i && (a ? s(a) && !a.nextElementSibling : !o.firstElementChild);
 		if (t && !c) return;
-		let l = (e, t) => e.contains(t) || de(e, t), u = s(i) ? (e) => l(i, e) : s(a) ? (e) => de(a, e) && !a.contains(e) : (e) => l(o, e);
+		let l = (e, t) => e.contains(t) || q(e, t), u = s(i) ? (e) => l(i, e) : s(a) ? (e) => q(a, e) && !a.contains(e) : (e) => l(o, e);
 		for (let { node: t } of b.slice(r + 1)) {
-			let n = wa(t).filter((t) => !e?.contains(t)), r = s(a) ? n.filter((e) => !l(a, e) || a.contains(e)).pop() : void 0, i = n.find(u) ?? r ?? n[0];
+			let n = Ea(t).filter((t) => !e?.contains(t)), r = s(a) ? n.filter((e) => !l(a, e) || a.contains(e)).pop() : void 0, i = n.find(u) ?? r ?? n[0];
 			if (i) return i;
 		}
 	}
 	function P(t, n, r = !1, i, a = e.finalFocus?.() ?? "trigger") {
 		if (a === "none") return;
 		let o = (e) => {
-			if (!no(e) || t.contains(e)) return !1;
-			let n = e.ownerDocument.getSelection(), r = i && e === g ? n?.rangeCount && e.contains(n.anchorNode) ? ro(n) : i : void 0;
-			if (Wr(e), ai() !== e) return !1;
+			if (!io(e) || t.contains(e)) return !1;
+			let n = e.ownerDocument.getSelection(), r = i && e === g ? n?.rangeCount && e.contains(n.anchorNode) ? ao(n) : i : void 0;
+			if (Kr(e), si() !== e) return !1;
 			if (r && e.contains(r.range.startContainer)) {
 				let { startContainer: e, startOffset: t, endContainer: i, endOffset: a } = r.range;
 				r.backward ? n?.setBaseAndExtent(i, a, e, t) : n?.setBaseAndExtent(e, t, i, a);
 			}
 			return !0;
 		}, s = A(t, o, n, r);
-		a !== "trigger" && s.unshift(() => to(a, t.ownerDocument)), Ya(s, o);
+		a !== "trigger" && s.unshift(() => ro(a, t.ownerDocument)), Za(s, o);
 	}
 	function F(e) {
 		if (!d || !a || !r.get().open || !t.movesFocus) return;
 		d = !1;
-		let n = u === "initial" && t.focusOnMount ? "auto" : Ga(u);
+		let n = u === "initial" && t.focusOnMount ? "auto" : qa(u);
 		if (n === "none") return;
 		let i = () => {
 			if (!a || !r.get().open) return;
 			let t = n === "popup" ? a.el : e?.();
-			t && (Gr(t), Ja(t));
+			t && (qr(t), Xa(t));
 		};
 		p ? requestAnimationFrame(() => {
-			let e = ai();
-			a && e && si(a.el, e) || i();
+			let e = si();
+			a && e && li(a.el, e) || i();
 		}) : i();
 	}
 	function I(i, s) {
 		let p = [], m = e.trigger(), h = s.host?.() ?? i;
 		if (u === "initial" && !g) {
-			let e = ai();
-			O(e && e !== e.ownerDocument.body && !si(i, e) ? e : void 0);
+			let e = si();
+			O(e && e !== e.ownerDocument.body && !li(i, e) ? e : void 0);
 		}
 		i.removeAttribute("hidden"), h.removeAttribute("hidden");
 		let _ = a?.backdrop;
@@ -10613,10 +10633,10 @@ function _o(e) {
 			let t = e.position(() => s.anchor?.() ?? e.trigger(), i, s.position);
 			S = t.place, C = t.follow, p.push(t, () => S = C = void 0), s.rendered && p.push(s.rendered(t.follow));
 		}
-		s.inline || ri() || h.style.zIndex || (h.style.zIndex = "2147483000"), p.push(ja(i, f ? () => {
+		s.inline || ai() || h.style.zIndex || (h.style.zIndex = "2147483000"), p.push(Na(i, f ? () => {
 			f = !1, E(!0);
-		} : void 0)), zr();
-		let v = e.modal(), y = t.blur, T = e.persistent?.() ?? [], D = (e, t) => e === i && !!t && "clientX" in t && ao({
+		} : void 0)), Vr();
+		let v = e.modal(), y = t.blur, T = e.persistent?.() ?? [], D = (e, t) => e === i && !!t && "clientX" in t && so({
 			x: t.clientX,
 			y: t.clientY
 		}, i.getBoundingClientRect()), k = x() ?? (!m && g?.isConnected ? g : void 0);
@@ -10627,7 +10647,7 @@ function _o(e) {
 			previous: e.previousElementSibling
 		});
 		let A = {
-			parent: e.parent?.() ?? (m && Hi(m)),
+			parent: e.parent?.() ?? (m && Wi(m)),
 			active: () => r.get().open,
 			exiting: () => !r.get().open && r.get().mounted,
 			modal: v.consumeOutsidePress,
@@ -10638,10 +10658,10 @@ function _o(e) {
 			id: e.owner?.id,
 			el: i,
 			contains: (t, n) => i.contains(t) && !D(t, n) || T.some((e) => e.contains(t)) || (e.contains ? e.contains(t, n) : !!e.trigger()?.contains(t)),
-			overBackdrop: (e, t) => !!a?.backdrop && !ao({
+			overBackdrop: (e, t) => !!a?.backdrop && !so({
 				x: e,
 				y: t
-			}, a.backdrop.getBoundingClientRect()) && ao({
+			}, a.backdrop.getBoundingClientRect()) && so({
 				x: e,
 				y: t
 			}, i.getBoundingClientRect()),
@@ -10650,9 +10670,9 @@ function _o(e) {
 				let n = t.composedPath()[0];
 				e.close("outside-press", {
 					event: t,
-					focus: Ka({
+					focus: Ja({
 						type: t.type,
-						focusable: !!n?.closest?.(eo),
+						focusable: !!n?.closest?.(no),
 						consumed: v.consumeOutsidePress
 					})
 				});
@@ -10667,24 +10687,24 @@ function _o(e) {
 				event: t,
 				focus: !1
 			}) : ((t) => setTimeout(() => {
-				let n = oo(i) ?? i.ownerDocument.activeElement;
+				let n = co(i) ?? i.ownerDocument.activeElement;
 				n?.tagName === "IFRAME" && !i.contains(n) && e.close("focus-out", {
 					event: t,
 					focus: !1
 				});
 			}))
 		};
-		o = A, po.set(A, [i, ..._ ? [_] : []]), p.push(Yi(A)), ho.set(A, {
+		o = A, ho.set(A, [i, ..._ ? [_] : []]), p.push(Zi(A)), _o.set(A, {
 			inside: (e) => e.contains(i) || !!m && e.contains(m),
 			again: () => {
-				let e = ai();
+				let e = si();
 				B();
 				for (let e of [h, _]) try {
 					e?.hidePopover();
 				} catch {}
-				L(), e && e !== ai() && e.focus({ preventScroll: !0 });
+				L(), e && e !== si() && e.focus({ preventScroll: !0 });
 			}
-		}), v.inertAndLock && mo.add(A);
+		}), v.inertAndLock && go.add(A);
 		for (let t of [e.onShow, s.onShow]) {
 			let e = t?.(A);
 			e && p.push(e);
@@ -10696,41 +10716,41 @@ function _o(e) {
 				...T
 			];
 			m && t.keepTrigger && e.push(m);
-			for (let t of Ii()) t !== A && go(t, A) && e.push(...po.get(t) ?? []);
-			j = Zi(i.ownerDocument, i);
-			let n = fa(e);
+			for (let t of Ri()) t !== A && vo(t, A) && e.push(...ho.get(t) ?? []);
+			j = $i(i.ownerDocument, i);
+			let n = ma(e);
 			A.keep = n.keep, c = N = n;
 		}, ee = () => {
 			P?.(), N?.(), j?.(), c === N && (c = void 0), N = j = A.keep = void 0;
 		};
-		v.inertAndLock && (P = Qt(() => {
+		v.inertAndLock && (P = en(() => {
 			if (P = void 0, !r.get().open) return;
-			let e = ai();
-			I(), n() === "trap" && e && !no(e) && (d = !0, F(s.initialFocus));
+			let e = si();
+			I(), n() === "trap" && e && !io(e) && (d = !0, F(s.initialFocus));
 		})), w = () => {
 			let n = e.modal();
-			A.modal = n.consumeOutsidePress, A.blocking = typeof t.blocking == "function" ? t.blocking(n) : t.blocking, n.inertAndLock ? mo.add(A) : mo.delete(A), n.inertAndLock && !v.inertAndLock && r.get().open ? I() : !n.inertAndLock && v.inertAndLock && ee(), v = n;
+			A.modal = n.consumeOutsidePress, A.blocking = typeof t.blocking == "function" ? t.blocking(n) : t.blocking, n.inertAndLock ? go.add(A) : go.delete(A), n.inertAndLock && !v.inertAndLock && r.get().open ? I() : !n.inertAndLock && v.inertAndLock && ee(), v = n;
 		}, p.push(ee, () => w = void 0);
-		let V = new Set(Ii());
+		let V = new Set(Ri());
 		for (let e = A.parent; e; e = e.parent) V.add(e);
 		V.delete(A);
-		for (let e of V) if (e.keep && go(A, e)) for (let t of [i, ..._ ? [_] : []]) p.push(e.keep(t));
+		for (let e of V) if (e.keep && vo(A, e)) for (let t of [i, ..._ ? [_] : []]) p.push(e.keep(t));
 		if (n() === "flow" && t.dismissOnFocusLoss) {
 			let t;
-			p.push(on(i.ownerDocument, "mousedown", (e) => {
+			p.push(cn(i.ownerDocument, "mousedown", (e) => {
 				t = e, setTimeout(() => {
 					t === e && (t = void 0);
 				});
-			}, { capture: !0 }), on(i.ownerDocument, "focusin", (n) => {
-				let a = oo(i) ?? n.target;
-				r.get().open && !Vi(A, a) && (t && A.contains(a, t) || e.close("focus-out", {
+			}, { capture: !0 }), cn(i.ownerDocument, "focusin", (n) => {
+				let a = co(i) ?? n.target;
+				r.get().open && !Ui(A, a) && (t && A.contains(a, t) || e.close("focus-out", {
 					event: n,
 					focus: !1
 				}));
 			}));
 		}
-		if (p.push(ka(i, () => n() === "trap")), t.closeWatcher) {
-			let t = fo((t) => e.close("back", {
+		if (p.push(ja(i, () => n() === "trap")), t.closeWatcher) {
+			let t = mo((t) => e.close("back", {
 				event: t,
 				focus: !0
 			}));
@@ -10740,15 +10760,15 @@ function _o(e) {
 		}
 		let H = (t) => {
 			let n = t.target, r = t.submitter;
-			(r?.getAttribute("formmethod") ?? n.getAttribute("method"))?.toLowerCase() === "dialog" && Hi(n) === A && (t.preventDefault(), e.close("close-press", {
+			(r?.getAttribute("formmethod") ?? n.getAttribute("method"))?.toLowerCase() === "dialog" && Wi(n) === A && (t.preventDefault(), e.close("close-press", {
 				event: t,
 				focus: !0,
 				returnValue: r?.value || void 0
 			}));
 		};
-		i.addEventListener("submit", H), p.push(() => i.removeEventListener("submit", H)), r.get().open && !d && n() === "trap" && io() && (d = !0);
-		for (let e of Ii()) {
-			let t = ho.get(e);
+		i.addEventListener("submit", H), p.push(() => i.removeEventListener("submit", H)), r.get().open && !d && n() === "trap" && oo() && (d = !0);
+		for (let e of Ri()) {
+			let t = _o.get(e);
 			e !== A && t?.inside(i) && t.again();
 		}
 		return queueMicrotask(() => F(s.initialFocus)), () => {
@@ -10767,12 +10787,12 @@ function _o(e) {
 		}, a.cleanup = I(e, t);
 	}
 	function R(e, t = !1) {
-		if (e.removeAttribute("hidden"), t) return ja(e);
+		if (e.removeAttribute("hidden"), t) return Na(e);
 		e.setAttribute("popover", "manual");
 		try {
 			e.showPopover();
 		} catch {}
-		return !ri() && !e.style.zIndex && (e.style.zIndex = "2147483000"), ja(e);
+		return !ai() && !e.style.zIndex && (e.style.zIndex = "2147483000"), Na(e);
 	}
 	function z(e) {
 		if (!r.get().mounted) try {
@@ -10785,7 +10805,7 @@ function _o(e) {
 		a = void 0, e();
 	}
 	function ee(t) {
-		if (t.key === "Escape" && o) return Ji(o, t);
+		if (t.key === "Escape" && o) return Xi(o, t);
 		let r = a?.el;
 		if (t.key !== "Tab" || !r) return;
 		let i = n();
@@ -10794,9 +10814,9 @@ function _o(e) {
 			event: t,
 			focus: !1
 		});
-		let s = wa(r), c = Ta(r), l = c[0], u = c.at(-1), d = ai(), f = !l || d === l || d === r, p = !u || d === u, m = i === "trap" ? Ea(s, r) : [];
+		let s = Ea(r), c = Da(r), l = c[0], u = c.at(-1), d = si(), f = !l || d === l || d === r, p = !u || d === u, m = i === "trap" ? Oa(s, r) : [];
 		if (m.length) {
-			let e = [...m, ...s.filter((e) => !m.includes(e))], n = e.indexOf(d), i = d === r ? e.at(t.shiftKey ? -1 : 0) : e.at((n + (t.shiftKey ? -1 : 1)) % e.length), a = m.includes(d) || !!i && m.includes(i), o = d?.shadowRoot, c = !t.shiftKey && !!o && wa(o).length > 0;
+			let e = [...m, ...s.filter((e) => !m.includes(e))], n = e.indexOf(d), i = d === r ? e.at(t.shiftKey ? -1 : 0) : e.at((n + (t.shiftKey ? -1 : 1)) % e.length), a = m.includes(d) || !!i && m.includes(i), o = d?.shadowRoot, c = !t.shiftKey && !!o && Ea(o).length > 0;
 			if (d !== r && (n < 0 || !a || c)) return;
 			t.preventDefault(), i?.focus({ preventScroll: !0 });
 			return;
@@ -10806,7 +10826,7 @@ function _o(e) {
 				t.preventDefault(), ((t.shiftKey ? u : l) ?? r).focus({ preventScroll: !0 });
 				return;
 			}
-			let e = s.indexOf(d), n = e < 0 ? void 0 : s[e + (t.shiftKey ? -1 : 1)], i = n && !n.checked ? Ca(n) : [];
+			let e = s.indexOf(d), n = e < 0 ? void 0 : s[e + (t.shiftKey ? -1 : 1)], i = n && !n.checked ? Ta(n) : [];
 			i.some((e) => e.checked) && !i.includes(d) && (t.preventDefault(), n?.focus({ preventScroll: !0 }));
 			return;
 		}
@@ -10814,7 +10834,7 @@ function _o(e) {
 		if (h) {
 			if (t.shiftKey && f) t.preventDefault(), h.focus({ preventScroll: !0 });
 			else if (!t.shiftKey && p) {
-				let e = Da(h, r);
+				let e = ka(h, r);
 				if (!e) return;
 				t.preventDefault(), e.focus();
 			}
@@ -10822,7 +10842,7 @@ function _o(e) {
 	}
 	return {
 		bind(n, o = {}) {
-			let s = !1, c = va(n), l = () => {
+			let s = !1, c = ba(n), l = () => {
 				i = {
 					el: n,
 					config: o
@@ -10834,11 +10854,11 @@ function _o(e) {
 				s = !0;
 				let o = e.finalFocus?.() ?? "trigger";
 				if (c(), i?.el === n && (i = void 0, a?.el === n)) {
-					let e = ai(), a = r.get().open && t.movesFocus && (!e || e === n.ownerDocument.body || si(n, e)), s = y;
+					let e = si(), a = r.get().open && t.movesFocus && (!e || e === n.ownerDocument.body || li(n, e)), s = y;
 					if (B(), a) {
 						let e = _;
 						_ = void 0, queueMicrotask(() => {
-							!i && !n.isConnected && io() && P(n, s, !0, e, o);
+							!i && !n.isConnected && oo() && P(n, s, !0, e, o);
 						});
 					}
 				}
@@ -10847,7 +10867,7 @@ function _o(e) {
 		keydown: ee,
 		triggerKeydown(e) {
 			let t = a?.el;
-			e.key === "Tab" && !e.shiftKey && t && r.get().open && n() === "flow" && (e.preventDefault(), (Ta(t)[0] ?? t).focus({ preventScroll: !0 }));
+			e.key === "Tab" && !e.shiftKey && t && r.get().open && n() === "flow" && (e.preventDefault(), (Da(t)[0] ?? t).focus({ preventScroll: !0 }));
 		},
 		opening(e, t) {
 			u = e, p = t?.type === "pointerdown", m = t?.type === "keydown";
@@ -10874,11 +10894,11 @@ function _o(e) {
 			if (!a || a.backdrop === e) return () => {};
 			let { el: t } = a, n = i?.config.host?.() ?? t, r = !!i?.config.inline;
 			a.backdrop = e;
-			let s = R(e, r), c = ai();
+			let s = R(e, r), c = si();
 			if (!r) try {
 				n.hidePopover(), n.showPopover();
 			} catch {}
-			c && c !== ai() && c.focus({ preventScroll: !0 });
+			c && c !== si() && c.focus({ preventScroll: !0 });
 			let l = o?.keep?.(e);
 			return () => {
 				l?.(), s(), a?.backdrop === e && (a.backdrop = void 0), z(e);
@@ -10887,46 +10907,46 @@ function _o(e) {
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/bound-keys.js
-var vo = /* @__PURE__ */ new WeakMap();
-function yo(e, t) {
-	let n = vo.get(e);
+var bo = /* @__PURE__ */ new WeakMap();
+function xo(e, t) {
+	let n = bo.get(e);
 	if (n) {
 		n.push(t);
 		return;
 	}
 	let r = [t];
-	vo.set(e, r), Ht(() => {
-		vo.delete(e);
+	bo.set(e, r), Wt(() => {
+		bo.delete(e);
 		let t = {};
 		for (let e of r) e(t);
 		e.set(t);
 	});
 }
-function bo(e, t, { now: n = !1 } = {}) {
-	let r = (r) => n ? e.set({ [t]: r }) : yo(e, (e) => e[t] = r);
+function So(e, t, { now: n = !1 } = {}) {
+	let r = (r) => n ? e.set({ [t]: r }) : xo(e, (e) => e[t] = r);
 	return r(!0), () => r(!1);
 }
-function xo(e, t) {
-	yo(e, (n) => {
+function Co(e, t) {
+	xo(e, (n) => {
 		n[t] === void 0 && e.get()[t] === null && (n[t] = !1);
 	});
 }
 // node_modules/@ui-sdk/core/dist/foundation/kernel/elements.js
-function So(e, t) {
-	return me([...e.parts()].filter((e) => e.slot === t && !!e.el?.isConnected)).map(({ el: e, key: t, props: n }) => ({
+function wo(e, t) {
+	return J([...e.parts()].filter((e) => e.slot === t && !!e.el?.isConnected)).map(({ el: e, key: t, props: n }) => ({
 		el: e,
 		key: t,
 		props: n
 	}));
 }
 // node_modules/@ui-sdk/core/dist/foundation/popups/popup-steps.js
-function Co(e, t) {
-	return lt(Promise.resolve({
+function To(e, t) {
+	return dt(Promise.resolve({
 		reason: e,
-		source: Kr(e, t)
+		source: Jr(e, t)
 	}));
 }
-function wo(e) {
+function Eo(e) {
 	let { popup: t, store: n, rules: r = {} } = e, i = "imperative", a, o, s;
 	t.observe((e) => {
 		let t = e ? void 0 : o ?? {
@@ -10944,7 +10964,7 @@ function wo(e) {
 		if (!a) {
 			let e;
 			a = {
-				promise: lt(new Promise((t) => e = t)),
+				promise: dt(new Promise((t) => e = t)),
 				resolve: e
 			};
 		}
@@ -10961,7 +10981,7 @@ function wo(e) {
 		let { event: l, signal: u } = a;
 		if (u?.aborted) return {
 			opened: !1,
-			result: Co(i)
+			result: To(i)
 		};
 		let d = a.reason ?? (l ? "trigger-press" : i), f = o ?? d, p = {
 			...a,
@@ -10983,7 +11003,7 @@ function wo(e) {
 			result: c(u)
 		}) : (r.open ? r.open(p, h) : h(), {
 			opened: m,
-			result: m ? c(u) : Co(f, l)
+			result: m ? c(u) : To(f, l)
 		});
 	}
 	function d(a = {}) {
@@ -10993,7 +11013,7 @@ function wo(e) {
 		let u = !1, d = () => {
 			o = {
 				reason: l,
-				source: Kr(l, s),
+				source: Jr(l, s),
 				returnValue: c
 			}, t.returnFocus(a.focus ?? e.returnFocus ?? !0);
 			let n = e.change(!1, {
@@ -11048,20 +11068,20 @@ function wo(e) {
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/popups/create-popup.js
-function To(e, t) {
-	let n = e, { store: r, element: i, options: a } = n, { preset: o } = t, s = t.slot ?? "content", c = t.trigger ?? "trigger", l = Jr(n), u = (e) => e !== void 0 && n.props(s, e) || So(n, s)[0]?.props || n.props(s) || {}, d = () => {
+function Do(e, t) {
+	let n = e, { store: r, element: i, options: a } = n, { preset: o } = t, s = t.slot ?? "content", c = t.trigger ?? "trigger", l = Xr(n), u = (e) => e !== void 0 && n.props(s, e) || wo(n, s)[0]?.props || n.props(s) || {}, d = () => {
 		if (_?.trigger) return _.trigger();
 		let e = r.get().trigger;
 		return e !== null && i(c, e) || i(c);
 	}, f = null, p, m = () => {
 		let e = r.get().trigger;
 		if (_?.trigger || e === null || e === f) return d();
-		let t = p ?? So(n, c).length <= 1;
+		let t = p ?? wo(n, c).length <= 1;
 		return i(c, e) ?? (t ? i(c) : void 0);
 	}, h = r.get().open;
 	r.subscribe(() => {
 		let { open: e, trigger: t } = r.get();
-		e !== h && (h = e, e && (f = t !== null && !i(c, t) ? t : null, p = So(n, c).length <= 1));
+		e !== h && (h = e, e && (f = t !== null && !i(c, t) ? t : null, p = wo(n, c).length <= 1));
 	});
 	let g = {
 		label: n.label,
@@ -11098,7 +11118,7 @@ function To(e, t) {
 			...t
 		});
 	}
-	let O = _o({
+	let O = yo({
 		...t.behavior,
 		preset: o.behavior,
 		position: o.placement?.position,
@@ -11111,7 +11131,7 @@ function To(e, t) {
 		returnTrigger: m,
 		contains: (e, t) => _?.contains ? _.contains(e, t) : !!d()?.contains(e) || !!b?.contains(e, t),
 		close: D,
-		modal: () => _?.modal?.() ?? Ha(r.get().modal),
+		modal: () => _?.modal?.() ?? Wa(r.get().modal),
 		parent: () => _?.parent?.(),
 		persistent: () => _?.persistent?.() ?? [],
 		finalFocus: () => u().finalFocus,
@@ -11126,7 +11146,7 @@ function To(e, t) {
 		onOpenChangeComplete(e, t) {
 			_?.onOpenChangeComplete?.(e, t), a().onOpenChangeComplete?.(e);
 		}
-	}), k = wo({
+	}), k = Eo({
 		dismissal: v,
 		popup: O,
 		store: r,
@@ -11156,7 +11176,7 @@ function To(e, t) {
 			close: (e, t) => _?.close ? _.close(e, t) : t()
 		}
 	});
-	E(), zt(n, ["modal"], (e, t, n) => T(n, {
+	E(), Vt(n, ["modal"], (e, t, n) => T(n, {
 		...t,
 		...e
 	}));
@@ -11182,7 +11202,7 @@ function To(e, t) {
 		internal: Object.assign(g, j)
 	};
 }
-function Eo(e) {
+function Oo(e) {
 	let t = e.open ?? e.defaultOpen ?? !1;
 	return {
 		open: t,
@@ -11196,14 +11216,14 @@ function Eo(e) {
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/popups/dismissal.js
-function Do(e, t = {}) {
+function ko(e, t = {}) {
 	let n = () => e().dismissible !== !1, r = (t, n) => e().onDismissAttempt?.({
 		reason: t,
 		event: n
 	});
 	return {
 		allows(e, i) {
-			let a = t.refusal?.(e) ?? (Ge(e) && !n() ? "attempt" : void 0);
+			let a = t.refusal?.(e) ?? (qe(e) && !n() ? "attempt" : void 0);
 			return !a || (a === "attempt" && e !== "focus-out" && e !== "window-blur" && (r(e, i), t.refused?.(e)), !1);
 		},
 		sheet: {
@@ -11213,11 +11233,11 @@ function Do(e, t = {}) {
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/platform/sides.js
-function Oo(e, t = !1) {
+function Ao(e, t = !1) {
 	return e === "start" ? t ? "right" : "left" : e === "end" ? t ? "left" : "right" : e;
 }
-var ko, Ao = o((() => {
-	ko = {
+var jo, Mo = o((() => {
+	jo = {
 		top: "bottom",
 		bottom: "top",
 		left: "right",
@@ -11225,26 +11245,26 @@ var ko, Ao = o((() => {
 	};
 }));
 // node_modules/@ui-sdk/core/dist/foundation/platform/anchoring.js
-Ao();
-var jo;
-function Mo() {
-	return jo ??= typeof CSS < "u" && typeof CSS.supports == "function" && [
+Mo();
+var No;
+function Po() {
+	return No ??= typeof CSS < "u" && typeof CSS.supports == "function" && [
 		"position-anchor: --a",
 		"position-try-fallbacks: flip-y",
 		"position-visibility: always"
 	].every((e) => CSS.supports(e));
 }
-var No = (e) => {
+var Fo = (e) => {
 	let t = document.documentElement;
 	return !e.x && !e.y && Math.abs(e.width - t.clientWidth) < 1 && Math.abs(e.height - t.clientHeight) < 1;
 };
-function Po(e, t, n, r, i) {
-	if (!Mo() || e.getRootNode() !== n.getRootNode() || !(t.width || t.height) || !No(i)) return !1;
+function Io(e, t, n, r, i) {
+	if (!Po() || e.getRootNode() !== n.getRootNode() || !(t.width || t.height) || !Fo(i)) return !1;
 	let a = (e) => e.split(",").some((e) => parseFloat(e) > 0);
 	return !a(r.transitionDuration) && (r.animationName === "none" || !a(r.animationDuration));
 }
-function Fo(e, t, n, r, i) {
-	let { sideOffset: a, alignOffset: o, collisionPadding: s } = r, c = t === "top" || t === "bottom", [l, u] = c ? ["left", "right"] : ["top", "bottom"], d = c ? i.width : i.height, f = n === "start" ? `anchor(${l}) + ${o}px` : n === "end" ? `anchor(${u}) - ${d + o}px` : `anchor(center) - ${d / 2 - o}px`, p = ko[t];
+function Lo(e, t, n, r, i) {
+	let { sideOffset: a, alignOffset: o, collisionPadding: s } = r, c = t === "top" || t === "bottom", [l, u] = c ? ["left", "right"] : ["top", "bottom"], d = c ? i.width : i.height, f = n === "start" ? `anchor(${l}) + ${o}px` : n === "end" ? `anchor(${u}) - ${d + o}px` : `anchor(center) - ${d / 2 - o}px`, p = jo[t];
 	return {
 		[p]: `round(anchor(${t}), 1px)`,
 		[t]: "auto",
@@ -11256,22 +11276,22 @@ function Fo(e, t, n, r, i) {
 		"position-visibility": "always"
 	};
 }
-var Io = /* @__PURE__ */ new WeakMap(), Lo = 0;
-function Ro(e) {
-	let t = Io.get(e);
-	if (t || (t = `--ui-anchor-${++Lo}`, Io.set(e, t)), !e.style.getPropertyValue("anchor-name").split(",").some((e) => e.trim() === t)) {
+var Ro = /* @__PURE__ */ new WeakMap(), zo = 0;
+function Bo(e) {
+	let t = Ro.get(e);
+	if (t || (t = `--ui-anchor-${++zo}`, Ro.set(e, t)), !e.style.getPropertyValue("anchor-name").split(",").some((e) => e.trim() === t)) {
 		let n = getComputedStyle(e).getPropertyValue("anchor-name");
 		e.style.setProperty("anchor-name", n && n !== "none" ? `${n}, ${t}` : t);
 	}
 	return t;
 }
-function zo(e) {
-	let t = Io.get(e), n = e.style.getPropertyValue("anchor-name").split(",").map((e) => e.trim()).filter((e) => e && e !== t);
+function Vo(e) {
+	let t = Ro.get(e), n = e.style.getPropertyValue("anchor-name").split(",").map((e) => e.trim()).filter((e) => e && e !== t);
 	n.length ? e.style.setProperty("anchor-name", n.join(", ")) : e.style.removeProperty("anchor-name"), e.getAttribute("style") || e.removeAttribute("style");
 }
 // node_modules/@ui-sdk/core/dist/foundation/platform/moves.js
-var Bo = /* @__PURE__ */ new Map(), Vo = () => {}, Ho = Vo, Uo = (e) => Bo.forEach((t, n) => e.target instanceof Node && t?.contains(e.target) || n()), Wo = (e) => Bo.forEach((t, n) => e.some((e) => e.attributeName != "aria-activedescendant" && !t?.contains(e.target)) && n());
-function Go() {
+var Ho = /* @__PURE__ */ new Map(), Uo = () => {}, Wo = Uo, Go = (e) => Ho.forEach((t, n) => e.target instanceof Node && t?.contains(e.target) || n()), Ko = (e) => Ho.forEach((t, n) => e.some((e) => e.attributeName != "aria-activedescendant" && !t?.contains(e.target)) && n());
+function qo() {
 	let e = new AbortController(), t = {
 		capture: !0,
 		passive: !0,
@@ -11290,8 +11310,8 @@ function Go() {
 		[window.visualViewport, ["resize", "scroll"]],
 		[document.fonts, ["loadingdone"]]
 	];
-	for (let [e, r] of n) for (let n of r) e?.addEventListener(n, Uo, t);
-	let r = new MutationObserver(Wo);
+	for (let [e, r] of n) for (let n of r) e?.addEventListener(n, Go, t);
+	let r = new MutationObserver(Ko);
 	return r.observe(document, {
 		subtree: !0,
 		childList: !0,
@@ -11301,8 +11321,8 @@ function Go() {
 		e.abort(), r.disconnect();
 	};
 }
-var Ko = /* @__PURE__ */ new Map();
-function qo(e) {
+var Jo = /* @__PURE__ */ new Map();
+function Yo(e) {
 	let t = new AbortController(), n = {
 		capture: !0,
 		passive: !0,
@@ -11313,8 +11333,8 @@ function qo(e) {
 		"load",
 		"transitionstart",
 		"animationstart"
-	]) e.addEventListener(t, Uo, n);
-	let r = new MutationObserver(Wo);
+	]) e.addEventListener(t, Go, n);
+	let r = new MutationObserver(Ko);
 	return r.observe(e, {
 		subtree: !0,
 		childList: !0,
@@ -11324,36 +11344,36 @@ function qo(e) {
 		t.abort(), r.disconnect();
 	};
 }
-function Jo(e) {
+function Xo(e) {
 	let t = [];
 	for (let n = e; n;) n.nodeType === 11 && "host" in n ? (t.push(n), n = n.host) : n = n.assignedSlot ?? n.parentNode;
 	return t;
 }
-function Yo(e) {
+function Zo(e) {
 	let t = [...e];
 	for (let e of t) {
-		let t = Ko.get(e) ?? {
+		let t = Jo.get(e) ?? {
 			count: 0,
-			stop: qo(e)
+			stop: Yo(e)
 		};
-		t.count++, Ko.set(e, t);
+		t.count++, Jo.set(e, t);
 	}
 	return () => {
 		for (let e of t.splice(0)) {
-			let t = Ko.get(e);
-			--t.count || (t.stop(), Ko.delete(e));
+			let t = Jo.get(e);
+			--t.count || (t.stop(), Jo.delete(e));
 		}
 	};
 }
-function Xo(e, t) {
-	Bo.size || (Ho = Go());
+function Qo(e, t) {
+	Ho.size || (Wo = qo());
 	let n = typeof ResizeObserver == "function" ? new ResizeObserver(e) : void 0;
-	return t && n?.observe(t), Bo.set(e, n && t), () => {
-		n?.disconnect(), Bo.delete(e), Bo.size || (Ho(), Ho = Vo);
+	return t && n?.observe(t), Ho.set(e, n && t), () => {
+		n?.disconnect(), Ho.delete(e), Ho.size || (Wo(), Wo = Uo);
 	};
 }
-Ao(), an();
-function Zo(e) {
+Mo(), sn();
+function $o(e) {
 	let t = e;
 	if (!e.getClientRects().length && (getComputedStyle(e).display !== "contents" || (t = e.ownerDocument.createRange(), t.selectNodeContents(e), !t.getClientRects().length))) return;
 	let { x: n, y: r, width: i, height: a } = t.getBoundingClientRect();
@@ -11364,7 +11384,7 @@ function Zo(e) {
 		height: a
 	};
 }
-function Qo(e) {
+function es(e) {
 	let t = "getBoundingClientRect" in e ? e.getBoundingClientRect() : {
 		width: 0,
 		height: 0,
@@ -11381,45 +11401,45 @@ function Qo(e) {
 		bottom: t.y + t.height
 	};
 }
-var $o = (e) => e === "top" || e === "bottom";
-function es(e, t, n, r, i) {
+var ts = (e) => e === "top" || e === "bottom";
+function ns(e, t, n, r, i) {
 	let { sideOffset: a, alignOffset: o } = i, s = n === "top" || n === "bottom", c = 0, l = 0;
 	return n === "bottom" && (l = e.y + e.height + a), n === "top" && (l = e.y - t.height - a), n === "right" && (c = e.x + e.width + a), n === "left" && (c = e.x - t.width - a), s ? (r === "start" && (c = e.x + o), r === "center" && (c = e.x + e.width / 2 - t.width / 2 + o), r === "end" && (c = e.x + e.width - t.width - o)) : (r === "start" && (l = e.y + o), r === "center" && (l = e.y + e.height / 2 - t.height / 2 + o), r === "end" && (l = e.y + e.height - t.height - o)), {
 		x: c,
 		y: l
 	};
 }
-function ts(e, t, n, r, i) {
+function rs(e, t, n, r, i) {
 	return e === "bottom" ? t.y + n.height - (r.y + r.height - i) : e === "top" ? r.y + i - t.y : e === "right" ? t.x + n.width - (r.x + r.width - i) : r.x + i - t.x;
 }
-function ns(e, t, n, r) {
+function is(e, t, n, r) {
 	let { sideOffset: i, collisionPadding: a } = r, o = e === "bottom" ? n.y + n.height - a - (t.y + t.height + i) : e === "top" ? t.y - i - a - n.y : n.height - a * 2, s = e === "right" ? n.x + n.width - a - (t.x + t.width + i) : e === "left" ? t.x - i - a - n.x : n.width - a * 2;
 	return {
 		width: Math.max(0, s),
 		height: Math.max(0, o)
 	};
 }
-var rs = (e, t, n = !1) => n && $o(e) && t !== "center" ? t === "start" ? "end" : "start" : t, is = (e, t, n) => Math.min(Math.max(e, t), Math.max(t, n));
-function as(e, t, n, r) {
+var as = (e, t, n = !1) => n && ts(e) && t !== "center" ? t === "start" ? "end" : "start" : t, os = (e, t, n) => Math.min(Math.max(e, t), Math.max(t, n));
+function ss(e, t, n, r) {
 	let i = {
 		x: 0,
 		y: 0,
 		...n
 	}, a = {
 		...r,
-		side: Oo(r.side, r.rtl)
-	}, o = rs(a.side, a.align, a.rtl), s = a.side, c = es(e, t, s, o, a), l = ts(s, c, t, i, a.collisionPadding);
+		side: Ao(r.side, r.rtl)
+	}, o = as(a.side, a.align, a.rtl), s = a.side, c = ns(e, t, s, o, a), l = rs(s, c, t, i, a.collisionPadding);
 	if (l > 0) {
-		let n = ko[s], r = es(e, t, n, o, a);
-		ts(n, r, t, i, a.collisionPadding) < l && (s = n, c = r);
+		let n = jo[s], r = ns(e, t, n, o, a);
+		rs(n, r, t, i, a.collisionPadding) < l && (s = n, c = r);
 	}
-	let u = a.collisionPadding, d = ns(s, e, i, a);
-	if (ts(s, c, t, i, u) > 0 && ((s === "top" || s === "bottom") && t.height && e.height >= t.height ? (c.y = is(is(c.y, i.y + u, i.y + i.height - t.height - u), e.y, e.y + e.height - t.height), d.height = Math.max(0, i.height - u * 2)) : (s === "left" || s === "right") && t.width && e.width >= t.width && (c.x = is(is(c.x, i.x + u, i.x + i.width - t.width - u), e.x, e.x + e.width - t.width), d.width = Math.max(0, i.width - u * 2))), s === "top" || s === "bottom") {
-		let n = is(c.x, i.x + u, i.x + i.width - t.width - u);
-		c.x = n === c.x ? n : is(n, e.x - t.width, e.x + e.width);
+	let u = a.collisionPadding, d = is(s, e, i, a);
+	if (rs(s, c, t, i, u) > 0 && ((s === "top" || s === "bottom") && t.height && e.height >= t.height ? (c.y = os(os(c.y, i.y + u, i.y + i.height - t.height - u), e.y, e.y + e.height - t.height), d.height = Math.max(0, i.height - u * 2)) : (s === "left" || s === "right") && t.width && e.width >= t.width && (c.x = os(os(c.x, i.x + u, i.x + i.width - t.width - u), e.x, e.x + e.width - t.width), d.width = Math.max(0, i.width - u * 2))), s === "top" || s === "bottom") {
+		let n = os(c.x, i.x + u, i.x + i.width - t.width - u);
+		c.x = n === c.x ? n : os(n, e.x - t.width, e.x + e.width);
 	} else {
-		let n = is(c.y, i.y + u, i.y + i.height - t.height - u);
-		c.y = n === c.y ? n : is(n, e.y - t.height, e.y + e.height);
+		let n = os(c.y, i.y + u, i.y + i.height - t.height - u);
+		c.y = n === c.y ? n : os(n, e.y - t.height, e.y + e.height);
 	}
 	return {
 		...c,
@@ -11428,11 +11448,11 @@ function as(e, t, n, r) {
 		available: d
 	};
 }
-var os = 3, ss = 500, cs = ["--available-height", "--available-width"], ls = !1;
-function us() {
-	ls || (ls = !0, Zt(() => Gt(cs)));
+var cs = 3, ls = 500, us = ["--available-height", "--available-width"], ds = !1;
+function fs() {
+	ds || (ds = !0, $t(() => qt(us)));
 }
-function ds(e) {
+function ps(e) {
 	let t = /* @__PURE__ */ new Map(), n = (e, n) => t.get(e) !== n && (t.set(e, n), !0);
 	return {
 		style(t, r) {
@@ -11444,7 +11464,7 @@ function ds(e) {
 		reset: () => t.clear()
 	};
 }
-function fs() {
+function ms() {
 	let e = window.visualViewport;
 	return {
 		x: e?.offsetLeft ?? 0,
@@ -11453,7 +11473,7 @@ function fs() {
 		height: e?.height ?? document.documentElement.clientHeight
 	};
 }
-function ps(e, t, n = {}) {
+function hs(e, t, n = {}) {
 	let r = () => typeof n == "function" ? n() : n, i = () => typeof e == "function" ? e() : e, a = (e) => ({
 		side: e.side ?? "bottom",
 		align: e.align ?? "start",
@@ -11461,14 +11481,14 @@ function ps(e, t, n = {}) {
 		alignOffset: Number(e.alignOffset ?? 0),
 		collisionPadding: Number(e.collisionPadding ?? 8)
 	});
-	Gt(cs), Object.assign(t.style, {
+	qt(us), Object.assign(t.style, {
 		position: "fixed",
 		inset: "auto",
 		margin: "0",
 		left: "0",
 		top: "0"
 	});
-	let o = ds(t), s = getComputedStyle(t), c, l = "", u = !1, d = !1, f = !1, p = [], m = () => {}, h = !1, g, _ = {
+	let o = ps(t), s = getComputedStyle(t), c, l = "", u = !1, d = !1, f = !1, p = [], m = () => {}, h = !1, g, _ = {
 		left: "0",
 		top: "0"
 	}, v, y = /* @__PURE__ */ new Set();
@@ -11476,7 +11496,7 @@ function ps(e, t, n = {}) {
 		left: "0",
 		top: "0"
 	}) {
-		g && zo(g.anchor), g = void 0;
+		g && Vo(g.anchor), g = void 0;
 		for (let e of y) o.style(e, "");
 		y.clear(), l = "", o.style("inset", "auto"), o.style("margin", "0"), o.style("left", e.left), o.style("top", e.top);
 	}
@@ -11484,23 +11504,23 @@ function ps(e, t, n = {}) {
 		if (f) return !1;
 		let e = r(), n = a(e), S = Number(e.arrowPadding ?? 6), C = i();
 		if (!C) return !1;
-		let w = "nodeType" in C ? C : void 0, T = w && Zo(w);
+		let w = "nodeType" in C ? C : void 0, T = w && $o(w);
 		if (w && u && (!w.isConnected || !T)) return g && b(_), !1;
-		let E = w ? Jo(w) : [];
-		(E.length !== p.length || E.some((e, t) => e !== p[t])) && (m(), p = E, m = Yo(E)), d = !w && "getBoundingClientRect" in C;
-		let D = fs();
-		if (g && (w !== g.anchor || !No(D)) && b(), h) g && Ro(g.anchor);
-		else if (h = !0, w && T && Po(w, T, t, s, D)) g = {
+		let E = w ? Xo(w) : [];
+		(E.length !== p.length || E.some((e, t) => e !== p[t])) && (m(), p = E, m = Zo(E)), d = !w && "getBoundingClientRect" in C;
+		let D = ms();
+		if (g && (w !== g.anchor || !Fo(D)) && b(), h) g && Bo(g.anchor);
+		else if (h = !0, w && T && Io(w, T, t, s, D)) g = {
 			anchor: w,
-			name: Ro(w)
+			name: Bo(w)
 		};
-		else for (let e of ms) t.style.getPropertyValue(e) && t.style.removeProperty(e);
+		else for (let e of gs) t.style.getPropertyValue(e) && t.style.removeProperty(e);
 		let O = !u, k = t.style.transition;
 		O && (t.style.transition = "none");
-		let A = Qo(T ?? C), j = {
+		let A = es(T ?? C), j = {
 			width: t.offsetWidth,
 			height: t.offsetHeight
-		}, M = hs(e), N = M ? {
+		}, M = _s(e), N = M ? {
 			width: M.offsetWidth,
 			height: M.offsetHeight
 		} : void 0, P = [
@@ -11526,29 +11546,29 @@ function ps(e, t, n = {}) {
 			top: t.clientTop,
 			width: t.clientWidth,
 			height: t.clientHeight
-		}, I = s.direction === "rtl", L = _s(s, j);
+		}, I = s.direction === "rtl", L = ys(s, j);
 		if (g) {
-			let e = Oo(n.side, I), t = Fo(g.name, e, rs(e, n.align, I), n, L);
+			let e = Ao(n.side, I), t = Lo(g.name, e, as(e, n.align, I), n, L);
 			for (let [e, n] of Object.entries(t)) y.add(e), o.style(e, n);
 		}
-		let R = ys(t.getBoundingClientRect(), L, s), { scale: z } = R, B = {
+		let R = xs(t.getBoundingClientRect(), L, s), { scale: z } = R, B = {
 			width: L.width * z.x,
 			height: L.height * z.y
 		}, ee = {
 			...n,
-			sideOffset: n.sideOffset * ($o(n.side) ? z.y : z.x),
-			alignOffset: n.alignOffset * ($o(n.side) ? z.x : z.y),
+			sideOffset: n.sideOffset * (ts(n.side) ? z.y : z.x),
+			alignOffset: n.alignOffset * (ts(n.side) ? z.x : z.y),
 			rtl: I
 		}, V = {
 			x: A.x,
 			y: A.y,
 			width: A.width,
 			height: A.height
-		}, H = as(V, B, D, ee), te = v;
+		}, H = ss(V, B, D, ee), te = v;
 		v = V;
 		let U = (e) => Math.abs(R.x - e.x) <= 1 && Math.abs(R.y - e.y) <= 1;
 		if (g) {
-			let e = U(H), n = !e && !!te && U(as(te, B, D, ee));
+			let e = U(H), n = !e && !!te && U(ss(te, B, D, ee));
 			if (!e && !n) return b(), t.style.transition = k, x();
 			n && (l = ""), _ = {
 				left: `${parseFloat(s.left) + parseFloat(s.marginLeft)}px`,
@@ -11561,18 +11581,18 @@ function ps(e, t, n = {}) {
 			}, n = t.ownerDocument.defaultView?.devicePixelRatio || 1, r = (e) => Math.round(e * n) / n;
 			o.style("left", `${r((H.x - e.x) / z.x)}px`), o.style("top", `${r((H.y - e.y) / z.y)}px`);
 		}
-		let W = $o(H.side) ? z.x : z.y;
+		let W = ts(H.side) ? z.x : z.y;
 		O && (u = !0, s.left, t.style.transition = k), o.attribute("data-side", H.side), o.attribute("data-align", H.align), o.style("--available-height", `${H.available.height / z.y}px`), o.style("--available-width", `${H.available.width / z.x}px`), o.style("--anchor-width", `${A.width / z.x}px`), o.style("--anchor-height", `${A.height / z.y}px`);
-		let [ne, re] = Ss(H.side, H.align, I, A, B, H);
+		let [ne, re] = ws(H.side, H.align, I, A, B, H);
 		o.style("--transform-origin", `${Math.round(ne / z.x)}px ${Math.round(re / z.y)}px`);
 		let ie = {
 			x: H.x + F.left * z.x,
 			y: H.y + F.top * z.y,
 			width: F.width * z.x,
 			height: F.height * z.y
-		}, G = xs(A, ie, H.side, S * W);
+		}, G = Cs(A, ie, H.side, S * W);
 		if (o.style("--arrow-offset", `${Math.round(G / W)}px`), M && N) {
-			let e = bs(A, {
+			let e = Ss(A, {
 				...ie,
 				...B
 			}, {
@@ -11581,27 +11601,27 @@ function ps(e, t, n = {}) {
 			}, H.side, S * W), t = Math.round(e.offset / W);
 			c?.el !== M && (c = {
 				el: M,
-				write: ds(M)
+				write: ps(M)
 			});
 			let { write: n } = c;
-			n.style("position", "absolute"), n.style("left", $o(H.side) ? `${t}px` : ""), n.style("top", $o(H.side) ? "" : `${t}px`), n.attribute("data-side", H.side), n.attribute("data-align", H.align), n.attribute("data-arrow-clamped", e.clamped ? "" : null);
+			n.style("position", "absolute"), n.style("left", ts(H.side) ? `${t}px` : ""), n.style("top", ts(H.side) ? "" : `${t}px`), n.attribute("data-side", H.side), n.attribute("data-align", H.align), n.attribute("data-arrow-clamped", e.clamped ? "" : null);
 		}
 		return !0;
 	}
 	let S = 0, C = 0;
 	function w() {
-		S = 0, C = x() ? 0 : C + 1, (C < os || d) && (S = requestAnimationFrame(w));
+		S = 0, C = x() ? 0 : C + 1, (C < cs || d) && (S = requestAnimationFrame(w));
 	}
 	function T() {
 		C = 0, S ||= requestAnimationFrame(w);
 	}
-	let E = Xo(T, t), D = setInterval(() => S || x() && T(), ss);
+	let E = Qo(T, t), D = setInterval(() => S || x() && T(), ls);
 	x(), T();
 	let O = () => {
 		cancelAnimationFrame(S), clearInterval(D), E(), m(), p = [], f = !0;
-	}, k = r(), A = gs(k), j = hs(k);
+	}, k = r(), A = vs(k), j = _s(k);
 	function M() {
-		let e = r(), t = gs(e), n = hs(e);
+		let e = r(), t = vs(e), n = _s(e);
 		(t !== A || n !== j) && (A = t, j = n, T());
 	}
 	return Object.assign(O, {
@@ -11611,11 +11631,11 @@ function ps(e, t, n = {}) {
 		}
 	});
 }
-var ms = [
+var gs = [
 	"position-anchor",
 	"position-try-fallbacks",
 	"position-visibility"
-], hs = (e) => typeof e.arrow == "function" ? e.arrow() : e.arrow, gs = (e) => [
+], _s = (e) => typeof e.arrow == "function" ? e.arrow() : e.arrow, vs = (e) => [
 	e.side,
 	e.align,
 	e.sideOffset,
@@ -11623,7 +11643,7 @@ var ms = [
 	e.collisionPadding,
 	e.arrowPadding
 ].join();
-function _s(e, t) {
+function ys(e, t) {
 	let n = (t) => parseFloat(e.getPropertyValue(t)) || 0, r = (t, r) => e.boxSizing === "border-box" ? 0 : n(`padding-${t}`) + n(`padding-${r}`) + n(`border-${t}-width`) + n(`border-${r}-width`), i = parseFloat(e.width) + r("left", "right"), a = parseFloat(e.height) + r("top", "bottom"), o = {
 		width: Math.abs(i - t.width) < 1,
 		height: Math.abs(a - t.height) < 1
@@ -11634,11 +11654,11 @@ function _s(e, t) {
 		exact: o
 	};
 }
-var vs = (e) => {
+var bs = (e) => {
 	let t = parseFloat(e) || 0;
 	return e.endsWith("turn") ? t * 2 * Math.PI : e.endsWith("grad") ? t * Math.PI / 200 : e.endsWith("rad") ? t : t * Math.PI / 180;
 };
-function ys(e, t, n) {
+function xs(e, t, n) {
 	let [r = 0, i = 0] = n.transformOrigin.split(" ").map((e) => parseFloat(e) || 0), a = (e, t) => e ? e.endsWith("%") ? parseFloat(e) / 100 * t : parseFloat(e) || 0 : 0, o = n.translate && n.translate !== "none" ? n.translate.split(" ") : [], s = a(o[0], t.width), c = a(o[1], t.height), l = n.rotate && n.rotate !== "none" ? n.rotate.split(" ") : [], [u, d, f] = {
 		x: [
 			1,
@@ -11663,7 +11683,7 @@ function ys(e, t, n) {
 		u / p,
 		d / p,
 		f / p
-	], _ = l.length ? vs(l[l.length - 1]) : 0, [v, y] = [Math.cos(_), Math.sin(_)], b = [
+	], _ = l.length ? bs(l[l.length - 1]) : 0, [v, y] = [Math.cos(_), Math.sin(_)], b = [
 		v + (1 - v) * m * m,
 		(1 - v) * m * h - y * g,
 		(1 - v) * m * h + y * g,
@@ -11711,18 +11731,18 @@ function ys(e, t, n) {
 		scale: ee
 	};
 }
-function bs(e, t, n, r, i) {
+function Ss(e, t, n, r, i) {
 	let a = r === "top" || r === "bottom", o = a ? n.width : n.height, s = (a ? e.x + e.width / 2 - t.x : e.y + e.height / 2 - t.y) - o / 2, c = (a ? t.width : t.height) - o - i, l = Math.max(i, Math.min(s, c));
 	return {
 		offset: Math.round(l),
 		clamped: Math.abs(l - s) > .5
 	};
 }
-function xs(e, t, n, r) {
+function Cs(e, t, n, r) {
 	let i = n === "top" || n === "bottom", a = i ? e.x + e.width / 2 - t.x : e.y + e.height / 2 - t.y, o = i ? t.width : t.height;
 	return Math.round(Math.min(Math.max(a, r), Math.max(r, o - r)));
 }
-function Ss(e, t, n, r, i, a) {
+function ws(e, t, n, r, i, a) {
 	if (e === "top" || e === "bottom") {
 		let o = n ? r.right - a.x : r.left - a.x, s = n ? r.left - a.x : r.right - a.x;
 		return [t === "center" ? r.left + r.width / 2 - a.x : t === "start" ? o : s, e === "bottom" ? 0 : i.height];
@@ -11731,8 +11751,8 @@ function Ss(e, t, n, r, i, a) {
 	return [e === "right" ? 0 : i.width, o];
 }
 // node_modules/@ui-sdk/core/dist/foundation/popups/bridge.js
-function Cs(e, t, n = 4) {
-	let r = Ts([e, t].flatMap((e) => [
+function Ts(e, t, n = 4) {
+	let r = Ds([e, t].flatMap((e) => [
 		{
 			x: e.left - n,
 			y: e.top - n
@@ -11758,14 +11778,14 @@ function Cs(e, t, n = 4) {
 		return !0;
 	};
 }
-function ws(e, t, n) {
+function Es(e, t, n) {
 	return (t.x - e.x) * (n.y - e.y) - (t.y - e.y) * (n.x - e.x);
 }
-function Ts(e) {
+function Ds(e) {
 	let t = [...e].sort((e, t) => e.x - t.x || e.y - t.y), n = (e) => {
 		let t = [];
 		for (let n of e) {
-			for (; t.length >= 2 && ws(t[t.length - 2], t[t.length - 1], n) <= 0;) t.pop();
+			for (; t.length >= 2 && Es(t[t.length - 2], t[t.length - 1], n) <= 0;) t.pop();
 			t.push(n);
 		}
 		return t.pop(), t;
@@ -11773,8 +11793,8 @@ function Ts(e) {
 	return [...n(t), ...n(t.reverse())];
 }
 // node_modules/@ui-sdk/core/dist/foundation/popups/hover.js
-cn();
-function Es(e) {
+un();
+function Os(e) {
 	let t, n, r;
 	function i() {
 		r?.(), r = void 0;
@@ -11794,22 +11814,22 @@ function Es(e) {
 			if (n.pointerType === "touch" || (clearTimeout(t), !e.closesOnLeave())) return;
 			let a = e.trigger(), s = e.popup();
 			if (!a || !s) return o(n);
-			let c = Cs(a.getBoundingClientRect(), s.getBoundingClientRect());
+			let c = Ts(a.getBoundingClientRect(), s.getBoundingClientRect());
 			if (!c(n.clientX, n.clientY)) return o(n);
-			i(), r = on(s.ownerDocument, "pointermove", (e) => {
+			i(), r = cn(s.ownerDocument, "pointermove", (e) => {
 				c(e.clientX, e.clientY) || o(e);
 			});
 		}
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/popups/popup-features.js
-ti();
-function Ds(e, t, n) {
+ri();
+function ks(e, t, n) {
 	if (typeof t != "string") return t ?? n();
 	let r = e.getRootNode();
 	return (r === e.ownerDocument ? null : r.querySelector(t)) ?? e.ownerDocument.querySelector(t);
 }
-function Os(e, t, n) {
+function As(e, t, n) {
 	return {
 		side: e.side ?? t.side ?? "bottom",
 		align: e.align ?? t.align,
@@ -11820,17 +11840,17 @@ function Os(e, t, n) {
 		arrowPadding: e.arrowPadding
 	};
 }
-var ks = {
-	position: ps,
-	prepare: () => Dt(us),
-	anchor: Ds,
-	options: Os
+var js = {
+	position: hs,
+	prepare: () => kt(fs),
+	anchor: ks,
+	options: As
 };
-function As(e) {
+function Ms(e) {
 	let { store: t, preset: n } = e;
 	function r(n, r, i) {
 		if (r.disabled) return;
-		let a = Wa(i);
+		let a = Ka(i);
 		if (!t.get().open) return e.control.show({
 			event: i,
 			by: a,
@@ -11859,9 +11879,9 @@ function As(e) {
 		keydown(e, t, n, i) {
 			return t.tagName === "BUTTON" || e.key !== "Enter" && e.key !== " " ? !1 : (e.preventDefault(), r(n, i, e), !0);
 		},
-		contains: (t, n) => !!n && So(e, e.triggerSlot).some(({ el: e, props: n }) => e.contains(t) && !n.disabled),
+		contains: (t, n) => !!n && wo(e, e.triggerSlot).some(({ el: e, props: n }) => e.contains(t) && !n.disabled),
 		initialFocus(e, t = "auto", n) {
-			if (t !== "none") return t === "content" ? e : t === "auto" ? n?.() ?? Ta(e)[0] ?? e : typeof t == "function" ? t() ?? e : typeof t == "string" ? e.querySelector(t) ?? e : ei && t instanceof HTMLElement ? t : e;
+			if (t !== "none") return t === "content" ? e : t === "auto" ? n?.() ?? Da(e)[0] ?? e : typeof t == "function" ? t() ?? e : typeof t == "string" ? e.querySelector(t) ?? e : ni && t instanceof HTMLElement ? t : e;
 		},
 		contentAttrs: (e, t, r) => ({
 			"aria-labelledby": r ? e.titled ? `${t}-title` : `${t}-trigger` : void 0,
@@ -11872,29 +11892,29 @@ function As(e) {
 		triggerAttrs(e, t, n, r, i) {
 			let a = i === "menu" || i === "listbox" ? i : i && "dialog";
 			return {
-				...Za(e, t, a ?? "", n),
+				...$a(e, t, a ?? "", n),
 				"aria-haspopup": a,
 				type: "button",
-				...Qa(r)
+				...eo(r)
 			};
 		}
 	};
 }
-var js = /* @__PURE__ */ new Set();
-function Ms(e, t, n) {
-	for (let r of js) {
+var Ns = /* @__PURE__ */ new Set();
+function Ps(e, t, n) {
+	for (let r of Ns) {
 		let i = r.popup.element();
-		!r.store.get().open || r.popup.opener() !== "hover" ? js.delete(r) : r !== e && !i?.contains(t ?? null) && !i?.contains(document.activeElement) && r.control.hide({
+		!r.store.get().open || r.popup.opener() !== "hover" ? Ns.delete(r) : r !== e && !i?.contains(t ?? null) && !i?.contains(document.activeElement) && r.control.hide({
 			reason: "trigger-hover",
 			event: n,
 			focus: !1
 		});
 	}
 }
-function Ns(e, t) {
+function Fs(e, t) {
 	let { store: n, options: r, preset: i } = e;
-	e.onDestroy(() => js.delete(e));
-	let a = Es({
+	e.onDestroy(() => Ns.delete(e));
+	let a = Os({
 		trigger: e.triggerElement,
 		popup: () => e.popup.element(),
 		closesOnLeave: () => n.get().open && e.popup.opener() === "hover",
@@ -11915,7 +11935,7 @@ function Ns(e, t) {
 			if (!o()) return;
 			if (c === void 0) return a.enter(s);
 			let u = () => {
-				o() && !e.triggerDisabled(c) && (t || (Ms(e, e.element(e.triggerSlot, c), s), js.add(e)), e.control.show({
+				o() && !e.triggerDisabled(c) && (t || (Ps(e, e.element(e.triggerSlot, c), s), Ns.add(e)), e.control.show({
 					by: "hover",
 					event: s,
 					reason: "trigger-hover",
@@ -11937,17 +11957,17 @@ function Ns(e, t) {
 		}
 	};
 }
-var Ps = /* @__PURE__ */ new Map(), Fs = {
+var Is = /* @__PURE__ */ new Map(), Ls = {
 	prepare(e, t) {
-		let n = `${e}-${t}`, r = Ps.get(n) ?? [`[data-slot="${n}"]`, `[data-slot="${e}-backdrop"]`];
-		Ps.set(n, r), Dt(() => uo(r));
+		let n = `${e}-${t}`, r = Is.get(n) ?? [`[data-slot="${n}"]`, `[data-slot="${e}-backdrop"]`];
+		Is.set(n, r), kt(() => po(r));
 	},
 	bind(e) {
-		co(e.ownerDocument, [`[data-slot="${e.getAttribute("data-slot")}"]`]);
+		uo(e.ownerDocument, [`[data-slot="${e.getAttribute("data-slot")}"]`]);
 	}
 };
 // node_modules/@ui-sdk/core/dist/foundation/popups/popup-payload.js
-function Is(e, t) {
+function Rs(e, t) {
 	return {
 		opening(n, r, i) {
 			let a = {
@@ -11965,50 +11985,50 @@ function Is(e, t) {
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/motion/handoff.js
-function Ls(e) {
+function zs(e) {
 	return e.towardMore ? !e.atLargest && e.expandOnScroll ? "sheet" : "scroll" : e.scrollAtStart ? "sheet" : "scroll";
 }
 // node_modules/@ui-sdk/core/dist/foundation/motion/projection.js
-function Rs(e, t) {
+function Bs(e, t) {
 	return e * t / (1 - t);
 }
-function zs(e) {
+function Vs(e) {
 	let { extent: t, velocity: n, candidates: r } = e;
-	if (Math.abs(n) < e.minFlingVelocity) return Bs(r, t);
-	let i = t + Rs(n, e.rate), a = Vs(r, t, Math.sign(n)), o = Bs(r, i);
+	if (Math.abs(n) < e.minFlingVelocity) return Hs(r, t);
+	let i = t + Bs(n, e.rate), a = Us(r, t, Math.sign(n)), o = Hs(r, i);
 	return (n > 0 ? r[o] <= t + .5 : r[o] >= t - .5) && a !== -1 && (o = a), !e.skipSnapPoints && a !== -1 && (o = n > 0 ? Math.min(o, a) : Math.max(o, a)), o;
 }
-function Bs(e, t) {
+function Hs(e, t) {
 	let n = 0;
 	for (let r = 1; r < e.length; r++) Math.abs(e[r] - t) < Math.abs(e[n] - t) && (n = r);
 	return n;
 }
-function Vs(e, t, n) {
+function Us(e, t, n) {
 	if (n > 0) return e.findIndex((e) => e > t + .5);
 	for (let n = e.length - 1; n >= 0; n--) if (e[n] < t - .5) return n;
 	return -1;
 }
 // node_modules/@ui-sdk/core/dist/foundation/motion/rubber-band.js
-function Hs(e, t, n = Gs) {
+function Ws(e, t, n = qs) {
 	return e <= 0 ? 0 : (1 - 1 / (e * n / t + 1)) * t;
 }
-function Us(e, t, n = Gs) {
+function Gs(e, t, n = qs) {
 	return e <= 0 ? 0 : (1 / (1 - Math.min(e / t, .999999)) - 1) * t / n;
 }
-function Ws(e, t, n = Gs) {
+function Ks(e, t, n = qs) {
 	if (e <= 0) return 1;
 	let r = e * n / t + 1;
 	return n / (r * r);
 }
-var Gs, Ks = o((() => {
-	Gs = .55;
+var qs, Js = o((() => {
+	qs = .55;
 }));
 // node_modules/@ui-sdk/core/dist/foundation/motion/spring.js
-function qs(e, t, n, r) {
+function Ys(e, t, n, r) {
 	let i = 2 * Math.PI / (e * 1e3), a = t;
-	return Math.abs(a - 1) < 1e-6 ? Ys(i, n, r) : a < 1 ? Js(i, a, n, r) : Xs(i, a, n, r);
+	return Math.abs(a - 1) < 1e-6 ? Zs(i, n, r) : a < 1 ? Xs(i, a, n, r) : Qs(i, a, n, r);
 }
-function Js(e, t, n, r) {
+function Xs(e, t, n, r) {
 	let i = t * e, a = e * Math.sqrt(1 - t * t), o = (r + i * n) / a;
 	return {
 		position: (e) => Math.exp(-i * e) * (n * Math.cos(a * e) + o * Math.sin(a * e)),
@@ -12018,54 +12038,54 @@ function Js(e, t, n, r) {
 		}
 	};
 }
-function Ys(e, t, n) {
+function Zs(e, t, n) {
 	let r = n + e * t;
 	return {
 		position: (n) => Math.exp(-e * n) * (t + r * n),
 		velocity: (n) => Math.exp(-e * n) * (r - e * (t + r * n))
 	};
 }
-function Xs(e, t, n, r) {
+function Qs(e, t, n, r) {
 	let i = Math.sqrt(t * t - 1), a = -e * (t + i), o = -e * (t - i), s = (r - a * n) / (o - a), c = n - s;
 	return {
 		position: (e) => s * Math.exp(o * e) + c * Math.exp(a * e),
 		velocity: (e) => s * o * Math.exp(o * e) + c * a * Math.exp(a * e)
 	};
 }
-function Zs(e, { positionTolerance: t = .5, velocityTolerance: n = .02, step: r = 1, limit: i = 1e4 } = {}) {
+function $s(e, { positionTolerance: t = .5, velocityTolerance: n = .02, step: r = 1, limit: i = 1e4 } = {}) {
 	for (let a = 0; a <= i; a += r) if (Math.abs(e.position(a)) <= t && Math.abs(e.velocity(a)) <= n) return a;
 	return i;
 }
-function Qs(e, t, n, r, i = 1e3 / 120) {
+function ec(e, t, n, r, i = 1e3 / 120) {
 	let a = n - t;
 	if (Math.abs(a) < 1e-6) return "linear";
 	let o = [];
-	for (let t = 0; t < r; t += i) o.push($s(1 + e.position(t) / a));
+	for (let t = 0; t < r; t += i) o.push(tc(1 + e.position(t) / a));
 	return o.push("1"), `linear(${o.join(", ")})`;
 }
-function $s(e) {
+function tc(e) {
 	return String(Math.round(e * 1e4) / 1e4);
 }
 // node_modules/@ui-sdk/core/dist/foundation/motion/machine.js
-function ec(e, t) {
+function nc(e, t) {
 	return {
 		phase: "idle",
 		extent: e,
 		restingIndex: t
 	};
 }
-function tc(e, t, n) {
+function rc(e, t, n) {
 	switch (t.type) {
-		case "down": return rc(e, t, n);
-		case "move": return ic(e, t, n);
-		case "up": return cc(e, t, n);
-		case "settled": return lc(e);
-		case "rest": return uc(e, t, n);
-		case "snap-to": return dc(e, t, n);
-		case "nudge": return fc(e, t, n);
-		case "close": return pc(e, n, {
+		case "down": return ac(e, t, n);
+		case "move": return oc(e, t, n);
+		case "up": return uc(e, t, n);
+		case "settled": return dc(e);
+		case "rest": return fc(e, t, n);
+		case "snap-to": return pc(e, t, n);
+		case "nudge": return mc(e, t, n);
+		case "close": return hc(e, n, {
 			targetIndex: -1,
-			motion: nc(e, t.time),
+			motion: ic(e, t.time),
 			time: t.time,
 			reason: "imperative",
 			outcome: {
@@ -12075,18 +12095,18 @@ function tc(e, t, n) {
 		});
 	}
 }
-function nc(e, t) {
+function ic(e, t) {
 	if (e.phase !== "settling") return {
 		extent: e.extent,
 		velocity: 0
 	};
-	let n = qs(e.response, e.dampingRatio, e.from - e.to, e.velocity), r = Math.max(0, t - e.startTime);
+	let n = Ys(e.response, e.dampingRatio, e.from - e.to, e.velocity), r = Math.max(0, t - e.startTime);
 	return {
 		extent: e.to + n.position(r),
 		velocity: n.velocity(r)
 	};
 }
-function rc(e, t, n) {
+function ac(e, t, n) {
 	let r = t.pointer === "mouse" ? n.physics.mouseSlop : n.physics.touchSlop;
 	if (e.phase === "idle" && e.restingIndex >= 0) return {
 		state: {
@@ -12096,20 +12116,20 @@ function rc(e, t, n) {
 			originY: t.y,
 			slop: r
 		},
-		effects: bc
+		effects: Sc
 	};
 	if (e.phase !== "settling") return {
 		state: e,
-		effects: bc
+		effects: Sc
 	};
-	let { extent: i } = nc(e, t.time);
+	let { extent: i } = ic(e, t.time);
 	return {
 		state: {
 			phase: "dragging",
 			extent: i,
 			restingIndex: e.restingIndex,
 			anchorY: t.y,
-			anchorExtent: hc(i, n),
+			anchorExtent: _c(i, n),
 			lastY: t.y,
 			isScrollingContent: !1
 		},
@@ -12119,31 +12139,31 @@ function rc(e, t, n) {
 		}]
 	};
 }
-function ic(e, t, n) {
-	return e.phase === "pending" ? ac(e, t, n) : e.phase === "scrolling" && n.contentScroll ? n.contentScroll.move(e, t) : e.phase === "dragging" ? sc(e, t, n) : {
+function oc(e, t, n) {
+	return e.phase === "pending" ? sc(e, t, n) : e.phase === "scrolling" && n.contentScroll ? n.contentScroll.move(e, t) : e.phase === "dragging" ? lc(e, t, n) : {
 		state: e,
-		effects: bc
+		effects: Sc
 	};
 }
-function ac(e, t, n) {
+function sc(e, t, n) {
 	let r = t.x - e.originX, i = t.y - e.originY;
 	if (Math.max(Math.abs(r), Math.abs(i)) < e.slop) return {
 		state: e,
-		effects: bc
+		effects: Sc
 	};
 	if (Math.abs(r) > Math.abs(i)) return {
-		state: ec(e.extent, e.restingIndex),
-		effects: bc
+		state: nc(e.extent, e.restingIndex),
+		effects: Sc
 	};
 	let a = n.contentScroll?.claim(e, t, i < 0, n);
 	if (a) return {
 		state: a,
-		effects: bc
+		effects: Sc
 	};
 	let o = {
-		...oc(e, e.originY + Math.sign(i) * e.slop),
+		...cc(e, e.originY + Math.sign(i) * e.slop),
 		lastY: t.y
-	}, s = mc(o.anchorExtent + (o.anchorY - t.y), n);
+	}, s = gc(o.anchorExtent + (o.anchorY - t.y), n);
 	return {
 		state: {
 			...o,
@@ -12155,7 +12175,7 @@ function ac(e, t, n) {
 		}]
 	};
 }
-function oc(e, t) {
+function cc(e, t) {
 	return {
 		phase: "dragging",
 		extent: e.extent,
@@ -12166,13 +12186,13 @@ function oc(e, t) {
 		isScrollingContent: !1
 	};
 }
-function sc(e, t, n) {
+function lc(e, t, n) {
 	let r = e.lastY - t.y, i = e.isScrollingContent ? {
 		anchorY: e.lastY,
 		anchorExtent: e.extent
 	} : e, a = i.anchorExtent + (i.anchorY - t.y), o = n.contentScroll?.drag(e, t, r, a, n);
 	if (o) return o;
-	let s = mc(a, n);
+	let s = gc(a, n);
 	return {
 		state: {
 			...e,
@@ -12188,23 +12208,23 @@ function sc(e, t, n) {
 		}]
 	};
 }
-function cc(e, t, n) {
+function uc(e, t, n) {
 	if (e.phase === "pending" || e.phase === "scrolling") return {
-		state: ec(e.extent, e.restingIndex),
-		effects: bc
+		state: nc(e.extent, e.restingIndex),
+		effects: Sc
 	};
 	if (e.phase !== "dragging") return {
 		state: e,
-		effects: bc
+		effects: Sc
 	};
 	let r = n.contentScroll?.release(e, t, n);
 	if (r) return r;
-	let i = -t.velocity * _c(e.extent, n), a = [0, ...yc(n)], o = n.physics, s = {
+	let i = -t.velocity * yc(e.extent, n), a = [0, ...xc(n)], o = n.physics, s = {
 		candidates: a,
 		rate: o.projectionRate,
 		minFlingVelocity: o.minFlingVelocity,
 		skipSnapPoints: o.skipSnapPoints
-	}, c = zs({
+	}, c = Vs({
 		...s,
 		extent: e.extent,
 		velocity: i
@@ -12216,10 +12236,10 @@ function cc(e, t, n) {
 		time: t.time,
 		reason: "swipe"
 	};
-	if (n.dismissible) return c > 0 ? pc(e, n, {
+	if (n.dismissible) return c > 0 ? hc(e, n, {
 		...l,
 		targetIndex: c - 1
-	}) : pc(e, n, {
+	}) : hc(e, n, {
 		...l,
 		targetIndex: -1,
 		outcome: {
@@ -12227,77 +12247,77 @@ function cc(e, t, n) {
 			reason: "swipe"
 		}
 	});
-	let u = e.anchorExtent + (e.anchorY - e.lastY), d = zs({
+	let u = e.anchorExtent + (e.anchorY - e.lastY), d = Vs({
 		...s,
 		extent: u,
 		velocity: -t.velocity
 	}) === 0, f = Math.max(0, c - 1);
-	return d ? pc(e, n, {
+	return d ? hc(e, n, {
 		...l,
 		targetIndex: 0,
 		outcome: {
 			type: "attempt-dismiss",
 			reason: "swipe"
 		}
-	}) : pc(e, n, {
+	}) : hc(e, n, {
 		...l,
 		targetIndex: f
 	});
 }
-function lc(e) {
+function dc(e) {
 	return e.phase === "settling" ? {
-		state: ec(e.to, e.targetIndex),
-		effects: bc
+		state: nc(e.to, e.targetIndex),
+		effects: Sc
 	} : {
 		state: e,
-		effects: bc
+		effects: Sc
 	};
 }
-function uc(e, t, n) {
+function fc(e, t, n) {
 	if (t.extent < 1 && n.dismissible) return {
-		state: ec(0, -1),
+		state: nc(0, -1),
 		effects: [{
 			type: "dismiss",
 			reason: "swipe"
 		}]
 	};
-	let r = Bs(yc(n), t.extent), i = r === e.restingIndex ? [] : [{
+	let r = Hs(xc(n), t.extent), i = r === e.restingIndex ? [] : [{
 		type: "snap",
 		id: n.snapPoints[r].id,
 		reason: "swipe"
 	}];
 	return {
-		state: ec(t.extent, r),
+		state: nc(t.extent, r),
 		effects: i
 	};
 }
-function dc(e, t, n) {
+function pc(e, t, n) {
 	let r = n.snapPoints.findIndex((e) => e.id === t.id);
 	return r === -1 || e.phase === "dragging" ? {
 		state: e,
-		effects: bc
-	} : pc(e, n, {
+		effects: Sc
+	} : hc(e, n, {
 		targetIndex: r,
-		motion: nc(e, t.time),
+		motion: ic(e, t.time),
 		time: t.time,
 		reason: t.reason
 	});
 }
-function fc(e, t, n) {
+function mc(e, t, n) {
 	return e.phase !== "idle" || e.restingIndex < 0 ? {
 		state: e,
-		effects: bc
-	} : pc(e, n, {
+		effects: Sc
+	} : hc(e, n, {
 		targetIndex: e.restingIndex,
 		motion: {
 			extent: e.extent,
-			velocity: -xc
+			velocity: -Cc
 		},
 		time: t.time,
 		reason: "imperative"
 	});
 }
-function pc(e, t, n) {
+function hc(e, t, n) {
 	let { targetIndex: r, motion: i, time: a, reason: o } = n, s = t.physics, c = r < 0 ? 0 : t.snapPoints[r].extent, l = Math.abs(i.velocity) >= s.minFlingVelocity ? s.momentumDampingRatio : s.dampingRatio, u = {
 		phase: "settling",
 		extent: i.extent,
@@ -12326,44 +12346,44 @@ function pc(e, t, n) {
 		effects: d
 	};
 }
-function mc(e, t) {
-	let n = vc(t), { coefficient: r, dimension: i } = gc(t);
-	if (e > n) return n + Hs(e - n, i, r);
+function gc(e, t) {
+	let n = bc(t), { coefficient: r, dimension: i } = vc(t);
+	if (e > n) return n + Ws(e - n, i, r);
 	if (t.dismissible) return Math.max(0, e);
 	let a = t.snapPoints[0].extent;
-	return e < a ? a - Hs(a - e, i, r) : e;
+	return e < a ? a - Ws(a - e, i, r) : e;
 }
-function hc(e, t) {
-	let n = vc(t), { coefficient: r, dimension: i } = gc(t);
-	if (e > n) return n + Us(e - n, i, r);
+function _c(e, t) {
+	let n = bc(t), { coefficient: r, dimension: i } = vc(t);
+	if (e > n) return n + Gs(e - n, i, r);
 	let a = t.snapPoints[0].extent;
-	return !t.dismissible && e < a ? a - Us(a - e, i, r) : e;
+	return !t.dismissible && e < a ? a - Gs(a - e, i, r) : e;
 }
-function gc(e) {
+function vc(e) {
 	return {
 		coefficient: e.physics.rubberBand,
 		dimension: e.physics.rubberBandDimension ?? e.dimension
 	};
 }
-function _c(e, t) {
-	let { coefficient: n, dimension: r } = gc(t), i = vc(t), a = t.snapPoints[0].extent, o = e > i ? e - i : !t.dismissible && e < a ? a - e : 0;
-	return o <= 0 ? 1 : Ws(Us(o, r, n), r, n);
+function yc(e, t) {
+	let { coefficient: n, dimension: r } = vc(t), i = bc(t), a = t.snapPoints[0].extent, o = e > i ? e - i : !t.dismissible && e < a ? a - e : 0;
+	return o <= 0 ? 1 : Ks(Gs(o, r, n), r, n);
 }
-function vc(e) {
+function bc(e) {
 	return e.snapPoints[e.snapPoints.length - 1].extent;
 }
-function yc(e) {
+function xc(e) {
 	return e.snapPoints.map((e) => e.extent);
 }
-var bc, xc, Sc = o((() => {
-	Ks(), bc = [], xc = 1;
-})), Cc, wc, Tc = o((() => {
-	Sc(), Cc = [], wc = {
+var Sc, Cc, wc = o((() => {
+	Js(), Sc = [], Cc = 1;
+})), Tc, Ec, Dc = o((() => {
+	wc(), Tc = [], Ec = {
 		claim(e, t, n, r) {
-			if (t.scroll && Ls({
+			if (t.scroll && zs({
 				towardMore: n,
 				scrollAtStart: t.scroll.atStart,
-				atLargest: e.extent >= vc(r) - .5,
+				atLargest: e.extent >= bc(r) - .5,
 				expandOnScroll: r.expandOnScroll
 			}) === "scroll") return {
 				phase: "scrolling",
@@ -12374,14 +12394,14 @@ var bc, xc, Sc = o((() => {
 		},
 		move(e, t) {
 			return t.y > e.lastY && t.scroll?.atStart ? {
-				state: oc(e, t.y),
-				effects: Cc
+				state: cc(e, t.y),
+				effects: Tc
 			} : {
 				state: {
 					...e,
 					lastY: t.y
 				},
-				effects: Cc
+				effects: Tc
 			};
 		},
 		drag(e, t, n, r, i) {
@@ -12400,7 +12420,7 @@ var bc, xc, Sc = o((() => {
 					effects: r
 				};
 			}
-			let o = vc(i);
+			let o = bc(i);
 			if (!(n > 0 && r > o && e.extent <= o && !a.atEnd)) return;
 			let s = [{
 				type: "scroll",
@@ -12432,13 +12452,13 @@ var bc, xc, Sc = o((() => {
 				id: n.snapPoints[r].id,
 				reason: "swipe"
 			}), {
-				state: ec(e.extent, r),
+				state: nc(e.extent, r),
 				effects: i
 			};
 		}
 	};
-})), Ec, Dc = o((() => {
-	Ec = { ios: {
+})), Oc, kc = o((() => {
+	Oc = { ios: {
 		response: .34,
 		dampingRatio: 1,
 		momentumDampingRatio: .88,
@@ -12454,23 +12474,23 @@ var bc, xc, Sc = o((() => {
 	} };
 }));
 // node_modules/@ui-sdk/core/dist/foundation/motion/snap-points.js
-function Oc(e) {
+function Ac(e) {
 	return String(e);
 }
-function kc(e, t) {
+function jc(e, t) {
 	if (typeof e == "number") return e <= 1 ? e * t.container : e;
 	if (e === "content") return t.content;
 	let n = parseFloat(e);
 	return e.endsWith("rem") ? n * t.rootFontSize : e.endsWith("%") ? n / 100 * t.container : e.endsWith("px") ? n : NaN;
 }
-function Ac(e, t) {
+function Mc(e, t) {
 	let n = e.map((e, n) => ({
 		value: e,
 		index: n,
-		extent: Math.min(kc(e, t), t.content)
+		extent: Math.min(jc(e, t), t.content)
 	})).filter((e) => e.extent > 0).sort((e, t) => e.extent - t.extent || e.index - t.index), r = [];
 	for (let e of n) {
-		let t = Oc(e.value), n = r[r.length - 1];
+		let t = Ac(e.value), n = r[r.length - 1];
 		n && e.extent - n.extent < 1 ? (n.ids.push(t), e.index > n.index && Object.assign(n, {
 			id: t,
 			value: e.value,
@@ -12485,34 +12505,34 @@ function Ac(e, t) {
 	}
 	return r.map(({ index: e, ...t }) => t);
 }
-function jc(e, t) {
+function Nc(e, t) {
 	if (t == null) return -1;
 	let n = String(t);
 	return e.findIndex((e) => e.ids.includes(n));
 }
-function Mc(e, t, n) {
-	let r = jc(e, n), i = jc(e, t);
+function Pc(e, t, n) {
+	let r = Nc(e, n), i = Nc(e, t);
 	return r >= 0 && i >= 0 && i <= r;
 }
 // node_modules/@ui-sdk/core/dist/foundation/platform/keyboard.js
-function Nc(e, t, n) {
+function Fc(e, t, n) {
 	let r = Math.max(0, t.layoutHeight - t.offsetTop - t.height);
-	return Math.abs(t.height - t.layoutHeight) <= 1 && Rc.set(e, t.scale), n > 0 ? Math.round(Math.min(n, r)) : t.scale > (Rc.get(e) ?? 1) + .01 ? 0 : Math.round(r);
+	return Math.abs(t.height - t.layoutHeight) <= 1 && Bc.set(e, t.scale), n > 0 ? Math.round(Math.min(n, r)) : t.scale > (Bc.get(e) ?? 1) + .01 ? 0 : Math.round(r);
 }
-function Pc(e, t) {
+function Ic(e, t) {
 	let n = e.ownerDocument.defaultView, r = n?.visualViewport;
 	if (!n || !r) return () => {};
 	let i = null, a = (r) => {
-		let a = Nc(n, r, 0), o = i !== null && a !== i;
+		let a = Fc(n, r, 0), o = i !== null && a !== i;
 		i = a, o && t?.before(), e.style.setProperty("--keyboard-inset", `${a}px`), e.style.setProperty("--visual-viewport-height", `${Math.round(r.height)}px`), a > 0 ? e.setAttribute("data-keyboard", "") : e.removeAttribute("data-keyboard"), o && t?.after();
-	}, o = Bc.get(n);
-	a(o && o.layoutHeight - o.offsetTop - o.height <= 1 ? o : Fc(n, r));
-	let s = Lc(n, r, a);
+	}, o = Hc.get(n);
+	a(o && o.layoutHeight - o.offsetTop - o.height <= 1 ? o : Lc(n, r));
+	let s = zc(n, r, a);
 	return () => {
 		s(), e.style.removeProperty("--keyboard-inset"), e.style.removeProperty("--visual-viewport-height"), e.removeAttribute("data-keyboard");
 	};
 }
-function Fc(e, t) {
+function Lc(e, t) {
 	return {
 		width: t.width,
 		layoutHeight: e.innerHeight,
@@ -12521,58 +12541,58 @@ function Fc(e, t) {
 		scale: t.scale
 	};
 }
-function Ic(e, t) {
+function Rc(e, t) {
 	let n = /* @__PURE__ */ new Set(), r = (r) => {
-		let i = Fc(e, t);
+		let i = Lc(e, t);
 		for (let e of n) e(i, r);
 	};
 	t.addEventListener("resize", r), t.addEventListener("scroll", r);
 	let i = {
 		followers: n,
 		stop: () => {
-			t.removeEventListener("resize", r), t.removeEventListener("scroll", r), zc.delete(t);
+			t.removeEventListener("resize", r), t.removeEventListener("scroll", r), Vc.delete(t);
 		}
 	};
-	return zc.set(t, i), i;
+	return Vc.set(t, i), i;
 }
-function Lc(e, t, n) {
-	let { followers: r, stop: i } = zc.get(t) ?? Ic(e, t);
+function zc(e, t, n) {
+	let { followers: r, stop: i } = Vc.get(t) ?? Rc(e, t);
 	return r.add(n), () => {
 		r.delete(n) && !r.size && i();
 	};
 }
-var Rc, zc, Bc, Vc = o((() => {
-	Rc = /* @__PURE__ */ new WeakMap(), zc = /* @__PURE__ */ new WeakMap(), Bc = /* @__PURE__ */ new WeakMap();
+var Bc, Vc, Hc, Uc = o((() => {
+	Bc = /* @__PURE__ */ new WeakMap(), Vc = /* @__PURE__ */ new WeakMap(), Hc = /* @__PURE__ */ new WeakMap();
 }));
 // node_modules/@ui-sdk/core/dist/foundation/popups/sheet-axis.js
-function Hc(e, t) {
-	return Oo(e, e === "start" || e === "end" ? $r(t) : !1);
-}
-function Uc(e, t, n, r) {
-	let i = Zc(e);
-	return r.y = (i ? n : t) * Qc(e), r.x = i ? t : n, r;
-}
 function Wc(e, t) {
-	let n = `${Math.round(t * Qc(e) * 100) / 100}px`;
-	return Zc(e) ? `0 ${n}` : `${n} 0`;
+	return Ao(e, e === "start" || e === "end" ? ti(t) : !1);
 }
-function Gc(e, t) {
-	return Zc(t) ? e.offsetHeight : e.offsetWidth;
+function Gc(e, t, n, r) {
+	let i = $c(e);
+	return r.y = (i ? n : t) * el(e), r.x = i ? t : n, r;
 }
-function Kc(e, t, n) {
-	let r = qc(e, t, n);
+function Kc(e, t) {
+	let n = `${Math.round(t * el(e) * 100) / 100}px`;
+	return $c(e) ? `0 ${n}` : `${n} 0`;
+}
+function qc(e, t) {
+	return $c(t) ? e.offsetHeight : e.offsetWidth;
+}
+function Jc(e, t, n) {
+	let r = Yc(e, t, n);
 	if (!r) return null;
-	let { start: i, end: a } = Yc(r, n);
+	let { start: i, end: a } = Zc(r, n);
 	return {
 		atStart: i,
 		atEnd: a,
 		area: r
 	};
 }
-function qc(e, t, n) {
+function Yc(e, t, n) {
 	let r = t.ownerDocument.defaultView;
 	if (!r || !(e instanceof Element) || !t.contains(e)) return null;
-	let i = Zc(n);
+	let i = $c(n);
 	for (let n = e; n && n !== t.parentElement; n = n.parentElement) {
 		if (!(i ? n.scrollHeight > n.clientHeight + 1 : n.scrollWidth > n.clientWidth + 1) || !(n instanceof HTMLElement)) continue;
 		let e = i ? r.getComputedStyle(n).overflowY : r.getComputedStyle(n).overflowX;
@@ -12580,78 +12600,78 @@ function qc(e, t, n) {
 	}
 	return null;
 }
-function Jc(e, t) {
-	if (Zc(t)) {
+function Xc(e, t) {
+	if ($c(t)) {
 		let n = e.scrollHeight - e.clientHeight;
 		return {
 			position: t === "bottom" ? e.scrollTop : n - e.scrollTop,
 			max: n
 		};
 	}
-	let n = e.scrollWidth - e.clientWidth, r = Math.abs(e.scrollLeft), i = $r(e) ? n - r : r;
+	let n = e.scrollWidth - e.clientWidth, r = Math.abs(e.scrollLeft), i = ti(e) ? n - r : r;
 	return {
 		position: t === "right" ? i : n - i,
 		max: n
 	};
 }
-function Yc(e, t) {
-	let { position: n, max: r } = Jc(e, t);
+function Zc(e, t) {
+	let { position: n, max: r } = Xc(e, t);
 	return {
 		start: n <= .5,
 		end: n >= r - 1
 	};
 }
-function Xc(e, t, n) {
-	if (Zc(t)) e.scrollTop += t === "bottom" ? n : -n;
+function Qc(e, t, n) {
+	if ($c(t)) e.scrollTop += t === "bottom" ? n : -n;
 	else {
 		let r = t === "right" ? n : -n;
-		e.scrollLeft += $r(e) ? -r : r;
+		e.scrollLeft += ti(e) ? -r : r;
 	}
 }
-var Zc, Qc, $c = o((() => {
-	ti(), Ao(), Zc = (e) => e === "bottom" || e === "top", Qc = (e) => e === "bottom" || e === "right" ? 1 : -1;
+var $c, el, tl = o((() => {
+	ri(), Mo(), $c = (e) => e === "bottom" || e === "top", el = (e) => e === "bottom" || e === "right" ? 1 : -1;
 }));
 // node_modules/@ui-sdk/core/dist/foundation/popups/sheet-driver.js
-function el(e, t) {
+function nl(e, t) {
 	e.requestAnimationFrame(() => e.requestAnimationFrame(t));
 }
-function tl(e) {
+function rl(e) {
 	return e === "bottom" ? -120 : -32;
 }
-function nl(e, t) {
+function il(e, t) {
 	let n = [];
 	for (let r = 0; r < e.duration; r += 1e3 / 60) n.push(t(e.extentAt(r)));
 	return n.push(t(e.extentAt(e.duration))), n;
 }
-function rl(e, t) {
-	let n = Object.entries(t).map(([t, n]) => Wt(e, t, n));
+function al(e, t) {
+	let n = Object.entries(t).map(([t, n]) => Kt(e, t, n));
 	return () => n.forEach((e) => e());
 }
-var il, al = o((() => {
-	an(), il = 1e3;
+var ol, sl = o((() => {
+	sn(), ol = 1e3;
 }));
 // node_modules/@ui-sdk/core/dist/foundation/motion/curves.js
-function ol(e, t, n = -1) {
+function cl(e, t, n = -1) {
 	let r = n < 0 ? 0 : t[n], i = n < 0 ? t[0] : t[n + 1];
-	return i === void 0 || i <= r ? +(e > r) : ll((e - r) / (i - r));
+	return i === void 0 || i <= r ? +(e > r) : dl((e - r) / (i - r));
 }
-function sl(e, t) {
+function ll(e, t) {
 	let n = t[t.length - 1], r = t.length > 1 ? t[t.length - 2] : 0;
-	return n <= r ? +(e >= n) : ll((e - r) / (n - r));
+	return n <= r ? +(e >= n) : dl((e - r) / (n - r));
 }
-function cl(e, t) {
+function ul(e, t) {
 	let n = t[t.length - 1];
-	return n > 0 ? ll(e / n) : 0;
+	return n > 0 ? dl(e / n) : 0;
 }
-var ll, ul = o((() => {
-	ll = (e) => Math.max(0, Math.min(1, e));
+var dl, fl = o((() => {
+	dl = (e) => Math.max(0, Math.min(1, e));
 }));
 // node_modules/@ui-sdk/core/dist/foundation/popups/sheet-effects.js
-function dl(e) {
+function pl(e) {
 	let t = e.defaultView?.CSS;
-	if (!vl.has(e) && t?.registerProperty) {
-		vl.add(e);
-		for (let e of _l) try {
+	if (!bl.has(e) && t?.registerProperty) {
+		bl.add(e);
+		for (let e of yl) try {
 			t.registerProperty({
 				name: e,
 				syntax: "<number>",
@@ -12661,11 +12681,11 @@ function dl(e) {
 		} catch {}
 	}
 }
-function fl() {
-	typeof document < "u" && !vl.has(document) && Zt(() => dl(document));
+function ml() {
+	typeof document < "u" && !bl.has(document) && $t(() => pl(document));
 }
-function pl(e) {
-	dl(e.sheet.ownerDocument);
+function hl(e) {
+	pl(e.sheet.ownerDocument);
 	let t = [1], n = -1, r = [], i = /* @__PURE__ */ new Map(), a = {
 		dim: 0,
 		progress: 0,
@@ -12675,7 +12695,7 @@ function pl(e) {
 		t = e.snapExtents.length ? e.snapExtents : [1], n = e.undimmedIndex;
 	}
 	function c(e, r = a) {
-		return r.dim = bl(ol(e, t, n)), r.progress = bl(cl(e, t)), r.expand = bl(sl(e, t)), r;
+		return r.dim = Sl(cl(e, t, n)), r.progress = Sl(ul(e, t)), r.expand = Sl(ll(e, t)), r;
 	}
 	let l = !1;
 	function u(t, { rest: n = !1 } = {}) {
@@ -12693,7 +12713,7 @@ function pl(e) {
 	}
 	function f() {
 		return !e.dimmed || o || (o = e.dimmed.animate({ opacity: [0, 1] }, {
-			...xl,
+			...Cl,
 			duration: 1e3,
 			fill: "both"
 		}), o.pause(), o.currentTime = 0), o;
@@ -12707,14 +12727,14 @@ function pl(e) {
 	}
 	function h(e, t, n) {
 		let r = i.get(e.el);
-		r || (r = e.el.animate(Sl(e.keyframes), {
+		r || (r = e.el.animate(wl(e.keyframes), {
 			duration: 1e3,
 			fill: "both"
 		}), r.pause(), i.set(e.el, r)), r.currentTime = t * 1e3, n && (r.commitStyles?.(), r.cancel(), i.delete(e.el));
 	}
 	function g(t) {
 		if (l) return;
-		if (x(), S(), !yl()) return u(t.type === "settle" ? t.extentAt(t.duration) : 0, { rest: !0 });
+		if (x(), S(), !xl()) return u(t.type === "settle" ? t.extentAt(t.duration) : 0, { rest: !0 });
 		let n = y(t);
 		f();
 		let i = t.type === "settle" ? {
@@ -12727,12 +12747,12 @@ function pl(e) {
 			let s = e.animate(n, {
 				...i,
 				...o,
-				easing: ml(a)
+				easing: gl(a)
 			});
 			t.type === "settle" && (s.startTime = t.startTime), r.push(s);
 		}, o = e.backdrop();
-		o && a(o, { opacity: [0, 1] }, n.dim), e.dimmed && a(e.dimmed, { opacity: [0, 1] }, n.dim, xl), _(e.sheet, n, a), e.ancestors().forEach((e, t) => a(e, { "--drawer-stack": [t, t + 1] }, n.progress));
-		for (let t of e.outlets()) _(t.el, n, a), t.keyframes && a(t.el, Sl(t.keyframes), n.expand);
+		o && a(o, { opacity: [0, 1] }, n.dim), e.dimmed && a(e.dimmed, { opacity: [0, 1] }, n.dim, Cl), _(e.sheet, n, a), e.ancestors().forEach((e, t) => a(e, { "--drawer-stack": [t, t + 1] }, n.progress));
+		for (let t of e.outlets()) _(t.el, n, a), t.keyframes && a(t.el, wl(t.keyframes), n.expand);
 		if (t.type !== "settle") return;
 		v(t.extentAt(t.duration));
 		let s = r;
@@ -12750,7 +12770,7 @@ function pl(e) {
 		d(n.dim), m(e.sheet, n), p(n.progress);
 		for (let t of e.outlets()) if (m(t.el, n), t.keyframes) for (let [e, r] of Object.entries(t.keyframes)) {
 			let i = r[n.expand >= .5 ? r.length - 1 : 0];
-			t.el.style.setProperty(hl(e), String(i));
+			t.el.style.setProperty(_l(e), String(i));
 		}
 		e.themeColor?.(n.dim);
 	}
@@ -12763,10 +12783,10 @@ function pl(e) {
 			dim: 0,
 			progress: 0,
 			expand: 0
-		}, r = e.type === "settle" ? Math.max(2, Math.ceil(e.duration / gl) + 1) : 61;
+		}, r = e.type === "settle" ? Math.max(2, Math.ceil(e.duration / vl) + 1) : 61;
 		for (let i = 0; i < r; i++) {
 			let a = i / (r - 1);
-			c(e.type === "settle" ? e.extentAt(Math.min(e.duration, i * gl)) : e.extentAt(a), n), t.dim.push(n.dim), t.progress.push(n.progress), t.expand.push(n.expand);
+			c(e.type === "settle" ? e.extentAt(Math.min(e.duration, i * vl)) : e.extentAt(a), n), t.dim.push(n.dim), t.progress.push(n.progress), t.expand.push(n.expand);
 		}
 		return t;
 	}
@@ -12785,10 +12805,10 @@ function pl(e) {
 	}
 	function C() {
 		l = !0, x(), S(), e.backdrop()?.style.removeProperty("opacity"), o?.cancel();
-		for (let t of _l.slice(0, 3)) e.sheet.style.removeProperty(t);
+		for (let t of yl.slice(0, 3)) e.sheet.style.removeProperty(t);
 		for (let t of e.outlets()) {
-			for (let e of _l.slice(0, 3)) t.el.style.removeProperty(e);
-			for (let e of Object.keys(t.keyframes ?? {})) t.el.style.removeProperty(hl(e));
+			for (let e of yl.slice(0, 3)) t.el.style.removeProperty(e);
+			for (let e of Object.keys(t.keyframes ?? {})) t.el.style.removeProperty(_l(e));
 		}
 	}
 	return {
@@ -12802,35 +12822,35 @@ function pl(e) {
 		destroy: C
 	};
 }
-function ml(e) {
-	return `linear(${e.map(bl).join(", ")})`;
+function gl(e) {
+	return `linear(${e.map(Sl).join(", ")})`;
 }
-function hl(e) {
+function _l(e) {
 	return e.startsWith("--") ? e : e.replace(/[A-Z]/g, (e) => `-${e.toLowerCase()}`);
 }
-var gl, _l, vl, yl, bl, xl, Sl, Cl = o((() => {
-	ul(), an(), gl = 1e3 / 60, _l = [
+var vl, yl, bl, xl, Sl, Cl, wl, Tl = o((() => {
+	fl(), sn(), vl = 1e3 / 60, yl = [
 		"--drawer-progress",
 		"--drawer-dim",
 		"--drawer-expand",
 		"--drawer-stack"
-	], vl = /* @__PURE__ */ new WeakSet(), yl = () => typeof CSS < "u" && CSS.supports("animation-timing-function", "linear(0, 1)"), bl = (e) => Math.round(e * 1e4) / 1e4, xl = { pseudoElement: "::backdrop" }, Sl = (e) => e;
+	], bl = /* @__PURE__ */ new WeakSet(), xl = () => typeof CSS < "u" && CSS.supports("animation-timing-function", "linear(0, 1)"), Sl = (e) => Math.round(e * 1e4) / 1e4, Cl = { pseudoElement: "::backdrop" }, wl = (e) => e;
 }));
 // node_modules/@ui-sdk/core/dist/foundation/motion/velocity.js
-function wl(e, t, n = 0, r = e.length) {
+function El(e, t, n = 0, r = e.length) {
 	let i = r - n;
 	if (i < 2) return 0;
 	let a = e[r - 1];
-	if (i < 4) return Tl(e, t, n, r);
+	if (i < 4) return Dl(e, t, n, r);
 	let o = 0, s = 0, c = 0, l = 0, u = 0, d = 0, f = 0, p = 0;
 	for (let i = n; i < r; i++) {
 		let n = e[i] - a, r = t[i], m = n * n;
 		o += 1, s += n, c += m, l += m * n, u += m * m, d += r, f += r * n, p += r * m;
 	}
 	let m = o * (c * u - l * l) - s * (s * u - l * c) + c * (s * l - c * c);
-	return Math.abs(m) < 1e-9 ? Tl(e, t, n, r) : (o * (f * u - l * p) - d * (s * u - l * c) + c * (s * p - f * c)) / m;
+	return Math.abs(m) < 1e-9 ? Dl(e, t, n, r) : (o * (f * u - l * p) - d * (s * u - l * c) + c * (s * p - f * c)) / m;
 }
-function Tl(e, t, n, r) {
+function Dl(e, t, n, r) {
 	let i = 0, a = 0, o = r - n;
 	for (let s = n; s < r; s++) i += e[s] / o, a += t[s] / o;
 	let s = 0, c = 0;
@@ -12840,9 +12860,9 @@ function Tl(e, t, n, r) {
 	}
 	return c > 0 ? s / c : 0;
 }
-function El(e = {}) {
+function Ol(e = {}) {
 	let { horizon: t, staleAfter: n, maxSpeed: r, capacity: i } = {
-		...Dl,
+		...kl,
 		...e
 	}, a = new Float64Array(i), o = new Float64Array(i), s = new Float64Array(i), c = new Float64Array(i), l = 0, u = -1;
 	function d(e, t) {
@@ -12857,7 +12877,7 @@ function El(e = {}) {
 			let n = (u - e + i) % i;
 			d - a[n] > t || (s[f] = a[n], c[f] = o[n], f++);
 		}
-		let p = wl(s, c, 0, f);
+		let p = El(s, c, 0, f);
 		return Math.max(-r, Math.min(r, p));
 	}
 	function p() {
@@ -12869,8 +12889,8 @@ function El(e = {}) {
 		reset: p
 	};
 }
-var Dl, Ol = o((() => {
-	Dl = {
+var kl, Al = o((() => {
+	kl = {
 		horizon: 70,
 		staleAfter: 40,
 		maxSpeed: 8,
@@ -12878,7 +12898,7 @@ var Dl, Ol = o((() => {
 	};
 }));
 // node_modules/@ui-sdk/core/dist/foundation/drag-and-drop/pointer.js
-function kl(e, t = !1, n) {
+function jl(e, t = !1, n) {
 	let r = e.defaultView ?? window, i = (e) => n === void 0 || !("pointerId" in e) || e.pointerId === n, a = (t) => {
 		i(t) && (t.preventDefault(), t.stopPropagation(), e.removeEventListener("click", a, !0));
 	}, o = () => {
@@ -12887,39 +12907,39 @@ function kl(e, t = !1, n) {
 	if (e.addEventListener("click", a, !0), e.addEventListener("pointerdown", s, !0), !t) return r.setTimeout(o);
 	e.addEventListener("pointerup", c, !0), e.addEventListener("pointercancel", c, !0);
 }
-var Al, jl, Ml = o((() => {
-	Al = /* @__PURE__ */ new WeakSet(), jl = (e) => Al.has(e);
+var Ml, Nl, Pl = o((() => {
+	Ml = /* @__PURE__ */ new WeakSet(), Nl = (e) => Ml.has(e);
 }));
 // node_modules/@ui-sdk/core/dist/foundation/popups/sheet-pointer.js
-function Nl(e) {
-	let { sheet: t } = e, n = t.ownerDocument, r = n.defaultView ?? window, i = ec(0, -1), a = 0, o = null, s = 0, c = 0, l = null, u = null, d = null, f = null, p = null, m = null, h = null, g = !1, _ = !1, v = null, y = null, b = null, x = {
+function Fl(e) {
+	let { sheet: t } = e, n = t.ownerDocument, r = n.defaultView ?? window, i = nc(0, -1), a = 0, o = null, s = 0, c = 0, l = null, u = null, d = null, f = null, p = null, m = null, h = null, g = !1, _ = !1, v = null, y = null, b = null, x = {
 		x: 0,
 		y: 0
-	}, S = El({ horizon: e.config().physics.velocityHorizon }), C = [
-		on(n, "touchstart", R, {
+	}, S = Ol({ horizon: e.config().physics.velocityHorizon }), C = [
+		cn(n, "touchstart", R, {
 			capture: !0,
 			passive: !0
 		}),
-		on(n, "touchmove", z, {
+		cn(n, "touchmove", z, {
 			capture: !0,
 			passive: !1
 		}),
-		on(n, "touchend", ee, {
+		cn(n, "touchend", ee, {
 			capture: !0,
 			passive: !0
 		}),
-		on(n, "touchcancel", ee, {
+		cn(n, "touchcancel", ee, {
 			capture: !0,
 			passive: !0
 		}),
-		on(t, "pointerdown", H)
+		cn(t, "pointerdown", H)
 	], w = !1;
 	function T(n) {
-		w || (t.style.translate = Wc(e.side(), e.size() - n), a = n);
+		w || (t.style.translate = Kc(e.side(), e.size() - n), a = n);
 	}
 	function E(t, n) {
 		if (w) return;
-		let r = tc(i, t, e.config());
+		let r = rc(i, t, e.config());
 		i = r.state;
 		let a = "time" in t ? t.time : performance.now();
 		for (let e of r.effects) D(e, a, n);
@@ -12952,10 +12972,10 @@ function Nl(e) {
 		l = c ? t.animate({ opacity: a === i ? [0, 1] : [1, 0] }, {
 			duration: d.duration,
 			fill: "both"
-		}) : Math.abs(s - a) < 1 || !yl() ? t.animate({ translate: nl(d, (e) => Wc(p, f - e)) }, {
+		}) : Math.abs(s - a) < 1 || !xl() ? t.animate({ translate: il(d, (e) => Kc(p, f - e)) }, {
 			duration: d.duration,
 			fill: "backwards"
-		}) : t.animate({ translate: [Wc(p, f - a), Wc(p, f - s)] }, {
+		}) : t.animate({ translate: [Kc(p, f - a), Kc(p, f - s)] }, {
 			duration: d.duration,
 			easing: d.easing,
 			fill: "backwards"
@@ -12971,10 +12991,10 @@ function Nl(e) {
 		});
 	}
 	function k(e, t, n) {
-		let r = qs(n.response, n.dampingRatio, e - t, n.velocity), i = Zs(r);
+		let r = Ys(n.response, n.dampingRatio, e - t, n.velocity), i = $s(r);
 		return {
 			duration: i,
-			easing: Qs(r, e, t, i),
+			easing: ec(r, e, t, i),
 			extentAt: (e) => t + r.position(e)
 		};
 	}
@@ -12999,32 +13019,32 @@ function Nl(e) {
 		c ||= r.requestAnimationFrame(P);
 	}
 	function P(t) {
-		c = 0, s && p && (Xc(p, e.side(), s), s = 0), f && F(t), o !== null && (T(o), o = null, e.onFrame(a));
+		c = 0, s && p && (Qc(p, e.side(), s), s = 0), f && F(t), o !== null && (T(o), o = null, e.onFrame(a));
 	}
 	function F(t) {
 		if (!f) return;
-		let n = Math.max(0, t - f.startTime), r = f.velocity * (Pl ** n - 1) / Math.log(Pl);
-		Xc(f.area, e.side(), r - f.startScroll), f.startScroll = r, Math.abs(f.velocity * Pl ** n) < .01 ? f = null : N();
+		let n = Math.max(0, t - f.startTime), r = f.velocity * (Il ** n - 1) / Math.log(Il);
+		Qc(f.area, e.side(), r - f.startScroll), f.startScroll = r, Math.abs(f.velocity * Il ** n) < .01 ? f = null : N();
 	}
 	function I(e) {
-		return e instanceof Element && e.closest(Fl) !== null;
+		return e instanceof Element && e.closest(Ll) !== null;
 	}
 	function L(n) {
-		let r = Kc(n, t, e.side());
+		let r = Jc(n, t, e.side());
 		return p = r?.area ?? null, r && {
 			atStart: r.atStart,
 			atEnd: r.atEnd
 		};
 	}
 	function R(t) {
-		let n = v !== null && jl(v);
+		let n = v !== null && Nl(v);
 		if (v = null, m || t.touches.length > 1 || d || n || !e.owns(t.target) || I(t.target)) return;
 		let r = t.changedTouches[0];
 		m = {
 			id: r.identifier,
 			originX: r.clientX,
 			originY: r.clientY
-		}, f = null, S.reset(), Uc(e.side(), r.clientX, r.clientY, x), S.add(t.timeStamp, x.y), E({
+		}, f = null, S.reset(), Gc(e.side(), r.clientX, r.clientY, x), S.add(t.timeStamp, x.y), E({
 			type: "down",
 			time: t.timeStamp,
 			x: x.x,
@@ -13035,7 +13055,7 @@ function Nl(e) {
 	function z(t) {
 		let n = V(t.changedTouches);
 		if (!n) return;
-		Uc(e.side(), n.clientX, n.clientY, x), S.add(t.timeStamp, x.y);
+		Gc(e.side(), n.clientX, n.clientY, x), S.add(t.timeStamp, x.y);
 		let r = i.phase === "dragging", a = L(t.target);
 		if (E({
 			type: "move",
@@ -13048,13 +13068,13 @@ function Nl(e) {
 	}
 	function B(t, n, r) {
 		if (!t.cancelable || !m) return;
-		let i = Uc(e.side(), m.originX, m.originY, {
+		let i = Gc(e.side(), m.originX, m.originY, {
 			x: 0,
 			y: 0
 		});
 		if (Math.abs(x.y - i.y) < Math.abs(x.x - i.x)) return;
 		let o = e.config().snapPoints.at(-1)?.extent ?? 0;
-		(r ? Ls({
+		(r ? zs({
 			towardMore: x.y < i.y,
 			scrollAtStart: r.atStart,
 			atLargest: a >= o - .5,
@@ -13080,10 +13100,10 @@ function Nl(e) {
 		if (v = t, t.pointerType === "touch" || t.button !== 0 || h !== null || d) return;
 		let r = t.target;
 		if (!e.owns(r) || I(r) || !(r instanceof Element) || !e.canMouseDrag(r)) return;
-		h = t.pointerId, _ = !1, b = i.phase === "settling" && i.targetIndex >= 0 ? y : null, f = null, S.reset(), Uc(e.side(), t.clientX, t.clientY, x), S.add(t.timeStamp, x.y), te = [
-			on(n, "pointermove", U, { capture: !0 }),
-			on(n, "pointerup", W, { capture: !0 }),
-			on(n, "pointercancel", W, { capture: !0 })
+		h = t.pointerId, _ = !1, b = i.phase === "settling" && i.targetIndex >= 0 ? y : null, f = null, S.reset(), Gc(e.side(), t.clientX, t.clientY, x), S.add(t.timeStamp, x.y), te = [
+			cn(n, "pointermove", U, { capture: !0 }),
+			cn(n, "pointerup", W, { capture: !0 }),
+			cn(n, "pointercancel", W, { capture: !0 })
 		];
 		let a = t.pointerType === "pen" ? "pen" : "mouse";
 		E({
@@ -13097,10 +13117,10 @@ function Nl(e) {
 	let te = [];
 	function U(r) {
 		if (r.pointerId !== h) return;
-		if (v && jl(v)) return ne(r, 0, b);
+		if (v && Nl(v)) return ne(r, 0, b);
 		let a = r.getCoalescedEvents?.();
-		for (let t of a?.length ? a : [r]) S.add(t.timeStamp, Uc(e.side(), t.clientX, t.clientY, x).y);
-		if (Uc(e.side(), r.clientX, r.clientY, x), E({
+		for (let t of a?.length ? a : [r]) S.add(t.timeStamp, Gc(e.side(), t.clientX, t.clientY, x).y);
+		if (Gc(e.side(), r.clientX, r.clientY, x), E({
 			type: "move",
 			time: r.timeStamp,
 			x: x.x,
@@ -13115,14 +13135,14 @@ function Nl(e) {
 	}
 	function W(e) {
 		if (e.pointerId === h) {
-			if (v && jl(v)) return ne(e, 0, b);
+			if (v && Nl(v)) return ne(e, 0, b);
 			ne(e, e.type === "pointercancel" ? 0 : S.velocity(e.timeStamp));
 		}
 	}
 	function ne(r, a, o = null) {
 		h = null, v = null, te.forEach((e) => e()), te = [], t.style.removeProperty("user-select");
 		let s = r.timeStamp, c = e.config().snapPoints.findIndex((e) => e.id === o);
-		o !== null && c >= 0 ? (i = ec(i.extent, c), E({
+		o !== null && c >= 0 ? (i = nc(i.extent, c), E({
 			type: "snap-to",
 			time: s,
 			id: o,
@@ -13131,21 +13151,21 @@ function Nl(e) {
 			type: "up",
 			time: s,
 			velocity: a
-		}, r), _ && kl(n);
+		}, r), _ && jl(n);
 	}
 	return {
 		open(t, n) {
 			d = null, y = t, j();
 			let a = e.config().snapPoints.findIndex((e) => e.id === t);
-			if (!n && a >= 0) return i = ec(e.config().snapPoints[a].extent, a), T(i.extent), e.onRest(t);
-			i = ec(0, -1), T(e.closedExtent()), E({
+			if (!n && a >= 0) return i = nc(e.config().snapPoints[a].extent, a), T(i.extent), e.onRest(t);
+			i = nc(0, -1), T(e.closedExtent()), E({
 				type: "snap-to",
-				time: performance.now() + il,
+				time: performance.now() + ol,
 				id: t,
 				reason: "imperative"
 			});
 			let o = l;
-			o && el(r, (t) => {
+			o && nl(r, (t) => {
 				l === o && i.phase === "settling" && (o.startTime = t, i = {
 					...i,
 					startTime: t
@@ -13176,8 +13196,8 @@ function Nl(e) {
 		relayout(t, n) {
 			let r = e.config().snapPoints;
 			if (d || y === null || i.phase === "dragging" || i.phase === "pending") return T(a);
-			let o = r.findIndex((e) => e.id === y), s = r.findIndex((e) => e.id === n), c = o >= 0 ? o : s >= 0 ? s : Bs(r.map((e) => e.extent), a), { id: l, extent: u } = r[c];
-			if (i.phase === "idle" && (i = ec(a, o), t || Math.abs(u - a) < .5)) return i = ec(u, c), T(u), t ? (l !== y && D({
+			let o = r.findIndex((e) => e.id === y), s = r.findIndex((e) => e.id === n), c = o >= 0 ? o : s >= 0 ? s : Hs(r.map((e) => e.extent), a), { id: l, extent: u } = r[c];
+			if (i.phase === "idle" && (i = nc(a, o), t || Math.abs(u - a) < .5)) return i = nc(u, c), T(u), t ? (l !== y && D({
 				type: "snap",
 				id: l,
 				reason: "content-resize"
@@ -13201,12 +13221,12 @@ function Nl(e) {
 		}
 	};
 }
-var Pl, Fl, Il = o((() => {
-	Sc(), Ol(), cn(), Ml(), $c(), al(), Cl(), Pl = .998, Fl = "input, textarea, select, [contenteditable]:not([contenteditable=\"false\"]), [data-drawer-no-drag]";
+var Il, Ll, Rl = o((() => {
+	wc(), Al(), un(), Pl(), tl(), sl(), Tl(), Il = .998, Ll = "input, textarea, select, [contenteditable]:not([contenteditable=\"false\"]), [data-drawer-no-drag]";
 }));
 // node_modules/@ui-sdk/core/dist/foundation/popups/sheet-scroll-snap.js
-function Ll(e) {
-	let { sheet: t, host: n } = e, r = t.ownerDocument, i = r.defaultView ?? window, a = ec(0, -1), o = 0, s = [], c = null, l = !1, u = !1, d = !1, f = null, p = 0, m = 0, h = null, g = /* @__PURE__ */ new Map(), _ = null, v = rl(n, {
+function zl(e) {
+	let { sheet: t, host: n } = e, r = t.ownerDocument, i = r.defaultView ?? window, a = nc(0, -1), o = 0, s = [], c = null, l = !1, u = !1, d = !1, f = null, p = 0, m = 0, h = null, g = /* @__PURE__ */ new Map(), _ = null, v = al(n, {
 		inset: "0 0 calc(var(--keyboard-inset, 0px) - 120px) 0",
 		display: "block",
 		"overflow-y": "scroll",
@@ -13215,25 +13235,25 @@ function Ll(e) {
 		"scrollbar-width": "none",
 		"overscroll-behavior": "contain",
 		"pointer-events": "auto"
-	}), y = rl(t, {
+	}), y = al(t, {
 		position: "absolute",
 		left: "0",
 		right: "0"
 	}), b = "onscrollend" in n, x = i.ScrollTimeline, S = [
-		on(n, "scroll", A, { passive: !0 }),
-		...b ? [on(n, "scrollend", P)] : [],
-		on(n, "touchstart", () => {
+		cn(n, "scroll", A, { passive: !0 }),
+		...b ? [cn(n, "scrollend", P)] : [],
+		cn(n, "touchstart", () => {
 			l = !0, u = !1, c && !f && I();
 		}, { passive: !0 }),
-		on(n, "touchend", M, { passive: !0 }),
-		on(n, "touchcancel", M, { passive: !0 })
+		cn(n, "touchend", M, { passive: !0 }),
+		cn(n, "touchcancel", M, { passive: !0 })
 	], C = new IntersectionObserver(F, {
 		root: n,
 		rootMargin: "0px 0px -1px 0px",
 		threshold: 0
 	});
 	C.observe(t);
-	let w = () => e.config().dimension, T = () => e.config().snapPoints.at(-1)?.extent ?? 0, E = () => T() + Bl - o, D = () => Math.min(n.scrollTop + o, T());
+	let w = () => e.config().dimension, T = () => e.config().snapPoints.at(-1)?.extent ?? 0, E = () => T() + Hl - o, D = () => Math.min(n.scrollTop + o, T());
 	function O() {
 		let r = e.config();
 		o = r.dismissible ? -120 : r.snapPoints[0].extent, t.style.top = `${w() - o}px`;
@@ -13241,14 +13261,14 @@ function Ll(e) {
 		let i = r.snapPoints.map((e) => e.extent);
 		s = (r.dismissible ? [o, ...i] : i).map((e) => k(e - o, "start")), s.push(k(E() + n.clientHeight - 1, "none")), n.append(...s);
 		for (let e of g.keys()) t.contains(e) || g.delete(e);
-		for (let e of Rl(t)) g.has(e) || g.set(e, [e.style.getPropertyValue("overflow-y"), e.style.getPropertyPriority("overflow-y")]);
+		for (let e of Bl(t)) g.has(e) || g.set(e, [e.style.getPropertyValue("overflow-y"), e.style.getPropertyPriority("overflow-y")]);
 	}
 	function k(e, t) {
 		let n = r.createElement("div");
 		return n.setAttribute("aria-hidden", "true"), n.style.cssText = `position:absolute;left:0;width:1px;height:1px;top:${e}px;scroll-snap-align:${t};pointer-events:none`, n;
 	}
 	function A() {
-		c || f || (_ && l && Math.abs(n.scrollTop - _.offsetTop) > 1 && L(), l && !d && N(!0), x || (m ||= i.requestAnimationFrame(j)), i.clearTimeout(p), !b && !l && (p = i.setTimeout(P, zl)));
+		c || f || (_ && l && Math.abs(n.scrollTop - _.offsetTop) > 1 && L(), l && !d && N(!0), x || (m ||= i.requestAnimationFrame(j)), i.clearTimeout(p), !b && !l && (p = i.setTimeout(P, Vl)));
 	}
 	function j() {
 		m = 0, e.onFrame(D());
@@ -13257,9 +13277,9 @@ function Ll(e) {
 		if (l = !1, N(!1), _) {
 			L();
 			let t = e.config().snapPoints;
-			return V(t[Bs(t.map((e) => e.extent), D())].id, "swipe");
+			return V(t[Hs(t.map((e) => e.extent), D())].id, "swipe");
 		}
-		!e.config().dismissible && n.scrollTop < -2 && e.onDismissAttempt(), (u || !b) && (p = i.setTimeout(P, zl)), u = !1;
+		!e.config().dismissible && n.scrollTop < -2 && e.onDismissAttempt(), (u || !b) && (p = i.setTimeout(P, Vl)), u = !1;
 	}
 	function N(t) {
 		d !== t && (d = t, e.onDragChange(t));
@@ -13270,7 +13290,7 @@ function Ll(e) {
 			return;
 		}
 		if (c || f) return;
-		let t = e.config(), n = tc(a, {
+		let t = e.config(), n = rc(a, {
 			type: "rest",
 			extent: D()
 		}, t);
@@ -13291,14 +13311,14 @@ function Ll(e) {
 	}
 	function R(r, i, a, s) {
 		z();
-		let l = e.config().physics, u = qs(l.response, l.dampingRatio, i - r, 0), d = Math.max(1, Zs(u)), f = Math.max(o, r);
+		let l = e.config().physics, u = Ys(l.response, l.dampingRatio, i - r, 0), d = Math.max(1, $s(u)), f = Math.max(o, r);
 		n.scrollTop = f - o;
-		let p = (e) => r + u.position(Math.max(0, e)), m = Math.abs(r - i) < .5, h = !m && !yl(), g = t.animate({ translate: h ? nl({
+		let p = (e) => r + u.position(Math.max(0, e)), m = Math.abs(r - i) < .5, h = !m && !xl(), g = t.animate({ translate: h ? il({
 			duration: d,
 			extentAt: p
 		}, (e) => `0 ${f - e}px`) : [`0 ${f - i}px`, `0 ${f - r}px`] }, {
 			duration: d,
-			easing: m || h ? "linear" : Qs(u, i, r, d),
+			easing: m || h ? "linear" : ec(u, i, r, d),
 			fill: "both"
 		});
 		g.startTime = a, c = {
@@ -13320,7 +13340,7 @@ function Ll(e) {
 	}
 	function B(t) {
 		let r = e.config(), i = r.snapPoints.findIndex((e) => e.id === t);
-		a = ec(r.snapPoints[i].extent, i), h = t, n.style.pointerEvents = e.isInteractive(t) ? "none" : "auto";
+		a = nc(r.snapPoints[i].extent, i), h = t, n.style.pointerEvents = e.isInteractive(t) ? "none" : "auto";
 		let o = i === r.snapPoints.length - 1;
 		for (let [e, [t, n]] of g) o ? e.style.setProperty("overflow-y", t, n) : e.style.overflowY = "hidden";
 		e.onRest(t), ee();
@@ -13350,9 +13370,9 @@ function Ll(e) {
 			let a = e.config().snapPoints.find((e) => e.id === t);
 			if (!a) return;
 			if (!r) return n.scrollTop = a.extent - o, B(t);
-			R(a.extent, -120, performance.now() + il, () => B(t));
+			R(a.extent, -120, performance.now() + ol, () => B(t));
 			let s = c;
-			el(i, (t) => {
+			nl(i, (t) => {
 				s && c === s && (s.animation.startTime = t, s.startTime = t, e.onMotionStart(t));
 			});
 		},
@@ -13368,7 +13388,7 @@ function Ll(e) {
 		},
 		relayout(t, r) {
 			if (f || l) return;
-			let i = e.config().snapPoints, a = i.findIndex((e) => e.id === h), s = i.findIndex((e) => e.id === r), u = a >= 0 ? a : s >= 0 ? s : Bs(i.map((e) => e.extent), D()), d = o;
+			let i = e.config().snapPoints, a = i.findIndex((e) => e.id === h), s = i.findIndex((e) => e.id === r), u = a >= 0 ? a : s >= 0 ? s : Hs(i.map((e) => e.extent), D()), d = o;
 			O();
 			let p = i[u];
 			if (p.id !== h && (h = p.id, e.onSnap(p.id, "content-resize")), c) {
@@ -13386,15 +13406,15 @@ function Ll(e) {
 		}
 	};
 }
-function Rl(e) {
+function Bl(e) {
 	let t = e.ownerDocument.defaultView ?? window;
 	return Array.from(e.querySelectorAll("*")).filter((e) => /auto|scroll/.test(t.getComputedStyle(e).overflowY));
 }
-var zl, Bl, Vl = o((() => {
-	Sc(), cn(), al(), Cl(), zl = 120, Bl = 24;
+var Vl, Hl, Ul = o((() => {
+	wc(), un(), sl(), Tl(), Vl = 120, Hl = 24;
 }));
 // node_modules/@ui-sdk/core/dist/foundation/popups/theme-color.js
-function Hl(e) {
+function Wl(e) {
 	let t = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/.exec(e);
 	return t ? [
 		t[1],
@@ -13402,8 +13422,8 @@ function Hl(e) {
 		t[3]
 	].map(Number) : null;
 }
-function Ul(e, t) {
-	let n = Array.from(e.querySelectorAll("meta[name=\"theme-color\"]")), r = n.map((e) => e.content), i = r.map((t) => Hl(Wl(e, t))), a = -1;
+function Gl(e, t) {
+	let n = Array.from(e.querySelectorAll("meta[name=\"theme-color\"]")), r = n.map((e) => e.content), i = r.map((t) => Wl(Kl(e, t))), a = -1;
 	function o(e) {
 		let o = Math.round(e * t * 100) / 100;
 		o !== a && (a = o, n.forEach((e, t) => {
@@ -13419,14 +13439,14 @@ function Ul(e, t) {
 		restore: s
 	};
 }
-function Wl(e, t) {
+function Kl(e, t) {
 	let n = e.createElement("span");
 	n.style.color = t, n.style.display = "none", e.body.append(n);
 	let r = e.defaultView?.getComputedStyle(n).color ?? t;
 	return n.remove(), r;
 }
 // node_modules/@ui-sdk/core/dist/foundation/popups/sheet.js
-function Gl(e) {
+function ql(e) {
 	return {
 		side: () => "bottom",
 		snapPoints: () => ["content"],
@@ -13442,47 +13462,47 @@ function Gl(e) {
 		parent: () => void 0,
 		themeColor: () => !1,
 		preventEdgeSwipe: () => !1,
-		canMouseDrag: eu,
-		onSnap: tu,
-		onRest: tu,
-		onDismissAttempt: tu,
-		onDragChange: tu,
-		onLayout: tu,
-		...Kl(e)
+		canMouseDrag: nu,
+		onSnap: ru,
+		onRest: ru,
+		onDismissAttempt: ru,
+		onDragChange: ru,
+		onLayout: ru,
+		...Jl(e)
 	};
 }
-function Kl(e) {
+function Jl(e) {
 	return Object.fromEntries(Object.entries(e).filter(([, e]) => e !== void 0));
 }
-function ql(e) {
+function Yl(e) {
 	for (let t = e.parent; t; t = t.parent) {
-		let e = ru.get(t);
+		let e = au.get(t);
 		if (e) return e;
 	}
 }
-function Jl(e) {
+function Xl(e) {
 	for (let t = e instanceof Element ? e : null; t;) {
-		if (nu.has(t)) return t;
+		if (iu.has(t)) return t;
 		let e = t.getRootNode();
 		t = t.parentElement ?? (e instanceof ShadowRoot ? e.host : null);
 	}
 	return null;
 }
-function Yl(e, t) {
+function Zl(e, t) {
 	let n = t.driver();
 	return n === "auto" ? t.modalAbove() === void 0 && t.expandOnScroll() && !!e.matchMedia?.("(hover: none) and (pointer: coarse)").matches : n === "scroll-snap";
 }
-function Xl(e, t) {
-	let n = Gl(t), { host: r } = n, i = e.ownerDocument, a = i.defaultView ?? window, o = a.matchMedia?.("(prefers-reduced-motion: reduce)"), s = Hc(n.side(), e), c = [], l = 0, u, d = Ec.ios, f, p, m = {
+function Ql(e, t) {
+	let n = ql(t), { host: r } = n, i = e.ownerDocument, a = i.defaultView ?? window, o = a.matchMedia?.("(prefers-reduced-motion: reduce)"), s = Wc(n.side(), e), c = [], l = 0, u, d = Oc.ios, f, p, m = {
 		snapPoints: [],
 		dimension: 0,
 		dismissible: !0,
 		expandOnScroll: !0,
 		physics: d,
-		contentScroll: wc
-	}, h = s === "bottom" && Yl(a, n);
-	nu.add(e);
-	let g = [Zl(r, s, e), Ql(e)], _ = [], v = pl({
+		contentScroll: Ec
+	}, h = s === "bottom" && Zl(a, n);
+	iu.add(e);
+	let g = [$l(r, s, e), eu(e)], _ = [], v = hl({
 		sheet: e,
 		backdrop: n.backdrop,
 		dimmed: n.hostBackdrop ? r : void 0,
@@ -13493,18 +13513,18 @@ function Xl(e, t) {
 	function y() {
 		let e = n.physics();
 		return e !== u && (u = e, d = e ? {
-			...Ec.ios,
+			...Oc.ios,
 			...e
-		} : Ec.ios), m.physics = d, m.dismissible = n.dismissible(), m.expandOnScroll = n.expandOnScroll(), m;
+		} : Oc.ios), m.physics = d, m.dismissible = n.dismissible(), m.expandOnScroll = n.expandOnScroll(), m;
 	}
 	let b = !1;
 	function x() {
 		b = !0;
-		let t = Hc(n.side(), e);
-		t !== s && (s = t, g[0](), g[0] = Zl(r, s, e));
-		let o = (Zc(s) ? r.clientHeight : r.clientWidth) - (h ? 120 : 0);
-		A ??= a.visualViewport?.height, l = Gc(e, s);
-		let u = parseFloat(a.getComputedStyle(i.documentElement).fontSize) || 16, d = Ac(n.snapPoints(), {
+		let t = Wc(n.side(), e);
+		t !== s && (s = t, g[0](), g[0] = $l(r, s, e));
+		let o = ($c(s) ? r.clientHeight : r.clientWidth) - (h ? 120 : 0);
+		A ??= a.visualViewport?.height, l = qc(e, s);
+		let u = parseFloat(a.getComputedStyle(i.documentElement).fontSize) || 16, d = Mc(n.snapPoints(), {
 			container: o,
 			content: l,
 			rootFontSize: u
@@ -13521,7 +13541,7 @@ function Xl(e, t) {
 			extent: t
 		})), v.configure({
 			snapExtents: m.snapPoints.map((e) => e.extent),
-			undimmedIndex: jc(c, n.modalAbove())
+			undimmedIndex: Nc(c, n.modalAbove())
 		}), f && E(), f;
 	}
 	let S = !1, C = (e) => e === null ? null : c.find((t) => t.id === e)?.value ?? null, w = {
@@ -13530,9 +13550,9 @@ function Xl(e, t) {
 		side: () => s,
 		config: y,
 		size: () => l,
-		closedExtent: () => tl(s),
+		closedExtent: () => rl(s),
 		reducedMotion: () => !!o?.matches,
-		owns: (t) => Jl(t) === e,
+		owns: (t) => Xl(t) === e,
 		canMouseDrag: n.canMouseDrag,
 		onSnap: (e, t, r) => {
 			let i = C(e);
@@ -13541,7 +13561,7 @@ function Xl(e, t) {
 		onRest(e) {
 			if (S) return;
 			let t = c.find((t) => t.id === e);
-			v.apply(t?.extent ?? tl(s), { rest: !0 }), n.onRest(C(e)), I && e !== null && R(), I = !1;
+			v.apply(t?.extent ?? rl(s), { rest: !0 }), n.onRest(C(e)), I && e !== null && R(), I = !1;
 		},
 		onDismiss: n.onDismiss,
 		onDismissAttempt: n.onDismissAttempt,
@@ -13562,26 +13582,26 @@ function Xl(e, t) {
 		}));
 	}
 	y();
-	let D = h ? Ll(w) : Nl(w);
+	let D = h ? zl(w) : Fl(w);
 	e.setAttribute("data-driver", h ? "scroll-snap" : "pointer"), T = !1;
 	let O = new ResizeObserver(() => {
 		z(!1);
 	});
 	O.observe(e), O.observe(r);
 	let k = 0, A, j = null, M = [
-		Pc(r, {
+		Ic(r, {
 			before: () => k = e.getBoundingClientRect().top,
 			after: N
 		}),
-		...n.preventEdgeSwipe() ? [on(i, "touchstart", P, {
+		...n.preventEdgeSwipe() ? [cn(i, "touchstart", P, {
 			capture: !0,
 			passive: !1
 		})] : [],
-		...Qr() ? [on(i, "touchend", F, {
+		...ei() ? [cn(i, "touchend", F, {
 			capture: !0,
 			passive: !1
 		})] : [],
-		on(e, "focusin", L)
+		cn(e, "focusin", L)
 	];
 	function N() {
 		z(!0), R();
@@ -13589,12 +13609,12 @@ function Xl(e, t) {
 		if (t === A) return;
 		A = t, j?.cancel(), j = null;
 		let n = k - e.getBoundingClientRect().top;
-		Math.abs(n) < 1 || o?.matches || (j = r.animate({ translate: [`0 ${n}px`, "0 0"] }, au));
+		Math.abs(n) < 1 || o?.matches || (j = r.animate({ translate: [`0 ${n}px`, "0 0"] }, su));
 	}
 	function P(e) {
 		if (!e.cancelable) return;
 		let t = e.touches[0];
-		if (!t || t.clientX > iu && t.clientX < a.innerWidth - iu) return;
+		if (!t || t.clientX > ou && t.clientX < a.innerWidth - ou) return;
 		let i = e.target;
 		i && (r.contains(i) || n.backdrop()?.contains(i)) && e.preventDefault();
 	}
@@ -13609,7 +13629,7 @@ function Xl(e, t) {
 	function R() {
 		let t = i.activeElement;
 		if (!(t instanceof HTMLElement) || !e.contains(t) || t === e) return;
-		let n = qc(t, e, "bottom");
+		let n = Yc(t, e, "bottom");
 		if (!n) return;
 		let r = a.visualViewport, s = Math.min(n.getBoundingClientRect().bottom, r ? r.offsetTop + r.height : a.innerHeight), { top: c, bottom: l } = t.getBoundingClientRect(), u = n.getBoundingClientRect().top, d = l + 16 > s ? l + 16 - s : c - 16 < u ? c - 16 - u : 0;
 		d && n.scrollBy({
@@ -13619,10 +13639,10 @@ function Xl(e, t) {
 	}
 	function z(e) {
 		let t = !b;
-		x() && !t && D.relayout(e, c[jc(c, n.snapPoint())]?.id);
+		x() && !t && D.relayout(e, c[Nc(c, n.snapPoint())]?.id);
 	}
 	function B(e) {
-		let t = jc(c, e);
+		let t = Nc(c, e);
 		return c[t >= 0 ? t : 0]?.id;
 	}
 	let ee = {
@@ -13632,31 +13652,31 @@ function Xl(e, t) {
 			if (S) return;
 			_ = [];
 			for (let e = n.parent(); e; e = e.parent()) _.push(e.element);
-			x(), y(), n.themeColor() && (f ??= Ul(i, d.dim)), e && v.apply(tl(s)), p?.();
+			x(), y(), n.themeColor() && (f ??= Gl(i, d.dim)), e && v.apply(rl(s)), p?.();
 			let t = n.backdrop();
-			p = t && rl(t, { "will-change": "opacity" }), D.open(B(n.snapPoint()), e);
+			p = t && al(t, { "will-change": "opacity" }), D.open(B(n.snapPoint()), e);
 		},
 		close: () => S || D.close(),
 		snapTo(e, t) {
-			let n = jc(c, e);
+			let n = Nc(c, e);
 			n >= 0 && c[n].id !== D.target() && D.snapTo(c[n].id, t);
 		},
 		nudge: () => D.nudge(),
 		snapPoints: () => c,
 		target: () => C(D.target()),
-		isInteractiveAt: (e) => Mc(c, e, n.modalAbove()),
+		isInteractiveAt: (e) => Pc(c, e, n.modalAbove()),
 		refresh() {
 			z(!1);
 		},
 		destroy() {
-			S = !0, O.disconnect(), j?.cancel(), M.forEach((e) => e()), D.destroy(), v.destroy(), p?.(), f?.restore(), g.forEach((e) => e()), e.removeAttribute("data-driver"), nu.delete(e);
+			S = !0, O.disconnect(), j?.cancel(), M.forEach((e) => e()), D.destroy(), v.destroy(), p?.(), f?.restore(), g.forEach((e) => e()), e.removeAttribute("data-driver"), iu.delete(e);
 		}
 	};
 	return ee;
 }
-function Zl(e, t, n) {
-	let r = Zc(t), i = r ? t === "bottom" : t === "right" != (n.ownerDocument.defaultView?.getComputedStyle(e).direction === "rtl");
-	return rl(e, {
+function $l(e, t, n) {
+	let r = $c(t), i = r ? t === "bottom" : t === "right" != (n.ownerDocument.defaultView?.getComputedStyle(e).direction === "rtl");
+	return al(e, {
 		position: "fixed",
 		inset: "0 0 var(--keyboard-inset, 0px) 0",
 		width: "auto",
@@ -13675,61 +13695,61 @@ function Zl(e, t, n) {
 		"pointer-events": "none"
 	});
 }
-function Ql(e) {
-	return rl(e, {
+function eu(e) {
+	return al(e, {
 		"pointer-events": "auto",
 		"overscroll-behavior": "contain",
 		"will-change": "translate"
 	});
 }
-var $l, eu, tu, nu, ru, iu, au, ou = o((() => {
-	Tc(), Dc(), cn(), Vc(), ti(), $c(), al(), Cl(), Il(), Vl(), $l = "a[href], button, label, summary, [role=\"button\"], [role=\"link\"], [role=\"slider\"], [tabindex]:not([tabindex=\"-1\"])", eu = (e) => !e.closest($l), tu = () => {}, nu = /* @__PURE__ */ new WeakSet(), ru = /* @__PURE__ */ new WeakMap(), iu = 24, au = {
+var tu, nu, ru, iu, au, ou, su, cu = o((() => {
+	Dc(), kc(), un(), Uc(), ri(), tl(), sl(), Tl(), Rl(), Ul(), tu = "a[href], button, label, summary, [role=\"button\"], [role=\"link\"], [role=\"slider\"], [tabindex]:not([tabindex=\"-1\"])", nu = (e) => !e.closest(tu), ru = () => {}, iu = /* @__PURE__ */ new WeakSet(), au = /* @__PURE__ */ new WeakMap(), ou = 24, su = {
 		duration: 250,
 		easing: "cubic-bezier(0.38, 0.7, 0.125, 1)"
 	};
-})), su = /* @__PURE__ */ c({
-	prepareVariables: () => fl,
-	presentSheet: () => du
+})), lu = /* @__PURE__ */ c({
+	prepareVariables: () => ml,
+	presentSheet: () => pu
 });
-function cu(e) {
+function uu(e) {
 	let t = e.getAttribute("data-slot");
-	t && qt(e.ownerDocument, `ui-sdk-sheet-${t}`, `@layer ui-sdk { :where([data-slot="${t}"])::backdrop { background: var(--sheet-backdrop, rgb(0 0 0 / 0.2)); pointer-events: auto } }`);
+	t && Yt(e.ownerDocument, `ui-sdk-sheet-${t}`, `@layer ui-sdk { :where([data-slot="${t}"])::backdrop { background: var(--sheet-backdrop, rgb(0 0 0 / 0.2)); pointer-events: auto } }`);
 }
-function lu(e, t) {
+function du(e, t) {
 	let n = [], r = (e) => {
-		for (let i of Array.from(e.children)) t.includes(i) || (t.some((e) => e && i.contains(e)) ? r(i) : i instanceof HTMLElement && n.push(Wt(i, "display", "none")));
+		for (let i of Array.from(e.children)) t.includes(i) || (t.some((e) => e && i.contains(e)) ? r(i) : i instanceof HTMLElement && n.push(Kt(i, "display", "none")));
 	};
 	return r(e), () => n.forEach((e) => e());
 }
-function uu(e, t, n) {
+function fu(e, t, n) {
 	let r, i = t.bind(e, {
 		...n,
 		position: void 0,
 		inline: !0,
 		onShow() {
 			let [t, i] = n.drillIn();
-			return t && (r = lu(t, [e, i])), () => r?.();
+			return t && (r = du(t, [e, i])), () => r?.();
 		},
 		onClose() {
-			r?.(), r = Wt(e, "display", "none");
+			r?.(), r = Kt(e, "display", "none");
 		}
 	});
 	return () => {
 		i(), r?.();
 	};
 }
-function du(e, t, n) {
-	if (n.drillIn) return uu(e, t, n);
+function pu(e, t, n) {
+	if (n.drillIn) return fu(e, t, n);
 	let r = e.parentElement;
 	if (!r) return;
-	cu(r);
+	uu(r);
 	let i;
 	return t.bind(e, {
 		...n,
 		position: void 0,
 		host: () => r,
 		onShow(a) {
-			let o = fu(e, r, t, n, a);
+			let o = mu(e, r, t, n, a);
 			return i = o.sheet, () => {
 				o.hide(), i = void 0;
 			};
@@ -13737,8 +13757,8 @@ function du(e, t, n) {
 		onClose: () => i?.close()
 	});
 }
-function fu(e, t, n, r, i) {
-	let a = null, o = ql(i), s = !r.backdrop?.(), c = Xl(e, {
+function mu(e, t, n, r, i) {
+	let a = null, o = Yl(i), s = !r.backdrop?.(), c = Ql(e, {
 		host: t,
 		snapPoints: () => r.snapPoints ?? ["content"],
 		snapPoint: () => a,
@@ -13755,30 +13775,30 @@ function fu(e, t, n, r, i) {
 			});
 		}
 	});
-	ru.set(i, () => c), r.onSheet?.(c);
-	let l = on(e, "focusin", (e) => {
+	au.set(i, () => c), r.onSheet?.(c);
+	let l = cn(e, "focusin", (e) => {
 		let t = c.snapPoints().at(-1);
 		t && c.snapPoints().length > 1 && e.target.matches("input, textarea") && c.snapTo(t.value, "imperative");
 	}), u = s ? getComputedStyle(e).getPropertyValue("--sheet-backdrop") : "transparent";
 	return u && t.style.setProperty("--sheet-backdrop", u), i.active() && c.open(n.opener() !== "initial"), {
 		sheet: c,
 		hide() {
-			l(), ru.delete(i), c.destroy(), r.onSheet?.(void 0), t.style.removeProperty("--sheet-backdrop");
+			l(), au.delete(i), c.destroy(), r.onSheet?.(void 0), t.style.removeProperty("--sheet-backdrop");
 		}
 	};
 }
-var pu = o((() => {
-	cn(), an(), ou(), Cl();
+var hu = o((() => {
+	un(), sn(), cu(), Tl();
 }));
 // node_modules/@ui-sdk/core/dist/foundation/popups/presentation.js
-ti();
-var mu, hu = () => mu ??= Promise.resolve().then(() => (pu(), su)), gu = (e) => ei && matchMedia(e).matches;
-function _u(e, t, n, r, i) {
+ri();
+var gu, _u = () => gu ??= Promise.resolve().then(() => (hu(), lu)), vu = (e) => ni && matchMedia(e).matches;
+function yu(e, t, n, r, i) {
 	let a = () => {
-		let e = n(), t = e === "auto" && gu("(max-width: 640px) and (pointer: coarse)");
+		let e = n(), t = e === "auto" && vu("(max-width: 640px) and (pointer: coarse)");
 		return e === "sheet" || t ? "sheet" : r;
 	}, o = () => e.set({ presentation: a() }), s = n();
-	return s === "sheet" && o(), ei && !mu && (s === "sheet" || s === "auto" && gu("(pointer: coarse)")) && (window.requestIdleCallback ?? setTimeout)(() => hu().then((e) => e.prepareVariables())), {
+	return s === "sheet" && o(), ni && !gu && (s === "sheet" || s === "auto" && vu("(pointer: coarse)")) && (window.requestIdleCallback ?? setTimeout)(() => _u().then((e) => e.prepareVariables())), {
 		open: o,
 		resolve: a,
 		bind(r, a) {
@@ -13787,11 +13807,11 @@ function _u(e, t, n, r, i) {
 			let c, l = !1, u = () => r.hidden ||= !0, d = new MutationObserver(u), f = (e) => {
 				d.disconnect(), l || (c = e());
 			};
-			hu().then(({ presentSheet: e }) => f(() => e(r, s, {
+			_u().then(({ presentSheet: e }) => f(() => e(r, s, {
 				...i?.sheet,
 				...a
 			})), () => f(() => s.bind(r, a))), u(), d.observe(r, { attributeFilter: ["hidden"] });
-			let p = va(r);
+			let p = ba(r);
 			return () => {
 				l = !0, d.disconnect(), p(), c?.();
 			};
@@ -13799,24 +13819,24 @@ function _u(e, t, n, r, i) {
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/popups/popup-presets.js
-function vu(e, t) {
+function bu(e, t) {
 	let n = e.preset.behavior === "dialog";
-	return n && e.store.set({ presentation: "dialog" }), _u(e.store, () => e.popup, () => e.rules?.presentation ? e.rules.presentation() : e.options().presentation, n ? "dialog" : "popover", t);
+	return n && e.store.set({ presentation: "dialog" }), yu(e.store, () => e.popup, () => e.rules?.presentation ? e.rules.presentation() : e.options().presentation, n ? "dialog" : "popover", t);
 }
-var yu = {
-	payload: Is,
+var xu = {
+	payload: Rs,
 	behavior: "popover",
 	role: "dialog",
-	dismissal: Do,
+	dismissal: ko,
 	modal: !1,
-	placement: ks,
-	presentation: vu,
-	press: As,
-	hover: Ns,
-	resetStyles: Fs
+	placement: js,
+	presentation: bu,
+	press: Ms,
+	hover: Fs,
+	resetStyles: Ls
 };
 // node_modules/@ui-sdk/core/dist/foundation/shortcuts/shortcut-order.js
-function bu(e, t, n = () => !1, r = () => !1) {
+function Su(e, t, n = () => !1, r = () => !1) {
 	if (!e) return 0;
 	let i = typeof e == "function" ? e() : e;
 	if (!i || !i.isConnected) return null;
@@ -13824,10 +13844,10 @@ function bu(e, t, n = () => !1, r = () => !1) {
 	let a = t(i);
 	return a ? a.order ?? 0 : r(i) ? null : 0;
 }
-function xu(e, t) {
+function Cu(e, t) {
 	return e === null ? !1 : t === void 0 || e >= t;
 }
-function Su(e) {
+function wu(e) {
 	if (!e || !e.tagName) return !1;
 	let t = e;
 	if (t.isContentEditable || t.tagName === "TEXTAREA" || t.tagName === "SELECT") return !0;
@@ -13835,31 +13855,31 @@ function Su(e) {
 	let n = t.type;
 	return !/^(button|checkbox|radio|submit|reset|range|color|file|image)$/.test(n);
 }
-ti(), cn();
-var Cu = (e) => (typeof e.keys == "function" ? e.keys() : e.keys) || void 0;
-function wu(e) {
-	return fi(e, !0).split("+").sort().join("+");
+ri(), un();
+var Tu = (e) => (typeof e.keys == "function" ? e.keys() : e.keys) || void 0;
+function Eu(e) {
+	return mi(e, !0).split("+").sort().join("+");
 }
-function Tu() {
+function Du() {
 	let e = [], t = /* @__PURE__ */ new Set(), n = 0, r;
 	function i() {
-		return Ii().filter((e) => e.blocking).at(-1)?.order;
+		return Ri().filter((e) => e.blocking).at(-1)?.order;
 	}
 	function a(e, n) {
 		let { scope: r, when: i, layer: a } = e.options;
 		if (r !== void 0 && !t.has(r) || i && !i()) return null;
-		let o = bu(a, Hi, ji, ya);
-		return xu(o, n) ? o : null;
+		let o = Su(a, Wi, Ni, xa);
+		return Cu(o, n) ? o : null;
 	}
 	function o(t) {
-		if (t.defaultPrevented || sn(t)) return;
-		let n, r, o = li();
+		if (t.defaultPrevented || ln(t)) return;
+		let n, r, o = di();
 		for (let s of e) {
-			let e = Cu(s);
-			if (!e || t.repeat && !s.options.repeat || !vi(t, e, o) || (n ??= {
-				typing: Su(t.composedPath()[0]),
+			let e = Tu(s);
+			if (!e || t.repeat && !s.options.repeat || !bi(t, e, o) || (n ??= {
+				typing: wu(t.composedPath()[0]),
 				blocking: i()
-			}, n.typing && !s.options.allowInInput && !yi(e))) continue;
+			}, n.typing && !s.options.allowInInput && !xi(e))) continue;
 			let c = a(s, n.blocking);
 			c !== null && (!r || c > r.order || c === r.order && s.id > r.entry.id) && (r = {
 				entry: s,
@@ -13869,11 +13889,11 @@ function Tu() {
 		r && (t.preventDefault(), r.entry.handler(t));
 	}
 	function s() {
-		!r && ei && (r = on(document, "keydown", o));
+		!r && ni && (r = cn(document, "keydown", o));
 	}
 	return {
 		register(t, i, a = {}) {
-			typeof t == "string" && wu(t);
+			typeof t == "string" && Eu(t);
 			let o = {
 				keys: t,
 				handler: i,
@@ -13886,11 +13906,11 @@ function Tu() {
 			};
 		},
 		list() {
-			let t = ei ? i() : void 0, n = li();
-			return e.filter((e) => !!Cu(e) && a(e, t) !== null).map((e) => ({
-				keys: Cu(e),
-				hint: hi(Cu(e), n),
-				ariaKeyshortcuts: fi(Cu(e), n),
+			let t = ni ? i() : void 0, n = di();
+			return e.filter((e) => !!Tu(e) && a(e, t) !== null).map((e) => ({
+				keys: Tu(e),
+				hint: _i(Tu(e), n),
+				ariaKeyshortcuts: mi(Tu(e), n),
 				description: e.options.description,
 				scope: e.options.scope
 			}));
@@ -13905,18 +13925,18 @@ function Tu() {
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/shortcuts/shortcuts.js
-var Eu = globalThis[/* @__PURE__ */ Symbol.for("ui-sdk.shortcuts@1")] ??= Tu();
+var Ou = globalThis[/* @__PURE__ */ Symbol.for("ui-sdk.shortcuts@1")] ??= Du();
 // node_modules/@ui-sdk/core/dist/foundation/shortcuts/shortcut-slot.js
-function Du(e, t) {
-	return e ? hi(e, t) : "";
+function ku(e, t) {
+	return e ? _i(e, t) : "";
 }
-function Ou(e) {
-	queueMicrotask(() => e.get().apple !== li() && e.set({ apple: li() }));
+function Au(e) {
+	queueMicrotask(() => e.get().apple !== di() && e.set({ apple: di() }));
 }
-function ku(e, t, n, r) {
+function ju(e, t, n, r) {
 	let i, a, o = () => {
 		let r = e() || void 0;
-		r !== i && (a?.(), i = r, a = r ? Eu.register(r, t, n) : void 0);
+		r !== i && (a?.(), i = r, a = r ? Ou.register(r, t, n) : void 0);
 	};
 	o();
 	let s = r(o);
@@ -13924,22 +13944,22 @@ function ku(e, t, n, r) {
 		s(), a?.();
 	};
 }
-function Au(e, t, n, { beside: r = !1 } = {}) {
-	return So(e, t).find((e) => e.el.contains(n) || r && !!n.parentElement?.contains(e.el))?.props?.shortcut;
+function Mu(e, t, n, { beside: r = !1 } = {}) {
+	return wo(e, t).find((e) => e.el.contains(n) || r && !!n.parentElement?.contains(e.el))?.props?.shortcut;
 }
-function ju(e, t) {
+function Nu(e, t) {
 	return e({
 		props: { shortcut: "string" },
-		state: (e, { props: n, api: r }) => ({ text: Du(n.shortcut ?? t(e, r), e.apple) }),
+		state: (e, { props: n, api: r }) => ({ text: ku(n.shortcut ?? t(e, r), e.apple) }),
 		attrs: () => ({
 			"aria-hidden": "true",
 			translate: "no"
 		}),
 		bind(e, { store: n, api: r, props: i }) {
-			if (Ou(n), e.childNodes.length) return;
+			if (Au(n), e.childNodes.length) return;
 			let a = () => {
 				let a = n.get();
-				e.textContent = Du(i.shortcut ?? t(a, r, e), a.apple);
+				e.textContent = ku(i.shortcut ?? t(a, r, e), a.apple);
 			};
 			a();
 			let o = n.subscribe(a);
@@ -13950,23 +13970,23 @@ function ju(e, t) {
 	});
 }
 // node_modules/@ui-sdk/react/dist/render-element.js
-function Mu(e) {
+function Pu(e) {
 	let t = e;
 	return !!(t?.isDefaultPrevented?.() ?? t?.defaultPrevented);
 }
-function Nu(...e) {
+function Fu(...e) {
 	let t = {};
 	for (let n of e) for (let e in n) {
 		let r = n[e];
 		if (r === void 0) continue;
 		let i = t[e];
-		i === void 0 ? t[e] = r : e === "className" && i ? t.className = `${i} ${r}` : e === "style" && i ? t.style = Pu(i, r) : e === "ref" && i ? t.ref = Lu(i, r) : t[e] = /^on[A-Z]/.test(e) && typeof i == "function" && typeof r == "function" ? (...e) => {
-			r(...e), Mu(e[0]) || i(...e);
+		i === void 0 ? t[e] = r : e === "className" && i ? t.className = `${i} ${r}` : e === "style" && i ? t.style = Iu(i, r) : e === "ref" && i ? t.ref = zu(i, r) : t[e] = /^on[A-Z]/.test(e) && typeof i == "function" && typeof r == "function" ? (...e) => {
+			r(...e), Pu(e[0]) || i(...e);
 		} : r;
 	}
 	return t;
 }
-function Pu(e, t) {
+function Iu(e, t) {
 	if (typeof e != "function" && typeof t != "function") return {
 		...e,
 		...t
@@ -13977,27 +13997,27 @@ function Pu(e, t) {
 		...n(t, r)
 	});
 }
-var Fu = /* @__PURE__ */ new WeakMap();
-function Iu(e, t) {
+var Lu = /* @__PURE__ */ new WeakMap();
+function Ru(e, t) {
 	if (typeof e == "function") return e(t);
 	e && (e.current = t);
 }
-function Lu(e, t) {
+function zu(e, t) {
 	if (!e || !t) return e ?? t;
-	let n = Fu.get(e);
-	n || Fu.set(e, n = /* @__PURE__ */ new WeakMap());
+	let n = Lu.get(e);
+	n || Lu.set(e, n = /* @__PURE__ */ new WeakMap());
 	let r = n.get(t);
 	return r || (r = (n) => {
-		let r = [Iu(e, n), Iu(t, n)];
-		return () => r.forEach((n, r) => typeof n == "function" ? n() : Iu(r ? t : e, null));
+		let r = [Ru(e, n), Ru(t, n)];
+		return () => r.forEach((n, r) => typeof n == "function" ? n() : Ru(r ? t : e, null));
 	}, n.set(t, r)), r;
 }
-function Ru(e) {
+function Bu(e) {
 	let t = e, n = t;
 	for (; n?.$$typeof === /* @__PURE__ */ Symbol.for("react.lazy");) t = n._init(n._payload), n = t;
 	return t;
 }
-function zu(e, t, n, r = {}) {
+function Vu(e, t, n, r = {}) {
 	if (typeof t.className == "function" && (t = {
 		...t,
 		className: t.className(r)
@@ -14008,11 +14028,11 @@ function zu(e, t, n, r = {}) {
 		...t,
 		children: t.children(r)
 	}), typeof n == "function") return n(t, r);
-	let i = Ru(n);
-	return i ? k.cloneElement(i, Nu(t, i.props)) : k.createElement(e, t);
+	let i = Bu(n);
+	return i ? k.cloneElement(i, Fu(t, i.props)) : k.createElement(e, t);
 }
 // node_modules/react/cjs/react-jsx-runtime.production.js
-var Bu = /* @__PURE__ */ s(((e) => {
+var Hu = /* @__PURE__ */ s(((e) => {
 	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.fragment");
 	function r(e, n, r) {
 		var i = null;
@@ -14028,13 +14048,13 @@ var Bu = /* @__PURE__ */ s(((e) => {
 	}
 	e.Fragment = n, e.jsx = r, e.jsxs = r;
 })), X = (/* @__PURE__ */ s(((e, t) => {
-	t.exports = Bu();
-})))(), Vu = (e, t = "") => Object.fromEntries(e.split(" ").map((e) => [e.toLowerCase(), t + e])), Hu = {
+	t.exports = Hu();
+})))(), Uu = (e, t = "") => Object.fromEntries(e.split(" ").map((e) => [e.toLowerCase(), t + e])), Wu = {
 	class: "className",
 	for: "htmlFor",
 	checked: "defaultChecked",
-	.../* @__PURE__ */ Vu("tabIndex readOnly inputMode enterKeyHint autoComplete autoCapitalize autoCorrect spellCheck contentEditable maxLength minLength")
-}, Uu = /* @__PURE__ */ new Set([
+	.../* @__PURE__ */ Uu("tabIndex readOnly inputMode enterKeyHint autoComplete autoCapitalize autoCorrect spellCheck contentEditable maxLength minLength")
+}, Gu = /* @__PURE__ */ new Set([
 	"hidden",
 	"disabled",
 	"readonly",
@@ -14042,9 +14062,9 @@ var Bu = /* @__PURE__ */ s(((e) => {
 	"inert",
 	"checked",
 	"multiple"
-]), Wu = /* @__PURE__ */ new Map();
-function Gu(e) {
-	let t = Wu.get(e);
+]), Ku = /* @__PURE__ */ new Map();
+function qu(e) {
+	let t = Ku.get(e);
 	if (t) return t;
 	t = {};
 	for (let n of e.split(";")) {
@@ -14053,38 +14073,38 @@ function Gu(e) {
 		let r = n.slice(0, e).trim();
 		t[r.startsWith("--") ? r : r.replace(/-(\w)/g, (e, t) => t.toUpperCase())] = n.slice(e + 1).trim();
 	}
-	return Wu.size >= 500 && Wu.clear(), Wu.set(e, t), t;
+	return Ku.size >= 500 && Ku.clear(), Ku.set(e, t), t;
 }
-var Ku = /* @__PURE__ */ Object.assign(/* @__PURE__ */ Vu("Click KeyDown KeyUp ContextMenu PointerDown MouseDown PointerUp PointerMove", "on"), {
+var Ju = /* @__PURE__ */ Object.assign(/* @__PURE__ */ Uu("Click KeyDown KeyUp ContextMenu PointerDown MouseDown PointerUp PointerMove", "on"), {
 	dblclick: "onDoubleClick",
 	focusin: "onFocus",
 	focusout: "onBlur",
 	input: "onChange",
 	submit: "onSubmit"
-}), qu = {
+}), Yu = {
 	by: "framework",
-	attaches: /* @__PURE__ */ Object.keys(Ku)
+	attaches: /* @__PURE__ */ Object.keys(Ju)
 };
-function Ju(e) {
+function Xu(e) {
 	let t = {};
 	for (let n in e) {
 		let r = e[n];
-		r !== void 0 && (t[Hu[n] ?? n] = Uu.has(n) ? !0 : n === "style" ? Gu(r) : r);
+		r !== void 0 && (t[Wu[n] ?? n] = Gu.has(n) ? !0 : n === "style" ? qu(r) : r);
 	}
 	return t;
 }
-function Yu(e, t) {
-	let n = `ui-sdk-${k.useId()}`, r = (r = {}) => Et(() => e({
+function Zu(e, t) {
+	let n = `ui-sdk-${k.useId()}`, r = (r = {}) => Ot(() => e({
 		...t,
 		...r,
 		controller: void 0,
 		id: n
 	})), [i, a] = k.useState(() => r());
-	k.useLayoutEffect(() => kt(i), [i]);
+	k.useLayoutEffect(() => jt(i), [i]);
 	let o = {
 		...t,
 		id: n
-	}, s = ed(t), c = i.get(), l = td(s, () => i.preview(o)), u = l && {
+	}, s = nd(t), c = i.get(), l = rd(s, () => i.preview(o)), u = l && {
 		options: o,
 		outers: s,
 		base: c,
@@ -14093,7 +14113,7 @@ function Yu(e, t) {
 		pending: /* @__PURE__ */ new Set()
 	};
 	k.useLayoutEffect(() => {
-		Qu(i, o, u, s);
+		ed(i, o, u, s);
 	});
 	let d = k.useRef({
 		mounted: 0,
@@ -14101,175 +14121,175 @@ function Yu(e, t) {
 	});
 	k.useEffect(() => {
 		let n = d.current;
-		return n.mounted++, ud.delete(i), ld?.unregister(n), n.destroyed && (n.destroyed = !1, a(r(pd(e, i, t)))), () => {
+		return n.mounted++, fd.delete(i), dd?.unregister(n), n.destroyed && (n.destroyed = !1, a(r(hd(e, i, t)))), () => {
 			n.mounted--, queueMicrotask(() => {
 				if (n.mounted || n.destroyed) return;
-				At(i);
+				Mt(i);
 				let e = () => {
 					n.destroyed = !0, i.destroy();
 				};
-				sd.has(i) ? cd(i) ? fd(i, e) : e() : ld?.register(n, i, n);
+				ld.has(i) ? ud(i) ? md(i, e) : e() : dd?.register(n, i, n);
 			});
 		};
-	}, [i]), k.useEffect(() => Ut());
+	}, [i]), k.useEffect(() => Gt());
 	let f = k.useMemo(() => ({
 		primitive: e,
 		instance: i,
 		get state() {
-			return ad(this);
+			return sd(this);
 		},
 		get api() {
 			return i.api;
 		}
 	}), [i]);
 	if (!u) return f;
-	let p = nd(f, {});
-	return Xu.set(p, u), p;
+	let p = id(f, {});
+	return Qu.set(p, u), p;
 }
-var Xu = /* @__PURE__ */ new WeakMap(), Zu;
-function Qu(e, t, n, r) {
+var Qu = /* @__PURE__ */ new WeakMap(), $u;
+function ed(e, t, n, r) {
 	n && (n.handed = !0);
-	let i = Zu;
-	Zu = n;
+	let i = $u;
+	$u = n;
 	try {
-		td(r, () => e.setOptions(t));
+		rd(r, () => e.setOptions(t));
 	} finally {
-		Zu = i;
+		$u = i;
 	}
 }
-var $u = /* @__PURE__ */ new WeakMap();
-function ed(e) {
+var td = /* @__PURE__ */ new WeakMap();
+function nd(e) {
 	let t;
 	for (let n in e) {
-		let r = $u.get(e[n]);
+		let r = td.get(e[n]);
 		r && (t ??= []).push(r);
 	}
 	return t;
 }
-function td(e, t) {
+function rd(e, t) {
 	if (!e) return t();
 	let n = t;
 	for (let t of e) {
 		let e = n;
-		n = () => od(t, e);
+		n = () => cd(t, e);
 	}
 	return n();
 }
-function nd(e, t) {
+function id(e, t) {
 	let n = Object.defineProperties({}, {
 		...Object.getOwnPropertyDescriptors(e),
 		...Object.getOwnPropertyDescriptors(t),
 		state: {
-			get: () => ad(n),
+			get: () => sd(n),
 			enumerable: !0
 		}
-	}), r = Xu.get(e);
-	return r && Xu.set(n, r), n;
+	}), r = Qu.get(e);
+	return r && Qu.set(n, r), n;
 }
-function rd(e, t, n) {
+function ad(e, t, n) {
 	let r = e.instance.part(t, n);
-	return od(e, (e) => Gn(r, r.props, e));
+	return cd(e, (e) => qn(r, r.props, e));
 }
-function id(e, t, n, r = {}) {
+function od(e, t, n, r = {}) {
 	let i = e.instance.part(t, n);
-	return od(e, (e) => gd(i, i.props, r, e));
+	return cd(e, (e) => vd(i, i.props, r, e));
 }
-function ad(e) {
-	let { instance: t } = e, n = t.get(), r = Xu.get(e);
-	return !r || r.handed ? n : (r.base !== n && (r.base = n, r.state = td(r.outers, () => t.preview(r.options))), r.state ?? n);
+function sd(e) {
+	let { instance: t } = e, n = t.get(), r = Qu.get(e);
+	return !r || r.handed ? n : (r.base !== n && (r.base = n, r.state = rd(r.outers, () => t.preview(r.options))), r.state ?? n);
 }
-function od(e, t, n) {
-	let r = ad(e);
+function cd(e, t, n) {
+	let r = sd(e);
 	return r === e.instance.get() && !n ? t(r) : e.instance.view(r, () => t(r), n);
 }
-var sd = /* @__PURE__ */ new WeakMap(), cd = (e) => !!sd.get(e)?.isConnected, ld = typeof FinalizationRegistry > "u" ? void 0 : new FinalizationRegistry((e) => e.destroy()), ud = /* @__PURE__ */ new Map(), dd;
-function fd(e, t) {
-	ud.set(e, t), dd ??= setInterval(() => {
-		for (let [e, t] of ud) cd(e) || (ud.delete(e), t());
-		ud.size || (clearInterval(dd), dd = void 0);
+var ld = /* @__PURE__ */ new WeakMap(), ud = (e) => !!ld.get(e)?.isConnected, dd = typeof FinalizationRegistry > "u" ? void 0 : new FinalizationRegistry((e) => e.destroy()), fd = /* @__PURE__ */ new Map(), pd;
+function md(e, t) {
+	fd.set(e, t), pd ??= setInterval(() => {
+		for (let [e, t] of fd) ud(e) || (fd.delete(e), t());
+		fd.size || (clearInterval(pd), pd = void 0);
 	}, 1e3);
 }
-function pd(e, t, n) {
-	let r = xr(e).options, i = t.get(), a = {};
+function hd(e, t, n) {
+	let r = Cr(e).options, i = t.get(), a = {};
 	for (let e in i) {
 		let t = `default${e[0].toUpperCase()}${e.slice(1)}`;
 		t in r && n[e] === void 0 && (a[t] = i[e]);
 	}
 	return a;
 }
-var md = /* @__PURE__ */ new WeakMap();
-function hd(e) {
-	let t = md.get(e);
+var gd = /* @__PURE__ */ new WeakMap();
+function _d(e) {
+	let t = gd.get(e);
 	if (t) return t;
-	let n = rr(e, qu), r = !1;
+	let n = ar(e, Yu), r = !1;
 	return t = (e) => {
 		if (r = !e, e) return n(e);
 		queueMicrotask(() => {
 			r && n(null);
 		});
-	}, md.set(e, t), t;
+	}, gd.set(e, t), t;
 }
-function gd(e, t, n, r) {
-	fr(e, n.id);
+function vd(e, t, n, r) {
+	mr(e, n.id);
 	let i = {};
-	for (let [t, n] of Object.entries(Xn(e))) {
-		let e = Ku[t];
+	for (let [t, n] of Object.entries(Qn(e))) {
+		let e = Ju[t];
 		e && (i[e] = (e) => {
 			n(e.nativeEvent), e.nativeEvent.defaultPrevented && !e.isDefaultPrevented() && e.preventDefault();
 		});
 	}
-	return Nu(i, n, Ju(Hn(Bn(e, t, r), (e) => n[Hu[e] ?? e] != null)), {
+	return Fu(i, n, Xu(Wn(Hn(e, t, r), (e) => n[Wu[e] ?? e] != null)), {
 		id: n.id,
-		ref: hd(e)
+		ref: _d(e)
 	});
 }
-function _d(e, t, n = []) {
+function yd(e, t, n = []) {
 	let r = Object.keys(e);
 	return r.length === Object.keys(t).length && r.every((r) => e[r] === t[r] || n.includes(r));
 }
-var vd = /* @__PURE__ */ new WeakMap();
-function yd(e, t) {
+var bd = /* @__PURE__ */ new WeakMap();
+function xd(e, t) {
 	for (let n in {
 		...e,
 		...t
-	}) if ((typeof e[n] != "function" || typeof t[n] != "function") && !un(e[n], t[n])) return !0;
+	}) if ((typeof e[n] != "function" || typeof t[n] != "function") && !fn(e[n], t[n])) return !0;
 	return !1;
 }
-function bd(e, t, n, r) {
-	let { instance: i } = e, [, a] = k.useReducer((e) => e + 1, 0), o = i.part(t, n, !0), s = od(e, (t) => ({
+function Sd(e, t, n, r) {
+	let { instance: i } = e, [, a] = k.useReducer((e) => e + 1, 0), o = i.part(t, n, !0), s = cd(e, (t) => ({
 		handle: e,
 		around: r,
 		props: n,
-		snapshot: Wn(o, n, t),
+		snapshot: Kn(o, n, t),
 		read: /* @__PURE__ */ new Set(),
-		attrs: Bn(o, n, t),
-		present: Gn(o, n, t),
-		version: Sr(i)
+		attrs: Hn(o, n, t),
+		present: qn(o, n, t),
+		version: wr(i)
 	}), r), c = new Proxy(s.snapshot, { get(e, t) {
 		return typeof t == "string" && s.read.add(t), e[t];
-	} }), l = k.useRef(s), u = Xu.get(e);
+	} }), l = k.useRef(s), u = Qu.get(e);
 	u && !u.handed && u.pending.add(l);
 	let d = k.useCallback((e, t = !1) => {
 		let n = l.current;
-		od(n.handle, (r) => {
+		cd(n.handle, (r) => {
 			if (n.read.size) {
-				let e = Wn(o, n.props, r);
-				for (let t of n.read) if (!fn(e[t], n.snapshot[t])) return n.snapshot = e, !0;
+				let e = Kn(o, n.props, r);
+				for (let t of n.read) if (!mn(e[t], n.snapshot[t])) return n.snapshot = e, !0;
 			}
-			let a = Gn(o, n.props, r);
-			return a === n.present ? Sr(i) === n.version && !t ? !1 : (n.version = Sr(i), a && !_d(Bn(o, n.props, r), n.attrs, e ? void 0 : Kn(o))) : !0;
+			let a = qn(o, n.props, r);
+			return a === n.present ? wr(i) === n.version && !t ? !1 : (n.version = wr(i), a && !yd(Hn(o, n.props, r), n.attrs, e ? void 0 : Jn(o))) : !0;
 		}, n.around) && a();
 	}, [i, o]);
 	k.useLayoutEffect(() => {
-		let e = o.props !== n && yd(o.props, n);
-		Zn(o, n), u?.pending.delete(l), o.el && !cd(i) && sd.set(i, o.el), l.current = s, d(!0), e && vd.get(i)?.forEach((e) => e());
+		let e = o.props !== n && xd(o.props, n);
+		$n(o, n), u?.pending.delete(l), o.el && !ud(i) && ld.set(i, o.el), l.current = s, d(!0), e && bd.get(i)?.forEach((e) => e());
 	});
-	let f = qn(o, n);
+	let f = Yn(o, n);
 	return k.useLayoutEffect(() => {
-		let e = () => d(!0, !0), t = vd.get(i);
-		t || vd.set(i, t = /* @__PURE__ */ new Set()), t.add(e);
-		let n = Yn(o, () => {
-			Zu?.pending.has(l) || d(!1);
+		let e = () => d(!0, !0), t = bd.get(i);
+		t || bd.set(i, t = /* @__PURE__ */ new Set()), t.add(e);
+		let n = Zn(o, () => {
+			$u?.pending.has(l) || d(!1);
 		}, l.current.props);
 		return () => {
 			t.delete(e), n();
@@ -14280,30 +14300,30 @@ function bd(e, t, n, r) {
 		d
 	]), c;
 }
-var xd = (e) => typeof e == "object" ? e.kind : e, Sd = (e, t) => {
+var Cd = (e) => typeof e == "object" ? e.kind : e, wd = (e, t) => {
 	if (typeof e != "object") return;
 	let [n, r = t] = e.from.split(".");
 	return {
 		slot: n,
 		prop: r
 	};
-}, Cd = (e) => e.replace(/(^|-)(\w)/g, (e, t, n) => n.toUpperCase());
-function wd(e, t) {
+}, Td = (e) => e.replace(/(^|-)(\w)/g, (e, t, n) => n.toUpperCase());
+function Ed(e, t) {
 	let n = {}, r = {};
 	for (let i in e) (i in t ? n : r)[i] = e[i];
 	return [n, r];
 }
-var Td = /* @__PURE__ */ new WeakMap();
-function Ed(e) {
-	let t = Td.get(e);
-	return t || Td.set(e, t = {
+var Dd = /* @__PURE__ */ new WeakMap();
+function Od(e) {
+	let t = Dd.get(e);
+	return t || Dd.set(e, t = {
 		context: k.createContext(null),
 		provides: /* @__PURE__ */ new Set(),
 		keyed: /* @__PURE__ */ new Set()
 	}), t;
 }
-function Dd({ handle: e, children: t }) {
-	let { context: n } = Ed(e.primitive), r = k.useMemo(() => ({
+function kd({ handle: e, children: t }) {
+	let { context: n } = Od(e.primitive), r = k.useMemo(() => ({
 		handle: e,
 		around: {}
 	}), [e]);
@@ -14312,16 +14332,16 @@ function Dd({ handle: e, children: t }) {
 		children: t
 	});
 }
-function Od(e) {
-	return k.useContext(Ed(e).context)?.handle;
+function Ad(e) {
+	return k.useContext(Od(e).context)?.handle;
 }
-function kd(e) {
-	let t = Od(e);
+function jd(e) {
+	let t = Ad(e);
 	if (!t) throw Error(`The ${e.name} parts must be used inside their root.`);
 	return t;
 }
-function Ad(e, t, n, r = {}, i = "div") {
-	let a = typeof e == "function" ? e : e.primitive, { context: o, provides: s, keyed: c } = Ed(a), l = k.useContext(o), u = typeof e == "function" ? l?.handle : e;
+function Md(e, t, n, r = {}, i = "div") {
+	let a = typeof e == "function" ? e : e.primitive, { context: o, provides: s, keyed: c } = Od(a), l = k.useContext(o), u = typeof e == "function" ? l?.handle : e;
 	if (!u) throw Error(`The ${a.name} ${t} part must be used inside its root.`);
 	let { render: d, ...f } = r, p = k.useMemo(() => ({
 		handle: u,
@@ -14339,31 +14359,31 @@ function Ad(e, t, n, r = {}, i = "div") {
 			...m.shown,
 			[t]: n
 		}
-	} : m, _ = bd(u, t, n, g.shown), v = u.instance.part(t, n, !0);
-	k.useLayoutEffect(() => () => rr(v, qu)(null), [v]);
-	let y = od(u, (e) => {
-		if (!Gn(v, n, e)) return;
-		let t = Ru(d), r = k.isValidElement(t) ? t.props.id : void 0, i = r === void 0 ? f : {
+	} : m, _ = Sd(u, t, n, g.shown), v = u.instance.part(t, n, !0);
+	k.useLayoutEffect(() => () => ar(v, Yu)(null), [v]);
+	let y = cd(u, (e) => {
+		if (!qn(v, n, e)) return;
+		let t = Bu(d), r = k.isValidElement(t) ? t.props.id : void 0, i = r === void 0 ? f : {
 			...f,
 			id: r
 		};
-		return gd(v, n, i, e);
-	}, g.shown), b = y ? zu(i, y, d, _) : null;
+		return vd(v, n, i, e);
+	}, g.shown), b = y ? Vu(i, y, d, _) : null;
 	return g === l ? b : /* @__PURE__ */ (0, X.jsx)(o.Provider, {
 		value: g,
 		children: b
 	});
 }
-function jd(e, t) {
-	let n = xr(e), { context: r, provides: i, keyed: a } = Ed(e);
+function Nd(e, t) {
+	let n = Cr(e), { context: r, provides: i, keyed: a } = Od(e);
 	for (let [e, t] of Object.entries(n.slots)) for (let n in t) {
-		let r = Sd(t[n], n);
-		r && i.add(r.slot), xd(t[n]) === "key" && a.add(e);
+		let r = wd(t[n], n);
+		r && i.add(r.slot), Cd(t[n]) === "key" && a.add(e);
 	}
-	let o = Cd(e.name ?? ""), s = {};
+	let o = Td(e.name ?? ""), s = {};
 	function c(r) {
-		let [i, a] = wd(r, n.options), o = Yu(e, i);
-		return t.root ? Ad(o, "root", ...wd(a, n.slots.root ?? {}), t.root) : /* @__PURE__ */ (0, X.jsx)(Dd, {
+		let [i, a] = Ed(r, n.options), o = Zu(e, i);
+		return t.root ? Md(o, "root", ...Ed(a, n.slots.root ?? {}), t.root) : /* @__PURE__ */ (0, X.jsx)(kd, {
 			handle: o,
 			children: r.children
 		});
@@ -14371,8 +14391,8 @@ function jd(e, t) {
 	c.displayName = o, s.Root = c;
 	for (let [i, a] of Object.entries(t)) {
 		if (i === "root") continue;
-		let t = n.slots[i] ?? {}, c = Object.keys(t).filter((e) => xd(t[e]) === "id"), l = Object.keys(t).find((e) => xd(t[e]) === "key"), u = (n) => {
-			let [s, d] = wd(n, t);
+		let t = n.slots[i] ?? {}, c = Object.keys(t).filter((e) => Cd(t[e]) === "id"), l = Object.keys(t).find((e) => Cd(t[e]) === "key"), u = (n) => {
+			let [s, d] = Ed(n, t);
 			n.id !== void 0 && (d.id = n.id);
 			for (let e of c) {
 				let t = k.useId();
@@ -14381,21 +14401,21 @@ function jd(e, t) {
 			let f = k.useContext(r);
 			l && (s.id ??= f?.handle.api?.internal.keyOf(s[l]));
 			for (let e in t) {
-				let n = t[e], r = Sd(n, e);
+				let n = t[e], r = wd(n, e);
 				if (!r || s[e] !== void 0) continue;
 				let i = f?.around[r.slot];
-				if (!i && n.required) throw Error(`<${u.displayName}> must be used inside <${o}${Cd(r.slot)}>.`);
+				if (!i && n.required) throw Error(`<${u.displayName}> must be used inside <${o}${Td(r.slot)}>.`);
 				s[e] = i?.[r.prop];
 			}
-			return Ad(e, i, s, d, a);
+			return Md(e, i, s, d, a);
 		};
-		u.displayName = o + Cd(i), s[Cd(i)] = u;
+		u.displayName = o + Td(i), s[Td(i)] = u;
 	}
 	return s;
 }
 // node_modules/@ui-sdk/react/dist/button.js
-function Md({ disabled: e, focusableWhenDisabled: t, type: n, pendingAnnouncement: r, debug: i, onClick: a, render: o, ...s }) {
-	let c = Yu(Zr, {
+function Pd({ disabled: e, focusableWhenDisabled: t, type: n, pendingAnnouncement: r, debug: i, onClick: a, render: o, ...s }) {
+	let c = Zu($r, {
 		disabled: e,
 		focusableWhenDisabled: t,
 		type: n,
@@ -14404,38 +14424,38 @@ function Md({ disabled: e, focusableWhenDisabled: t, type: n, pendingAnnouncemen
 	}), l = (e) => {
 		c.api.internal.press(e.nativeEvent, (t) => a?.(e, t)), e.nativeEvent.defaultPrevented && !e.isDefaultPrevented() && e.preventDefault();
 	};
-	return Ad(c, "root", {}, {
+	return Md(c, "root", {}, {
 		...s,
-		render: (e, t) => zu("button", {
+		render: (e, t) => Vu("button", {
 			...e,
 			onClick: l
 		}, o, t)
 	}, "button");
 }
 // ui/src/components/liquid-glass/dom-snapshot.ts
-var Nd = [
+var Fd = [
 	"TopLeft",
 	"TopRight",
 	"BottomRight",
 	"BottomLeft"
 ];
-function Pd(e, t, n) {
+function Id(e, t, n) {
 	let r = e.borderRadius;
 	if (r && !r.includes("%") && !r.includes(" ") && !r.includes("/")) return Math.min(parseFloat(r) || 0, t / 2, n / 2);
 	let i = e.borderTopLeftRadius;
-	return !i.includes("%") && !i.includes(" ") && i === e.borderTopRightRadius && i === e.borderBottomRightRadius && i === e.borderBottomLeftRadius ? Math.min(parseFloat(i) || 0, t / 2, n / 2) : Nd.map((r) => {
+	return !i.includes("%") && !i.includes(" ") && i === e.borderTopRightRadius && i === e.borderBottomRightRadius && i === e.borderBottomLeftRadius ? Math.min(parseFloat(i) || 0, t / 2, n / 2) : Fd.map((r) => {
 		let [i = "0", a = i] = e[`border${r}Radius`].split(" ");
 		return {
-			x: Math.max(0, zd(i, t)),
-			y: Math.max(0, zd(a, n))
+			x: Math.max(0, Vd(i, t)),
+			y: Math.max(0, Vd(a, n))
 		};
 	});
 }
-var Fd = (e) => typeof e == "number" ? e > 0 : e.some((e) => e.x > 0 && e.y > 0), Id = (e, t) => typeof e == "number" ? Math.max(0, e - t) : e.map((e) => ({
+var Ld = (e) => typeof e == "number" ? e > 0 : e.some((e) => e.x > 0 && e.y > 0), Rd = (e, t) => typeof e == "number" ? Math.max(0, e - t) : e.map((e) => ({
 	x: Math.max(0, e.x - t),
 	y: Math.max(0, e.y - t)
-})), Ld = (e) => !!e && e !== "transparent" && !/rgba\(.*,\s*0\)$/.test(e) && !/\/\s*0\)$/.test(e);
-function Rd(e, t) {
+})), zd = (e) => !!e && e !== "transparent" && !/rgba\(.*,\s*0\)$/.test(e) && !/\/\s*0\)$/.test(e);
+function Bd(e, t) {
 	let n = [], r = 0, i = 0;
 	for (let a = 0; a < e.length; a++) {
 		let o = e[a];
@@ -14443,19 +14463,19 @@ function Rd(e, t) {
 	}
 	return n.push(e.slice(i)), n.map((e) => e.trim()).filter(Boolean);
 }
-var zd = (e, t) => e.endsWith("%") ? t * parseFloat(e) / 100 : parseFloat(e) || 0;
-function Bd(e, t) {
+var Vd = (e, t) => e.endsWith("%") ? t * parseFloat(e) / 100 : parseFloat(e) || 0;
+function Hd(e, t) {
 	if (!e) return t / 2;
 	let n = /^calc\(([-\d.]+)% ([+-]) ([\d.]+)px\)$/.exec(e);
-	return n ? t * Number(n[1]) / 100 + (n[2] === "-" ? -1 : 1) * Number(n[3]) : /^-?[\d.]/.test(e) ? zd(e, t) : e === "left" || e === "top" ? 0 : e === "right" || e === "bottom" ? t : t / 2;
+	return n ? t * Number(n[1]) / 100 + (n[2] === "-" ? -1 : 1) * Number(n[3]) : /^-?[\d.]/.test(e) ? Vd(e, t) : e === "left" || e === "top" ? 0 : e === "right" || e === "bottom" ? t : t / 2;
 }
-function Vd(e, t, n) {
-	let [r, i, a, o] = Rd(e, " ");
-	return o ? [r === "right" ? t - Bd(i, t) : Bd(i, t), a === "bottom" ? n - Bd(o, n) : Bd(o, n)] : ((r === "top" || r === "bottom" || i === "left" || i === "right") && ([r, i] = [i, r]), [Bd(r, t), Bd(i, n)]);
+function Ud(e, t, n) {
+	let [r, i, a, o] = Bd(e, " ");
+	return o ? [r === "right" ? t - Hd(i, t) : Hd(i, t), a === "bottom" ? n - Hd(o, n) : Hd(o, n)] : ((r === "top" || r === "bottom" || i === "left" || i === "right") && ([r, i] = [i, r]), [Hd(r, t), Hd(i, n)]);
 }
-var Hd = /* @__PURE__ */ new WeakMap();
-function Ud(e, t = "") {
-	let n = Hd.get(e);
+var Wd = /* @__PURE__ */ new WeakMap();
+function Gd(e, t = "") {
+	let n = Wd.get(e);
 	if (n && n.key === t) return n.ok;
 	let r = !1;
 	try {
@@ -14464,49 +14484,49 @@ function Ud(e, t = "") {
 		let n = t.getContext("2d", { willReadFrequently: !0 });
 		n && (n.drawImage(e, 0, 0, 1, 1), n.getImageData(0, 0, 1, 1), r = !0);
 	} catch {}
-	return Hd.set(e, {
+	return Wd.set(e, {
 		key: t,
 		ok: r
 	}), r;
 }
-var Wd = /* @__PURE__ */ new WeakMap();
-function Gd(e, t) {
+var Kd = /* @__PURE__ */ new WeakMap();
+function qd(e, t) {
 	if (e.complete) return e.naturalWidth > 0;
 	if (!t) return !1;
-	let n = Wd.get(e);
+	let n = Kd.get(e);
 	if (!n) {
 		let t = n = /* @__PURE__ */ new Set();
-		Wd.set(e, t), e.addEventListener("load", () => {
-			Wd.delete(e), t.forEach((e) => e());
+		Kd.set(e, t), e.addEventListener("load", () => {
+			Kd.delete(e), t.forEach((e) => e());
 		}, { once: !0 });
 	}
 	return n.add(t), !1;
 }
-var Kd = (e) => {
+var Jd = (e) => {
 	try {
 		let t = new URL(e, location.href);
 		return t.protocol === "data:" || t.protocol === "blob:" || t.origin === location.origin;
 	} catch {
 		return !1;
 	}
-}, qd = /* @__PURE__ */ new Map();
-function Jd(e) {
-	let t = qd.get(e);
-	return t || (qd.size > 200 && qd.clear(), t = new Image(), Kd(e) || (t.crossOrigin = "anonymous"), t.decoding = "async", t.src = e, qd.set(e, t)), t;
+}, Yd = /* @__PURE__ */ new Map();
+function Xd(e) {
+	let t = Yd.get(e);
+	return t || (Yd.size > 200 && Yd.clear(), t = new Image(), Jd(e) || (t.crossOrigin = "anonymous"), t.decoding = "async", t.src = e, Yd.set(e, t)), t;
 }
-function Yd(e, t, n, r, i, a, o) {
+function Zd(e, t, n, r, i, a, o) {
 	let s = o.objectFit, c = i.w, l = i.h;
 	if (s !== "fill") {
 		let e = Math.min(i.w / n, i.h / r), t = s === "cover" ? Math.max(i.w / n, i.h / r) : s === "none" ? 1 : s === "scale-down" ? Math.min(1, e) : e;
 		c = n * t, l = r * t;
 	}
-	let [u, d] = Vd(o.objectPosition, i.w - c, i.h - l), f = Fd(a) || c > i.w + .5 || l > i.h + .5;
+	let [u, d] = Ud(o.objectPosition, i.w - c, i.h - l), f = Ld(a) || c > i.w + .5 || l > i.h + .5;
 	f && (e.save(), e.beginPath(), e.roundRect(i.x, i.y, i.w, i.h, a), e.clip()), e.drawImage(t, i.x + u, i.y + d, c, l), f && e.restore();
 }
-var Xd = /* @__PURE__ */ new WeakMap(), Zd = !1;
-function Qd(e, t, n, r, i, a) {
-	if (Zd) return;
-	let o = `${n}|${a}|${Math.round(r.w)}x${Math.round(r.h)}`, s = Xd.get(t);
+var Qd = /* @__PURE__ */ new WeakMap(), $d = !1;
+function ef(e, t, n, r, i, a) {
+	if ($d) return;
+	let o = `${n}|${a}|${Math.round(r.w)}x${Math.round(r.h)}`, s = Qd.get(t);
 	if (!s || s.key !== o) {
 		let e = t.cloneNode(!0), i = [t, ...t.querySelectorAll("*")], a = [e, ...e.querySelectorAll("*")];
 		i.forEach((e, t) => {
@@ -14517,14 +14537,14 @@ function Qd(e, t, n, r, i, a) {
 		c.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(e))}`, s = {
 			key: o,
 			image: c
-		}, Xd.set(t, s);
+		}, Qd.set(t, s);
 	}
-	Gd(s.image, i) && (Ud(s.image) ? e.drawImage(s.image, r.x, r.y, r.w, r.h) : Zd = !0);
+	qd(s.image, i) && (Gd(s.image) ? e.drawImage(s.image, r.x, r.y, r.w, r.h) : $d = !0);
 }
-function $d(e, t) {
+function tf(e, t) {
 	let n = [];
 	for (let r of e) {
-		let e = Rd(r, " "), i = [];
+		let e = Bd(r, " "), i = [];
 		for (; e.length && /^-?[\d.]+(%|px)$/.test(e[e.length - 1]);) i.unshift(e.pop());
 		if (!e.length) continue;
 		let a = e.join(" ").replace(/currentcolor/gi, t);
@@ -14541,7 +14561,7 @@ function $d(e, t) {
 	}
 	return n.length > 1 ? n : null;
 }
-function ef(e, t) {
+function nf(e, t) {
 	let n = /^url\((['"]?)(.*)\1\)$/.exec(e);
 	if (n) return {
 		kind: "url",
@@ -14549,7 +14569,7 @@ function ef(e, t) {
 	};
 	let r = /^(repeating-)?(linear|radial)-gradient\(([\s\S]*)\)$/.exec(e);
 	if (!r) return null;
-	let i = !!r[1], a = Rd(r[3], ","), o = a[0] ?? "", s = o.replace(/\bin\s+[\w-]+(\s+\w+\s+hue)?/i, "").trim(), c = s === "" && o !== "";
+	let i = !!r[1], a = Bd(r[3], ","), o = a[0] ?? "", s = o.replace(/\bin\s+[\w-]+(\s+\w+\s+hue)?/i, "").trim(), c = s === "" && o !== "";
 	if (r[2] === "linear") {
 		let e = Math.PI, n = "", r = c;
 		if (/^to\s/.test(s)) {
@@ -14564,7 +14584,7 @@ function ef(e, t) {
 			let t = parseFloat(s);
 			e = s.endsWith("turn") ? t * Math.PI * 2 : s.endsWith("grad") ? t * Math.PI / 200 : s.endsWith("rad") ? t : t * Math.PI / 180, r = !0;
 		}
-		let o = $d(r ? a.slice(1) : a, t);
+		let o = tf(r ? a.slice(1) : a, t);
 		return o && {
 			kind: "linear",
 			repeating: i,
@@ -14573,7 +14593,7 @@ function ef(e, t) {
 			corner: n
 		};
 	}
-	let l = c || /^(circle|ellipse|closest-|farthest-|at\s|-?[\d.]+(px|%))/.test(s), [u = "", d = "center"] = l ? s.split(/\s*\bat\s+/) : [], f = u.match(/-?[\d.]+(px|%)/g) ?? [], p = $d(l ? a.slice(1) : a, t);
+	let l = c || /^(circle|ellipse|closest-|farthest-|at\s|-?[\d.]+(px|%))/.test(s), [u = "", d = "center"] = l ? s.split(/\s*\bat\s+/) : [], f = u.match(/-?[\d.]+(px|%)/g) ?? [], p = tf(l ? a.slice(1) : a, t);
 	return p && {
 		kind: "radial",
 		repeating: i,
@@ -14584,18 +14604,18 @@ function ef(e, t) {
 		at: d
 	};
 }
-var tf = /* @__PURE__ */ new Map();
-function nf(e) {
-	let t = e.backgroundImage, n = /currentcolor/i.test(t) ? `${t}|${e.color}` : t, r = tf.get(n);
-	return r || (tf.size > 300 && tf.clear(), r = Rd(t, ",").map((t) => ef(t, e.color)), tf.set(n, r)), r;
+var rf = /* @__PURE__ */ new Map();
+function af(e) {
+	let t = e.backgroundImage, n = /currentcolor/i.test(t) ? `${t}|${e.color}` : t, r = rf.get(n);
+	return r || (rf.size > 300 && rf.clear(), r = Bd(t, ",").map((t) => nf(t, e.color)), rf.set(n, r)), r;
 }
-function rf(e) {
+function of(e) {
 	let t = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/.exec(e);
 	if (t) return `rgba(${t[1]}, ${t[2]}, ${t[3]}, 0)`;
 	let n = /^([a-z-]+\([^/)]+?)\s*(\/[^)]*)?\)$/.exec(e);
 	return n ? `${n[1]} / 0)` : e;
 }
-function af(e, t, n, r = 1) {
+function sf(e, t, n, r = 1) {
 	let i = e.map((e) => e.at === null ? null : e.px ? e.at / Math.max(t, 1e-6) : e.at / 100);
 	i[0] === null && (i[0] = 0), i[i.length - 1] === null && (i[i.length - 1] = 1);
 	for (let e = 1; e < i.length; e++) {
@@ -14609,8 +14629,8 @@ function af(e, t, n, r = 1) {
 	}
 	let a = [];
 	e.forEach((t, n) => {
-		let r = i[n], o = e[n - 1], s = e[n + 1], c = !Ld(t.color), l = c && !!o && Ld(o.color), u = c && !!s && Ld(s.color);
-		l && a.push([r, rf(o.color)]), u && a.push([r, rf(s.color)]), !l && !u && a.push([r, t.color]);
+		let r = i[n], o = e[n - 1], s = e[n + 1], c = !zd(t.color), l = c && !!o && zd(o.color), u = c && !!s && zd(s.color);
+		l && a.push([r, of(o.color)]), u && a.push([r, of(s.color)]), !l && !u && a.push([r, t.color]);
 	});
 	let o = a[0][0], s = a[a.length - 1][0], c = s - o;
 	if (n && c > 1e-4) {
@@ -14628,7 +14648,7 @@ function af(e, t, n, r = 1) {
 		stops: a.map(([e, t]) => [Math.min(1, Math.max(0, (e - o) / l)), t])
 	};
 }
-function of(e, t, n, r) {
+function cf(e, t, n, r) {
 	if (t.kind === "linear") {
 		let i = t.angle;
 		if (t.corner) {
@@ -14640,29 +14660,29 @@ function of(e, t, n, r) {
 				tl: -e
 			}[t.corner] ?? e;
 		}
-		let a = Math.sin(i), o = Math.cos(i), s = Math.abs(n * a) + Math.abs(r * o), c = af(t.stops, s, t.repeating);
+		let a = Math.sin(i), o = Math.cos(i), s = Math.abs(n * a) + Math.abs(r * o), c = sf(t.stops, s, t.repeating);
 		if (!c) return;
 		let l = (e) => n / 2 + a * s * (e - .5), u = (e) => r / 2 - o * s * (e - .5), d = e.createLinearGradient(l(c.from), u(c.from), l(c.to), u(c.to));
 		for (let [e, t] of c.stops) d.addColorStop(e, t);
 		e.fillStyle = d, e.fillRect(0, 0, n, r);
 		return;
 	}
-	let [i, a] = Vd(t.at, n, r), o = [Math.abs(i), Math.abs(n - i)], s = [Math.abs(a), Math.abs(r - a)], c = t.extent.startsWith("closest") ? Math.min : Math.max, l = c(...o), u = c(...s);
-	if (t.size.length ? (l = zd(t.size[0], n), u = t.size[1] ? zd(t.size[1], r) : l) : t.circle ? l = u = t.extent.endsWith("corner") ? Math.hypot(l, u) : c(l, u) : t.extent.endsWith("corner") && (l *= Math.SQRT2, u *= Math.SQRT2), l < .01 || u < .01) return;
-	let d = af(t.stops, l, t.repeating, Math.hypot(Math.max(...o) / l, Math.max(...s) / u));
+	let [i, a] = Ud(t.at, n, r), o = [Math.abs(i), Math.abs(n - i)], s = [Math.abs(a), Math.abs(r - a)], c = t.extent.startsWith("closest") ? Math.min : Math.max, l = c(...o), u = c(...s);
+	if (t.size.length ? (l = Vd(t.size[0], n), u = t.size[1] ? Vd(t.size[1], r) : l) : t.circle ? l = u = t.extent.endsWith("corner") ? Math.hypot(l, u) : c(l, u) : t.extent.endsWith("corner") && (l *= Math.SQRT2, u *= Math.SQRT2), l < .01 || u < .01) return;
+	let d = sf(t.stops, l, t.repeating, Math.hypot(Math.max(...o) / l, Math.max(...s) / u));
 	if (!d) return;
 	let f = Math.max(0, l * d.from), p = e.createRadialGradient(0, 0, f, 0, 0, Math.max(l * d.to, f + .001));
 	for (let [e, t] of d.stops) p.addColorStop(e, t);
 	e.save(), e.translate(i, a), e.scale(1, u / l), e.fillStyle = p, e.fillRect(-i, -a * l / u, n, r * l / u), e.restore();
 }
-function sf(e, t, n, r, i) {
-	let a = nf(t), o = Rd(t.backgroundSize, ","), s = Rd(t.backgroundPosition, ","), c = Rd(t.backgroundRepeat, ",");
+function lf(e, t, n, r, i) {
+	let a = af(t), o = Bd(t.backgroundSize, ","), s = Bd(t.backgroundPosition, ","), c = Bd(t.backgroundRepeat, ",");
 	for (let t = a.length - 1; t >= 0; t--) {
 		let l = a[t];
 		if (!l) continue;
 		let u = null, d = n.w, f = n.h;
 		if (l.kind === "url") {
-			if (u = Jd(l.src), !Gd(u, i) || !Ud(u)) continue;
+			if (u = Xd(l.src), !qd(u, i) || !Gd(u)) continue;
 			d = u.naturalWidth, f = u.naturalHeight;
 		}
 		let p = o[t % o.length] ?? "auto";
@@ -14670,19 +14690,19 @@ function sf(e, t, n, r, i) {
 			let e = (p === "cover" ? Math.max : Math.min)(n.w / d, n.h / f);
 			d *= e, f *= e;
 		} else {
-			let [e = "auto", t = "auto"] = Rd(p, " "), r = d / f;
-			e !== "auto" && (d = zd(e, n.w)), t !== "auto" && (f = zd(t, n.h)), u && e !== "auto" && t === "auto" && (f = d / r), u && e === "auto" && t !== "auto" && (d = f * r);
+			let [e = "auto", t = "auto"] = Bd(p, " "), r = d / f;
+			e !== "auto" && (d = Vd(e, n.w)), t !== "auto" && (f = Vd(t, n.h)), u && e !== "auto" && t === "auto" && (f = d / r), u && e === "auto" && t !== "auto" && (d = f * r);
 		}
 		if (!(d >= .5 && f >= .5)) continue;
-		let [m, h] = Vd(s[t % s.length] ?? "0% 0%", n.w - d, n.h - f), g = c[t % c.length] ?? "repeat", [_, v = _] = g.split(" "), y = g !== "repeat-y" && _ !== "no-repeat", b = g !== "repeat-x" && v !== "no-repeat", x = n.x + m, S = n.y + h, C = y ? Math.floor((r.x - x) / d) : 0, w = y ? Math.floor((r.x + r.w - x - .01) / d) : 0, T = b ? Math.floor((r.y - S) / f) : 0, E = b ? Math.floor((r.y + r.h - S - .01) / f) : 0;
+		let [m, h] = Ud(s[t % s.length] ?? "0% 0%", n.w - d, n.h - f), g = c[t % c.length] ?? "repeat", [_, v = _] = g.split(" "), y = g !== "repeat-y" && _ !== "no-repeat", b = g !== "repeat-x" && v !== "no-repeat", x = n.x + m, S = n.y + h, C = y ? Math.floor((r.x - x) / d) : 0, w = y ? Math.floor((r.x + r.w - x - .01) / d) : 0, T = b ? Math.floor((r.y - S) / f) : 0, E = b ? Math.floor((r.y + r.h - S - .01) / f) : 0;
 		if (!((w - C + 1) * (E - T + 1) > 400)) try {
-			for (let t = T; t <= E; t++) for (let n = C; n <= w; n++) e.save(), e.translate(x + n * d, S + t * f), u ? e.drawImage(u, 0, 0, d, f) : of(e, l, d, f), e.restore();
+			for (let t = T; t <= E; t++) for (let n = C; n <= w; n++) e.save(), e.translate(x + n * d, S + t * f), u ? e.drawImage(u, 0, 0, d, f) : cf(e, l, d, f), e.restore();
 		} catch {
 			e.restore();
 		}
 	}
 }
-function cf(e, t, n, r, i, a, o, s) {
+function uf(e, t, n, r, i, a, o, s) {
 	let c = t.textContent ?? "", l = c.replace(/\s+/g, " ").trim();
 	if (!l) return;
 	s.selectNodeContents(t);
@@ -14706,50 +14726,50 @@ function cf(e, t, n, r, i, a, o, s) {
 		e.fillText(a, t.left - r + s, l);
 	});
 }
-var lf;
-function uf(e, t, n, r) {
+var df;
+function ff(e, t, n, r) {
 	let i = e.getTransform(), a = i.a, o = i.d, s = Math.max(0, Math.floor(t.x * a + i.e)), c = Math.max(0, Math.floor(t.y * o + i.f)), l = Math.min(e.canvas.width, Math.ceil((t.x + t.w) * a + i.e)) - s, u = Math.min(e.canvas.height, Math.ceil((t.y + t.h) * o + i.f)) - c;
 	if (l < 1 || u < 1) return;
 	let d = Math.ceil(r * a * 3);
-	lf ??= document.createElement("canvas"), lf.width = l + 2 * d, lf.height = u + 2 * d;
-	let f = lf.getContext("2d");
-	f && (f.imageSmoothingEnabled = !1, f.drawImage(e.canvas, s, c, l, u, d, d, l, u), f.drawImage(lf, d, d, 1, u, 0, d, d, u), f.drawImage(lf, d + l - 1, d, 1, u, d + l, d, d, u), f.drawImage(lf, 0, d, l + 2 * d, 1, 0, 0, l + 2 * d, d), f.drawImage(lf, 0, d + u - 1, l + 2 * d, 1, 0, d + u, l + 2 * d, d), e.save(), e.beginPath(), e.roundRect(t.x, t.y, t.w, t.h, n), e.clip(), e.setTransform(1, 0, 0, 1, 0, 0), e.globalAlpha = 1, e.clearRect(s, c, l, u), e.filter = `blur(${r * a}px)`, e.drawImage(lf, s - d, c - d), e.restore());
+	df ??= document.createElement("canvas"), df.width = l + 2 * d, df.height = u + 2 * d;
+	let f = df.getContext("2d");
+	f && (f.imageSmoothingEnabled = !1, f.drawImage(e.canvas, s, c, l, u, d, d, l, u), f.drawImage(df, d, d, 1, u, 0, d, d, u), f.drawImage(df, d + l - 1, d, 1, u, d + l, d, d, u), f.drawImage(df, 0, d, l + 2 * d, 1, 0, 0, l + 2 * d, d), f.drawImage(df, 0, d + u - 1, l + 2 * d, 1, 0, d + u, l + 2 * d, d), e.save(), e.beginPath(), e.roundRect(t.x, t.y, t.w, t.h, n), e.clip(), e.setTransform(1, 0, 0, 1, 0, 0), e.globalAlpha = 1, e.clearRect(s, c, l, u), e.filter = `blur(${r * a}px)`, e.drawImage(df, s - d, c - d), e.restore());
 }
-function df(e, t) {
+function pf(e, t) {
 	let n = e.maskImage || e.webkitMaskImage;
-	if (!n || n === "none" || !n.includes("gradient(") || Rd(n, ",").length !== 1) return null;
+	if (!n || n === "none" || !n.includes("gradient(") || Bd(n, ",").length !== 1) return null;
 	let r = e.maskSize || "auto", i = e.maskPosition || "0% 0%";
 	if (r !== "auto" && r !== "auto auto" || !/^(0%|0px) (0%|0px)$/.test(i)) return null;
 	let a = /gradient\(\s*(to\s+(left|right)\s*,|(90|270|-90)deg)/.test(n) ? t.w : t.h, o = n.replace(/calc\(\s*(-?[\d.]+)%\s*([+-])\s*([\d.]+)px\s*\)/g, (e, t, n, r) => `${a * Number(t) / 100 + (n === "-" ? -1 : 1) * Number(r)}px`);
 	if (o.includes("calc(")) return null;
-	let s = ef(o, e.color);
+	let s = nf(o, e.color);
 	return s && s.kind !== "url" ? s : null;
 }
-var ff = [], pf = 0;
-function mf(e, t, n, r) {
+var mf = [], hf = 0;
+function gf(e, t, n, r) {
 	let i = e.getTransform(), a = Math.max(0, Math.floor(t.x * i.a + i.e)), o = Math.max(0, Math.floor(t.y * i.d + i.f)), s = Math.min(e.canvas.width, Math.ceil((t.x + t.w) * i.a + i.e)) - a, c = Math.min(e.canvas.height, Math.ceil((t.y + t.h) * i.d + i.f)) - o;
 	if (s < 1 || c < 1) return;
-	let l = ff[pf] ??= [document.createElement("canvas"), document.createElement("canvas")], [u, d] = l.map((e) => (e.width = s, e.height = c, e.getContext("2d")));
+	let l = mf[hf] ??= [document.createElement("canvas"), document.createElement("canvas")], [u, d] = l.map((e) => (e.width = s, e.height = c, e.getContext("2d")));
 	if (!u || !d) return void r();
-	u.drawImage(e.canvas, a, o, s, c, 0, 0, s, c), e.save(), e.beginPath(), e.rect(t.x, t.y, t.w, t.h), e.clip(), pf++;
+	u.drawImage(e.canvas, a, o, s, c, 0, 0, s, c), e.save(), e.beginPath(), e.rect(t.x, t.y, t.w, t.h), e.clip(), hf++;
 	try {
 		r();
 	} finally {
-		pf--, e.restore();
+		hf--, e.restore();
 	}
 	d.drawImage(e.canvas, a, o, s, c, 0, 0, s, c);
 	try {
-		for (let [e, r] of [[u, "destination-out"], [d, "destination-in"]]) e.globalCompositeOperation = r, e.setTransform(i.a, 0, 0, i.d, i.e - a + t.x * i.a, i.f - o + t.y * i.d), of(e, n, t.w, t.h), e.setTransform(1, 0, 0, 1, 0, 0), e.globalCompositeOperation = "source-over";
+		for (let [e, r] of [[u, "destination-out"], [d, "destination-in"]]) e.globalCompositeOperation = r, e.setTransform(i.a, 0, 0, i.d, i.e - a + t.x * i.a, i.f - o + t.y * i.d), cf(e, n, t.w, t.h), e.setTransform(1, 0, 0, 1, 0, 0), e.globalCompositeOperation = "source-over";
 	} catch {
 		return;
 	}
 	e.save(), e.setTransform(1, 0, 0, 1, 0, 0), e.globalAlpha = 1, e.filter = "none", e.clearRect(a, o, s, c), e.drawImage(l[0], a, o), e.globalCompositeOperation = "lighter", e.drawImage(l[1], a, o), e.restore();
 }
-function hf(e, t) {
+function _f(e, t) {
 	let n = e.position !== "static", r = (n || t) && e.zIndex !== "auto" && parseInt(e.zIndex, 10) || 0;
 	return r ? [r < 0 ? 0 : 3, r] : [n || e.opacity !== "1" || e.transform !== "none" || e.filter !== "none" || e.isolation === "isolate" || (e.backdropFilter || "none") !== "none" ? 2 : 1, 0];
 }
-function gf(e, t) {
+function vf(e, t) {
 	if (!e || e === "none") return null;
 	let n = /^path\((?:[a-z-]+\s*,\s*)?["'](.*)["']\)$/s.exec(e);
 	if (n) {
@@ -14761,25 +14781,25 @@ function gf(e, t) {
 	let [i, a = ""] = r[1].split(/\s+round\s+/), o = (e, t) => e.endsWith("%") ? parseFloat(e) / 100 * t : parseFloat(e) || 0, s = i.trim().split(/\s+/), c = o(s[0], t.h), l = o(s[1] ?? s[0], t.w), u = o(s[2] ?? s[0], t.h), d = o(s[3] ?? s[1] ?? s[0], t.w), f = Math.max(0, t.w - d - l), p = Math.max(0, t.h - c - u), m = new Path2D();
 	return m.roundRect(t.x + d, t.y + c, f, p, Math.min(a ? o(a.trim().split(/\s+/)[0], Math.min(f, p)) : 0, f / 2, p / 2)), m;
 }
-var _f = [
+var yf = [
 	"Top",
 	"Right",
 	"Bottom",
 	"Left"
-], vf = (e, t) => [2 * e[0] - t[0], 2 * e[1] - t[1]], yf = (e) => e.width <= 0 || e.height <= 0 || e.width <= 1 && e.height <= 1, bf;
-function xf(e) {
-	if (bf?.of === e) return bf.is;
+], bf = (e, t) => [2 * e[0] - t[0], 2 * e[1] - t[1]], xf = (e) => e.width <= 0 || e.height <= 0 || e.width <= 1 && e.height <= 1, Sf;
+function Cf(e) {
+	if (Sf?.of === e) return Sf.is;
 	let t;
 	try {
 		t = Intl.getCanonicalLocales(e)[0];
 	} catch {}
-	return bf = {
+	return Sf = {
 		of: e,
 		is: t
 	}, t;
 }
-function Sf(e, t, n) {
-	let { origin: r, region: i, pinnedIn: a, skip: o, onStale: s, cacheKey: c = document.documentElement.className, found: l } = n, u = r.left, d = r.top, f = [], p = (e) => !i || e.right > i.left && e.left < i.right && e.bottom > i.top && e.top < i.bottom, m = xf(document.documentElement.lang), h = document.createRange(), g = (n, r, i = !1, a = getComputedStyle(n), s) => {
+function wf(e, t, n) {
+	let { origin: r, region: i, pinnedIn: a, skip: o, onStale: s, cacheKey: c = document.documentElement.className, found: l } = n, u = r.left, d = r.top, f = [], p = (e) => !i || e.right > i.left && e.left < i.right && e.bottom > i.top && e.top < i.bottom, m = Cf(document.documentElement.lang), h = document.createRange(), g = (n, r, i = !1, a = getComputedStyle(n), s) => {
 		if (o?.(n)) return;
 		let c = a.display;
 		if (c === "none" || a.visibility === "hidden") return;
@@ -14809,8 +14829,8 @@ function Sf(e, t, n) {
 					continue;
 				}
 				let n = getComputedStyle(e), a, o = n.position;
-				if (o !== "fixed" && o !== "sticky" && n.display !== "contents" && (a = e.getBoundingClientRect(), yf(a) || !p(a))) continue;
-				let [s, c] = hf(n, t);
+				if (o !== "fixed" && o !== "sticky" && n.display !== "contents" && (a = e.getBoundingClientRect(), xf(a) || !p(a))) continue;
+				let [s, c] = _f(n, t);
 				r.push({
 					node: e,
 					childStyle: n,
@@ -14820,14 +14840,14 @@ function Sf(e, t, n) {
 				});
 			}
 			r.sort((e, t) => e.layer - t.layer || e.z - t.z);
-			for (let { node: t, childStyle: n, rect: i } of r) n ? g(t, v, !1, n, i) : t.nodeType === Node.TEXT_NODE && (e.globalAlpha = v, cf(e, t, a, u, d, m, p, h));
+			for (let { node: t, childStyle: n, rect: i } of r) n ? g(t, v, !1, n, i) : t.nodeType === Node.TEXT_NODE && (e.globalAlpha = v, uf(e, t, a, u, d, m, p, h));
 		};
 		if (c === "contents") {
 			b();
 			return;
 		}
 		let x = s ?? n.getBoundingClientRect();
-		if (yf(x) || !p(x)) return;
+		if (xf(x) || !p(x)) return;
 		if (l) {
 			if (i) l.touched = !0;
 			else if (!l.loose) {
@@ -14840,19 +14860,19 @@ function Sf(e, t, n) {
 			y: x.top - d,
 			w: x.width,
 			h: x.height
-		}, C = gf(a.clipPath, S);
+		}, C = vf(a.clipPath, S);
 		C && (e.save(), e.clip(C));
 		try {
-			let t = df(a, S);
-			t ? mf(e, S, t, () => _(n, a, x, S, v, b)) : _(n, a, x, S, v, b);
+			let t = pf(a, S);
+			t ? gf(e, S, t, () => _(n, a, x, S, v, b)) : _(n, a, x, S, v, b);
 		} finally {
 			C && e.restore();
 		}
 	}, _ = (n, r, a, o, l, f) => {
-		let p, m = () => p ??= Pd(r, a.width, a.height), h = /blur\(([\d.]+)px\)/.exec(r.backdropFilter);
-		h && uf(e, o, m(), Number(h[1])), e.globalAlpha = l;
+		let p, m = () => p ??= Id(r, a.width, a.height), h = /blur\(([\d.]+)px\)/.exec(r.backdropFilter);
+		h && ff(e, o, m(), Number(h[1])), e.globalAlpha = l;
 		let g = r.backgroundClip !== "text", _ = g ? r.backgroundColor : "";
-		if (g && Ld(_) && (e.beginPath(), e.roundRect(o.x, o.y, o.w, o.h, m()), e.fillStyle = _, e.fill()), g && r.backgroundImage !== "none") {
+		if (g && zd(_) && (e.beginPath(), e.roundRect(o.x, o.y, o.w, o.h, m()), e.fillStyle = _, e.fill()), g && r.backgroundImage !== "none") {
 			let t = { ...o };
 			i && (t.x = Math.max(o.x, i.left - u), t.y = Math.max(o.y, i.top - d), t.w = Math.min(o.x + o.w, i.right - u) - t.x, t.h = Math.min(o.y + o.h, i.bottom - d) - t.y);
 			let n = r.backgroundAttachment.includes("fixed") ? {
@@ -14861,10 +14881,10 @@ function Sf(e, t, n) {
 				w: innerWidth,
 				h: innerHeight
 			} : o;
-			e.save(), e.beginPath(), e.roundRect(o.x, o.y, o.w, o.h, m()), e.clip(), sf(e, r, n, t, s), e.restore();
+			e.save(), e.beginPath(), e.roundRect(o.x, o.y, o.w, o.h, m()), e.clip(), lf(e, r, n, t, s), e.restore();
 		}
 		if (r.borderWidth !== "0px") {
-			let t = _f.map((e) => ({
+			let t = yf.map((e) => ({
 				width: parseFloat(r[`border${e}Width`]) || 0,
 				line: r[`border${e}Style`],
 				color: r[`border${e}Color`]
@@ -14880,8 +14900,8 @@ function Sf(e, t, n) {
 				[o.x + s, o.y + o.h - a]
 			];
 			t.forEach(({ width: t, line: n, color: r }, i) => {
-				if (!(!(t > 0) || n === "none" || !Ld(r) || c && i > 0)) {
-					if (e.save(), e.beginPath(), c) e.roundRect(o.x + t / 2, o.y + t / 2, o.w - t, o.h - t, Id(m(), t / 2));
+				if (!(!(t > 0) || n === "none" || !zd(r) || c && i > 0)) {
+					if (e.save(), e.beginPath(), c) e.roundRect(o.x + t / 2, o.y + t / 2, o.w - t, o.h - t, Rd(m(), t / 2));
 					else {
 						let [t, n, r, a] = [
 							l[i],
@@ -14889,38 +14909,38 @@ function Sf(e, t, n) {
 							u[(i + 1) % 4],
 							u[i]
 						];
-						Fd(m()) && (e.roundRect(o.x, o.y, o.w, o.h, m()), e.clip(), e.beginPath());
+						Ld(m()) && (e.roundRect(o.x, o.y, o.w, o.h, m()), e.clip(), e.beginPath());
 						for (let [i, o] of [
-							vf(t, a),
-							vf(n, r),
-							vf(r, n),
-							vf(a, t)
+							bf(t, a),
+							bf(n, r),
+							bf(r, n),
+							bf(a, t)
 						]) e.lineTo(i, o);
 						e.clip(), e.beginPath();
 						let s = [(t[0] + a[0]) / 2, (t[1] + a[1]) / 2], c = [(n[0] + r[0]) / 2, (n[1] + r[1]) / 2];
-						e.moveTo(...vf(s, c)), e.lineTo(...vf(c, s));
+						e.moveTo(...bf(s, c)), e.lineTo(...bf(c, s));
 					}
 					e.lineWidth = t, e.strokeStyle = r, e.setLineDash(n === "dashed" ? [4, 3] : []), e.stroke(), e.restore();
 				}
 			});
 		}
 		if (n instanceof SVGSVGElement) {
-			Qd(e, n, r.color, o, s, c);
+			ef(e, n, r.color, o, s, c);
 			return;
 		}
 		if (n instanceof HTMLCanvasElement) {
-			n.width && n.height && Ud(n) && e.drawImage(n, o.x, o.y, o.w, o.h);
+			n.width && n.height && Gd(n) && e.drawImage(n, o.x, o.y, o.w, o.h);
 			return;
 		}
 		if (n instanceof HTMLImageElement) {
 			let t = n.currentSrc || n.src;
 			if (!t) return;
-			let i = n.complete && n.naturalWidth && Ud(n, t) ? n : Jd(t);
-			Gd(i, s) && Ud(i, t) && Yd(e, i, i.naturalWidth, i.naturalHeight, o, m(), r);
+			let i = n.complete && n.naturalWidth && Gd(n, t) ? n : Xd(t);
+			qd(i, s) && Gd(i, t) && Zd(e, i, i.naturalWidth, i.naturalHeight, o, m(), r);
 			return;
 		}
 		if (n instanceof HTMLVideoElement) {
-			n.readyState >= 2 && n.videoWidth && Ud(n, n.currentSrc) && Yd(e, n, n.videoWidth, n.videoHeight, o, m(), r);
+			n.readyState >= 2 && n.videoWidth && Gd(n, n.currentSrc) && Zd(e, n, n.videoWidth, n.videoHeight, o, m(), r);
 			return;
 		}
 		let v = n !== t && r.overflow !== "visible" && n !== document.body && n !== document.documentElement;
@@ -14936,8 +14956,8 @@ function Sf(e, t, n) {
 	}
 	e.globalAlpha = 1;
 }
-function Cf(e, t, n, r, i) {
-	Sf(e, t, {
+function Tf(e, t, n, r, i) {
+	wf(e, t, {
 		...i,
 		origin: n,
 		region: {
@@ -14949,7 +14969,7 @@ function Cf(e, t, n, r, i) {
 	});
 }
 // ui/src/components/liquid-glass/engine.ts
-function wf(e, t, { omega: n, zeta: r }, i) {
+function Ef(e, t, { omega: n, zeta: r }, i) {
 	let a = e.x - t;
 	if (r > .9995) {
 		let r = e.v + n * a, o = Math.exp(-n * i);
@@ -14961,7 +14981,7 @@ function wf(e, t, { omega: n, zeta: r }, i) {
 	let o = Math.max(1, Math.abs(t)), s = Math.abs(e.x - t) < 5e-4 * o && Math.abs(e.v) < .005 * o;
 	return s && (e.x = t, e.v = 0), !s;
 }
-var Tf = {
+var Df = {
 	amount: 3.55,
 	stack: 3,
 	select: .45,
@@ -14978,7 +14998,7 @@ var Tf = {
 	coverUntil: .1,
 	coverFadeSpeed: 10,
 	halo: .35
-}, Ef = {
+}, Of = {
 	line: 1,
 	band: .7,
 	depth: .58,
@@ -14997,26 +15017,26 @@ var Tf = {
 	bounce: .6,
 	tint: 1,
 	fade: 600
-}, Df = {
-	...Tf,
+}, kf = {
+	...Df,
 	reach: .7,
 	spread: .7,
 	riseSpeed: 24,
 	coverUntil: .5
-}, Of = {
+}, Af = {
 	hold: .05,
 	riseSpeed: 90,
 	fadeSpeed: 11,
 	spreadSpeed: 10
-}, kf = {
-	...Tf,
+}, jf = {
+	...Df,
 	stack: 3.5,
 	hold: .5
-}, Af = {
-	...Df,
-	stack: kf.stack,
-	hold: kf.hold
-}, jf = {
+}, Mf = {
+	...kf,
+	stack: jf.stack,
+	hold: jf.hold
+}, Nf = {
 	on: !0,
 	strength: .3,
 	strengthDark: .16,
@@ -15027,7 +15047,7 @@ var Tf = {
 	rise: .24,
 	riseBounce: .2,
 	fade: .42
-}, Mf = {
+}, Pf = {
 	press: {
 		omega: 16,
 		zeta: .6
@@ -15068,7 +15088,7 @@ var Tf = {
 		omega: 40,
 		zeta: .999
 	}
-}, Nf = {
+}, Ff = {
 	on: !0,
 	smallUntil: 72,
 	smallReach: 4,
@@ -15088,7 +15108,7 @@ var Tf = {
 	stretchMax: .12,
 	driftIn: 12,
 	driftOut: 10
-}, Pf = {
+}, If = {
 	on: !0,
 	reach: 1.2,
 	reachMin: 2,
@@ -15096,10 +15116,10 @@ var Tf = {
 	light: .07,
 	lightFade: 1
 };
-function Ff(e) {
-	return Pf.on ? Math.min(Math.max(Pf.reach * e, Pf.reachMin), Math.max(Pf.reachMin, Pf.reachMax)) : 0;
+function Lf(e) {
+	return If.on ? Math.min(Math.max(If.reach * e, If.reachMin), Math.max(If.reachMin, If.reachMax)) : 0;
 }
-var If = {
+var Rf = {
 	wait: .117,
 	lead: .05,
 	stagger: .02,
@@ -15109,7 +15129,7 @@ var If = {
 	grownStep: .05,
 	overshoot: .06,
 	softness: .26
-}, Lf = /* @__PURE__ */ new WeakSet(), Rf = {
+}, zf = /* @__PURE__ */ new WeakSet(), Bf = {
 	stretch: {
 		open: 2.12,
 		close: 1.12
@@ -15122,11 +15142,11 @@ var If = {
 		open: .4,
 		close: .27
 	}
-}, zf = "default", Bf = (e) => e ?? zf, Vf = "[data-glass-tempo=quick]{--glass-swap-time:.25s;--glass-swap-ease:cubic-bezier(0.23,1,0.32,1);--glass-letter-time:.25s;--glass-letter-ease:cubic-bezier(0.23,1,0.32,1)}\n[data-glass-tempo=default]{--glass-swap-time:.38s;--glass-swap-ease:cubic-bezier(.2,.8,.2,1);--glass-letter-time:.4s;--glass-letter-ease:ease-out}";
-function Hf(e, t, n = .55) {
+}, Vf = "default", Hf = (e) => e ?? Vf, Uf = "[data-glass-tempo=quick]{--glass-swap-time:.25s;--glass-swap-ease:cubic-bezier(0.23,1,0.32,1);--glass-letter-time:.25s;--glass-letter-ease:cubic-bezier(0.23,1,0.32,1)}\n[data-glass-tempo=default]{--glass-swap-time:.38s;--glass-swap-ease:cubic-bezier(.2,.8,.2,1);--glass-letter-time:.4s;--glass-letter-ease:ease-out}";
+function Wf(e, t, n = .55) {
 	return t > 0 ? Math.sign(e) * t * (1 - 1 / (Math.abs(e) * n / t + 1)) : 0;
 }
-var Uf = {
+var Gf = {
 	weight: 6,
 	openSpeed: 11,
 	openDamping: 1,
@@ -15184,7 +15204,7 @@ var Uf = {
 	closeKick: 1,
 	frostFrom: 0,
 	frostTo: .05
-}, Wf = {
+}, Kf = {
 	open: .94,
 	openBounce: .18,
 	close: .56,
@@ -15211,28 +15231,28 @@ var Uf = {
 	contentZoomFrom: .45,
 	frostFrom: 0,
 	frostTo: .3
-}, Q = (e, t, n) => e + (t - e) * n, $ = (e, t = 0, n = 1) => Math.max(t, Math.min(n, e)), Gf = (e, t, n) => {
+}, Q = (e, t, n) => e + (t - e) * n, $ = (e, t = 0, n = 1) => Math.max(t, Math.min(n, e)), qf = (e, t, n) => {
 	let r = $((n - e) / (t - e));
 	return r * r * (3 - 2 * r);
-}, Kf = (e, t, n) => [
+}, Jf = (e, t, n) => [
 	Q(e[0], t[0], n),
 	Q(e[1], t[1], n),
 	Q(e[2], t[2], n)
-], qf = (e) => `rgb(${Math.round(e[0] * 255)} ${Math.round(e[1] * 255)} ${Math.round(e[2] * 255)})`, Jf = (e) => !!e && e !== "transparent" && !/rgba\(.*,\s*0\)$/.test(e) && !/\/\s*0\)$/.test(e);
-function Yf(e) {
+], Yf = (e) => `rgb(${Math.round(e[0] * 255)} ${Math.round(e[1] * 255)} ${Math.round(e[2] * 255)})`, Xf = (e) => !!e && e !== "transparent" && !/rgba\(.*,\s*0\)$/.test(e) && !/\/\s*0\)$/.test(e);
+function Zf(e) {
 	for (let t = e; t; t = t.parentElement) {
 		let e = getComputedStyle(t).backgroundColor;
-		if (Jf(e)) return e;
+		if (Xf(e)) return e;
 	}
 	return getComputedStyle(document.documentElement).colorScheme.includes("dark") ? "black" : "white";
 }
-var Xf = [
+var Qf = [
 	"uDrops[0]",
 	"uDrops[1]",
 	"uDrops[2]",
 	"uDrops[3]"
-], Zf = "#version 300 es\nin vec2 a;\nvoid main() { gl_Position = vec4(a, 0.0, 1.0); }\n", Qf = "#version 300 es\nprecision highp float;\nuniform sampler2D uWas, uNext;\nuniform vec4 uMix;\nout vec4 o;\nvoid main() {\n  vec2 st = gl_FragCoord.xy / vec2(textureSize(uNext, 0)) + uMix.xy;\n  o = mix(textureLod(uWas, st, 0.0), texelFetch(uNext, ivec2(gl_FragCoord.xy), 0), uMix.z);\n}\n", $f = "#version 300 es\nprecision highp float;\nuniform vec2 uSize, uCenter, uHalf, uLightDir, uRoom;\nuniform float uUnit, uDevicePx, uRadius, uBevel, uBodyX, uBand, uFieldRadius;\n// The body's four corners, where they differ (GlassLens.corners): top left, top right, bottom\n// right, bottom left. uCorners is their radius, uFieldCorners the radius the bend follows at each\n// (as uRadius and uFieldRadius, which all four equal on every other glass).\nuniform vec4 uCorners, uFieldCorners;\nuniform vec3 uDrop;\n// More droplets (GlassLens.droplets), four at most: centre, radius, bridge softness.\nuniform vec4 uDrops[4];\nuniform float uDropCount;\nuniform vec4 uBlob;\nuniform vec2 uBlobShape, uBlobNeck, uBlobFade;\nuniform float uRim, uCaustic, uInner, uTopRefl, uTopBase, uRimWidth, uFresnel;\nuniform float uShadow, uShadowSoft, uShadowOffset, uShadowFlush;\nuniform float uLightMix, uEdgeClear;\nuniform vec3 uSurface, uColor, uBorder;\nuniform float uBorderWidth, uBorderAlpha;\n// An outline (GlassLens.outline): its colour and opacity, and its width.\nuniform vec4 uOutline;\nuniform float uOutlineWidth;\nuniform sampler2D uBack, uFront;\nuniform float uTextured, uRefract, uMag, uDisp, uBlurCenter, uBlurEdge, uBlurShift, uFrost, uFrostBlur, uFrostMix;\nuniform float uFrostEdge, uSaturation, uBendCurve, uEdgeBand;\nuniform vec2 uRadial;\nuniform vec4 uBezel;\nuniform float uBezelShine;\nuniform vec4 uGlow;\nuniform vec2 uGlowHalo;\nuniform float uGlowBlob;\nuniform vec4 uLight;\nuniform vec4 uBlobMat;\nuniform vec4 uBlobLine;\nuniform vec4 uBlobLook;\n// The frost of large glass, worked out beforehand at a fraction of the size (FROST_PASS in the\n// engine). uFrostPass.x: 0 = no such picture, the frost is worked out here as ever; 1 = this draw\n// is that picture; 2 = this draw reads it. Then how many pixels one of its texels covers each\n// way, and 1 / (that x the picture's size), to find a pixel in it.\nuniform sampler2D uFrostPic;\nuniform vec4 uFrostPass;\n// How many halvings smaller the picture of the page was painted (BACK_SKIP in the engine): its\n// mip levels are read that many lower.\nuniform float uBackSkip;\nuniform float uCssPx;\nuniform sampler2D uAround;\nuniform vec4 uAroundBox;\nuniform float uAroundScale, uReach;\nuniform vec4 uMirror, uSeen;\nuniform vec2 uBounce;\nuniform float uFall, uSoft;\nuniform vec2 uUnder;\n// The glass this one melts into (COHESION), up to four, in this glass's design units. uNear: centre\n// (from the lens centre) and half size. uNearShape: corner radius, the radius its bend follows (as\n// uFieldRadius), the bridge's softness, bevel. What the two share across the bridge: uNearTint\n// (tint colour and how much of it covers clear glass, or the colour of tinted glass), uNearLine\n// (rim line colour and opacity), uNearLook (bend, 1 = clear, rim line width, cursor light angle),\n// uNearShade (shadow, its softness and offset, its design unit in this glass's), uNearMirror (as\n// uMirror.z, uReach and uSoft, and how much it mirrors, × this glass's) and the light of a press,\n// uNearGlow and uNearLight (as uGlow and uLight).\n// uNearPair: 1 = that glass's canvas lies over this one's; how joined the two are (0 = apart, 1 =\n// the bridge between them has some body: the light of a press on either fills both).\nuniform float uNearCount;\nuniform vec4 uNear[4], uNearShape[4], uNearTint[4], uNearLine[4], uNearLook[4], uNearShade[4], uNearMirror[4], uNearGlow[4], uNearLight[4];\nuniform vec2 uNearPair[4];\n// How far the light of a press runs into the glass it reaches before it has faded (× its half height).\nuniform float uNearFade;\nout vec4 outColor;\n\n// design units -> texture uv (textures are uploaded flipped: top row at v = 1)\nvec2 toUv(vec2 d) {\n  vec2 q = d * uUnit;\n  return clamp(vec2(q.x / uSize.x, 1.0 - q.y / uSize.y), vec2(0.0005), vec2(0.9995));\n}\nvec3 backdrop(vec2 st, float lod) {\n  vec4 c = textureLod(uBack, st, max(lod - uBackSkip, 0.0));\n  return c.rgb + (1.0 - c.a) * uSurface;\n}\n// What surrounds the glass (GlassLens.reflection), at a point of the canvas in design units and\n// blurred over spread. Where the picture is empty, or there is none, it is the surface colour.\nvec3 around(vec2 d, float spread) {\n  vec2 st = clamp((d - uAroundBox.xy) / uAroundBox.zw, vec2(0.002), vec2(0.998));\n  vec4 c = textureLod(uAround, vec2(st.x, 1.0 - st.y), log2(max(spread * uAroundScale, 1.0)));\n  return c.rgb + (1.0 - c.a) * uSurface;\n}\n// Frosted glass: the backdrop under a gaussian blur of deviation sigma (design units),\n// gathered from 32 taps on a golden-angle spiral out to 2.5 deviations. Each tap reads a\n// mip about as wide as the gap between taps, so the frost stays smooth while the backdrop moves.\nvec3 frosted(vec2 p, float sigma) {\n  float lod = max(log2(sigma * 0.8 * uUnit) - 0.5, 0.0);\n  vec3 sum = vec3(0.0);\n  float total = 0.0;\n  for (int i = 0; i < 32; i++) {\n    float f = float(i) + 0.5;\n    float r = sqrt(f / 32.0) * 2.5 * sigma;\n    float a = f * 2.39996323;\n    float w = exp(-0.5 * r * r / (sigma * sigma));\n    sum += backdrop(toUv(p + r * vec2(cos(a), sin(a))), lod) * w;\n    total += w;\n  }\n  return sum / total;\n}\n// The sharp bend: the backdrop at p pushed by bend, its colours split slightly.\nvec3 bent(vec2 p, vec2 bend, float split, float lod) {\n  return vec3(\n    backdrop(toUv(p + bend * (1.0 + split)), lod).r,\n    backdrop(toUv(p + bend), lod).g,\n    backdrop(toUv(p + bend * (1.0 - split)), lod).b);\n}\nfloat roundRect(vec2 p, vec2 b, float r) {\n  vec2 q = abs(p) - b + r;\n  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;\n}\n// The body: a rounded box with a radius of its own in each corner. (The four distances agree\n// where the quadrants meet: away from a corner, a rounded box does not depend on its radius.)\nfloat bodyRect(vec2 p, vec4 r) {\n  return roundRect(p, uHalf, p.x < 0.0 ? (p.y < 0.0 ? r.x : r.w) : (p.y < 0.0 ? r.y : r.z));\n}\nfloat melt(float a, float b, float k) {\n  float h = clamp(0.5 + 0.5 * (a - b) / k, 0.0, 1.0);\n  return mix(a, b, h) - k * h * (1.0 - h);\n}\n// The glass shape: a pill body, smoothly unioned with a separating droplet.\nfloat bodyShape(vec2 p) {\n  float body = bodyRect(p - vec2(uBodyX, 0.0), uCorners);\n  if (uDrop.y > 0.0) {\n    float d = length(p - vec2(uDrop.x, 0.0)) - uDrop.y;\n    float k = max(uDrop.z, 1e-3);\n    float h = clamp(0.5 + 0.5 * (d - body) / k, 0.0, 1.0);\n    body = mix(d, body, h) - k * h * (1.0 - h);\n  }\n  // A row of droplets: each melts into the body and the droplets before it, so they leave as a chain.\n  for (int i = 0; i < 4; i++) {\n    if (float(i) >= uDropCount) break;\n    body = melt(length(p - uDrops[i].xy) - uDrops[i].z, body, max(uDrops[i].w, 1e-3));\n  }\n  return body;\n}\n// ...and with the optional second box (uBlobShape.y = its bridge softness, 0 = none).\nfloat blobSoft(vec2 p) {\n  float k = uBlobShape.y;\n  if (uBlobNeck.y > 0.0) {\n    float n = (p.x - uBlobNeck.x) / uBlobNeck.y;\n    // A peaked falloff: as the softness drops, the bridge thins into a thread before it breaks.\n    k *= exp(0.2 - sqrt(n * n + 0.04));\n  }\n  // On a small body the bridge belongs to the side that faces the second box: towards the far\n  // edge the softness fades out (uBlobFade: how much, and how far in), or it raises a ridge there.\n  if (uBlobFade.x > 0.0) {\n    float back = smoothstep(-uHalf.y, -uHalf.y + 2.0 * uHalf.y * max(uBlobFade.y, 0.01), p.y * sign(uBlob.y));\n    k *= mix(1.0, back, uBlobFade.x);\n  }\n  return max(k, 1e-3);\n}\n// The glass's own shape: the body, its droplet and its blob.\nfloat selfShape(vec2 p) {\n  float s = bodyShape(p);\n  if (uBlobShape.y <= 0.0) return s;\n  return melt(roundRect(p - uBlob.xy, uBlob.zw, uBlobShape.x), s, blobSoft(p));\n}\n// A glass this one melts into (COHESION): a rounded box.\nfloat nearBox(int i, vec2 p) {\n  return roundRect(p - uNear[i].xy, uNear[i].zw, uNearShape[i].x);\n}\n// The shape: its own, melted into every glass within reach.\nfloat shape(vec2 p) {\n  float s = selfShape(p);\n  for (int i = 0; i < 4; i++) {\n    if (float(i) >= uNearCount) break;\n    s = melt(nearBox(i, p), s, max(uNearShape[i].z, 1e-3));\n  }\n  return s;\n}\n// What casts the drop shadow: the body alone once a blob has a glass of its own.\nfloat caster(vec2 p) {\n  return uBlobShape.y > 0.0 && uBlobLine.z > 0.5 ? bodyShape(p) : shape(p);\n}\n// The body with corners at least as round as the bend is deep (see uBand in main).\nfloat field(vec2 p) {\n  float f = bodyRect(p - vec2(uBodyX, 0.0), uFieldCorners);\n  if (uBlobShape.y > 0.0) f = melt(roundRect(p - uBlob.xy, uBlob.zw, uBlobShape.x), f, blobSoft(p));\n  for (int i = 0; i < 4; i++) {\n    if (float(i) >= uNearCount) break;\n    f = melt(roundRect(p - uNear[i].xy, uNear[i].zw, uNearShape[i].y), f, max(uNearShape[i].z, 1e-3));\n  }\n  return f;\n}\n// The reference darkens linear colour; on sRGB values the same factor is k^(1/2.2).\nfloat dim(float k) { return pow(clamp(k, 0.0, 1.0), 1.0 / 2.2); }\nvec3 dim(vec3 k) { return pow(clamp(k, 0.0, 1.0), vec3(1.0 / 2.2)); }\nfloat height(vec2 p, float bevel) {\n  float t = pow(clamp(-shape(p) / bevel, 0.0, 1.0), 1.0 / 1.4);\n  return sqrt(1.0 - (1.0 - t) * (1.0 - t));\n}\n// Radial bend (the SVG card's): towards the centre, strongest at the rim, fading over the\n// half size. uRadial is the full bend per axis (design units); uEdgeBand / 0.35 = bendDepth.\nfloat radialRatio(float d) {\n  return clamp(1.0 - abs(d) / (min(uHalf.x, uHalf.y) * uEdgeBand / 0.35), 0.0, 1.0);\n}\n// d = shape(q): the caller has it already.\nvec2 radialBend(vec2 q, float d) {\n  vec2 c = q - vec2(uBodyX, 0.0);\n  float k = pow(radialRatio(d), uBendCurve) * smoothstep(1.5 * uCssPx, -0.5 * uCssPx, d);\n  return -c / max(length(c), 1e-4) * k * uRadial;\n}\n// Frost after the bend: every tap is bent on its own, and taps outside the glass are left\n// out (the SVG filter saw nothing beyond the card), so the rim keeps its colour.\nvec3 frostedRadial(vec2 q, float dq, float sigma) {\n  float lod = max(log2(sigma * 0.8 * uUnit) - 0.5, 0.0);\n  vec3 sum = vec3(0.0);\n  float total = 0.0;\n  for (int i = 0; i < 32; i++) {\n    float f = float(i) + 0.5;\n    float r = sqrt(f / 32.0) * 2.5 * sigma;\n    float a = f * 2.39996323;\n    vec2 t = q + r * vec2(cos(a), sin(a));\n    // One shape per tap: it masks the tap and bends it.\n    float dt = shape(t);\n    float w = exp(-0.5 * r * r / (sigma * sigma)) * step(dt, 0.0);\n    sum += backdrop(toUv(uCenter + t + radialBend(t, dt)), lod) * w;\n    total += w;\n  }\n  return total > 1e-4 ? sum / total : backdrop(toUv(uCenter + q + radialBend(q, dq)), lod);\n}\n// How much of the frost this deep in the glass is read from the picture (0 = worked out here).\n// Within four of the picture's texels of the rim it is worked out in full: it changes too fast\n// there for a smaller picture. The picture fades in over the inner half of that band.\nfloat frostDeep(float d) {\n  if (uFrostPass.x < 1.5) return 0.0;\n  float band = 4.0 * uFrostPass.y * uDevicePx;\n  return 1.0 - smoothstep(-band, -0.5 * band, d);\n}\nvec3 frostPicture() {\n  return texture(uFrostPic, gl_FragCoord.xy * uFrostPass.zw).rgb;\n}\n\nvoid main() {\n  // The frost's own pass draws one texel for every uFrostPass.y pixels each way, and a little\n  // past the rim, so that a pixel on the rim finds its neighbours in the picture.\n  bool pre = uFrostPass.x > 0.5 && uFrostPass.x < 1.5;\n  vec2 fc = pre ? gl_FragCoord.xy * uFrostPass.y : gl_FragCoord.xy;\n  float frostReach = pre ? 1.0 + 2.0 * uFrostPass.y * uDevicePx : 1.0;\n  vec2 px = vec2(fc.x, uSize.y - fc.y);\n  vec2 local = px / uUnit - uCenter;\n  float dist = shape(local);\n\n  // Melted into other glass (COHESION), both canvases draw one body: each its own side of the line\n  // where the two glasses are as near (side: how much nearer the nearest neighbour is here). What\n  // the look depends on is shared across the bridge: a neighbour takes r / (1 + Σ r) of it, none\n  // deep in this glass, half on that line, all of it deep in its own glass. Both canvases work out\n  // the same values on the line, so it does not show. Without neighbours, each is this glass's own.\n  float side = -1.0;\n  float share = 1.0;\n  float mine = dist;\n  float nearTotal = 1.0;\n  float nearT[4] = float[4](0.0, 0.0, 0.0, 0.0);\n  float nearD[4] = float[4](0.0, 0.0, 0.0, 0.0);\n  float scale = 1.0;\n  float bevel = uBevel;\n  float refract = uRefract;\n  float blurShift = uBlurShift;\n  float shadowAmount = uShadow;\n  float shadowSoft = uShadowSoft;\n  float shadowOffset = uShadowOffset;\n  float ny = local.y / uHalf.y;\n  float nx = (local.x - uBodyX) / uHalf.x;\n  float ly = local.y;\n  vec2 lightDir = uLightDir;\n  vec3 lineColor = uBorder;\n  float lineAlpha = step(1e-4, uBorderWidth) * uBorderAlpha;\n  float lineWidth = uBorderWidth;\n  vec3 mirrorShape = vec3(uMirror.z, uReach, uSoft);\n  float glowNear = 0.0;\n  float lightNear = 0.0;\n  float ownLight = 1.0;\n  if (uNearCount > 0.0) {\n    mine = selfShape(local);\n    float nearest = 1e9;\n    float sumScale = 1.0;\n    float sumBevel = uBevel;\n    float sumRefract = uRefract;\n    vec3 sumShadow = vec3(uShadow, uShadowSoft, uShadowOffset);\n    vec3 sumPlace = vec3(ny, nx, ly);\n    vec2 sumDir = uLightDir;\n    vec3 sumLine = uBorder * lineAlpha;\n    float sumAlpha = lineAlpha;\n    float sumWidth = uBorderWidth * lineAlpha;\n    vec3 sumMirror = mirrorShape;\n    float apartAll = 0.0;\n    float glowJoined = 0.0;\n    float lightJoined = 0.0;\n    for (int i = 0; i < 4; i++) {\n      if (float(i) >= uNearCount) break;\n      float d = nearBox(i, local);\n      nearD[i] = d;\n      nearest = min(nearest, d);\n      // How far this point has gone over to the neighbour: 0 to 1 across the bridge's softness.\n      float t = clamp(0.5 + (mine - d) / max(uNearShape[i].z, 1e-3), 0.0, 1.0);\n      nearT[i] = t;\n      float r = t / max(1.0 - t, 1e-4);\n      nearTotal += r;\n      vec4 n = uNear[i];\n      sumScale += r * uNearShade[i].w;\n      sumBevel += r * uNearShape[i].w;\n      sumRefract += r * uNearLook[i].x;\n      sumShadow += r * uNearShade[i].xyz;\n      sumPlace += r * vec3((local.y - n.y) / n.w, (local.x - n.x) / n.z, local.y - n.y);\n      sumDir += r * vec2(cos(uNearLook[i].w), sin(uNearLook[i].w));\n      float a = uNearLine[i].w;\n      sumLine += r * a * uNearLine[i].rgb;\n      sumAlpha += r * a;\n      sumWidth += r * a * uNearLook[i].z;\n      sumMirror += r * uNearMirror[i].xyz;\n      // The light of a press on either glass: shared like the rest while they are apart, and all of\n      // it everywhere once they are joined, so it runs on through the whole body.\n      // ...fading as it goes deeper into this glass from the line between them, as a reflection would.\n      float join = uNearPair[i].y * exp(-max(d - mine, 0.0) / max(uHalf.y * uNearFade, 0.5));\n      float apart = r * (1.0 - join);\n      apartAll += apart;\n      vec2 gd = (local - uNearGlow[i].xy) / max(uNearGlow[i].z, 1.0);\n      float glow = uNearGlow[i].w * exp(-dot(gd, gd));\n      float light = uNearLight[i].w * max(1.0 - length(local - uNearLight[i].xy) / max(uNearLight[i].z, 1e-3), 0.0);\n      glowNear += apart * glow;\n      lightNear += apart * light;\n      glowJoined += join * glow;\n      lightJoined += join * light;\n    }\n    side = mine - nearest;\n    share = clamp(0.5 - side / (4.0 * uDevicePx), 0.0, 1.0);\n    // Lengths built into the look (in design units) follow the shared design unit.\n    scale = sumScale / nearTotal;\n    bevel = sumBevel / nearTotal;\n    refract = sumRefract / nearTotal;\n    blurShift = uBlurShift + log2(max(scale, 1e-3));\n    shadowAmount = sumShadow.x / nearTotal;\n    shadowSoft = sumShadow.y / nearTotal;\n    shadowOffset = sumShadow.z / nearTotal;\n    ny = sumPlace.x / nearTotal;\n    nx = sumPlace.y / nearTotal;\n    ly = sumPlace.z / nearTotal;\n    if (dot(sumDir, sumDir) > 1e-6) lightDir = normalize(sumDir);\n    lineAlpha = sumAlpha / nearTotal;\n    if (sumAlpha > 1e-4) {\n      lineColor = sumLine / sumAlpha;\n      lineWidth = sumWidth / sumAlpha;\n    }\n    mirrorShape = sumMirror / nearTotal;\n    glowNear = glowNear / nearTotal + glowJoined;\n    lightNear = lightNear / nearTotal + lightJoined;\n    ownLight = 1.0 - apartAll / nearTotal;\n  }\n\n  // Drop shadow: tight + ambient, kept near the glass, faded before the canvas edge.\n  float vFade = smoothstep(-0.1, 0.9, ny) * 0.92 + 0.08;\n  // (uShadowFlush: the shadow is whole from the edge on, with no lighter band between it and the glass.)\n  float outside = mix(smoothstep(-4.0 * scale, 14.0 * scale, dist), 1.0, uShadowFlush);\n  float near = 1.0 - smoothstep(-6.0 * scale, shadowSoft, caster(local - vec2(0.0, shadowOffset)));\n  float far = 1.0 - smoothstep(-10.0 * scale, shadowSoft * 1.5, caster(local - vec2(0.0, shadowOffset * 1.6)));\n  // (uRoom: what the canvas keeps at its sides and top for the glass alone. The shadow ends before it.)\n  float border = min(min(px.x - uRoom.x, px.y - uRoom.y), min(uSize.x - px.x - uRoom.x, uSize.y - px.y));\n  float sh = clamp((near + far) * shadowAmount * vFade * outside, 0.0, 0.85) * smoothstep(0.0, 14.0, border);\n  // One glass over the other, the upper one's shadow falls across the line between the two, onto\n  // the lower one's side, and the shared place (ny) there says \"above my middle: no shadow\": the\n  // shadow would stop at the line. So stacked glasses each cast their own shadow whole, on both\n  // sides of the line, as two that have not melted do (see share below). stacked: 0 for glasses\n  // side by side, where nothing of this is done, to 1 for one right over the other.\n  float stacked = 0.0;\n  if (uNearCount > 0.0) {\n    for (int i = 0; i < 4; i++) {\n      if (float(i) >= uNearCount) break;\n      vec4 n = uNear[i];\n      float gapX = abs(n.x - uBodyX) - uHalf.x - n.z;\n      float gapY = abs(n.y) - uHalf.y - n.w;\n      stacked = max(stacked, smoothstep(0.0, 1.0, (gapY - gapX) / max(min(uHalf.y, n.w), 1e-3)));\n    }\n    if (stacked > 0.0) {\n      bool alone = uBlobShape.y > 0.0 && uBlobLine.z > 0.5;\n      vec2 nearAt = local - vec2(0.0, uShadowOffset);\n      vec2 farAt = local - vec2(0.0, uShadowOffset * 1.6);\n      float ownNear = 1.0 - smoothstep(-6.0, uShadowSoft, alone ? bodyShape(nearAt) : selfShape(nearAt));\n      float ownFar = 1.0 - smoothstep(-10.0, uShadowSoft * 1.5, alone ? bodyShape(farAt) : selfShape(farAt));\n      float ownFade = smoothstep(-0.1, 0.9, local.y / uHalf.y) * 0.92 + 0.08;\n      float ownOutside = mix(smoothstep(-4.0, 14.0, mine), 1.0, uShadowFlush);\n      float own = clamp((ownNear + ownFar) * uShadow * ownFade * ownOutside, 0.0, 0.85) * smoothstep(0.0, 14.0, border);\n      sh = mix(sh, own, stacked);\n    }\n  }\n  vec4 outsideCol = vec4(0.0, 0.0, 0.0, 1.0 - dim(1.0 - sh));\n\n  // Glow (see below): its strength here. It stays inside the glass unless a halo is asked for\n  // (uGlowHalo: 1 = around the body, 2 = around the blob; and how much).\n  float glowAt = 0.0;\n  if (uGlow.w > 0.0) {\n    vec2 gd = (local - uGlow.xy) / max(uGlow.z, 1.0);\n    glowAt = uGlow.w * exp(-dot(gd, gd));\n    if (uGlowHalo.x > 0.5) {\n      // Past that edge it brightens the page the same way: the page's own colour at its\n      // brightest, laid over just thick enough to lift the surface colour to L^(1 / (1 + halo)).\n      float edgeDist = uGlowHalo.x > 1.5 ? roundRect(local - uBlob.xy, uBlob.zw, uBlobShape.x) : bodyRect(local - vec2(uBodyX, 0.0), uCorners);\n      float halo = glowAt * uGlowHalo.y * exp(-max(edgeDist, 0.0) / 28.0) * smoothstep(0.0, 14.0, border);\n      float pageL = max(dot(uSurface, vec3(0.2126, 0.7152, 0.0722)), 1e-4);\n      float pageMax = max(max(uSurface.r, uSurface.g), uSurface.b);\n      float cover = clamp((pow(pageL, 1.0 / (1.0 + halo)) / pageL - 1.0) * pageMax / max(1.0 - pageMax, 1e-3), 0.0, 1.0);\n      outsideCol = vec4(uSurface / max(pageMax, 1e-3) * cover, cover + outsideCol.a * (1.0 - cover));\n    }\n  }\n\n  // Outside the glass the shadow (and the halo) is the whole pixel: about half of every canvas\n  // stops here, before the bevel, the bend and the light are worked out.\n  float aa = max(fwidth(dist), 1e-4);\n  float mask = 1.0 - smoothstep(-aa, aa, dist);\n  // Past the line, the neighbour's own canvas draws the body: here only this glass's share of the\n  // shadow the two cast together. Along the line the two canvases cross-fade over a few px: the\n  // one beneath draws its glass a little past the line, and the one above fades in over it, so\n  // what little the two pictures differ by (each blurs its own picture of the page) does not show\n  // as a line. cover: how much of the glass this canvas draws here.\n  float cover = 1.0;\n  if (uNearCount > 0.0) {\n    // (Stacked, each casts its own shadow on both sides: see stacked above.)\n    outsideCol *= stacked > 0.0 ? mix(share, 1.0, stacked) : share;\n    float fade = 4.0 * uCssPx;\n    for (int i = 0; i < 4; i++) {\n      if (float(i) >= uNearCount) break;\n      float s = mine - nearD[i];\n      if (uNearPair[i].x > 0.5) cover *= step(s, fade + 2.0 * uDevicePx);\n      else cover *= smoothstep(fade, -fade, s);\n    }\n    if (cover <= 0.0 && !pre) {\n      outColor = outsideCol * (1.0 - mask);\n      return;\n    }\n  }\n  if (mask <= 0.0 && !pre) {\n    outColor = outsideCol;\n    return;\n  }\n\n  // The lighting belongs to the body. A melted blob takes none of it (no reflection, inner\n  // shading, rim light or caustic): its face stays flat, and the light fades out where it begins.\n  float lit = 1.0;\n  if (uBlobShape.y > 0.0) lit = 1.0 - smoothstep(-2.0, 8.0, bodyRect(local - vec2(uBodyX, 0.0), uCorners));\n  // A blob with a glass of its own: its tint, frost and bend take over where the light leaves.\n  float own = (1.0 - lit) * uBlobLine.z;\n  float frostCover = mix(uFrost, uBlobMat.x, own);\n  float frostBlur = mix(uFrostBlur, uBlobMat.y, own);\n  float bendCurve = mix(uBendCurve, uBlobMat.z, own);\n  float edgeBand = mix(uEdgeBand, uBlobMat.w, own);\n\n  // Surface normal from the bevel height field.\n  float e = 1.25 * scale;\n  float h = height(local, bevel);\n  vec2 grad = vec2(height(local + vec2(e, 0.0), bevel) - h, height(local + vec2(0.0, e), bevel) - h) / e;\n  vec3 normal = normalize(vec3(-grad * 42.0 * scale, 1.0));\n  float depth = clamp(1.0 - h, 0.0, 1.0);\n  float edge = 1.0 - smoothstep(0.0, bevel * edgeBand, -dist);\n  vec2 dir = normalize(vec2(shape(local + vec2(e, 0.0)) - dist, shape(local + vec2(0.0, e)) - dist) + 1e-6);\n\n  vec3 glass;\n  if (uTextured > 0.5 && uBezel.x > 0.0) {\n    // Bezel bend (Glisse's optics, MIT). uBezel: the bevel's width, the pull at the very edge\n    // (design units), the zoom, and how far apart the colours are read along the pull.\n    // The way in from the rim turns smoothly round each corner: that of a shape whose corners\n    // are at least as round as the bevel is wide (the field; see uFieldRadius).\n    float fd = field(local);\n    vec2 way = normalize(vec2(field(local + vec2(e, 0.0)) - fd, field(local + vec2(0.0, e)) - fd) + 1e-6);\n    float x = clamp(-dist / uBezel.x, 0.0, 1.0);\n    float pull = uBezel.y * (1.0 - sqrt((2.0 - x) * x));\n    vec2 middle = uCenter + vec2(uBodyX, 0.0);\n    vec2 base = middle + (local - vec2(uBodyX, 0.0)) / uBezel.z - way * pull;\n    vec2 spread = way * pull * uBezel.w;\n    // (Read apart by under a fifth of a device px, the colours are one reading.)\n    bool split = dot(spread, spread) * uUnit * uUnit >= 0.04;\n    if (frostBlur > 0.0 && dist < frostReach) {\n      // Frosted: each colour gathers its own patch, where the weight of its readings lies.\n      // (Deep in large glass it is read from the frost's own picture, as on every other bend.)\n      float deep = frostDeep(dist);\n      vec3 frost = deep > 0.0 ? frostPicture() : vec3(0.0);\n      if (deep < 1.0) {\n        vec3 here = split\n          ? vec3(frosted(base + spread * 0.7778, frostBlur).r, frosted(base, frostBlur).g, frosted(base - spread * 0.7778, frostBlur).b)\n          : frosted(base, frostBlur);\n        frost = mix(here, frost, deep);\n      }\n      if (pre) {\n        outColor = vec4(frost, 1.0);\n        return;\n      }\n      glass = frost;\n    } else if (split) {\n      // Seven readings along the bend: red weighted to the far end, blue to the near, green\n      // between, each as soft as the readings are apart, so the colours run into each other.\n      float wide = max(log2(max(length(spread) * uUnit / 3.0, 1.0)), 0.0);\n      vec3 a = backdrop(toUv(base + spread), wide);\n      vec3 b = backdrop(toUv(base + spread * 0.6667), wide);\n      vec3 c = backdrop(toUv(base + spread * 0.3333), wide);\n      vec3 d = backdrop(toUv(base), wide);\n      vec3 f = backdrop(toUv(base - spread * 0.3333), wide);\n      vec3 g = backdrop(toUv(base - spread * 0.6667), wide);\n      vec3 k = backdrop(toUv(base - spread), wide);\n      glass = vec3(\n        (a.r + b.r * 0.6667 + c.r * 0.3333) * 0.5,\n        (b.g * 0.3333 + c.g * 0.6667 + d.g + f.g * 0.6667 + g.g * 0.3333) / 3.0,\n        (f.b * 0.3333 + g.b * 0.6667 + k.b) * 0.5);\n    } else {\n      glass = backdrop(toUv(base), 0.0);\n    }\n    if (uSaturation != 1.0) glass = max(mix(vec3(dot(glass, vec3(0.2126, 0.7152, 0.0722))), glass, uSaturation), 0.0);\n  } else if (uTextured > 0.5 && (uRadial.x > 0.0 || uRadial.y > 0.0)) {\n    // Radial bend, then frost: the old SVG card's rim.\n    float ratio = radialRatio(dist);\n    float sharpLod = max(uBlurShift, 0.0);\n    if (uFrostBlur > 0.0 && dist < frostReach) {\n      float deep = frostDeep(dist);\n      vec3 frost = deep > 0.0 ? frostPicture() : vec3(0.0);\n      if (deep < 1.0) frost = mix(frostedRadial(local, dist, uFrostBlur * mix(1.0, uFrostEdge, pow(ratio, 1.3))), frost, deep);\n      if (pre) {\n        outColor = vec4(frost, 1.0);\n        return;\n      }\n      glass = uFrostMix < 1.0 ? mix(bent(uCenter + local, radialBend(local, dist), uDisp * 0.35, sharpLod), frost, uFrostMix) : frost;\n    } else {\n      glass = bent(uCenter + local, radialBend(local, dist), uDisp * 0.35, sharpLod);\n    }\n    if (uSaturation != 1.0) glass = max(mix(vec3(dot(glass, vec3(0.2126, 0.7152, 0.0722))), glass, uSaturation), 0.0);\n  } else if (uTextured > 0.5) {\n    // Refraction: magnify the middle, bend inwards at the rim, split colours slightly.\n    // A lens with square corners (uBand > 0) bends deeper than its corner radius. The\n    // bend then follows a shape whose corners are at least that round: on the real\n    // shape its direction would break along the diagonals. Mask and light keep the real shape.\n    float bendEdge = edge;\n    vec2 bendDir = dir;\n    if (uBand > 0.0) {\n      float fd = field(local);\n      bendDir = normalize(vec2(field(local + vec2(e, 0.0)) - fd, field(local + vec2(0.0, e)) - fd) + 1e-6);\n      bendEdge = 1.0 - smoothstep(0.0, uBand, -fd);\n    }\n    vec2 magnified = local / (uMag * h + 1.0);\n    vec2 bend = -bendDir * refract * pow(bendEdge, bendCurve);\n    float split = uDisp * 0.35 * (1.0 - own);\n    float lod = max(mix(uBlurCenter, uBlurEdge, pow(bendEdge, 1.3)) + blurShift, 0.0);\n    vec2 at = uCenter + magnified;\n    if (frostBlur > 0.0 && dist < frostReach) {\n      // Frosted (inside the glass only: outside, nothing of it shows). The frost hides the\n      // colour split, so one bent point is enough; uFrostMix lets the sharp bend show through.\n      float deep = frostDeep(dist);\n      vec3 frost = deep > 0.0 ? frostPicture() : vec3(0.0);\n      if (deep < 1.0) frost = mix(frosted(at + bend, frostBlur * mix(1.0, uFrostEdge, pow(bendEdge, 1.3))), frost, deep);\n      if (pre) {\n        outColor = vec4(frost, 1.0);\n        return;\n      }\n      glass = uFrostMix < 1.0 ? mix(bent(at, bend, split, lod), frost, uFrostMix) : frost;\n    } else {\n      glass = bent(at, bend, split, lod);\n    }\n    // Vibrancy: what shows through, more (or less) saturated; a blob's own glass has its own.\n    float vivid = mix(uSaturation, uBlobLook.w, own);\n    if (vivid != 1.0) glass = max(mix(vec3(dot(glass, vec3(0.2126, 0.7152, 0.0722))), glass, vivid), 0.0);\n  } else {\n    // Tinted glass: its own colour in the middle, thinning towards the rim.\n    glass = mix(uSurface, uColor, 1.0 - edge * uEdgeClear);\n  }\n\n  // (The frost's own pass ends here: where there is no frost, its picture is empty.)\n  if (pre) {\n    outColor = vec4(0.0);\n    return;\n  }\n\n  // Top reflection.\n  float top = ((1.0 - smoothstep(-0.05, 0.75, ny)) * (1.0 - nx * 0.12) * uTopRefl * 0.6 + uTopBase) * lit;\n  vec3 topDim = dim(1.0 - vec3(1.0, 1.0, 0.72) * top);\n  glass *= topDim;\n  vec3 seenThrough = glass;\n\n  // Frosted resting state: a still lens is the flat highlight colour.\n  glass = mix(glass, mix(uColor, uBlobLook.rgb, own), frostCover * step(0.5, uTextured));\n  // Melted into a neighbour (COHESION), the glass turns into that one's tint or colour across the\n  // bridge. Clear glass beside tinted turns all the way by the line, for the tinted side cannot\n  // draw what lies behind: that one keeps its own look, and the clear side meets it there.\n  float mirrorShare = 1.0;\n  if (uNearCount > 0.0) {\n    vec3 sumLook = glass;\n    float sumW = 1.0;\n    float sumMirrors = 1.0;\n    for (int i = 0; i < 4; i++) {\n      if (float(i) >= uNearCount) break;\n      bool clearNear = uNearLook[i].y > 0.5;\n      float t = clearNear == (uTextured > 0.5) ? nearT[i] : (clearNear ? 0.0 : min(1.0, 2.0 * nearT[i]));\n      float w = t / max(1.0 - t, 1e-4);\n      vec3 look = clearNear ? mix(seenThrough, uNearTint[i].rgb, uNearTint[i].a) : mix(uSurface, uNearTint[i].rgb, 1.0 - edge * uEdgeClear) * topDim;\n      sumLook += w * look;\n      sumW += w;\n      sumMirrors += w * uNearMirror[i].w;\n    }\n    glass = sumLook / sumW;\n    // What it mirrors is shared the same way: towards tinted glass, which mirrors nothing, it fades\n    // out. Each canvas mirrors its own picture of the surroundings, so the mirror fades out across\n    // the bridge too, to nothing on the line: the middle of one body mirrors nothing anyway.\n    mirrorShare = sumMirrors / sumW;\n    for (int i = 0; i < 4; i++) {\n      if (float(i) >= uNearCount) break;\n      mirrorShare *= 1.0 - 4.0 * nearT[i] * (1.0 - nearT[i]);\n    }\n  }\n\n  // Inner shading: just inside the rim, a wide band on the left, a deep ring.\n  float up = clamp(-dir.y, 0.0, 1.0);\n  float right = clamp(dir.x, 0.0, 1.0);\n  float left = clamp(-dir.x, 0.0, 1.0);\n  float down = clamp(dir.y, 0.0, 1.0);\n  float inner = uInner * lit;\n  float innerBand = smoothstep(bevel * -0.19, bevel * -0.024, dist);\n  glass *= dim(1.0 - innerBand * (up + left * 0.6 + right * 0.3 + down * 0.15) * inner * 2.2);\n  float deepBand = smoothstep(bevel * -0.73, bevel * -0.13, dist);\n  glass *= dim(1.0 - deepBand * left * inner * 2.0);\n  float hx = (dist + bevel * 0.45) / (bevel * 0.26);\n  float ring = exp(-hx * hx);\n  glass *= dim(1.0 - ring * (right * 0.9 + up * 0.5 + left * 0.4 + down * 0.3) * inner * 1.5);\n\n  // Rim light + fresnel; leans a little towards the cursor when there is one.\n  float fresnel = pow(clamp(1.0 - normal.z, 0.0, 1.0), 6.0);\n  float rimW = max(uDevicePx * 1.1, scale) * uRimWidth;\n  float rimLine = 1.0 - smoothstep(0.0, rimW * 1.6, abs(dist + rimW * 1.8));\n  float fall = exp(-(ly / (30.0 * scale)) * (ly / (30.0 * scale)));\n  float studio = right * right * fall * 0.9 + down * down * 0.2 + left * left * 0.55;\n  float lightCos = dot(dir, lightDir);\n  float facing = clamp(lightCos, 0.0, 1.0);\n  float away = clamp(-lightCos, 0.0, 1.0);\n  float aimed = facing * facing * 0.9 + away * away * 0.55;\n  float lean = uLightMix * 0.4;\n  float rimDir = mix(studio, aimed, lean);\n  float front = mix(right, facing, lean);\n  float back = mix(left, away, lean);\n  // What this point of the glass mirrors. The bevel is a curved mirror: its very edge looks far\n  // out, the way the rim faces there, and the look shortens with depth, down to nothing at the\n  // band's inner end (uMirror.z). So a neighbour's picture is squeezed into the rim, deepest\n  // where it is nearest and thinner as the rim turns away from it: a crescent on a round glass,\n  // on a pill a band that tapers round the ends. Each point gathers a soft patch of the\n  // surroundings (uSoft wide) at three places along its look, so the picture has no hard edge.\n  // What the glass lies on is gathered the same way on the rim's inner side, as far in as the\n  // look goes out (no further than the glass's shorter half): the mirror shows what differs from\n  // that, so a picture the glass lies on is not taken for a neighbour. It counts once it differs\n  // from the page's surface by more than a neighbour's colour can reach in through those soft\n  // patches (uUnder: from where, and where in full): on a plain page it is the surface itself.\n  float into = clamp(-dist / mirrorShape.x, 0.0, 1.0);\n  float look = mirrorShape.y * (1.0 - into);\n  vec2 rimAt = uCenter + local - dir * dist;\n  vec2 across = vec2(-dir.y, dir.x) * mirrorShape.z * 0.7;\n  bool mirrors = uMirror.x + uMirror.y > 0.0 && into < 1.0;\n  float inside = min(uHalf.x, uHalf.y);\n  vec3 seen = vec3(0.0);\n  vec3 under = mirrors ? vec3(0.0) : uSurface;\n  for (int i = 0; i < 3; i++) {\n    float ahead = look * (0.4 + 0.3 * float(i));\n    vec2 at = rimAt + dir * ahead;\n    seen += (around(at, mirrorShape.z) * 0.4 + around(at + across, mirrorShape.z) * 0.3 + around(at - across, mirrorShape.z) * 0.3) * uSeen[i];\n    if (mirrors) {\n      vec2 below = rimAt - dir * min(ahead, inside);\n      under += (around(below, mirrorShape.z) * 0.4 + around(below + across, mirrorShape.z) * 0.3 + around(below - across, mirrorShape.z) * 0.3) * uSeen[i];\n    }\n  }\n  vec3 lies = abs(under - uSurface);\n  under = mix(uSurface, under, smoothstep(uUnder.x, uUnder.y, max(max(lies.r, lies.g), lies.b)));\n  // The light is white where it lands; the far side and the bottom are lit by what bounces back\n  // from the surroundings, and take their colour (white from anything dark or grey).\n  float seenMax = max(max(seen.r, seen.g), seen.b);\n  vec3 bounce = mix(vec3(1.0), seen / max(seenMax, 1e-3), smoothstep(0.08, 0.5, seenMax) * uBounce.y);\n  vec3 rimCol = mix(vec3(1.0), bounce, down * 0.6);\n  rimCol = mix(rimCol, bounce * uBounce.x, back * 0.85);\n  glass += rimCol * (rimLine * rimDir * uRim + fresnel * front * uFresnel * step(0.001, uRim)) * lit;\n\n  // Reflection: the rim mirrors what differs from what the glass lies on (the page's surface, or\n  // the picture under it). A neighbour of another colour shows on the rim that faces it; a darker\n  // one dims it a little. What lies under the glass itself shows through it and is mirrored\n  // nowhere: the tint covers the glass to its edge.\n  // (uMirror: on the line, in the band inside it, that band's depth, the dimming. uSeen.w: the gain.)\n  // much: how far what is seen differs from what is under; hue: that difference at full strength.\n  vec3 differs = (seen - under) * uSeen.w;\n  float much = max(max(abs(differs.r), abs(differs.g)), abs(differs.b));\n  vec3 hue = differs / max(much, 1e-4);\n  much = min(much, 1.0);\n  // On the rim it is the rim light's own line, no thicker; the band begins inside that line.\n  float band = pow(1.0 - into, uFall) * uMirror.y * smoothstep(0.0, rimW * 1.8, -dist);\n  float mirror = min(lit * max(rimLine * uMirror.x, band), 1.0) * much * mirrorShare;\n  // What it lacks of the colour under the glass is taken out of the glass; then the glass is\n  // lifted towards the neighbour's colour: dark glass mirrors it on any page.\n  glass *= 1.0 - max(-hue, 0.0) * mirror * uMirror.w;\n  glass += max(clamp(under + hue, 0.0, 1.0) - glass, 0.0) * mirror;\n\n  // Glow: light let in at one point, fading smoothly with distance. It brightens whatever glass\n  // is near, evenly from the middle to the rim, a melted blob included (the halo is above),\n  // unless the light is kept to the body (uGlowBlob: how much of it the blob takes).\n  // Melted, the light of a press on a neighbour runs on into this side of the bridge.\n  float glassL = max(dot(glass, vec3(0.2126, 0.7152, 0.0722)), 1e-4);\n  float glowHere = glowAt * mix(uGlowBlob, 1.0, lit);\n  if (uNearCount > 0.0) glowHere = glowHere * ownLight + glowNear;\n  glass *= pow(glassL, 1.0 / (1.0 + glowHere)) / glassL;\n\n  // Pointer light (LIGHT): white laid over the glass, strongest where the press landed and falling\n  // off evenly to nothing at its radius. (uLight: its centre, its radius, how white.)\n  float white = uLight.w > 0.0 ? uLight.w * max(1.0 - length(local - uLight.xy) / max(uLight.z, 1e-3), 0.0) : 0.0;\n  if (uNearCount > 0.0) white = white * ownLight + lightNear;\n  if (white > 0.0) glass = mix(glass, vec3(1.0), min(white, 1.0));\n\n  // Caustic: warm light gathering inside the bottom edge.\n  glass += vec3(1.0, 0.92, 0.86) * smoothstep(0.72, 0.98, depth) * down * uCaustic * lit;\n\n  // Bordered body (outline buttons): a flat line just inside the edge.\n  glass = mix(glass, lineColor, smoothstep(-lineWidth - aa, -lineWidth + aa, dist) * lineAlpha);\n  // An outline on the very edge, over that line: what is left of the line shows just inside it.\n  if (uOutlineWidth > 0.0) glass = mix(glass, uOutline.rgb, smoothstep(-uOutlineWidth - aa, -uOutlineWidth + aa, dist) * uOutline.a);\n  // The light on a bezel's rim (Glisse's, as iOS draws it): a line brightest at the very edge\n  // and gone 1.22px in, slightly bowed. A light from the upper left lights the left side and the\n  // top, its echo the right side and the bottom; it fades out over the corners between and is a\n  // little wider on the two it faces.\n  if (uBezelShine > 0.0) {\n    float toLight = abs(dir.x + dir.y);\n    float along = max(-dist, 0.0) / (1.22 * uCssPx * sqrt(max(1.0, toLight)));\n    if (along < 1.0) glass = mix(glass, vec3(1.0), uBezelShine * pow(min(1.0, toLight), 1.5) * (1.0 - pow(along, 1.5)));\n  }\n  // ...and the line of a blob with its own glass, in its own shade.\n  glass = mix(glass, vec3(uBlobLine.w), smoothstep(-uBlobLine.x - aa, -uBlobLine.x + aa, dist) * uBlobLine.y * own);\n  vec4 col = mix(outsideCol, vec4(clamp(glass, 0.0, 1.0), 1.0), mask * cover);\n  // Front layer (selected labels) sits on the frosted pill and fades as the lens clears.\n  vec4 fg = texture(uFront, gl_FragCoord.xy / uSize) * mask * cover * uFrost * step(0.5, uTextured);\n  outColor = fg + col * (1.0 - fg.a);\n}\n";
-function ep() {
+], $f = "#version 300 es\nin vec2 a;\nvoid main() { gl_Position = vec4(a, 0.0, 1.0); }\n", ep = "#version 300 es\nprecision highp float;\nuniform sampler2D uWas, uNext;\nuniform vec4 uMix;\nout vec4 o;\nvoid main() {\n  vec2 st = gl_FragCoord.xy / vec2(textureSize(uNext, 0)) + uMix.xy;\n  o = mix(textureLod(uWas, st, 0.0), texelFetch(uNext, ivec2(gl_FragCoord.xy), 0), uMix.z);\n}\n", tp = "#version 300 es\nprecision highp float;\nuniform vec2 uSize, uCenter, uHalf, uLightDir, uRoom;\nuniform float uUnit, uDevicePx, uRadius, uBevel, uBodyX, uBand, uFieldRadius;\n// The body's four corners, where they differ (GlassLens.corners): top left, top right, bottom\n// right, bottom left. uCorners is their radius, uFieldCorners the radius the bend follows at each\n// (as uRadius and uFieldRadius, which all four equal on every other glass).\nuniform vec4 uCorners, uFieldCorners;\nuniform vec3 uDrop;\n// More droplets (GlassLens.droplets), four at most: centre, radius, bridge softness.\nuniform vec4 uDrops[4];\nuniform float uDropCount;\nuniform vec4 uBlob;\nuniform vec2 uBlobShape, uBlobNeck, uBlobFade;\nuniform float uRim, uCaustic, uInner, uTopRefl, uTopBase, uRimWidth, uFresnel;\nuniform float uShadow, uShadowSoft, uShadowOffset, uShadowFlush;\nuniform float uLightMix, uEdgeClear;\nuniform vec3 uSurface, uColor, uBorder;\nuniform float uBorderWidth, uBorderAlpha;\n// An outline (GlassLens.outline): its colour and opacity, and its width.\nuniform vec4 uOutline;\nuniform float uOutlineWidth;\nuniform sampler2D uBack, uFront;\nuniform float uTextured, uRefract, uMag, uDisp, uBlurCenter, uBlurEdge, uBlurShift, uFrost, uFrostBlur, uFrostMix;\nuniform float uFrostEdge, uSaturation, uBendCurve, uEdgeBand;\nuniform vec2 uRadial;\nuniform vec4 uBezel;\nuniform float uBezelShine;\nuniform vec4 uGlow;\nuniform vec2 uGlowHalo;\nuniform float uGlowBlob;\nuniform vec4 uLight;\nuniform vec4 uBlobMat;\nuniform vec4 uBlobLine;\nuniform vec4 uBlobLook;\n// The frost of large glass, worked out beforehand at a fraction of the size (FROST_PASS in the\n// engine). uFrostPass.x: 0 = no such picture, the frost is worked out here as ever; 1 = this draw\n// is that picture; 2 = this draw reads it. Then how many pixels one of its texels covers each\n// way, and 1 / (that x the picture's size), to find a pixel in it.\nuniform sampler2D uFrostPic;\nuniform vec4 uFrostPass;\n// How many halvings smaller the picture of the page was painted (BACK_SKIP in the engine): its\n// mip levels are read that many lower.\nuniform float uBackSkip;\nuniform float uCssPx;\nuniform sampler2D uAround;\nuniform vec4 uAroundBox;\nuniform float uAroundScale, uReach;\nuniform vec4 uMirror, uSeen;\nuniform vec2 uBounce;\nuniform float uFall, uSoft;\nuniform vec2 uUnder;\n// The glass this one melts into (COHESION), up to four, in this glass's design units. uNear: centre\n// (from the lens centre) and half size. uNearShape: corner radius, the radius its bend follows (as\n// uFieldRadius), the bridge's softness, bevel. What the two share across the bridge: uNearTint\n// (tint colour and how much of it covers clear glass, or the colour of tinted glass), uNearLine\n// (rim line colour and opacity), uNearLook (bend, 1 = clear, rim line width, cursor light angle),\n// uNearShade (shadow, its softness and offset, its design unit in this glass's), uNearMirror (as\n// uMirror.z, uReach and uSoft, and how much it mirrors, × this glass's) and the light of a press,\n// uNearGlow and uNearLight (as uGlow and uLight).\n// uNearPair: 1 = that glass's canvas lies over this one's; how joined the two are (0 = apart, 1 =\n// the bridge between them has some body: the light of a press on either fills both).\nuniform float uNearCount;\nuniform vec4 uNear[4], uNearShape[4], uNearTint[4], uNearLine[4], uNearLook[4], uNearShade[4], uNearMirror[4], uNearGlow[4], uNearLight[4];\nuniform vec2 uNearPair[4];\n// How far the light of a press runs into the glass it reaches before it has faded (× its half height).\nuniform float uNearFade;\nout vec4 outColor;\n\n// design units -> texture uv (textures are uploaded flipped: top row at v = 1)\nvec2 toUv(vec2 d) {\n  vec2 q = d * uUnit;\n  return clamp(vec2(q.x / uSize.x, 1.0 - q.y / uSize.y), vec2(0.0005), vec2(0.9995));\n}\nvec3 backdrop(vec2 st, float lod) {\n  vec4 c = textureLod(uBack, st, max(lod - uBackSkip, 0.0));\n  return c.rgb + (1.0 - c.a) * uSurface;\n}\n// What surrounds the glass (GlassLens.reflection), at a point of the canvas in design units and\n// blurred over spread. Where the picture is empty, or there is none, it is the surface colour.\nvec3 around(vec2 d, float spread) {\n  vec2 st = clamp((d - uAroundBox.xy) / uAroundBox.zw, vec2(0.002), vec2(0.998));\n  vec4 c = textureLod(uAround, vec2(st.x, 1.0 - st.y), log2(max(spread * uAroundScale, 1.0)));\n  return c.rgb + (1.0 - c.a) * uSurface;\n}\n// Frosted glass: the backdrop under a gaussian blur of deviation sigma (design units),\n// gathered from 32 taps on a golden-angle spiral out to 2.5 deviations. Each tap reads a\n// mip about as wide as the gap between taps, so the frost stays smooth while the backdrop moves.\nvec3 frosted(vec2 p, float sigma) {\n  float lod = max(log2(sigma * 0.8 * uUnit) - 0.5, 0.0);\n  vec3 sum = vec3(0.0);\n  float total = 0.0;\n  for (int i = 0; i < 32; i++) {\n    float f = float(i) + 0.5;\n    float r = sqrt(f / 32.0) * 2.5 * sigma;\n    float a = f * 2.39996323;\n    float w = exp(-0.5 * r * r / (sigma * sigma));\n    sum += backdrop(toUv(p + r * vec2(cos(a), sin(a))), lod) * w;\n    total += w;\n  }\n  return sum / total;\n}\n// The sharp bend: the backdrop at p pushed by bend, its colours split slightly.\nvec3 bent(vec2 p, vec2 bend, float split, float lod) {\n  return vec3(\n    backdrop(toUv(p + bend * (1.0 + split)), lod).r,\n    backdrop(toUv(p + bend), lod).g,\n    backdrop(toUv(p + bend * (1.0 - split)), lod).b);\n}\nfloat roundRect(vec2 p, vec2 b, float r) {\n  vec2 q = abs(p) - b + r;\n  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;\n}\n// The body: a rounded box with a radius of its own in each corner. (The four distances agree\n// where the quadrants meet: away from a corner, a rounded box does not depend on its radius.)\nfloat bodyRect(vec2 p, vec4 r) {\n  return roundRect(p, uHalf, p.x < 0.0 ? (p.y < 0.0 ? r.x : r.w) : (p.y < 0.0 ? r.y : r.z));\n}\nfloat melt(float a, float b, float k) {\n  float h = clamp(0.5 + 0.5 * (a - b) / k, 0.0, 1.0);\n  return mix(a, b, h) - k * h * (1.0 - h);\n}\n// The glass shape: a pill body, smoothly unioned with a separating droplet.\nfloat bodyShape(vec2 p) {\n  float body = bodyRect(p - vec2(uBodyX, 0.0), uCorners);\n  if (uDrop.y > 0.0) {\n    float d = length(p - vec2(uDrop.x, 0.0)) - uDrop.y;\n    float k = max(uDrop.z, 1e-3);\n    float h = clamp(0.5 + 0.5 * (d - body) / k, 0.0, 1.0);\n    body = mix(d, body, h) - k * h * (1.0 - h);\n  }\n  // A row of droplets: each melts into the body and the droplets before it, so they leave as a chain.\n  for (int i = 0; i < 4; i++) {\n    if (float(i) >= uDropCount) break;\n    body = melt(length(p - uDrops[i].xy) - uDrops[i].z, body, max(uDrops[i].w, 1e-3));\n  }\n  return body;\n}\n// ...and with the optional second box (uBlobShape.y = its bridge softness, 0 = none).\nfloat blobSoft(vec2 p) {\n  float k = uBlobShape.y;\n  if (uBlobNeck.y > 0.0) {\n    float n = (p.x - uBlobNeck.x) / uBlobNeck.y;\n    // A peaked falloff: as the softness drops, the bridge thins into a thread before it breaks.\n    k *= exp(0.2 - sqrt(n * n + 0.04));\n  }\n  // On a small body the bridge belongs to the side that faces the second box: towards the far\n  // edge the softness fades out (uBlobFade: how much, and how far in), or it raises a ridge there.\n  if (uBlobFade.x > 0.0) {\n    float back = smoothstep(-uHalf.y, -uHalf.y + 2.0 * uHalf.y * max(uBlobFade.y, 0.01), p.y * sign(uBlob.y));\n    k *= mix(1.0, back, uBlobFade.x);\n  }\n  return max(k, 1e-3);\n}\n// The glass's own shape: the body, its droplet and its blob.\nfloat selfShape(vec2 p) {\n  float s = bodyShape(p);\n  if (uBlobShape.y <= 0.0) return s;\n  return melt(roundRect(p - uBlob.xy, uBlob.zw, uBlobShape.x), s, blobSoft(p));\n}\n// A glass this one melts into (COHESION): a rounded box.\nfloat nearBox(int i, vec2 p) {\n  return roundRect(p - uNear[i].xy, uNear[i].zw, uNearShape[i].x);\n}\n// The shape: its own, melted into every glass within reach.\nfloat shape(vec2 p) {\n  float s = selfShape(p);\n  for (int i = 0; i < 4; i++) {\n    if (float(i) >= uNearCount) break;\n    s = melt(nearBox(i, p), s, max(uNearShape[i].z, 1e-3));\n  }\n  return s;\n}\n// What casts the drop shadow: the body alone once a blob has a glass of its own.\nfloat caster(vec2 p) {\n  return uBlobShape.y > 0.0 && uBlobLine.z > 0.5 ? bodyShape(p) : shape(p);\n}\n// The body with corners at least as round as the bend is deep (see uBand in main).\nfloat field(vec2 p) {\n  float f = bodyRect(p - vec2(uBodyX, 0.0), uFieldCorners);\n  if (uBlobShape.y > 0.0) f = melt(roundRect(p - uBlob.xy, uBlob.zw, uBlobShape.x), f, blobSoft(p));\n  for (int i = 0; i < 4; i++) {\n    if (float(i) >= uNearCount) break;\n    f = melt(roundRect(p - uNear[i].xy, uNear[i].zw, uNearShape[i].y), f, max(uNearShape[i].z, 1e-3));\n  }\n  return f;\n}\n// The reference darkens linear colour; on sRGB values the same factor is k^(1/2.2).\nfloat dim(float k) { return pow(clamp(k, 0.0, 1.0), 1.0 / 2.2); }\nvec3 dim(vec3 k) { return pow(clamp(k, 0.0, 1.0), vec3(1.0 / 2.2)); }\nfloat height(vec2 p, float bevel) {\n  float t = pow(clamp(-shape(p) / bevel, 0.0, 1.0), 1.0 / 1.4);\n  return sqrt(1.0 - (1.0 - t) * (1.0 - t));\n}\n// Radial bend (the SVG card's): towards the centre, strongest at the rim, fading over the\n// half size. uRadial is the full bend per axis (design units); uEdgeBand / 0.35 = bendDepth.\nfloat radialRatio(float d) {\n  return clamp(1.0 - abs(d) / (min(uHalf.x, uHalf.y) * uEdgeBand / 0.35), 0.0, 1.0);\n}\n// d = shape(q): the caller has it already.\nvec2 radialBend(vec2 q, float d) {\n  vec2 c = q - vec2(uBodyX, 0.0);\n  float k = pow(radialRatio(d), uBendCurve) * smoothstep(1.5 * uCssPx, -0.5 * uCssPx, d);\n  return -c / max(length(c), 1e-4) * k * uRadial;\n}\n// Frost after the bend: every tap is bent on its own, and taps outside the glass are left\n// out (the SVG filter saw nothing beyond the card), so the rim keeps its colour.\nvec3 frostedRadial(vec2 q, float dq, float sigma) {\n  float lod = max(log2(sigma * 0.8 * uUnit) - 0.5, 0.0);\n  vec3 sum = vec3(0.0);\n  float total = 0.0;\n  for (int i = 0; i < 32; i++) {\n    float f = float(i) + 0.5;\n    float r = sqrt(f / 32.0) * 2.5 * sigma;\n    float a = f * 2.39996323;\n    vec2 t = q + r * vec2(cos(a), sin(a));\n    // One shape per tap: it masks the tap and bends it.\n    float dt = shape(t);\n    float w = exp(-0.5 * r * r / (sigma * sigma)) * step(dt, 0.0);\n    sum += backdrop(toUv(uCenter + t + radialBend(t, dt)), lod) * w;\n    total += w;\n  }\n  return total > 1e-4 ? sum / total : backdrop(toUv(uCenter + q + radialBend(q, dq)), lod);\n}\n// How much of the frost this deep in the glass is read from the picture (0 = worked out here).\n// Within four of the picture's texels of the rim it is worked out in full: it changes too fast\n// there for a smaller picture. The picture fades in over the inner half of that band.\nfloat frostDeep(float d) {\n  if (uFrostPass.x < 1.5) return 0.0;\n  float band = 4.0 * uFrostPass.y * uDevicePx;\n  return 1.0 - smoothstep(-band, -0.5 * band, d);\n}\nvec3 frostPicture() {\n  return texture(uFrostPic, gl_FragCoord.xy * uFrostPass.zw).rgb;\n}\n\nvoid main() {\n  // The frost's own pass draws one texel for every uFrostPass.y pixels each way, and a little\n  // past the rim, so that a pixel on the rim finds its neighbours in the picture.\n  bool pre = uFrostPass.x > 0.5 && uFrostPass.x < 1.5;\n  vec2 fc = pre ? gl_FragCoord.xy * uFrostPass.y : gl_FragCoord.xy;\n  float frostReach = pre ? 1.0 + 2.0 * uFrostPass.y * uDevicePx : 1.0;\n  vec2 px = vec2(fc.x, uSize.y - fc.y);\n  vec2 local = px / uUnit - uCenter;\n  float dist = shape(local);\n\n  // Melted into other glass (COHESION), both canvases draw one body: each its own side of the line\n  // where the two glasses are as near (side: how much nearer the nearest neighbour is here). What\n  // the look depends on is shared across the bridge: a neighbour takes r / (1 + Σ r) of it, none\n  // deep in this glass, half on that line, all of it deep in its own glass. Both canvases work out\n  // the same values on the line, so it does not show. Without neighbours, each is this glass's own.\n  float side = -1.0;\n  float share = 1.0;\n  float mine = dist;\n  float nearTotal = 1.0;\n  float nearT[4] = float[4](0.0, 0.0, 0.0, 0.0);\n  float nearD[4] = float[4](0.0, 0.0, 0.0, 0.0);\n  float scale = 1.0;\n  float bevel = uBevel;\n  float refract = uRefract;\n  float blurShift = uBlurShift;\n  float shadowAmount = uShadow;\n  float shadowSoft = uShadowSoft;\n  float shadowOffset = uShadowOffset;\n  float ny = local.y / uHalf.y;\n  float nx = (local.x - uBodyX) / uHalf.x;\n  float ly = local.y;\n  vec2 lightDir = uLightDir;\n  vec3 lineColor = uBorder;\n  float lineAlpha = step(1e-4, uBorderWidth) * uBorderAlpha;\n  float lineWidth = uBorderWidth;\n  vec3 mirrorShape = vec3(uMirror.z, uReach, uSoft);\n  float glowNear = 0.0;\n  float lightNear = 0.0;\n  float ownLight = 1.0;\n  if (uNearCount > 0.0) {\n    mine = selfShape(local);\n    float nearest = 1e9;\n    float sumScale = 1.0;\n    float sumBevel = uBevel;\n    float sumRefract = uRefract;\n    vec3 sumShadow = vec3(uShadow, uShadowSoft, uShadowOffset);\n    vec3 sumPlace = vec3(ny, nx, ly);\n    vec2 sumDir = uLightDir;\n    vec3 sumLine = uBorder * lineAlpha;\n    float sumAlpha = lineAlpha;\n    float sumWidth = uBorderWidth * lineAlpha;\n    vec3 sumMirror = mirrorShape;\n    float apartAll = 0.0;\n    float glowJoined = 0.0;\n    float lightJoined = 0.0;\n    for (int i = 0; i < 4; i++) {\n      if (float(i) >= uNearCount) break;\n      float d = nearBox(i, local);\n      nearD[i] = d;\n      nearest = min(nearest, d);\n      // How far this point has gone over to the neighbour: 0 to 1 across the bridge's softness.\n      float t = clamp(0.5 + (mine - d) / max(uNearShape[i].z, 1e-3), 0.0, 1.0);\n      nearT[i] = t;\n      float r = t / max(1.0 - t, 1e-4);\n      nearTotal += r;\n      vec4 n = uNear[i];\n      sumScale += r * uNearShade[i].w;\n      sumBevel += r * uNearShape[i].w;\n      sumRefract += r * uNearLook[i].x;\n      sumShadow += r * uNearShade[i].xyz;\n      sumPlace += r * vec3((local.y - n.y) / n.w, (local.x - n.x) / n.z, local.y - n.y);\n      sumDir += r * vec2(cos(uNearLook[i].w), sin(uNearLook[i].w));\n      float a = uNearLine[i].w;\n      sumLine += r * a * uNearLine[i].rgb;\n      sumAlpha += r * a;\n      sumWidth += r * a * uNearLook[i].z;\n      sumMirror += r * uNearMirror[i].xyz;\n      // The light of a press on either glass: shared like the rest while they are apart, and all of\n      // it everywhere once they are joined, so it runs on through the whole body.\n      // ...fading as it goes deeper into this glass from the line between them, as a reflection would.\n      float join = uNearPair[i].y * exp(-max(d - mine, 0.0) / max(uHalf.y * uNearFade, 0.5));\n      float apart = r * (1.0 - join);\n      apartAll += apart;\n      vec2 gd = (local - uNearGlow[i].xy) / max(uNearGlow[i].z, 1.0);\n      float glow = uNearGlow[i].w * exp(-dot(gd, gd));\n      float light = uNearLight[i].w * max(1.0 - length(local - uNearLight[i].xy) / max(uNearLight[i].z, 1e-3), 0.0);\n      glowNear += apart * glow;\n      lightNear += apart * light;\n      glowJoined += join * glow;\n      lightJoined += join * light;\n    }\n    side = mine - nearest;\n    share = clamp(0.5 - side / (4.0 * uDevicePx), 0.0, 1.0);\n    // Lengths built into the look (in design units) follow the shared design unit.\n    scale = sumScale / nearTotal;\n    bevel = sumBevel / nearTotal;\n    refract = sumRefract / nearTotal;\n    blurShift = uBlurShift + log2(max(scale, 1e-3));\n    shadowAmount = sumShadow.x / nearTotal;\n    shadowSoft = sumShadow.y / nearTotal;\n    shadowOffset = sumShadow.z / nearTotal;\n    ny = sumPlace.x / nearTotal;\n    nx = sumPlace.y / nearTotal;\n    ly = sumPlace.z / nearTotal;\n    if (dot(sumDir, sumDir) > 1e-6) lightDir = normalize(sumDir);\n    lineAlpha = sumAlpha / nearTotal;\n    if (sumAlpha > 1e-4) {\n      lineColor = sumLine / sumAlpha;\n      lineWidth = sumWidth / sumAlpha;\n    }\n    mirrorShape = sumMirror / nearTotal;\n    glowNear = glowNear / nearTotal + glowJoined;\n    lightNear = lightNear / nearTotal + lightJoined;\n    ownLight = 1.0 - apartAll / nearTotal;\n  }\n\n  // Drop shadow: tight + ambient, kept near the glass, faded before the canvas edge.\n  float vFade = smoothstep(-0.1, 0.9, ny) * 0.92 + 0.08;\n  // (uShadowFlush: the shadow is whole from the edge on, with no lighter band between it and the glass.)\n  float outside = mix(smoothstep(-4.0 * scale, 14.0 * scale, dist), 1.0, uShadowFlush);\n  float near = 1.0 - smoothstep(-6.0 * scale, shadowSoft, caster(local - vec2(0.0, shadowOffset)));\n  float far = 1.0 - smoothstep(-10.0 * scale, shadowSoft * 1.5, caster(local - vec2(0.0, shadowOffset * 1.6)));\n  // (uRoom: what the canvas keeps at its sides and top for the glass alone. The shadow ends before it.)\n  float border = min(min(px.x - uRoom.x, px.y - uRoom.y), min(uSize.x - px.x - uRoom.x, uSize.y - px.y));\n  float sh = clamp((near + far) * shadowAmount * vFade * outside, 0.0, 0.85) * smoothstep(0.0, 14.0, border);\n  // One glass over the other, the upper one's shadow falls across the line between the two, onto\n  // the lower one's side, and the shared place (ny) there says \"above my middle: no shadow\": the\n  // shadow would stop at the line. So stacked glasses each cast their own shadow whole, on both\n  // sides of the line, as two that have not melted do (see share below). stacked: 0 for glasses\n  // side by side, where nothing of this is done, to 1 for one right over the other.\n  float stacked = 0.0;\n  if (uNearCount > 0.0) {\n    for (int i = 0; i < 4; i++) {\n      if (float(i) >= uNearCount) break;\n      vec4 n = uNear[i];\n      float gapX = abs(n.x - uBodyX) - uHalf.x - n.z;\n      float gapY = abs(n.y) - uHalf.y - n.w;\n      stacked = max(stacked, smoothstep(0.0, 1.0, (gapY - gapX) / max(min(uHalf.y, n.w), 1e-3)));\n    }\n    if (stacked > 0.0) {\n      bool alone = uBlobShape.y > 0.0 && uBlobLine.z > 0.5;\n      vec2 nearAt = local - vec2(0.0, uShadowOffset);\n      vec2 farAt = local - vec2(0.0, uShadowOffset * 1.6);\n      float ownNear = 1.0 - smoothstep(-6.0, uShadowSoft, alone ? bodyShape(nearAt) : selfShape(nearAt));\n      float ownFar = 1.0 - smoothstep(-10.0, uShadowSoft * 1.5, alone ? bodyShape(farAt) : selfShape(farAt));\n      float ownFade = smoothstep(-0.1, 0.9, local.y / uHalf.y) * 0.92 + 0.08;\n      float ownOutside = mix(smoothstep(-4.0, 14.0, mine), 1.0, uShadowFlush);\n      float own = clamp((ownNear + ownFar) * uShadow * ownFade * ownOutside, 0.0, 0.85) * smoothstep(0.0, 14.0, border);\n      sh = mix(sh, own, stacked);\n    }\n  }\n  vec4 outsideCol = vec4(0.0, 0.0, 0.0, 1.0 - dim(1.0 - sh));\n\n  // Glow (see below): its strength here. It stays inside the glass unless a halo is asked for\n  // (uGlowHalo: 1 = around the body, 2 = around the blob; and how much).\n  float glowAt = 0.0;\n  if (uGlow.w > 0.0) {\n    vec2 gd = (local - uGlow.xy) / max(uGlow.z, 1.0);\n    glowAt = uGlow.w * exp(-dot(gd, gd));\n    if (uGlowHalo.x > 0.5) {\n      // Past that edge it brightens the page the same way: the page's own colour at its\n      // brightest, laid over just thick enough to lift the surface colour to L^(1 / (1 + halo)).\n      float edgeDist = uGlowHalo.x > 1.5 ? roundRect(local - uBlob.xy, uBlob.zw, uBlobShape.x) : bodyRect(local - vec2(uBodyX, 0.0), uCorners);\n      float halo = glowAt * uGlowHalo.y * exp(-max(edgeDist, 0.0) / 28.0) * smoothstep(0.0, 14.0, border);\n      float pageL = max(dot(uSurface, vec3(0.2126, 0.7152, 0.0722)), 1e-4);\n      float pageMax = max(max(uSurface.r, uSurface.g), uSurface.b);\n      float cover = clamp((pow(pageL, 1.0 / (1.0 + halo)) / pageL - 1.0) * pageMax / max(1.0 - pageMax, 1e-3), 0.0, 1.0);\n      outsideCol = vec4(uSurface / max(pageMax, 1e-3) * cover, cover + outsideCol.a * (1.0 - cover));\n    }\n  }\n\n  // Outside the glass the shadow (and the halo) is the whole pixel: about half of every canvas\n  // stops here, before the bevel, the bend and the light are worked out.\n  float aa = max(fwidth(dist), 1e-4);\n  float mask = 1.0 - smoothstep(-aa, aa, dist);\n  // Past the line, the neighbour's own canvas draws the body: here only this glass's share of the\n  // shadow the two cast together. Along the line the two canvases cross-fade over a few px: the\n  // one beneath draws its glass a little past the line, and the one above fades in over it, so\n  // what little the two pictures differ by (each blurs its own picture of the page) does not show\n  // as a line. cover: how much of the glass this canvas draws here.\n  float cover = 1.0;\n  if (uNearCount > 0.0) {\n    // (Stacked, each casts its own shadow on both sides: see stacked above.)\n    outsideCol *= stacked > 0.0 ? mix(share, 1.0, stacked) : share;\n    float fade = 4.0 * uCssPx;\n    for (int i = 0; i < 4; i++) {\n      if (float(i) >= uNearCount) break;\n      float s = mine - nearD[i];\n      if (uNearPair[i].x > 0.5) cover *= step(s, fade + 2.0 * uDevicePx);\n      else cover *= smoothstep(fade, -fade, s);\n    }\n    if (cover <= 0.0 && !pre) {\n      outColor = outsideCol * (1.0 - mask);\n      return;\n    }\n  }\n  if (mask <= 0.0 && !pre) {\n    outColor = outsideCol;\n    return;\n  }\n\n  // The lighting belongs to the body. A melted blob takes none of it (no reflection, inner\n  // shading, rim light or caustic): its face stays flat, and the light fades out where it begins.\n  float lit = 1.0;\n  if (uBlobShape.y > 0.0) lit = 1.0 - smoothstep(-2.0, 8.0, bodyRect(local - vec2(uBodyX, 0.0), uCorners));\n  // A blob with a glass of its own: its tint, frost and bend take over where the light leaves.\n  float own = (1.0 - lit) * uBlobLine.z;\n  float frostCover = mix(uFrost, uBlobMat.x, own);\n  float frostBlur = mix(uFrostBlur, uBlobMat.y, own);\n  float bendCurve = mix(uBendCurve, uBlobMat.z, own);\n  float edgeBand = mix(uEdgeBand, uBlobMat.w, own);\n\n  // Surface normal from the bevel height field.\n  float e = 1.25 * scale;\n  float h = height(local, bevel);\n  vec2 grad = vec2(height(local + vec2(e, 0.0), bevel) - h, height(local + vec2(0.0, e), bevel) - h) / e;\n  vec3 normal = normalize(vec3(-grad * 42.0 * scale, 1.0));\n  float depth = clamp(1.0 - h, 0.0, 1.0);\n  float edge = 1.0 - smoothstep(0.0, bevel * edgeBand, -dist);\n  vec2 dir = normalize(vec2(shape(local + vec2(e, 0.0)) - dist, shape(local + vec2(0.0, e)) - dist) + 1e-6);\n\n  vec3 glass;\n  if (uTextured > 0.5 && uBezel.x > 0.0) {\n    // Bezel bend (Glisse's optics, MIT). uBezel: the bevel's width, the pull at the very edge\n    // (design units), the zoom, and how far apart the colours are read along the pull.\n    // The way in from the rim turns smoothly round each corner: that of a shape whose corners\n    // are at least as round as the bevel is wide (the field; see uFieldRadius).\n    float fd = field(local);\n    vec2 way = normalize(vec2(field(local + vec2(e, 0.0)) - fd, field(local + vec2(0.0, e)) - fd) + 1e-6);\n    float x = clamp(-dist / uBezel.x, 0.0, 1.0);\n    float pull = uBezel.y * (1.0 - sqrt((2.0 - x) * x));\n    vec2 middle = uCenter + vec2(uBodyX, 0.0);\n    vec2 base = middle + (local - vec2(uBodyX, 0.0)) / uBezel.z - way * pull;\n    vec2 spread = way * pull * uBezel.w;\n    // (Read apart by under a fifth of a device px, the colours are one reading.)\n    bool split = dot(spread, spread) * uUnit * uUnit >= 0.04;\n    if (frostBlur > 0.0 && dist < frostReach) {\n      // Frosted: each colour gathers its own patch, where the weight of its readings lies.\n      // (Deep in large glass it is read from the frost's own picture, as on every other bend.)\n      float deep = frostDeep(dist);\n      vec3 frost = deep > 0.0 ? frostPicture() : vec3(0.0);\n      if (deep < 1.0) {\n        vec3 here = split\n          ? vec3(frosted(base + spread * 0.7778, frostBlur).r, frosted(base, frostBlur).g, frosted(base - spread * 0.7778, frostBlur).b)\n          : frosted(base, frostBlur);\n        frost = mix(here, frost, deep);\n      }\n      if (pre) {\n        outColor = vec4(frost, 1.0);\n        return;\n      }\n      glass = frost;\n    } else if (split) {\n      // Seven readings along the bend: red weighted to the far end, blue to the near, green\n      // between, each as soft as the readings are apart, so the colours run into each other.\n      float wide = max(log2(max(length(spread) * uUnit / 3.0, 1.0)), 0.0);\n      vec3 a = backdrop(toUv(base + spread), wide);\n      vec3 b = backdrop(toUv(base + spread * 0.6667), wide);\n      vec3 c = backdrop(toUv(base + spread * 0.3333), wide);\n      vec3 d = backdrop(toUv(base), wide);\n      vec3 f = backdrop(toUv(base - spread * 0.3333), wide);\n      vec3 g = backdrop(toUv(base - spread * 0.6667), wide);\n      vec3 k = backdrop(toUv(base - spread), wide);\n      glass = vec3(\n        (a.r + b.r * 0.6667 + c.r * 0.3333) * 0.5,\n        (b.g * 0.3333 + c.g * 0.6667 + d.g + f.g * 0.6667 + g.g * 0.3333) / 3.0,\n        (f.b * 0.3333 + g.b * 0.6667 + k.b) * 0.5);\n    } else {\n      glass = backdrop(toUv(base), 0.0);\n    }\n    if (uSaturation != 1.0) glass = max(mix(vec3(dot(glass, vec3(0.2126, 0.7152, 0.0722))), glass, uSaturation), 0.0);\n  } else if (uTextured > 0.5 && (uRadial.x > 0.0 || uRadial.y > 0.0)) {\n    // Radial bend, then frost: the old SVG card's rim.\n    float ratio = radialRatio(dist);\n    float sharpLod = max(uBlurShift, 0.0);\n    if (uFrostBlur > 0.0 && dist < frostReach) {\n      float deep = frostDeep(dist);\n      vec3 frost = deep > 0.0 ? frostPicture() : vec3(0.0);\n      if (deep < 1.0) frost = mix(frostedRadial(local, dist, uFrostBlur * mix(1.0, uFrostEdge, pow(ratio, 1.3))), frost, deep);\n      if (pre) {\n        outColor = vec4(frost, 1.0);\n        return;\n      }\n      glass = uFrostMix < 1.0 ? mix(bent(uCenter + local, radialBend(local, dist), uDisp * 0.35, sharpLod), frost, uFrostMix) : frost;\n    } else {\n      glass = bent(uCenter + local, radialBend(local, dist), uDisp * 0.35, sharpLod);\n    }\n    if (uSaturation != 1.0) glass = max(mix(vec3(dot(glass, vec3(0.2126, 0.7152, 0.0722))), glass, uSaturation), 0.0);\n  } else if (uTextured > 0.5) {\n    // Refraction: magnify the middle, bend inwards at the rim, split colours slightly.\n    // A lens with square corners (uBand > 0) bends deeper than its corner radius. The\n    // bend then follows a shape whose corners are at least that round: on the real\n    // shape its direction would break along the diagonals. Mask and light keep the real shape.\n    float bendEdge = edge;\n    vec2 bendDir = dir;\n    if (uBand > 0.0) {\n      float fd = field(local);\n      bendDir = normalize(vec2(field(local + vec2(e, 0.0)) - fd, field(local + vec2(0.0, e)) - fd) + 1e-6);\n      bendEdge = 1.0 - smoothstep(0.0, uBand, -fd);\n    }\n    vec2 magnified = local / (uMag * h + 1.0);\n    vec2 bend = -bendDir * refract * pow(bendEdge, bendCurve);\n    float split = uDisp * 0.35 * (1.0 - own);\n    float lod = max(mix(uBlurCenter, uBlurEdge, pow(bendEdge, 1.3)) + blurShift, 0.0);\n    vec2 at = uCenter + magnified;\n    if (frostBlur > 0.0 && dist < frostReach) {\n      // Frosted (inside the glass only: outside, nothing of it shows). The frost hides the\n      // colour split, so one bent point is enough; uFrostMix lets the sharp bend show through.\n      float deep = frostDeep(dist);\n      vec3 frost = deep > 0.0 ? frostPicture() : vec3(0.0);\n      if (deep < 1.0) frost = mix(frosted(at + bend, frostBlur * mix(1.0, uFrostEdge, pow(bendEdge, 1.3))), frost, deep);\n      if (pre) {\n        outColor = vec4(frost, 1.0);\n        return;\n      }\n      glass = uFrostMix < 1.0 ? mix(bent(at, bend, split, lod), frost, uFrostMix) : frost;\n    } else {\n      glass = bent(at, bend, split, lod);\n    }\n    // Vibrancy: what shows through, more (or less) saturated; a blob's own glass has its own.\n    float vivid = mix(uSaturation, uBlobLook.w, own);\n    if (vivid != 1.0) glass = max(mix(vec3(dot(glass, vec3(0.2126, 0.7152, 0.0722))), glass, vivid), 0.0);\n  } else {\n    // Tinted glass: its own colour in the middle, thinning towards the rim.\n    glass = mix(uSurface, uColor, 1.0 - edge * uEdgeClear);\n  }\n\n  // (The frost's own pass ends here: where there is no frost, its picture is empty.)\n  if (pre) {\n    outColor = vec4(0.0);\n    return;\n  }\n\n  // Top reflection.\n  float top = ((1.0 - smoothstep(-0.05, 0.75, ny)) * (1.0 - nx * 0.12) * uTopRefl * 0.6 + uTopBase) * lit;\n  vec3 topDim = dim(1.0 - vec3(1.0, 1.0, 0.72) * top);\n  glass *= topDim;\n  vec3 seenThrough = glass;\n\n  // Frosted resting state: a still lens is the flat highlight colour.\n  glass = mix(glass, mix(uColor, uBlobLook.rgb, own), frostCover * step(0.5, uTextured));\n  // Melted into a neighbour (COHESION), the glass turns into that one's tint or colour across the\n  // bridge. Clear glass beside tinted turns all the way by the line, for the tinted side cannot\n  // draw what lies behind: that one keeps its own look, and the clear side meets it there.\n  float mirrorShare = 1.0;\n  if (uNearCount > 0.0) {\n    vec3 sumLook = glass;\n    float sumW = 1.0;\n    float sumMirrors = 1.0;\n    for (int i = 0; i < 4; i++) {\n      if (float(i) >= uNearCount) break;\n      bool clearNear = uNearLook[i].y > 0.5;\n      float t = clearNear == (uTextured > 0.5) ? nearT[i] : (clearNear ? 0.0 : min(1.0, 2.0 * nearT[i]));\n      float w = t / max(1.0 - t, 1e-4);\n      vec3 look = clearNear ? mix(seenThrough, uNearTint[i].rgb, uNearTint[i].a) : mix(uSurface, uNearTint[i].rgb, 1.0 - edge * uEdgeClear) * topDim;\n      sumLook += w * look;\n      sumW += w;\n      sumMirrors += w * uNearMirror[i].w;\n    }\n    glass = sumLook / sumW;\n    // What it mirrors is shared the same way: towards tinted glass, which mirrors nothing, it fades\n    // out. Each canvas mirrors its own picture of the surroundings, so the mirror fades out across\n    // the bridge too, to nothing on the line: the middle of one body mirrors nothing anyway.\n    mirrorShare = sumMirrors / sumW;\n    for (int i = 0; i < 4; i++) {\n      if (float(i) >= uNearCount) break;\n      mirrorShare *= 1.0 - 4.0 * nearT[i] * (1.0 - nearT[i]);\n    }\n  }\n\n  // Inner shading: just inside the rim, a wide band on the left, a deep ring.\n  float up = clamp(-dir.y, 0.0, 1.0);\n  float right = clamp(dir.x, 0.0, 1.0);\n  float left = clamp(-dir.x, 0.0, 1.0);\n  float down = clamp(dir.y, 0.0, 1.0);\n  float inner = uInner * lit;\n  float innerBand = smoothstep(bevel * -0.19, bevel * -0.024, dist);\n  glass *= dim(1.0 - innerBand * (up + left * 0.6 + right * 0.3 + down * 0.15) * inner * 2.2);\n  float deepBand = smoothstep(bevel * -0.73, bevel * -0.13, dist);\n  glass *= dim(1.0 - deepBand * left * inner * 2.0);\n  float hx = (dist + bevel * 0.45) / (bevel * 0.26);\n  float ring = exp(-hx * hx);\n  glass *= dim(1.0 - ring * (right * 0.9 + up * 0.5 + left * 0.4 + down * 0.3) * inner * 1.5);\n\n  // Rim light + fresnel; leans a little towards the cursor when there is one.\n  float fresnel = pow(clamp(1.0 - normal.z, 0.0, 1.0), 6.0);\n  float rimW = max(uDevicePx * 1.1, scale) * uRimWidth;\n  float rimLine = 1.0 - smoothstep(0.0, rimW * 1.6, abs(dist + rimW * 1.8));\n  float fall = exp(-(ly / (30.0 * scale)) * (ly / (30.0 * scale)));\n  float studio = right * right * fall * 0.9 + down * down * 0.2 + left * left * 0.55;\n  float lightCos = dot(dir, lightDir);\n  float facing = clamp(lightCos, 0.0, 1.0);\n  float away = clamp(-lightCos, 0.0, 1.0);\n  float aimed = facing * facing * 0.9 + away * away * 0.55;\n  float lean = uLightMix * 0.4;\n  float rimDir = mix(studio, aimed, lean);\n  float front = mix(right, facing, lean);\n  float back = mix(left, away, lean);\n  // What this point of the glass mirrors. The bevel is a curved mirror: its very edge looks far\n  // out, the way the rim faces there, and the look shortens with depth, down to nothing at the\n  // band's inner end (uMirror.z). So a neighbour's picture is squeezed into the rim, deepest\n  // where it is nearest and thinner as the rim turns away from it: a crescent on a round glass,\n  // on a pill a band that tapers round the ends. Each point gathers a soft patch of the\n  // surroundings (uSoft wide) at three places along its look, so the picture has no hard edge.\n  // What the glass lies on is gathered the same way on the rim's inner side, as far in as the\n  // look goes out (no further than the glass's shorter half): the mirror shows what differs from\n  // that, so a picture the glass lies on is not taken for a neighbour. It counts once it differs\n  // from the page's surface by more than a neighbour's colour can reach in through those soft\n  // patches (uUnder: from where, and where in full): on a plain page it is the surface itself.\n  float into = clamp(-dist / mirrorShape.x, 0.0, 1.0);\n  float look = mirrorShape.y * (1.0 - into);\n  vec2 rimAt = uCenter + local - dir * dist;\n  vec2 across = vec2(-dir.y, dir.x) * mirrorShape.z * 0.7;\n  bool mirrors = uMirror.x + uMirror.y > 0.0 && into < 1.0;\n  float inside = min(uHalf.x, uHalf.y);\n  vec3 seen = vec3(0.0);\n  vec3 under = mirrors ? vec3(0.0) : uSurface;\n  for (int i = 0; i < 3; i++) {\n    float ahead = look * (0.4 + 0.3 * float(i));\n    vec2 at = rimAt + dir * ahead;\n    seen += (around(at, mirrorShape.z) * 0.4 + around(at + across, mirrorShape.z) * 0.3 + around(at - across, mirrorShape.z) * 0.3) * uSeen[i];\n    if (mirrors) {\n      vec2 below = rimAt - dir * min(ahead, inside);\n      under += (around(below, mirrorShape.z) * 0.4 + around(below + across, mirrorShape.z) * 0.3 + around(below - across, mirrorShape.z) * 0.3) * uSeen[i];\n    }\n  }\n  vec3 lies = abs(under - uSurface);\n  under = mix(uSurface, under, smoothstep(uUnder.x, uUnder.y, max(max(lies.r, lies.g), lies.b)));\n  // The light is white where it lands; the far side and the bottom are lit by what bounces back\n  // from the surroundings, and take their colour (white from anything dark or grey).\n  float seenMax = max(max(seen.r, seen.g), seen.b);\n  vec3 bounce = mix(vec3(1.0), seen / max(seenMax, 1e-3), smoothstep(0.08, 0.5, seenMax) * uBounce.y);\n  vec3 rimCol = mix(vec3(1.0), bounce, down * 0.6);\n  rimCol = mix(rimCol, bounce * uBounce.x, back * 0.85);\n  glass += rimCol * (rimLine * rimDir * uRim + fresnel * front * uFresnel * step(0.001, uRim)) * lit;\n\n  // Reflection: the rim mirrors what differs from what the glass lies on (the page's surface, or\n  // the picture under it). A neighbour of another colour shows on the rim that faces it; a darker\n  // one dims it a little. What lies under the glass itself shows through it and is mirrored\n  // nowhere: the tint covers the glass to its edge.\n  // (uMirror: on the line, in the band inside it, that band's depth, the dimming. uSeen.w: the gain.)\n  // much: how far what is seen differs from what is under; hue: that difference at full strength.\n  vec3 differs = (seen - under) * uSeen.w;\n  float much = max(max(abs(differs.r), abs(differs.g)), abs(differs.b));\n  vec3 hue = differs / max(much, 1e-4);\n  much = min(much, 1.0);\n  // On the rim it is the rim light's own line, no thicker; the band begins inside that line.\n  float band = pow(1.0 - into, uFall) * uMirror.y * smoothstep(0.0, rimW * 1.8, -dist);\n  float mirror = min(lit * max(rimLine * uMirror.x, band), 1.0) * much * mirrorShare;\n  // What it lacks of the colour under the glass is taken out of the glass; then the glass is\n  // lifted towards the neighbour's colour: dark glass mirrors it on any page.\n  glass *= 1.0 - max(-hue, 0.0) * mirror * uMirror.w;\n  glass += max(clamp(under + hue, 0.0, 1.0) - glass, 0.0) * mirror;\n\n  // Glow: light let in at one point, fading smoothly with distance. It brightens whatever glass\n  // is near, evenly from the middle to the rim, a melted blob included (the halo is above),\n  // unless the light is kept to the body (uGlowBlob: how much of it the blob takes).\n  // Melted, the light of a press on a neighbour runs on into this side of the bridge.\n  float glassL = max(dot(glass, vec3(0.2126, 0.7152, 0.0722)), 1e-4);\n  float glowHere = glowAt * mix(uGlowBlob, 1.0, lit);\n  if (uNearCount > 0.0) glowHere = glowHere * ownLight + glowNear;\n  glass *= pow(glassL, 1.0 / (1.0 + glowHere)) / glassL;\n\n  // Pointer light (LIGHT): white laid over the glass, strongest where the press landed and falling\n  // off evenly to nothing at its radius. (uLight: its centre, its radius, how white.)\n  float white = uLight.w > 0.0 ? uLight.w * max(1.0 - length(local - uLight.xy) / max(uLight.z, 1e-3), 0.0) : 0.0;\n  if (uNearCount > 0.0) white = white * ownLight + lightNear;\n  if (white > 0.0) glass = mix(glass, vec3(1.0), min(white, 1.0));\n\n  // Caustic: warm light gathering inside the bottom edge.\n  glass += vec3(1.0, 0.92, 0.86) * smoothstep(0.72, 0.98, depth) * down * uCaustic * lit;\n\n  // Bordered body (outline buttons): a flat line just inside the edge.\n  glass = mix(glass, lineColor, smoothstep(-lineWidth - aa, -lineWidth + aa, dist) * lineAlpha);\n  // An outline on the very edge, over that line: what is left of the line shows just inside it.\n  if (uOutlineWidth > 0.0) glass = mix(glass, uOutline.rgb, smoothstep(-uOutlineWidth - aa, -uOutlineWidth + aa, dist) * uOutline.a);\n  // The light on a bezel's rim (Glisse's, as iOS draws it): a line brightest at the very edge\n  // and gone 1.22px in, slightly bowed. A light from the upper left lights the left side and the\n  // top, its echo the right side and the bottom; it fades out over the corners between and is a\n  // little wider on the two it faces.\n  if (uBezelShine > 0.0) {\n    float toLight = abs(dir.x + dir.y);\n    float along = max(-dist, 0.0) / (1.22 * uCssPx * sqrt(max(1.0, toLight)));\n    if (along < 1.0) glass = mix(glass, vec3(1.0), uBezelShine * pow(min(1.0, toLight), 1.5) * (1.0 - pow(along, 1.5)));\n  }\n  // ...and the line of a blob with its own glass, in its own shade.\n  glass = mix(glass, vec3(uBlobLine.w), smoothstep(-uBlobLine.x - aa, -uBlobLine.x + aa, dist) * uBlobLine.y * own);\n  vec4 col = mix(outsideCol, vec4(clamp(glass, 0.0, 1.0), 1.0), mask * cover);\n  // Front layer (selected labels) sits on the frosted pill and fades as the lens clears.\n  vec4 fg = texture(uFront, gl_FragCoord.xy / uSize) * mask * cover * uFrost * step(0.5, uTextured);\n  outColor = fg + col * (1.0 - fg.a);\n}\n";
+function np() {
 	let e = document.createElement("canvas"), t = e.getContext("webgl2", {
 		alpha: !0,
 		premultipliedAlpha: !0,
@@ -15244,7 +15264,7 @@ function ep() {
 	let n = (e, n) => {
 		let r = t.createShader(e);
 		return r ? (t.shaderSource(r, n), t.compileShader(r), r) : null;
-	}, r = n(t.VERTEX_SHADER, Zf), i = n(t.FRAGMENT_SHADER, $f), a = t.createProgram();
+	}, r = n(t.VERTEX_SHADER, $f), i = n(t.FRAGMENT_SHADER, tp), a = t.createProgram();
 	if (!r || !i || !a) return null;
 	if (t.attachShader(a, r), t.attachShader(a, i), t.linkProgram(a), !t.getProgramParameter(a, t.LINK_STATUS)) {
 		for (let e of [r, i]) t.getShaderParameter(e, t.COMPILE_STATUS) || console.warn("[liquid-glass] shader failed to compile", t.getShaderInfoLog(e));
@@ -15325,7 +15345,7 @@ function ep() {
 	}, M, N = () => {
 		if (M !== void 0) return M;
 		M = null;
-		let e = n(t.FRAGMENT_SHADER, Qf), i = t.createProgram(), s = t.createFramebuffer();
+		let e = n(t.FRAGMENT_SHADER, ep), i = t.createProgram(), s = t.createFramebuffer();
 		return !e || !i || !s || (t.attachShader(i, r), t.attachShader(i, e), t.bindAttribLocation(i, o, "a"), t.linkProgram(i), !t.getProgramParameter(i, t.LINK_STATUS)) ? null : (t.useProgram(i), t.uniform1i(t.getUniformLocation(i, "uWas"), 4), t.uniform1i(t.getUniformLocation(i, "uNext"), 5), t.useProgram(a), M = {
 			program: i,
 			at: t.getUniformLocation(i, "uMix"),
@@ -15445,27 +15465,27 @@ function ep() {
 	}, be = (e, t, n) => {
 		let r = J.get(e);
 		if (!r) return !1;
-		let i = r.press || r.key, a = jf.on && i ? jf.press : 0;
+		let i = r.press || r.key, a = Nf.on && i ? Nf.press : 0;
 		if (n) {
 			let e = r.glow.x !== a;
 			return r.glow.x = a, r.glow.v = 0, e;
 		}
-		return wf(r.glow, a, i ? {
-			omega: 2 * Math.PI / Math.max(jf.rise, .01),
-			zeta: $(1 - jf.riseBounce, .05, 1)
+		return Ef(r.glow, a, i ? {
+			omega: 2 * Math.PI / Math.max(Nf.rise, .01),
+			zeta: $(1 - Nf.riseBounce, .05, 1)
 		} : {
-			omega: 2 * Math.PI / Math.max(jf.fade, .01),
+			omega: 2 * Math.PI / Math.max(Nf.fade, .01),
 			zeta: 1
 		}, t);
 	}, xe = ":is([role=option],[role=menuitem],[data-glass-item],[data-glass-pick])", Se = /* @__PURE__ */ new Map(), Ce = (e, t = !1) => {
 		if (t) return {
 			...Ce(e),
-			...Of
+			...Af
 		};
-		if (e <= 0) return Tf;
-		if (e >= 1) return Df;
-		let n = { ...Tf };
-		for (let t of Object.keys(n)) n[t] = Q(Tf[t], Df[t], e);
+		if (e <= 0) return Df;
+		if (e >= 1) return kf;
+		let n = { ...Df };
+		for (let t of Object.keys(n)) n[t] = Q(Df[t], kf[t], e);
 		return n;
 	}, we = (e, t, n, r, i, a = !1, o = !1) => {
 		let s = Y(e);
@@ -15493,7 +15513,7 @@ function ep() {
 			brief: !1
 		});
 		let l = s.getBoundingClientRect();
-		c.glow.x < .08 && (c.spread.x = c.spread.v = 0), c.x = t === void 0 ? 0 : $(t - (l.left + l.width / 2), -l.width / 2, l.width / 2), c.y = n === void 0 ? 0 : $(n - (l.top + l.height / 2), -l.height / 2, l.height / 2), c.choice = !!r, c.halo = a, c.brief = o, c.height = (r ?? i ?? s).offsetHeight, c.small = r ? 0 : 1 - Gf(2, 2.4, (i ?? s).offsetWidth / Math.max(c.height, 1));
+		c.glow.x < .08 && (c.spread.x = c.spread.v = 0), c.x = t === void 0 ? 0 : $(t - (l.left + l.width / 2), -l.width / 2, l.width / 2), c.y = n === void 0 ? 0 : $(n - (l.top + l.height / 2), -l.height / 2, l.height / 2), c.choice = !!r, c.halo = a, c.brief = o, c.height = (r ?? i ?? s).offsetHeight, c.small = r ? 0 : 1 - qf(2, 2.4, (i ?? s).offsetWidth / Math.max(c.height, 1));
 		let u = Ce(c.small, c.brief);
 		return c.level = Math.min(Math.max(c.glow.x, 0) + (r ? u.select : 1), u.stack), c.hold = u.hold, st(), c;
 	}, Te = (e, t, n) => {
@@ -15505,10 +15525,10 @@ function ep() {
 		}
 		let i = r.by !== -1 || r.key || r.hold > 0, a = r.hold > 0;
 		r.hold = Math.max(0, r.hold - t);
-		let o = Ce(r.small, r.brief), s = wf(r.glow, i ? r.level : 0, {
+		let o = Ce(r.small, r.brief), s = Ef(r.glow, i ? r.level : 0, {
 			omega: i ? o.riseSpeed : o.fadeSpeed,
 			zeta: 1
-		}, t), c = wf(r.spread, i || r.glow.x > .004 ? 1 : 0, {
+		}, t), c = Ef(r.spread, i || r.glow.x > .004 ? 1 : 0, {
 			omega: o.spreadSpeed,
 			zeta: 1
 		}, t);
@@ -15560,22 +15580,22 @@ function ep() {
 		let i = Y(e);
 		if (!i) return !1;
 		let a = r ?? Oe(e);
-		a.by && (e.pull !== !0 || !Nf.on) && Ae(e, a);
+		a.by && (e.pull !== !0 || !Ff.on) && Ae(e, a);
 		let o = 1, s = 1, c = !1;
 		if (n) a.x.x = a.x.v = a.y.x = a.y.v = a.driftX = a.driftY = 0;
 		else if (a.by || a.x.x !== 0 || a.y.x !== 0 || a.x.v !== 0 || a.y.v !== 0 || a.driftX !== 0 || a.driftY !== 0) {
-			let e = Math.max(i.offsetWidth, 1), n = Math.max(i.offsetHeight, 1), r = Math.max(e, n), l = r <= Nf.smallUntil, u = 0, d = 0, f = a.by;
+			let e = Math.max(i.offsetWidth, 1), n = Math.max(i.offsetHeight, 1), r = Math.max(e, n), l = r <= Ff.smallUntil, u = 0, d = 0, f = a.by;
 			if (f) {
-				let o = ke(i, a), s = l ? f.nowX - f.x - (o.x - f.cx) : f.nowX - $(f.nowX, o.x - e / 2, o.x + e / 2), c = l ? f.nowY - f.y - (o.y - f.cy) : f.nowY - $(f.nowY, o.y - n / 2, o.y + n / 2), p = l ? Nf.smallReach + Nf.smallReachPerPx * r : Math.min(Nf.reachMax, Nf.reach + Nf.reachPerPx * r);
-				u = Hf(s, p, Nf.resistance), d = Hf(c, p, Nf.resistance), t > 0 && (a.driftX += ((o.x - f.lastX) / t - a.driftX) * Math.min(1, t * Nf.driftIn), a.driftY += ((o.y - f.lastY) / t - a.driftY) * Math.min(1, t * Nf.driftIn)), f.lastX = o.x, f.lastY = o.y;
-			} else a.driftX = Math.abs(a.driftX) < 1 ? 0 : a.driftX * Math.exp(-t * Nf.driftOut), a.driftY = Math.abs(a.driftY) < 1 ? 0 : a.driftY * Math.exp(-t * Nf.driftOut);
+				let o = ke(i, a), s = l ? f.nowX - f.x - (o.x - f.cx) : f.nowX - $(f.nowX, o.x - e / 2, o.x + e / 2), c = l ? f.nowY - f.y - (o.y - f.cy) : f.nowY - $(f.nowY, o.y - n / 2, o.y + n / 2), p = l ? Ff.smallReach + Ff.smallReachPerPx * r : Math.min(Ff.reachMax, Ff.reach + Ff.reachPerPx * r);
+				u = Wf(s, p, Ff.resistance), d = Wf(c, p, Ff.resistance), t > 0 && (a.driftX += ((o.x - f.lastX) / t - a.driftX) * Math.min(1, t * Ff.driftIn), a.driftY += ((o.y - f.lastY) / t - a.driftY) * Math.min(1, t * Ff.driftIn)), f.lastX = o.x, f.lastY = o.y;
+			} else a.driftX = Math.abs(a.driftX) < 1 ? 0 : a.driftX * Math.exp(-t * Ff.driftOut), a.driftY = Math.abs(a.driftY) < 1 ? 0 : a.driftY * Math.exp(-t * Ff.driftOut);
 			let p = f ? {
-				omega: 2 * Math.PI / (Nf.follow + Nf.followPerPx * f.size),
+				omega: 2 * Math.PI / (Ff.follow + Ff.followPerPx * f.size),
 				zeta: 1
 			} : {
-				omega: 2 * Math.PI / Nf.release,
-				zeta: 1 - Nf.releaseBounce
-			}, m = wf(a.x, u, p, t), h = wf(a.y, d, p, t), g = l ? Nf.smallStretchMax : Nf.stretchMax, _ = (e, t, n) => Math.min(g, Nf.stretch * Math.abs(e.x) / t + Nf.stretchPerSpeed * Math.abs(e.v) + Nf.stretchPerDrift * Math.abs(n)), v = _(a.x, e, a.driftX), y = _(a.y, n, a.driftY);
+				omega: 2 * Math.PI / Ff.release,
+				zeta: 1 - Ff.releaseBounce
+			}, m = Ef(a.x, u, p, t), h = Ef(a.y, d, p, t), g = l ? Ff.smallStretchMax : Ff.stretchMax, _ = (e, t, n) => Math.min(g, Ff.stretch * Math.abs(e.x) / t + Ff.stretchPerSpeed * Math.abs(e.v) + Ff.stretchPerDrift * Math.abs(n)), v = _(a.x, e, a.driftX), y = _(a.y, n, a.driftY);
 			o = (1 + v) / Math.sqrt(1 + y), s = (1 + y) / Math.sqrt(1 + v), c = !!f || m || h || a.driftX !== 0 || a.driftY !== 0;
 		}
 		let l = Math.abs(a.x.x) > .01 || Math.abs(a.y.x) > .01, u = `${a.x.x.toFixed(3)}px`, d = `${a.y.x.toFixed(3)}px`, f = l ? a.own ? `calc(${a.own[0]} + ${u}) calc(${a.own[1] ?? "0px"} + ${d})` : `${u} ${d}` : "", p = e.grow ?? 1, m = Math.abs(o - 1) < 1e-4 && Math.abs(s - 1) < 1e-4, h = m ? p === 1 ? "" : p.toFixed(4) : `${(p * o).toFixed(5)} ${(p * s).toFixed(5)}`;
@@ -15594,14 +15614,14 @@ function ep() {
 			mix: i
 		};
 	}, Ne = (e, t) => {
-		let n = jf.on && t.pointerLight !== !1 ? $(e.glow.x) : 0;
+		let n = Nf.on && t.pointerLight !== !1 ? $(e.glow.x) : 0;
 		if (n <= 0) return null;
-		let r = .2126 * t.surface[0] + .7152 * t.surface[1] + .0722 * t.surface[2], i = e.onBlob && e.blob ? Math.max(e.blob.hx, e.blob.hy) : Math.max(t.hx, t.hy), a = $(jf.size * 2 * i, jf.sizeMin, Math.max(jf.sizeMin, jf.sizeMax));
+		let r = .2126 * t.surface[0] + .7152 * t.surface[1] + .0722 * t.surface[2], i = e.onBlob && e.blob ? Math.max(e.blob.hx, e.blob.hy) : Math.max(t.hx, t.hy), a = $(Nf.size * 2 * i, Nf.sizeMin, Math.max(Nf.sizeMin, Nf.sizeMax));
 		return [
 			e.x,
 			e.y,
 			a,
-			n * $(Q(jf.strengthDark, jf.strength, Gf(.25, .6, r)))
+			n * $(Q(Nf.strengthDark, Nf.strength, qf(.25, .6, r)))
 		];
 	}, Pe = Array.from({ length: 4 }, (e, t) => [
 		"uNear",
@@ -15614,11 +15634,11 @@ function ep() {
 		"uNearGlow",
 		"uNearLight"
 	].map((e) => `${e}[${t}]`)), Fe = Array.from({ length: 4 }, (e, t) => `uNearPair[${t}]`), Ie = Pe[0].length * 4 + 2, Le = (e) => e.refraction ? e.strength * Math.max(0, e.tune?.mirror ?? 1) * $((1 - e.refraction.frost) / .4) : 0, Re = (e) => {
-		let t = e.reflection ? $(e.reflection.height * Ef.reach, Ef.reachMin, Math.max(Ef.reachMin, Ef.reachMax)) : 0;
+		let t = e.reflection ? $(e.reflection.height * Of.reach, Of.reachMin, Math.max(Of.reachMin, Of.reachMax)) : 0;
 		return {
-			deep: Math.max(.01, Ef.depth) * Math.max(1, Math.min(e.hx, e.hy, t || 1e400)),
+			deep: Math.max(.01, Of.depth) * Math.max(1, Math.min(e.hx, e.hy, t || 1e400)),
 			reach: Le(e) > 0 && e.reflection ? t : 0,
-			soft: Math.max(0, Ef.soft) * t
+			soft: Math.max(0, Of.soft) * t
 		};
 	}, ze = /* @__PURE__ */ new Map(), Be = /* @__PURE__ */ new Set(), Ve = !1, He = (e, t) => {
 		let n = Y(e);
@@ -15667,14 +15687,14 @@ function ep() {
 			let n = [];
 			for (let r of t) {
 				if (r === e || e.host.contains(r.host) || r.host.contains(e.host)) continue;
-				let t = Ff(Math.min(e.rest, r.rest));
+				let t = Lf(Math.min(e.rest, r.rest));
 				if (t <= 0) continue;
-				let i = Math.max(Math.abs(r.x - e.x) - e.hx - r.hx, Math.abs(r.y - e.y) - e.hy - r.hy), a = t * (1 - Gf(.5, 1, i / t));
+				let i = Math.max(Math.abs(r.x - e.x) - e.hx - r.hx, Math.abs(r.y - e.y) - e.hy - r.hy), a = t * (1 - qf(.5, 1, i / t));
 				a > .05 && n.push({
 					b: r,
 					gap: i,
 					k: a,
-					join: (1 - Gf(t / 4, t / 2, i)) * $(Pf.light)
+					join: (1 - qf(t / 4, t / 2, i)) * $(If.light)
 				});
 			}
 			n.sort((e, t) => e.gap - t.gap);
@@ -15695,7 +15715,7 @@ function ep() {
 		most: .85
 	}, qe = (e, t, n, r, i, a) => {
 		let o = t.refraction;
-		if (!o?.part || a || (o.blur ?? 0) > 0 || (o.radial ?? 0) > 0 || o.bezel && o.bezel.depth > 0 || o.magnify <= -1 || t.blob || t.droplet && t.droplet.r > 0 || t.droplets?.length || e.button === !0 && Pf.on && ze.get(e)?.length) return null;
+		if (!o?.part || a || (o.blur ?? 0) > 0 || (o.radial ?? 0) > 0 || o.bezel && o.bezel.depth > 0 || o.magnify <= -1 || t.blob || t.droplet && t.droplet.r > 0 || t.droplets?.length || e.button === !0 && If.on && ze.get(e)?.length) return null;
 		let s = t.unit, c = o.magnify >= 0 ? 1 : 1 / (1 + o.magnify), l = Math.max(t.hx, s / 2) + 2, u = Math.max(t.hy, s / 2) + 2, d = Math.abs(o.refract) * (1 + .35 * Math.abs(o.dispersion)) * s, f = Math.max(o.blurCenter, o.blurEdge) + Math.log2(Math.max(s * n / 2.27, .001)), p = 2 ** (Math.ceil(Math.max(f, 0)) + 2) + 4, m = (e, t, r) => {
 			let i = Math.max(0, Math.floor($(e * n, 0, r) - p)), a = Math.min(r, Math.ceil($(t * n, 0, r) + p)), o = Math.min(r, Math.ceil((a - i) / Ke.grain) * Ke.grain);
 			return [Math.max(0, Math.min(i, r - o)), o];
@@ -15778,7 +15798,7 @@ function ep() {
 		let K, ce = !1, le, ue = -1;
 		if (ae) {
 			let e = w.get(n);
-			e || (Ef.fade > 0 && N(), w.set(n, e = {
+			e || (Of.fade > 0 && N(), w.set(n, e = {
 				pic: {
 					tex: null,
 					w: 0,
@@ -15810,7 +15830,7 @@ function ep() {
 				timer: 0,
 				busy: !1
 			})), le = e;
-			let t = e, a = $(ae.height * Ef.reach, Ef.reachMin, Math.max(Ef.reachMin, Ef.reachMax)), o = Math.max(2, Math.ceil((c.width + 2 * a) * T)), s = Math.max(2, Math.ceil((c.height + 2 * a) * T)), l = performance.now();
+			let t = e, a = $(ae.height * Of.reach, Of.reachMin, Math.max(Of.reachMin, Of.reachMax)), o = Math.max(2, Math.ceil((c.width + 2 * a) * T)), s = Math.max(2, Math.ceil((c.height + 2 * a) * T)), l = performance.now();
 			if ((r || ae.live && i || e.w !== o || e.h !== s || e.reach !== a) && (e.due = !0), !(e.due && e.w && n.around === "moving" && !ae.live)) {
 				if (e.due && e.w && I && !ae.live && l - e.at < 2e3) e.busy = !0;
 				else if (e.due && e.w && l - e.at < 400) e.timer || (e.timer = window.setTimeout(() => {
@@ -15820,7 +15840,7 @@ function ep() {
 					e.due = !1, (S.canvas.width !== o || S.canvas.height !== s) && (S.canvas.width = o, S.canvas.height = s);
 					let t = S.ctx;
 					t.setTransform(1, 0, 0, 1, 0, 0), t.clearRect(0, 0, o, s), t.setTransform(T, 0, 0, T, a * T, a * T), ae.paint(t, a), K = e, e.since && l - e.since >= e.over && P(e);
-					let n = Math.max(0, ae.live ? Math.min(Ef.fade, 400) : Ef.fade), r = e.pic.tex !== null && e.w === o && e.h === s && e.reach === a, i = n > 0 ? A(S.canvas) : null;
+					let n = Math.max(0, ae.live ? Math.min(Of.fade, 400) : Of.fade), r = e.pic.tex !== null && e.w === o && e.h === s && e.reach === a, i = n > 0 ? A(S.canvas) : null;
 					r && i && e.glance && j(i, e.glance) && N() ? (ce = !0, e.since = l, e.over = n, e.even = !!ae.live, e.dx = (c.left - e.left) * T / o, e.dy = -(c.top - e.top) * T / s) : r || (e.since = 0), e.glance = i, e.w = o, e.h = s, e.at = l, e.left = c.left, e.top = c.top, e.reach = a, C.push(e), y = !1;
 				}
 			}
@@ -15849,9 +15869,9 @@ function ep() {
 			q
 		];
 		G("uCorners", xe, Se, Ce, we), G("uFieldCorners", be(xe), be(Se), be(Ce), be(we)), G("uBodyX", c.bodyX / g), G("uDrop", (c.droplet?.x ?? 0) / g, (c.droplet?.r ?? 0) / g, (c.droplet?.k ?? 0) / g);
-		let Te = c.droplets, De = Te ? Math.min(Xf.length, Te.length) : 0;
+		let Te = c.droplets, De = Te ? Math.min(Qf.length, Te.length) : 0;
 		G("uDropCount", De);
-		for (let e = 0; e < De; e++) G(Xf[e], Te[e].x / g, Te[e].y / g, Te[e].r / g, Te[e].k / g);
+		for (let e = 0; e < De; e++) G(Qf[e], Te[e].x / g, Te[e].y / g, Te[e].r / g, Te[e].k / g);
 		let Oe = c.blob;
 		G("uBlob", (Oe?.x ?? 0) / g, (Oe?.y ?? 0) / g, (Oe?.hx ?? 0) / g, (Oe?.hy ?? 0) / g), G("uBlobShape", (Oe?.r ?? 0) / g, (Oe?.k ?? 0) / g), G("uBlobNeck", (Oe?.neck?.x ?? 0) / g, (Oe?.neck?.w ?? 0) / g), G("uBlobFade", Oe?.fade?.amount ?? 0, Oe?.fade?.reach ?? .5);
 		let ke = Oe?.material;
@@ -15860,10 +15880,10 @@ function ep() {
 		G("uBlobLook", Ae[0], Ae[1], Ae[2], Math.max(0, ke?.saturation ?? c.tune?.saturation ?? 1)), G("uBevel", Math.max(c.bevel, 2));
 		let je = c.tune ?? {};
 		G("uRim", .55 * c.strength * (je.rim ?? 1)), G("uCaustic", .08 * c.strength * (je.caustic ?? 1)), G("uInner", .1 * c.strength * (je.inner ?? 1)), G("uTopRefl", .3 * c.strength * (je.reflection ?? 1)), G("uTopBase", .02 * c.strength * (je.reflection ?? 1)), G("uRimWidth", Math.max(.05, je.rimWidth ?? 1)), G("uFresnel", .02 * (je.fresnel ?? 1));
-		let Le = c.reflection ? $(c.reflection.height * Ef.reach, Ef.reachMin, Math.max(Ef.reachMin, Ef.reachMax)) : 0, Re = Math.max(.01, Ef.depth) * Math.max(1, Math.min(c.hx, c.hy, Le || 1e400)) / g;
-		G("uMirror", $(Ef.line) * W, Ef.band * W, Re, $(Ef.dim)), G("uSoft", Math.max(0, Ef.soft) * Le / g);
-		let Be = Math.max(Ef.near + Ef.mid + Ef.far, .001);
-		G("uSeen", Ef.near / Be, Ef.mid / Be, Ef.far / Be, Math.max(0, Ef.gain)), G("uBounce", Math.max(0, Ef.bounce), $(Ef.tint) * U), G("uFall", Math.max(.05, Ef.fall)), G("uUnder", Math.max(0, Ef.under), Math.max(Ef.under + .001, Ef.underFull)), G("uBendCurve", Math.max(.05, je.bendCurve ?? 1.6)), G("uEdgeBand", .35 * Math.max(.05, je.bendDepth ?? 1)), G("uSaturation", Math.max(0, je.saturation ?? 1)), G("uFrostEdge", Math.max(.05, je.frostEdge ?? 1)), G("uShadow", c.shadow * c.strength), G("uShadowSoft", c.shadowSoftness), G("uShadowOffset", c.shadowOffset), G("uShadowFlush", +!!c.shadowFlush), G("uSurface", ...c.surface), G("uColor", ...c.color), G("uEdgeClear", c.edgeClear), G("uBorder", ...c.border ?? c.color);
+		let Le = c.reflection ? $(c.reflection.height * Of.reach, Of.reachMin, Math.max(Of.reachMin, Of.reachMax)) : 0, Re = Math.max(.01, Of.depth) * Math.max(1, Math.min(c.hx, c.hy, Le || 1e400)) / g;
+		G("uMirror", $(Of.line) * W, Of.band * W, Re, $(Of.dim)), G("uSoft", Math.max(0, Of.soft) * Le / g);
+		let Be = Math.max(Of.near + Of.mid + Of.far, .001);
+		G("uSeen", Of.near / Be, Of.mid / Be, Of.far / Be, Math.max(0, Of.gain)), G("uBounce", Math.max(0, Of.bounce), $(Of.tint) * U), G("uFall", Math.max(.05, Of.fall)), G("uUnder", Math.max(0, Of.under), Math.max(Of.under + .001, Of.underFull)), G("uBendCurve", Math.max(.05, je.bendCurve ?? 1.6)), G("uEdgeBand", .35 * Math.max(.05, je.bendDepth ?? 1)), G("uSaturation", Math.max(0, je.saturation ?? 1)), G("uFrostEdge", Math.max(.05, je.frostEdge ?? 1)), G("uShadow", c.shadow * c.strength), G("uShadowSoft", c.shadowSoftness), G("uShadowOffset", c.shadowOffset), G("uShadowFlush", +!!c.shadowFlush), G("uSurface", ...c.surface), G("uColor", ...c.color), G("uEdgeClear", c.edgeClear), G("uBorder", ...c.border ?? c.color);
 		let Ve = c.outline && c.outline.alpha > 0 ? Math.max(0, c.outline.width) : 0;
 		G("uBorderWidth", c.border ? (Math.max(0, c.borderWidth ?? 1) + Ve) / g : 0), G("uOutline", ...c.outline?.color ?? c.color, Ve ? $(c.outline.alpha) : 0), G("uOutlineWidth", Ve / g), G("uBorderAlpha", $(c.borderAlpha ?? 1));
 		let { aim: He, mix: Ue } = Me(c);
@@ -15876,7 +15896,7 @@ function ep() {
 			x: Ke.x + Ke.sx - Ke.bodyX - c.screenX,
 			y: Ke.y + Ke.sy - c.screenY
 		};
-		else if (jf.on && c.pointerLight !== !1) {
+		else if (Nf.on && c.pointerLight !== !1) {
 			if (!Ge) {
 				let e = Y(n);
 				Ge = {
@@ -15909,8 +15929,8 @@ function ep() {
 		}
 		let Ye = Ge ? Ne(Ge, c) : null;
 		Ye ? G("uLight", Ye[0] / g, Ye[1] / g, Ye[2] / g, Ye[3]) : G("uLight", 0, 0, 1, 0);
-		let Ze = n.button === !0 && Pf.on ? ze.get(n) : void 0, Qe = Ze ? Math.min(4, Ze.length / Ie) : 0;
-		G("uNearCount", Qe), Qe && G("uNearFade", Math.max(.01, Pf.lightFade));
+		let Ze = n.button === !0 && If.on ? ze.get(n) : void 0, Qe = Ze ? Math.min(4, Ze.length / Ie) : 0;
+		G("uNearCount", Qe), Qe && G("uNearFade", Math.max(.01, If.lightFade));
 		for (let e = 0; e < Qe; e++) {
 			let t = Pe[e];
 			for (let n = 0; n < t.length; n++) {
@@ -15947,7 +15967,7 @@ function ep() {
 		me.moved = !1;
 		let o = me.mix !== r;
 		I = L || o, $e(t) && (o = I = !0);
-		let s = Pf.on;
+		let s = If.on;
 		if (!s && ze.size) {
 			for (let e of ze.keys()) e.near = void 0, e.dirty = !0;
 			ze.clear();
@@ -16039,7 +16059,7 @@ function ep() {
 	}, { passive: !0 }), document.documentElement.addEventListener("pointerleave", () => {
 		me.active = !1, me.moved = !0, st();
 	}), window.addEventListener("pointerdown", (e) => {
-		if (!Nf.on || e.button !== 0 || ce.matches || !(e.target instanceof Node) || Lf.has(e)) return;
+		if (!Ff.on || e.button !== 0 || ce.matches || !(e.target instanceof Node) || zf.has(e)) return;
 		let t = null, n = null;
 		for (let r of K) {
 			let i = Y(r);
@@ -16090,12 +16110,12 @@ function ep() {
 		me.moved = !0, st();
 	};
 	window.addEventListener("pointermove", (e) => {
-		jf.on && e.pointerId === he.id && (he.x = e.clientX, he.y = e.clientY, he.over = e.target, ft());
+		Nf.on && e.pointerId === he.id && (he.x = e.clientX, he.y = e.clientY, he.over = e.target, ft());
 	}, {
 		passive: !0,
 		capture: !0
 	}), window.addEventListener("pointerdown", (e) => {
-		jf.on && e.button === 0 && !Lf.has(e) && (he.x = e.clientX, he.y = e.clientY, he.over = e.target, he.id = e.pointerId, ft());
+		Nf.on && e.button === 0 && !zf.has(e) && (he.x = e.clientX, he.y = e.clientY, he.over = e.target, he.id = e.pointerId, ft());
 	}, {
 		passive: !0,
 		capture: !0
@@ -16114,7 +16134,7 @@ function ep() {
 		passive: !0,
 		capture: !0
 	}), window.addEventListener("pointerdown", (e) => {
-		if (e.button !== 0 || Lf.has(e) || !(e.target instanceof Node)) return;
+		if (e.button !== 0 || zf.has(e) || !(e.target instanceof Node)) return;
 		let t = e.target instanceof Element ? e.target.closest(xe) : null, n = t && !t.matches("[data-disabled], [aria-disabled=\"true\"]") ? t : null, r = null, i = null;
 		for (let t of K) {
 			let a = Y(t);
@@ -16170,7 +16190,7 @@ function ep() {
 	let gt = (e) => {
 		if (e.key !== " " && e.key !== "Enter") return;
 		let t = e.type === "keydown";
-		if (t && (!jf.on || e.repeat)) return;
+		if (t && (!Nf.on || e.repeat)) return;
 		let n = document.activeElement;
 		for (let [e, r] of J) {
 			let i = t && !r.free && !!n && n.contains(e.canvas);
@@ -16199,7 +16219,7 @@ function ep() {
 			let n = Y(e);
 			e.held = !1, n && t.moved && (n.style.translate = ""), n && t.scaled && (n.style.scale = "");
 		}
-		De.clear(), rt(), tp = void 0;
+		De.clear(), rt(), rp = void 0;
 	}), {
 		add: (e) => {
 			K.add(e), Ve = !0, st();
@@ -16226,34 +16246,34 @@ function ep() {
 		resolveColor: pe
 	};
 }
-var tp;
-function np() {
-	return typeof window > "u" ? null : (tp === void 0 && (tp = ep()), tp);
+var rp;
+function ip() {
+	return typeof window > "u" ? null : (rp === void 0 && (rp = np()), rp);
 }
 // ui/src/components/liquid-glass/glass-layer.tsx
-var rp = 1.08, ip = 1.04, ap = .08, op = /* @__PURE__ */ new WeakMap(), sp = .16, cp = .15, lp = {
+var ap = 1.08, op = 1.04, sp = .08, cp = /* @__PURE__ */ new WeakMap(), lp = .16, up = .15, dp = {
 	x: 24,
 	y: 20
-}, up = {
+}, fp = {
 	amount: .5,
 	in: 30,
 	out: 5,
 	even: 4,
 	back: 12
-}, dp = {
+}, pp = {
 	after: 120,
 	apart: 50
-}, fp = 0, pp = 0;
-function mp(e, t) {
+}, mp = 0, hp = 0;
+function gp(e, t) {
 	let n = () => {
-		let r = Math.max(fp, pp + dp.after) - performance.now();
+		let r = Math.max(mp, hp + pp.after) - performance.now();
 		if (r > 0) return e(window.setTimeout(n, r));
-		fp = performance.now() + dp.apart, e(0), t();
+		mp = performance.now() + pp.apart, e(0), t();
 	};
-	e(window.setTimeout(n, dp.after));
+	e(window.setTimeout(n, pp.after));
 }
-var hp = 24, gp = 128, _p = `
-${Vf}
+var _p = 24, vp = 128, yp = `
+${Uf}
 /* Layered, so a utility class on the host (absolute, fixed) still wins over relative. */
 @layer components{:where([data-glass-host]){position:relative;isolation:isolate}}
 /* Unlayered on purpose: once the glass draws, it must beat the host's own fill utilities. */
@@ -16280,28 +16300,28 @@ ${Vf}
 @keyframes glass-breathe{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){[data-glass-marquee],[data-glass-draw]{animation:none}[data-glass-in],[data-glass-letter]{animation:glass-fade .15s ease-out both}[data-glass-spin]{animation:glass-breathe 1.6s ease-in-out infinite}}
 `;
-function vp(e, t) {
+function bp(e, t) {
 	if (Object.is(e, t)) return !0;
-	if (Array.isArray(e) && Array.isArray(t)) return e.length === t.length && e.every((e, n) => vp(e, t[n]));
+	if (Array.isArray(e) && Array.isArray(t)) return e.length === t.length && e.every((e, n) => bp(e, t[n]));
 	if (!(0, k.isValidElement)(e) || !(0, k.isValidElement)(t) || e.type !== t.type || e.key !== t.key) return !1;
 	let n = e.props, r = t.props;
 	for (let e of /* @__PURE__ */ new Set([...Object.keys(n), ...Object.keys(r)])) {
 		let t = n[e], i = r[e];
 		if (e === "children") {
-			if (!vp(t, i)) return !1;
+			if (!bp(t, i)) return !1;
 		} else if ((e === "icon" || (typeof t != "object" || !t) && typeof t != "function" || (typeof i != "object" || !i) && typeof i != "function") && !Object.is(t, i) && (typeof t != "function" || typeof i != "function")) return !1;
 	}
 	return !0;
 }
-function yp({ children: e }) {
+function xp({ children: e }) {
 	let [t, n] = (0, k.useState)({
 		look: e,
 		turn: 0
 	}), r = Array.isArray(e);
-	if (!r && !vp(t.look, e) && n({
+	if (!r && !bp(t.look, e) && n({
 		look: e,
 		turn: t.turn + 1
-	}), r) return /* @__PURE__ */ (0, X.jsx)(X.Fragment, { children: e.map((e, t) => /* @__PURE__ */ (0, X.jsx)(yp, { children: e }, t)) });
+	}), r) return /* @__PURE__ */ (0, X.jsx)(X.Fragment, { children: e.map((e, t) => /* @__PURE__ */ (0, X.jsx)(xp, { children: e }, t)) });
 	if (t.turn === 0 || e == null || typeof e == "boolean") return /* @__PURE__ */ (0, X.jsx)(X.Fragment, { children: e });
 	if (typeof e == "string" || typeof e == "number") {
 		let n = String(e);
@@ -16323,8 +16343,8 @@ function yp({ children: e }) {
 		children: e
 	}, t.turn);
 }
-var bp = "duration-[320ms] ease-[cubic-bezier(0.4,0,0.6,1)] motion-reduce:transition-none";
-function xp({ word: e, shown: t, keep: n = !1, children: r }) {
+var Sp = "duration-[320ms] ease-[cubic-bezier(0.4,0,0.6,1)] motion-reduce:transition-none";
+function Cp({ word: e, shown: t, keep: n = !1, children: r }) {
 	let i = (0, k.useRef)(null), a = (0, k.useRef)(null), [o, s] = (0, k.useState)();
 	if ((0, k.useLayoutEffect)(() => {
 		let e = i.current, t = a.current;
@@ -16345,7 +16365,7 @@ function xp({ word: e, shown: t, keep: n = !1, children: r }) {
 			className: "inline-flex items-center",
 			children: [r, /* @__PURE__ */ (0, X.jsx)("span", {
 				"aria-hidden": !t,
-				className: `block overflow-hidden [interpolate-size:numeric-only] transition-[width,opacity] ${bp}`,
+				className: `block overflow-hidden [interpolate-size:numeric-only] transition-[width,opacity] ${Sp}`,
 				style: o ? {
 					width: `calc(${o.word}px * ${n})`,
 					opacity: n
@@ -16361,9 +16381,9 @@ function xp({ word: e, shown: t, keep: n = !1, children: r }) {
 			})]
 		});
 	}
-	let c = o || t ? "" : "w-0", l = `col-start-1 row-start-1 transition-opacity ${bp}`;
+	let c = o || t ? "" : "w-0", l = `col-start-1 row-start-1 transition-opacity ${Sp}`;
 	return /* @__PURE__ */ (0, X.jsxs)("span", {
-		className: `relative grid items-center overflow-hidden [interpolate-size:numeric-only] transition-[width] ${bp}`,
+		className: `relative grid items-center overflow-hidden [interpolate-size:numeric-only] transition-[width] ${Sp}`,
 		style: { width: o && (t ? o.word : o.icon) },
 		children: [/* @__PURE__ */ (0, X.jsx)("span", {
 			"aria-hidden": !t,
@@ -16383,11 +16403,11 @@ function xp({ word: e, shown: t, keep: n = !1, children: r }) {
 		})]
 	});
 }
-var Sp = /* @__PURE__ */ new WeakSet();
-function Cp(e) {
-	let t = np();
-	if (!t || Sp.has(e)) return;
-	Sp.add(e);
+var wp = /* @__PURE__ */ new WeakSet();
+function Tp(e) {
+	let t = ip();
+	if (!t || wp.has(e)) return;
+	wp.add(e);
 	let n = /* @__PURE__ */ new Map(), r = 0;
 	t.drive((t) => {
 		let i = !1, a = e.querySelectorAll("[data-glass-host]");
@@ -16395,17 +16415,17 @@ function Cp(e) {
 			let e = t.getBoundingClientRect(), r = `${e.left.toFixed(2)}|${e.top.toFixed(2)}|${e.width.toFixed(2)}|${e.height.toFixed(2)}`;
 			r !== n.get(t) && (n.set(t, r), t.dispatchEvent(new Event("glass-measure")), i = !0);
 		}
-		return r = i ? 0 : r + t, r < .25 && e.isConnected ? !0 : (Sp.delete(e), !1);
+		return r = i ? 0 : r + t, r < .25 && e.isConnected ? !0 : (wp.delete(e), !1);
 	});
 }
-function wp() {
+function Ep() {
 	return /* @__PURE__ */ (0, X.jsx)("style", {
 		href: "liquid-glass",
 		precedence: "default",
-		children: _p
+		children: yp
 	});
 }
-function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r = 0, backdrop: i, live: a = !1, slack: o = 0, except: s, trigger: c, disabled: l = !1, swell: u = !0, pulse: d, pulseHold: f, pull: p = !0, restHeight: m, optics: h }) {
+function Dp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r = 0, backdrop: i, live: a = !1, slack: o = 0, except: s, trigger: c, disabled: l = !1, swell: u = !0, pulse: d, pulseHold: f, pull: p = !0, restHeight: m, optics: h }) {
 	let g = (0, k.useRef)(null), _ = (0, k.useRef)(t);
 	_.current = t;
 	let v = Math.max(0, typeof o == "number" ? o : o.x ?? 0), y = Math.max(0, typeof o == "number" ? o : o.y ?? 0), b = typeof o == "object" && !!o.fixedWidth, x = (0, k.useRef)({
@@ -16439,7 +16459,7 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 	return (0, k.useEffect)(() => {
 		Object.is(D.current, d) || (D.current = d, C.current?.());
 	}, [d]), (0, k.useEffect)(() => {
-		let t = g.current, n = t?.parentElement, r = t?.getContext("2d"), o = l ? null : np();
+		let t = g.current, n = t?.parentElement, r = t?.getContext("2d"), o = l ? null : ip();
 		if (!t || !n || !r || !o) return;
 		let d = e === "clear", f = 0, m = 0, h = !1, E = null, D = null, O = [
 			1,
@@ -16507,7 +16527,7 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 			let a = W[e].el.style;
 			a.setProperty("--glass-drop-x", `${t.toFixed(1)}px`), a.setProperty("--glass-drop-size", n.toFixed(3)), a.setProperty("--glass-drop-out", r.toFixed(3));
 		}, ie = 0, G = 0, ae = 0, oe = 0, se = [], K = 0, ce = 0, le = 0, ue = !1, de = () => {
-			ue = !1, R ? (V.v += lp.x, H.v += lp.y) : le = sp;
+			ue = !1, R ? (V.v += dp.x, H.v += dp.y) : le = lp;
 		}, fe = 0, q = 0, pe = "", me = "", he = "", J = (e) => {
 			pe !== e && (pe = e, e ? n.style.setProperty("--glass-bend", e) : n.style.removeProperty("--glass-bend"));
 		}, ge = () => 1 + 12 / Math.max(f, 1), Y = {
@@ -16528,17 +16548,17 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 				ce = Math.max(0, ce - e);
 				let r = le > 0;
 				le = Math.max(0, le - e);
-				let i = R || n || r ? 1 : 0, o = L || u && Y.held === !0 || n, s = o ? Math.min(rp, ge()) : i ? Math.min(ip, ge()) : 1, c = wf(ee, +!!o, Mf.press, e), l = wf(V, i, Mf.hoverX, e), p = wf(H, i, Mf.hoverY, e), g = wf(te, s, Mf.press, e), v = _.current === "apart" && Y.visible && !L, y = W.length > 0, b = h ? wf(U, +!!v, y ? v ? Mf.budBody : Mf.budIn : v ? Mf.dropletOut : Mf.dropletIn, e) : !1;
+				let i = R || n || r ? 1 : 0, o = L || u && Y.held === !0 || n, s = o ? Math.min(ap, ge()) : i ? Math.min(op, ge()) : 1, c = Ef(ee, +!!o, Pf.press, e), l = Ef(V, i, Pf.hoverX, e), p = Ef(H, i, Pf.hoverY, e), g = Ef(te, s, Pf.press, e), v = _.current === "apart" && Y.visible && !L, y = W.length > 0, b = h ? Ef(U, +!!v, y ? v ? Pf.budBody : Pf.budIn : v ? Pf.dropletOut : Pf.dropletIn, e) : !1;
 				oe = y && v ? oe + e : 0;
 				for (let t = 0; t < W.length; t++) {
-					let n = v && oe >= If.wait + (t ? If.lead + (t - 1) * If.stagger : 0);
-					(wf(se[t] ??= {
+					let n = v && oe >= Rf.wait + (t ? Rf.lead + (t - 1) * Rf.stagger : 0);
+					(Ef(se[t] ??= {
 						x: 0,
 						v: 0
-					}, +!!n, n ? Mf.budOut : Mf.budIn, e) || v && !n) && (b = !0);
+					}, +!!n, n ? Pf.budOut : Pf.budIn, e) || v && !n) && (b = !0);
 				}
-				K = $(K + (v ? -1 : 1) * e * 12), ue && (v || U.x < cp) && de(), fe = $(fe + (+!!n - fe) * Math.min(1, e * (n ? up.in : up.out))), !n && fe < .004 && (fe = 0), q = $(q + (i - q) * Math.min(1, e * (i > q ? up.even : up.back)));
-				let x = fe * up.amount * 2 * ap;
+				K = $(K + (v ? -1 : 1) * e * 12), ue && (v || U.x < up) && de(), fe = $(fe + (+!!n - fe) * Math.min(1, e * (n ? fp.in : fp.out))), !n && fe < .004 && (fe = 0), q = $(q + (i - q) * Math.min(1, e * (i > q ? fp.even : fp.back)));
+				let x = fe * fp.amount * 2 * sp;
 				J(fe ? `${(1 + x * (V.x - q) * m / Math.max(f, 1)).toFixed(4)} ${(1 + x * (H.x - q)).toFixed(4)}` : ""), Y.grow = te.x;
 				let S = 1 - P > .004;
 				return P = S ? P + (1 - P) * Math.min(1, e * 14) : 1, c || l || p || g || b || n || r || ue || fe > 0 || S || d && a && Y.visible;
@@ -16564,7 +16584,7 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 						r: e.offsetWidth / 2,
 						el: e
 					})).sort((e, t) => e.x - t.x).slice(0, 4) : [], ne.length = 0, ie = W.length > 1 ? Math.max(0, f / 2 - (W[0].x - W[0].r - Math.max(0, W[1].x - W[1].r - W[0].x - W[0].r))) : 0, G = c === "above" ? Math.max(0, -m / 2 - (W[0].y - W[0].r)) : 0, ae = c === "beside" ? W[0].x < 0 ? -Math.max(0, -f / 2 - (W[0].x - W[0].r)) : Math.max(0, W[0].x + W[0].r - f / 2) : 0, h !== a && o.wake();
-					let u = o.resolveColor(Yf(n.parentElement));
+					let u = o.resolveColor(Zf(n.parentElement));
 					if (O = [
 						u[0],
 						u[1],
@@ -16611,37 +16631,37 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 						n.style.transition = "none", e && delete n.dataset.glassReady;
 						let r = getComputedStyle(n), i = o.resolveColor(r.backgroundColor), a = r.borderTopStyle === "solid" && parseFloat(r.borderTopWidth) || 0, s = o.resolveColor(r.borderTopColor), c = r.backgroundImage !== "none" || r.borderTopStyle !== "solid" && r.borderTopStyle !== "none";
 						e && (n.dataset.glassReady = "", getComputedStyle(n).backgroundColor), n.style.transition = t;
-						let l = Kf(O, [
+						let l = Jf(O, [
 							i[0],
 							i[1],
 							i[2]
-						], i[3]), u = a > 0 && s[3] > .02 ? Kf(l, [
+						], i[3]), u = a > 0 && s[3] > .02 ? Jf(l, [
 							s[0],
 							s[1],
 							s[2]
 						], s[3]) : null;
 						F = c || i[3] < .02 && !u;
-						let d = I ? Kf(k[0], k[1], P) : l, f = I && A ? Kf(A[0], A[1], P) : u ?? l, p = I && (d.some((e, t) => Math.abs(e - l[t]) > .004) || !!A != !!u);
+						let d = I ? Jf(k[0], k[1], P) : l, f = I && A ? Jf(A[0], A[1], P) : u ?? l, p = I && (d.some((e, t) => Math.abs(e - l[t]) > .004) || !!A != !!u);
 						k = [d, l], A = u ? [f, u] : null, P = +!p, I = !0, p && o.wake();
 					}
 				}
 				if (f < 2 || m < 2) return null;
 				if (F) return z && (z = !1, delete n.dataset.glassReady), null;
-				let r = $(ee.x, -.12, 1.15), c = Math.max(.5, te.x), l = Q(1, Math.min(rp, ge()), r) / c, p = m * ap / c, g = W.length > 0, S = h ? $(U.x, 0, g ? 1.2 : 1.06) : 0, C = g ? ie * S : m * 1.25 * S, w = G * (1 - S), T = Math.abs(ae) * (1 - S), L = Math.sign(ae), R = Math.max(1, x.current.restHeight ?? m), oe = m / 2 * l + p * H.x, ce = (f / 2 - m / 2) * l + p * Q(V.x - H.x, V.x * .5, Gf(0, .15, S)), le = g ? Math.ceil((W[W.length - 1].x - (f / 2 - ie)) * If.overshoot) + 2 : 0, ue = Math.max(f / 2 * l + p * V.x, !g && S > .001 ? ce + oe : 0), de = Y.pulled?.sx ?? 1, fe = Y.pulled?.sy ?? 1, q = de === 1 && fe === 1 ? 0 : Math.max(f, m) <= Nf.smallUntil ? Nf.smallStretchMax : Nf.stretchMax, pe = u ? Math.ceil(Ff(m) / 4) + 3 : 0, J = x.current.optics, _e = (J?.shadow ?? 1) > 0, ye = (u ? 34 : 20.4) * Math.max(.05, J?.shadowSoftness ?? 1) * 1.5, be = ((u ? 22 : 11) * Math.max(0, J?.shadowOffset ?? 1) * 1.6 + ye) / 120, xe = _e && (J?.shadowSoftness ?? 1) > 1 ? Math.ceil(R * ye / 120) + 8 : 0, Se = J?.bendMode === "bezel" ? J.bendDepth === void 0 ? Math.min(.3 * Math.min(f, m), 36) : $(J.bendDepth) * Math.min(f, m) / 2 : 0, Ce = Se > 0 ? {
+				let r = $(ee.x, -.12, 1.15), c = Math.max(.5, te.x), l = Q(1, Math.min(ap, ge()), r) / c, p = m * sp / c, g = W.length > 0, S = h ? $(U.x, 0, g ? 1.2 : 1.06) : 0, C = g ? ie * S : m * 1.25 * S, w = G * (1 - S), T = Math.abs(ae) * (1 - S), L = Math.sign(ae), R = Math.max(1, x.current.restHeight ?? m), oe = m / 2 * l + p * H.x, ce = (f / 2 - m / 2) * l + p * Q(V.x - H.x, V.x * .5, qf(0, .15, S)), le = g ? Math.ceil((W[W.length - 1].x - (f / 2 - ie)) * Rf.overshoot) + 2 : 0, ue = Math.max(f / 2 * l + p * V.x, !g && S > .001 ? ce + oe : 0), de = Y.pulled?.sx ?? 1, fe = Y.pulled?.sy ?? 1, q = de === 1 && fe === 1 ? 0 : Math.max(f, m) <= Ff.smallUntil ? Ff.smallStretchMax : Ff.stretchMax, pe = u ? Math.ceil(Lf(m) / 4) + 3 : 0, J = x.current.optics, _e = (J?.shadow ?? 1) > 0, ye = (u ? 34 : 20.4) * Math.max(.05, J?.shadowSoftness ?? 1) * 1.5, be = ((u ? 22 : 11) * Math.max(0, J?.shadowOffset ?? 1) * 1.6 + ye) / 120, xe = _e && (J?.shadowSoftness ?? 1) > 1 ? Math.ceil(R * ye / 120) + 8 : 0, Se = J?.bendMode === "bezel" ? J.bendDepth === void 0 ? Math.min(.3 * Math.min(f, m), 36) : $(J.bendDepth) * Math.min(f, m) / 2 : 0, Ce = Se > 0 ? {
 					depth: Se,
 					bend: (J?.refraction ?? 2) * .5 * Se,
 					zoom: J?.zoom,
 					split: .2 * Math.max(0, J?.dispersion ?? .6),
 					shine: J?.rimShine
-				} : void 0, we = Ce && Ce.bend < 0 ? Math.ceil(-Ce.bend) + 2 : 0, Te = (e) => Math.max(8, Math.ceil(ue * (1 + e) - f / 2 + 2), pe, le, xe, we, ae ? Math.ceil(Math.abs(ae)) + 10 : 0), Ee = (e) => Math.max(10, Math.ceil(oe * (1 + e) - m / 2 + 2), pe, Math.ceil(xe / 3), we, G ? Math.ceil(G) + 10 : 0), De = Te(q), Oe = Ee(q), ke = Math.max(_e ? Math.round(R * Math.max(.8, be + .08) + 4) + (xe ? 8 : 0) : Oe, we), Ae = Oe + (v > 0 || y > 0 ? (hp - (Math.ceil(m) + Oe + ke) % hp) % hp : 0), je = q ? {
+				} : void 0, we = Ce && Ce.bend < 0 ? Math.ceil(-Ce.bend) + 2 : 0, Te = (e) => Math.max(8, Math.ceil(ue * (1 + e) - f / 2 + 2), pe, le, xe, we, ae ? Math.ceil(Math.abs(ae)) + 10 : 0), Ee = (e) => Math.max(10, Math.ceil(oe * (1 + e) - m / 2 + 2), pe, Math.ceil(xe / 3), we, G ? Math.ceil(G) + 10 : 0), De = Te(q), Oe = Ee(q), ke = Math.max(_e ? Math.round(R * Math.max(.8, be + .08) + 4) + (xe ? 8 : 0) : Oe, we), Ae = Oe + (v > 0 || y > 0 ? (_p - (Math.ceil(m) + Oe + ke) % _p) % _p : 0), je = q ? {
 					x: De - Te(0),
 					top: Oe - Ee(0)
-				} : void 0, Me = v > 0 && !b ? (gp - (Math.ceil(f) + 2 * De) % gp) % gp : 0, Ne = `${De + f / 2}px ${Ae + m / 2}px`, Pe = de === 1 && fe === 1 ? "" : `${(1 / de).toFixed(6)} ${(1 / fe).toFixed(6)}`;
+				} : void 0, Me = v > 0 && !b ? (vp - (Math.ceil(f) + 2 * De) % vp) % vp : 0, Ne = `${De + f / 2}px ${Ae + m / 2}px`, Pe = de === 1 && fe === 1 ? "" : `${(1 / de).toFixed(6)} ${(1 / fe).toFixed(6)}`;
 				(Pe !== me || Pe && Ne !== he) && (t.style.transformOrigin = he = Ne, t.style.scale = me = Pe);
-				let Fe = n.getBoundingClientRect(), Ie = $(ee.x), Le = R / 120, Re = Q(50.4, 62, Ie), ze = E === null ? 999 : E * (oe / (m / 2)), Be = D ? D.map((e) => e * (oe / (m / 2))) : void 0, { tint: Ve, blur: He, optics: Ue } = x.current, We = Math.max($(Ue?.light ?? 1, 0, 3), 1e-4), Ge = m * .34 * fe * Gf(0, .15, S) * (1 - Gf(.8, 1, S)), Ke = Math.hypot(oe * fe, C * l * de / 2) - oe * fe, qe = g ? W.flatMap((e, t) => {
-					let n = Math.min(se[t]?.x ?? 0, 1 + If.overshoot), r = Q(If.seed, 1, Gf(0, Math.min(1, If.grown + t * If.grownStep), n)), i = Q(Q(W[0].x, e.x, $(If.from)), e.x, n);
+				let Fe = n.getBoundingClientRect(), Ie = $(ee.x), Le = R / 120, Re = Q(50.4, 62, Ie), ze = E === null ? 999 : E * (oe / (m / 2)), Be = D ? D.map((e) => e * (oe / (m / 2))) : void 0, { tint: Ve, blur: He, optics: Ue } = x.current, We = Math.max($(Ue?.light ?? 1, 0, 3), 1e-4), Ge = m * .34 * fe * qf(0, .15, S) * (1 - qf(.8, 1, S)), Ke = Math.hypot(oe * fe, C * l * de / 2) - oe * fe, qe = g ? W.flatMap((e, t) => {
+					let n = Math.min(se[t]?.x ?? 0, 1 + Rf.overshoot), r = Q(Rf.seed, 1, qf(0, Math.min(1, Rf.grown + t * Rf.grownStep), n)), i = Q(Q(W[0].x, e.x, $(Rf.from)), e.x, n);
 					if (re(t, i - e.x, r, $(n)), n <= .001) return [];
-					let a = R * If.softness * Gf(0, .15, n) * (1 - Gf(.8, 1, n));
+					let a = R * Rf.softness * qf(0, .15, n) * (1 - qf(.8, 1, n));
 					return [{
 						x: i,
 						y: e.y + w / 2,
@@ -16689,8 +16709,8 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 						saturation: Ue.saturation,
 						frostEdge: Ue.frostEdge
 					},
-					color: Kf(k[0], k[1], P),
-					border: A ? Kf(A[0], A[1], P) : void 0,
+					color: Jf(k[0], k[1], P),
+					border: A ? Jf(A[0], A[1], P) : void 0,
 					borderAlpha: d ? j : void 0,
 					borderWidth: d ? Ue?.borderWidth : void 0,
 					outline: d && M ? {
@@ -16711,7 +16731,7 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 								width: f + 2 * De + Me,
 								height: m + Ae + ke
 							};
-							Cf(e, (i ? n.closest(i) : null) ?? document.body, a, t, {
+							Tf(e, (i ? n.closest(i) : null) ?? document.body, a, t, {
 								skip: (e) => e === n || e.hasAttribute("data-glass-skip") || !!s && e.matches(s),
 								onStale: ve
 							});
@@ -16720,7 +16740,7 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 					refraction: d ? {
 						paint: (e) => {
 							e.translate(De, Ae);
-							let t = qf(O), r = t !== B.fill;
+							let t = Yf(O), r = t !== B.fill;
 							B.fill = t, e.fillStyle = t, e.fillRect(-De, -Ae, f + 2 * De + Me, m + Ae + ke);
 							let c = (i ? n.closest(i) : null) ?? document.body, l = n.getBoundingClientRect(), u = l.left + (l.width - f) / 2, d = l.top + (l.height - m) / 2, p = e.canvas, h = `${p.width}:${p.height}:${Math.round(u * 2)}:${Math.round(d * 2)}:${Math.round(scrollX)}:${Math.round(scrollY)}`, g = performance.now();
 							B.ctx ||= B.canvas.getContext("2d");
@@ -16758,7 +16778,7 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 									touched: !1,
 									loose: !1
 								};
-								Sf(b, c, {
+								wf(b, c, {
 									origin: {
 										left: u,
 										top: d
@@ -16783,11 +16803,11 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 							}
 							e.save(), e.setTransform(1, 0, 0, 1, 0, 0);
 							let N = D && !M, P = N ? -Math.round(B.ex + B.a * b + B.e - T.e) : -B.ex, F = N ? -Math.round(B.ey + B.d * x + B.f - T.f) : -B.ey;
-							e.drawImage(B.canvas, P, F), e.restore(), (N ? !w || !k && g - B.at > dp.after : j && A && !M) && mp((e) => B.timer = e, () => {
+							e.drawImage(B.canvas, P, F), e.restore(), (N ? !w || !k && g - B.at > pp.after : j && A && !M) && gp((e) => B.timer = e, () => {
 								B.stale = !0, Y.repaint = !0, o.wake();
 							});
 							let I = `${p.width}:${p.height}:${P}:${F}`, L = I !== B.read;
-							return B.read = I, N && L && (pp = g), M || r || L;
+							return B.read = I, N && L && (hp = g), M || r || L;
 						},
 						refract: Q(44, 37, Ie) * Math.max(0, Ue?.refraction ?? 1),
 						magnify: Math.max(0, Ue?.magnify ?? 0),
@@ -16815,13 +16835,13 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 			Y.dirty = !0, o.wake();
 		};
 		S.current = ve, T.current = () => {
-			u && !n.matches(":disabled") && (h && _.current === "merged" && U.x >= cp ? ue = !0 : de(), ve());
+			u && !n.matches(":disabled") && (h && _.current === "merged" && U.x >= up ? ue = !0 : de(), ve());
 		}, C.current = () => {
-			u && !n.matches(":disabled") && (R && (V.v += lp.x, H.v += lp.y), ce = Math.max(0, w.current ?? sp), o.light(Y), ve());
-		}, op.set(n, () => {
+			u && !n.matches(":disabled") && (R && (V.v += dp.x, H.v += dp.y), ce = Math.max(0, w.current ?? lp), o.light(Y), ve());
+		}, cp.set(n, () => {
 			o.light(Y), ve();
 		});
-		let ye = () => op.delete(n), be = () => {
+		let ye = () => cp.delete(n), be = () => {
 			u && !_e() && (L = !0, o.wake());
 		}, xe = () => {
 			L = !1, o.wake();
@@ -16885,7 +16905,7 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 		l,
 		u,
 		p
-	]), /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsx)(wp, {}), /* @__PURE__ */ (0, X.jsx)("canvas", {
+	]), /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsx)(Ep, {}), /* @__PURE__ */ (0, X.jsx)("canvas", {
 		ref: g,
 		"aria-hidden": !0,
 		style: {
@@ -16899,25 +16919,25 @@ function Tp({ material: e = "clear", droplet: t = "none", tint: n = .6, blur: r 
 	})] });
 }
 // ui/src/components/liquid-glass/glass-button.tsx
-var Ep = {
+var Op = {
 	sm: "h-8 gap-1.5 px-4 text-[13px] [&_svg]:size-3.5",
 	md: "h-10 gap-2 px-5 text-sm [&_svg]:size-4",
 	lg: "h-12 gap-2 px-6 text-[15px] [&_svg]:size-[18px]",
 	xl: "h-16 gap-2.5 px-8 text-lg [&_svg]:size-5"
-}, Dp = {
+}, kp = {
 	clear: "border border-black/10 bg-white/60 text-neutral-900 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900",
 	tinted: ""
 };
-function Op({ children: e, material: t = "clear", size: n = "md", icon: r, iconPosition: i = "end", tint: a, pull: o = !0, asChild: s = !1, tempo: c, className: l = "", type: u = "button", ...d }) {
-	let f = s ? `${k.Children.only(e).props.className ?? ""} ${l}` : l, p = `inline-flex shrink-0 cursor-pointer items-center justify-center ${/(^|\s)!?rounded-/.test(f) ? "" : "rounded-full"} font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&_svg]:shrink-0 ${Ep[n]} ${Dp[t]}`, m = (e) => /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [
-		/* @__PURE__ */ (0, X.jsx)(Tp, {
+function Ap({ children: e, material: t = "clear", size: n = "md", icon: r, iconPosition: i = "end", tint: a, pull: o = !0, asChild: s = !1, tempo: c, className: l = "", type: u = "button", ...d }) {
+	let f = s ? `${k.Children.only(e).props.className ?? ""} ${l}` : l, p = `inline-flex shrink-0 cursor-pointer items-center justify-center ${/(^|\s)!?rounded-/.test(f) ? "" : "rounded-full"} font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&_svg]:shrink-0 ${Op[n]} ${kp[t]}`, m = (e) => /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [
+		/* @__PURE__ */ (0, X.jsx)(Dp, {
 			material: t,
 			tint: a,
 			pull: o
 		}),
-		r && i === "start" && /* @__PURE__ */ (0, X.jsx)(yp, { children: r }),
-		/* @__PURE__ */ (0, X.jsx)(yp, { children: e }),
-		r && i === "end" && /* @__PURE__ */ (0, X.jsx)(yp, { children: r })
+		r && i === "start" && /* @__PURE__ */ (0, X.jsx)(xp, { children: r }),
+		/* @__PURE__ */ (0, X.jsx)(xp, { children: e }),
+		r && i === "end" && /* @__PURE__ */ (0, X.jsx)(xp, { children: r })
 	] });
 	if (s) {
 		let t = k.Children.only(e);
@@ -16928,7 +16948,7 @@ function Op({ children: e, material: t = "clear", size: n = "md", icon: r, iconP
 			className: `${p} ${t.props.className ?? ""} ${l}`
 		}, m(t.props.children));
 	}
-	return /* @__PURE__ */ (0, X.jsx)(Md, {
+	return /* @__PURE__ */ (0, X.jsx)(Pd, {
 		"data-glass-host": "",
 		"data-glass-tempo": c,
 		type: u,
@@ -16938,7 +16958,7 @@ function Op({ children: e, material: t = "clear", size: n = "md", icon: r, iconP
 	});
 }
 // ui/src/components/liquid-glass/glass-gather.ts
-var kp = {
+var jp = {
 	span: 420,
 	reach: 1.15,
 	in: 360,
@@ -16955,24 +16975,24 @@ var kp = {
 	trough: 8,
 	wake: 14,
 	split: 2
-}, Ap = 120, jp = "#version 300 es\nin vec2 aPos;\nout vec2 vUV;\nvoid main() {\n  vUV = aPos * 0.5 + 0.5;\n  vUV.y = 1.0 - vUV.y;\n  gl_Position = vec4(aPos, 0.0, 1.0);\n}", Mp = "#version 300 es\nprecision highp float;\nin vec2 vUV;\nout vec4 outColor;\nuniform sampler2D uPage;\nuniform vec2  uRes;     // the field, CSS px\nuniform float uDpr;\nuniform vec2  uO;       // the point, CSS px from the field's top left\nuniform float uSpan;    // the length the lean is measured by, CSS px\nuniform float uReach;   // where the field ends, CSS px from the point\nuniform float uScale;   // 0..1, how hard the page moves, by the span\nuniform float uGather;  // 0..1, pull towards the point (a lean its caller drives: up to 2)\nuniform float uHaze;    // 0..1, how much the gather softens\nuniform float uFront;   // the crest, CSS px from the point\nuniform float uWidth;   // crest half-width, CSS px\nuniform float uRing;    // 0..1, ripple strength (fades as it travels)\nuniform vec2  uLean;    // the pull at the point, and the share of the span it fades over\nuniform vec4  uWave;    // the haze, the crest, the trough and the wake, CSS px\nuniform float uSplit;   // how far apart the colours are read at the crest, CSS px\nuniform vec4  uKeep;    // what is left as it is: its centre and its half size, CSS px (no size: nothing is)\nuniform float uKeepR;   // its corner radius, CSS px\nuniform float uKeepSoft; // how far in from its edge the picture fades out, CSS px (0: at the edge)\n\nvec4 page(vec2 p, float lod) {\n  return textureLod(uPage, clamp(p / uRes, vec2(0.0), vec2(1.0)), lod);\n}\n\nvec4 soft(vec2 p, float r) {\n  if (r < 0.4) return page(p, 0.0);\n  float lod = max(0.0, log2(r * uDpr / 5.0));\n  vec4 acc = page(p, lod);\n  for (int i = 1; i < 16; i++) {\n    float fi = float(i);\n    float a = fi * 2.39996;\n    acc += page(p + vec2(cos(a), sin(a)) * sqrt(fi / 16.0) * r, lod);\n  }\n  return acc / 16.0;\n}\n\nvoid main() {\n  vec2 px = vUV * uRes;\n  vec2 d = px - uO;\n  float dist = length(d);\n  vec2 dir = dist > 0.001 ? d / dist : vec2(0.0);\n  // The field ends where nothing is moved any more: past it the page itself shows.\n  float within = 1.0 - smoothstep(0.6 * uReach, uReach, dist);\n\n  // Gather: read further out near the point, so the page there is drawn in towards it. The\n  // softening rings it: the point is where something is about to stand, and the blur comes in around it.\n  float near = exp(-dist / (uLean.y * uSpan));\n  vec2 move = d * uGather * uLean.x * near;\n  float blur = uHaze * uWave.x * uScale * near * near * smoothstep(48.0, 48.0 + 0.22 * uSpan, dist);\n\n  // The crest pushes the page on as it passes and a weaker trough behind it pulls back, so the\n  // surface ripples and springs flat. It runs out of the point, every way alike.\n  float u = (dist - uFront) / uWidth;\n  float crest = exp(-u * u);\n  float trough = exp(-pow(abs((u + 2.6) / 1.4), 2.0));\n  move -= dir * (crest * uWave.y - trough * uWave.z) * uRing * uScale;\n  // Heaviest just behind the crest, easing out ahead of it and over a longer run behind.\n  blur += uWave.w * uScale * uRing * exp(-pow(abs((u * 0.5 + 0.2) / 0.9), 2.0));\n\n  move *= within;\n  blur *= within;\n\n  // The picture shows only where it differs from the page under it.\n  float shown = smoothstep(0.2, 1.2, length(move) + blur);\n  // What was pressed is left as it is, live: the page leans in around it.\n  if (uKeep.z > 0.0) {\n    vec2 q = abs(px - uKeep.xy) - uKeep.zw + uKeepR;\n    // (A box of room around what was pressed lets the picture go softly, over its room: light\n    // that reaches past the glass, a lit thumb's halo, fades there and is not cut off on a line.)\n    shown *= smoothstep(-0.5 - uKeepSoft, 0.5, length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uKeepR);\n  }\n  // Where it does not show, the picture is not read at all. (Only this: the lines above stay as\n  // they are written. Keeping the ripple's own lines for when a ripple runs would spare three\n  // exponentials a pixel, and the compiler then rounds one value in two million another way.)\n  if (shown <= 0.0) {\n    outColor = vec4(0.0);\n    return;\n  }\n\n  vec2 sp = px + move;\n  vec4 col = soft(sp, blur);\n\n  // A hairline of colour either side of the crest, as soft as the page around it.\n  float split = crest * uRing * uSplit * uScale * within;\n  if (split > 0.3) {\n    float lod = max(0.0, log2(blur * uDpr / 5.0));\n    col.r = page(sp + dir * split, lod).r;\n    col.b = page(sp - dir * split, lod).b;\n  }\n\n  outColor = vec4(col.rgb * shown, shown);\n}", Np = .19;
-function Pp(e, t, n, r) {
+}, Mp = 120, Np = "#version 300 es\nin vec2 aPos;\nout vec2 vUV;\nvoid main() {\n  vUV = aPos * 0.5 + 0.5;\n  vUV.y = 1.0 - vUV.y;\n  gl_Position = vec4(aPos, 0.0, 1.0);\n}", Pp = "#version 300 es\nprecision highp float;\nin vec2 vUV;\nout vec4 outColor;\nuniform sampler2D uPage;\nuniform vec2  uRes;     // the field, CSS px\nuniform float uDpr;\nuniform vec2  uO;       // the point, CSS px from the field's top left\nuniform float uSpan;    // the length the lean is measured by, CSS px\nuniform float uReach;   // where the field ends, CSS px from the point\nuniform float uScale;   // 0..1, how hard the page moves, by the span\nuniform float uGather;  // 0..1, pull towards the point (a lean its caller drives: up to 2)\nuniform float uHaze;    // 0..1, how much the gather softens\nuniform float uFront;   // the crest, CSS px from the point\nuniform float uWidth;   // crest half-width, CSS px\nuniform float uRing;    // 0..1, ripple strength (fades as it travels)\nuniform vec2  uLean;    // the pull at the point, and the share of the span it fades over\nuniform vec4  uWave;    // the haze, the crest, the trough and the wake, CSS px\nuniform float uSplit;   // how far apart the colours are read at the crest, CSS px\nuniform vec4  uKeep;    // what is left as it is: its centre and its half size, CSS px (no size: nothing is)\nuniform float uKeepR;   // its corner radius, CSS px\nuniform float uKeepSoft; // how far in from its edge the picture fades out, CSS px (0: at the edge)\n\nvec4 page(vec2 p, float lod) {\n  return textureLod(uPage, clamp(p / uRes, vec2(0.0), vec2(1.0)), lod);\n}\n\nvec4 soft(vec2 p, float r) {\n  if (r < 0.4) return page(p, 0.0);\n  float lod = max(0.0, log2(r * uDpr / 5.0));\n  vec4 acc = page(p, lod);\n  for (int i = 1; i < 16; i++) {\n    float fi = float(i);\n    float a = fi * 2.39996;\n    acc += page(p + vec2(cos(a), sin(a)) * sqrt(fi / 16.0) * r, lod);\n  }\n  return acc / 16.0;\n}\n\nvoid main() {\n  vec2 px = vUV * uRes;\n  vec2 d = px - uO;\n  float dist = length(d);\n  vec2 dir = dist > 0.001 ? d / dist : vec2(0.0);\n  // The field ends where nothing is moved any more: past it the page itself shows.\n  float within = 1.0 - smoothstep(0.6 * uReach, uReach, dist);\n\n  // Gather: read further out near the point, so the page there is drawn in towards it. The\n  // softening rings it: the point is where something is about to stand, and the blur comes in around it.\n  float near = exp(-dist / (uLean.y * uSpan));\n  vec2 move = d * uGather * uLean.x * near;\n  float blur = uHaze * uWave.x * uScale * near * near * smoothstep(48.0, 48.0 + 0.22 * uSpan, dist);\n\n  // The crest pushes the page on as it passes and a weaker trough behind it pulls back, so the\n  // surface ripples and springs flat. It runs out of the point, every way alike.\n  float u = (dist - uFront) / uWidth;\n  float crest = exp(-u * u);\n  float trough = exp(-pow(abs((u + 2.6) / 1.4), 2.0));\n  move -= dir * (crest * uWave.y - trough * uWave.z) * uRing * uScale;\n  // Heaviest just behind the crest, easing out ahead of it and over a longer run behind.\n  blur += uWave.w * uScale * uRing * exp(-pow(abs((u * 0.5 + 0.2) / 0.9), 2.0));\n\n  move *= within;\n  blur *= within;\n\n  // The picture shows only where it differs from the page under it.\n  float shown = smoothstep(0.2, 1.2, length(move) + blur);\n  // What was pressed is left as it is, live: the page leans in around it.\n  if (uKeep.z > 0.0) {\n    vec2 q = abs(px - uKeep.xy) - uKeep.zw + uKeepR;\n    // (A box of room around what was pressed lets the picture go softly, over its room: light\n    // that reaches past the glass, a lit thumb's halo, fades there and is not cut off on a line.)\n    shown *= smoothstep(-0.5 - uKeepSoft, 0.5, length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uKeepR);\n  }\n  // Where it does not show, the picture is not read at all. (Only this: the lines above stay as\n  // they are written. Keeping the ripple's own lines for when a ripple runs would spare three\n  // exponentials a pixel, and the compiler then rounds one value in two million another way.)\n  if (shown <= 0.0) {\n    outColor = vec4(0.0);\n    return;\n  }\n\n  vec2 sp = px + move;\n  vec4 col = soft(sp, blur);\n\n  // A hairline of colour either side of the crest, as soft as the page around it.\n  float split = crest * uRing * uSplit * uScale * within;\n  if (split > 0.3) {\n    float lod = max(0.0, log2(blur * uDpr / 5.0));\n    col.r = page(sp + dir * split, lod).r;\n    col.b = page(sp - dir * split, lod).b;\n  }\n\n  outColor = vec4(col.rgb * shown, shown);\n}", Fp = .19;
+function Ip(e, t, n, r) {
 	let i = (r) => r * e * Math.exp(-r / n) + t * Math.exp(-2 * r / n);
-	if (e * n / Math.E + t * Math.exp(-96 / n) < Np) return 0;
-	if (i(r) >= Np) return r;
+	if (e * n / Math.E + t * Math.exp(-96 / n) < Fp) return 0;
+	if (i(r) >= Fp) return r;
 	let a = Math.min(n, r);
-	if (i(a) < Np) return a;
+	if (i(a) < Fp) return a;
 	let o = r;
 	for (let e = 0; e < 24; e++) {
 		let e = (a + o) / 2;
-		i(e) >= Np ? a = e : o = e;
+		i(e) >= Fp ? a = e : o = e;
 	}
 	return o;
 }
-var Fp;
-function Ip() {
-	if (Fp !== void 0) return Fp;
-	Fp = null;
+var Lp;
+function Rp() {
+	if (Lp !== void 0) return Lp;
+	Lp = null;
 	let e = document.createElement("canvas"), t = e.getContext("webgl2", {
 		alpha: !0,
 		premultipliedAlpha: !0,
@@ -16984,7 +17004,7 @@ function Ip() {
 	let i = (e, n) => {
 		let r = t.createShader(e);
 		return r ? (t.shaderSource(r, n), t.compileShader(r), r) : null;
-	}, a = i(t.VERTEX_SHADER, jp), o = i(t.FRAGMENT_SHADER, Mp), s = t.createProgram();
+	}, a = i(t.VERTEX_SHADER, Np), o = i(t.FRAGMENT_SHADER, Pp), s = t.createProgram();
 	if (!a || !o || !s) return null;
 	if (t.attachShader(s, a), t.attachShader(s, o), t.linkProgram(s), !t.getProgramParameter(s, t.LINK_STATUS)) {
 		for (let e of [a, o]) t.getShaderParameter(e, t.COMPILE_STATUS) || console.warn("[liquid-glass] gather shader failed to compile", t.getShaderInfoLog(e));
@@ -17021,8 +17041,8 @@ function Ip() {
 		"uKeepSoft"
 	]) l[e] = t.getUniformLocation(s, e);
 	return e.setAttribute("aria-hidden", "true"), e.setAttribute("data-glass-skip", ""), e.setAttribute("data-glass-gather", ""), e.style.cssText = "position:fixed;z-index:2147482999;pointer-events:none;margin:0", e.addEventListener("webglcontextlost", () => {
-		Lp?.end(), Fp = null;
-	}), Fp = {
+		zp?.end(), Lp = null;
+	}), Lp = {
 		canvas: e,
 		gl: t,
 		at: l,
@@ -17033,17 +17053,17 @@ function Ip() {
 		ctx: r
 	};
 }
-var Lp = null;
-function Rp(e, t, n, r) {
-	if (!zp()) return null;
-	let i = np(), a = Ip();
+var zp = null;
+function Bp(e, t, n, r) {
+	if (!Vp()) return null;
+	let i = ip(), a = Rp();
 	if (!i || !a) return null;
-	let { canvas: o, gl: s, at: c, picture: l, ctx: u } = a, d = Math.max(120, t.span ?? kp.span), f = d * kp.reach, p = Math.max(0, Math.floor(e.x - f)), m = Math.max(0, Math.ceil(t.above ?? 0), Math.floor(e.y - f)), h = Math.min(innerWidth, Math.ceil(e.x + f)), g = Math.min(innerHeight, Math.ceil(e.y + f)), _ = h - p, v = g - m;
+	let { canvas: o, gl: s, at: c, picture: l, ctx: u } = a, d = Math.max(120, t.span ?? jp.span), f = d * jp.reach, p = Math.max(0, Math.floor(e.x - f)), m = Math.max(0, Math.ceil(t.above ?? 0), Math.floor(e.y - f)), h = Math.min(innerWidth, Math.ceil(e.x + f)), g = Math.min(innerHeight, Math.ceil(e.y + f)), _ = h - p, v = g - m;
 	if (_ < 8 || v < 8) return null;
-	let y = Math.min(2, devicePixelRatio || 1), b = Lp?.gather ?? 0;
-	Lp?.end();
+	let y = Math.min(2, devicePixelRatio || 1), b = zp?.gather ?? 0;
+	zp?.end();
 	let x = (e) => e.hasAttribute("data-glass-skip") || !!t.skip?.(e), S = !1, C = () => {
-		S = !1, u.setTransform(y, 0, 0, y, 0, 0), u.fillStyle = Yf(document.body), u.fillRect(0, 0, _, v), Sf(u, document.body, {
+		S = !1, u.setTransform(y, 0, 0, y, 0, 0), u.fillStyle = Zf(document.body), u.fillRect(0, 0, _, v), wf(u, document.body, {
 			origin: {
 				left: p,
 				top: m
@@ -17066,10 +17086,10 @@ function Rp(e, t, n, r) {
 		return n.width > 0 && n.height > 0 && n.right > p && n.left < h && n.bottom > m && n.top < g;
 	});
 	l.width = Math.round(_ * y), l.height = Math.round(v * y), o.width = l.width, o.height = l.height, o.style.left = `${p}px`, o.style.top = `${m}px`, o.style.width = `${_}px`, o.style.height = `${v}px`, s.viewport(0, 0, o.width, o.height), s.activeTexture(s.TEXTURE0), !a.tex || a.tw !== l.width || a.th !== l.height ? (a.tex && s.deleteTexture(a.tex), a.tex = s.createTexture(), s.bindTexture(s.TEXTURE_2D, a.tex), s.texParameteri(s.TEXTURE_2D, s.TEXTURE_WRAP_S, s.CLAMP_TO_EDGE), s.texParameteri(s.TEXTURE_2D, s.TEXTURE_WRAP_T, s.CLAMP_TO_EDGE), s.texParameteri(s.TEXTURE_2D, s.TEXTURE_MAG_FILTER, s.LINEAR), s.texParameteri(s.TEXTURE_2D, s.TEXTURE_MIN_FILTER, s.LINEAR_MIPMAP_LINEAR), s.texStorage2D(s.TEXTURE_2D, Math.floor(Math.log2(Math.max(l.width, l.height))) + 1, s.RGBA8, l.width, l.height), a.tw = l.width, a.th = l.height) : s.bindTexture(s.TEXTURE_2D, a.tex), C();
-	let T = performance.now(), E = $(d / 600, .25, 1), D = .5 * f / Math.sqrt(kp.tight);
+	let T = performance.now(), E = $(d / 600, .25, 1), D = .5 * f / Math.sqrt(jp.tight);
 	s.uniform2f(c.uRes, _, v), s.uniform1f(c.uDpr, y), s.uniform2f(c.uO, e.x - p, e.y - m), s.uniform1f(c.uSpan, d), s.uniform1f(c.uReach, f), s.uniform1f(c.uScale, E), s.uniform1f(c.uWidth, D);
-	let O = kp.pull, k = kp.falloff * d, A = (t.haze ?? kp.haze) * E;
-	s.uniform2f(c.uLean, O, kp.falloff), s.uniform4f(c.uWave, t.haze ?? kp.haze, kp.crest, kp.trough, kp.wake), s.uniform1f(c.uSplit, kp.split);
+	let O = jp.pull, k = jp.falloff * d, A = (t.haze ?? jp.haze) * E;
+	s.uniform2f(c.uLean, O, jp.falloff), s.uniform4f(c.uWave, t.haze ?? jp.haze, jp.crest, jp.trough, jp.wake), s.uniform1f(c.uSplit, jp.split);
 	let j = t.keep && parseFloat(getComputedStyle(t.keep).borderTopLeftRadius) || 0, M = Math.max(0, t.soft ?? 0), N = "", P = () => {
 		let e = t.keep?.getBoundingClientRect(), n = e ? `${e.left},${e.top},${e.width},${e.height}` : "";
 		if (!e || n === N) return;
@@ -17079,14 +17099,14 @@ function Rp(e, t, n, r) {
 	};
 	s.uniform4f(c.uKeep, 0, 0, 0, 0), s.uniform1f(c.uKeepR, 0), s.uniform1f(c.uKeepSoft, 0), P();
 	let F = performance.now(), I = !1, L = () => {}, R = () => {
-		I || (I = !0, L(), removeEventListener("scroll", z, { capture: !0 }), removeEventListener("resize", R), o.remove(), Lp === B && (Lp = null));
+		I || (I = !0, L(), removeEventListener("scroll", z, { capture: !0 }), removeEventListener("resize", R), o.remove(), zp === B && (zp = null));
 	}, z = () => {
 		r?.() || R();
 	}, B = {
 		end: R,
 		gather: b
 	};
-	Lp = B;
+	zp = B;
 	let ee = !0;
 	return addEventListener("scroll", z, {
 		capture: !0,
@@ -17094,11 +17114,11 @@ function Rp(e, t, n, r) {
 	}), addEventListener("resize", R), s.clearColor(0, 0, 0, 0), s.clear(s.COLOR_BUFFER_BIT), document.body.appendChild(o), L = i.drive(() => {
 		if (I) return !1;
 		let i = performance.now();
-		r?.() || (S ? C() : i - T >= Ap && (T = i, w() && C())), t.keep?.isConnected && !r?.() && P();
+		r?.() || (S ? C() : i - T >= Mp && (T = i, w() && C())), t.keep?.isConnected && !r?.() && P();
 		let a = n(i - F, b, f);
 		if (!a) return R(), !1;
 		B.gather = a.gather;
-		let l = a.ring > 0 ? f : Pp(Math.abs(a.gather) * O, Math.abs(a.haze) * A, k, f);
+		let l = a.ring > 0 ? f : Ip(Math.abs(a.gather) * O, Math.abs(a.haze) * A, k, f);
 		if (l <= 0) return ee || (ee = !0, s.clearColor(0, 0, 0, 0), s.clear(s.COLOR_BUFFER_BIT)), !0;
 		ee = !1, s.uniform1f(c.uGather, a.gather), s.uniform1f(c.uHaze, a.haze), s.uniform1f(c.uFront, a.front), s.uniform1f(c.uRing, a.ring), s.clearColor(0, 0, 0, 0), s.clear(s.COLOR_BUFFER_BIT);
 		let u = Math.max(0, Math.floor((e.x - p - l - 1) * y)), d = Math.min(o.width, Math.ceil((e.x - p + l + 1) * y)), h = Math.max(0, Math.floor((e.y - m - l - 1) * y)), g = Math.min(o.height, Math.ceil((e.y - m + l + 1) * y)), _ = d - u < o.width || g - h < o.height;
@@ -17108,12 +17128,12 @@ function Rp(e, t, n, r) {
 		canvas: o
 	};
 }
-function zp() {
-	return typeof window > "u" || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches ? !1 : !!np() && !!Ip();
+function Vp() {
+	return typeof window > "u" || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches ? !1 : !!ip() && !!Rp();
 }
-var Bp = 2;
-function Vp(e, t = {}) {
-	let n = 0, r = 0, i = 0, a = 0, o = !1, s = Rp(e, t, (e, t, o) => ({
+var Hp = 2;
+function Up(e, t = {}) {
+	let n = 0, r = 0, i = 0, a = 0, o = !1, s = Bp(e, t, (e, t, o) => ({
 		gather: n,
 		haze: r,
 		front: i * o,
@@ -17121,10 +17141,10 @@ function Vp(e, t = {}) {
 	}), () => o);
 	return s && {
 		lean: (e, t = e) => {
-			n = $(e, 0, Bp), r = $(t);
+			n = $(e, 0, Hp), r = $(t);
 		},
 		ripple: (e, t) => {
-			i = $(e), a = $(t, 0, Bp);
+			i = $(e), a = $(t, 0, Hp);
 		},
 		still: () => void (o = !0),
 		end: s.end,
@@ -17132,7 +17152,7 @@ function Vp(e, t = {}) {
 	};
 }
 // ui/src/components/liquid-glass/glass-wave-model.ts
-var Hp = {
+var Wp = {
 	colorful: {
 		colors: [
 			[
@@ -17378,7 +17398,7 @@ var Hp = {
 			180
 		]
 	}
-}, Up = {
+}, Gp = {
 	colorful: {
 		colors: [
 			[
@@ -17625,20 +17645,20 @@ var Hp = {
 		]
 	}
 };
-function Wp(e) {
-	for (let t in Hp) if (Hp[t] === e) return Up[t];
+function Kp(e) {
+	for (let t in Wp) if (Wp[t] === e) return Gp[t];
 	return e;
 }
-var Gp = {
+var qp = {
 	colour: .6,
 	blur: .35,
 	trail: .5
 };
-function Kp(e) {
+function Jp(e) {
 	let t = { ...e };
-	return t.strength *= Gp.colour, t.rimStrength *= Gp.colour, t.hairlineOpacity *= Gp.colour, t.gatherGlow *= Gp.colour, t.blur *= Gp.blur, t.blurBehind *= Gp.trail, (e.palette === Hp.mono || e.palette === Up.mono) && (t.hairlineOpacity = 0), t.palette = Wp(e.palette), t;
+	return t.strength *= qp.colour, t.rimStrength *= qp.colour, t.hairlineOpacity *= qp.colour, t.gatherGlow *= qp.colour, t.blur *= qp.blur, t.blurBehind *= qp.trail, (e.palette === Wp.mono || e.palette === Gp.mono) && (t.hairlineOpacity = 0), t.palette = Kp(e.palette), t;
 }
-function qp(e) {
+function Yp(e) {
 	let t = {
 		type: e,
 		anticipation: .5,
@@ -17680,7 +17700,7 @@ function qp(e) {
 		particleGap: 24,
 		particleLife: 2.19,
 		particleSpread: 1,
-		palette: Hp.colorful
+		palette: Wp.colorful
 	};
 	return e === "center" ? {
 		...t,
@@ -17696,7 +17716,7 @@ function qp(e) {
 		particleCount: 89,
 		particleLife: 3.93,
 		particleSpread: .64,
-		palette: Hp.green,
+		palette: Wp.green,
 		cornerRadius: 48,
 		pull: 14.4,
 		inhale: 33.6,
@@ -17714,10 +17734,10 @@ function qp(e) {
 		particleGap: 11
 	} : t;
 }
-function Jp(e) {
+function Xp(e) {
 	return e.anticipation + Math.max(e.travel * .6, e.linger + e.rimFade, e.linger + e.hairlineLinger + e.hairlineFade, e.particleLife);
 }
-function Yp(e, t, n, r) {
+function Zp(e, t, n, r) {
 	let i = (e, t, n) => {
 		let r = 1 - e;
 		return 3 * r * r * e * t + 3 * r * e * e * n + e * e * e;
@@ -17733,26 +17753,26 @@ function Yp(e, t, n, r) {
 		return i((o + s) / 2, t, r);
 	};
 }
-var Xp = Yp(.22, 1, .36, 1), Zp = [
+var Qp = Zp(.22, 1, .36, 1), $p = [
 	.22,
 	1,
 	.36,
 	1
-], Qp = Xp;
-function $p(e) {
+], em = Qp;
+function tm(e) {
 	let t = e.easeX1 ?? .22, n = e.easeY1 ?? 1, r = e.easeX2 ?? .36, i = e.easeY2 ?? 1;
-	return t === .22 && n === 1 && r === .36 && i === 1 ? Xp : ((t !== Zp[0] || n !== Zp[1] || r !== Zp[2] || i !== Zp[3]) && (Zp = [
+	return t === .22 && n === 1 && r === .36 && i === 1 ? Qp : ((t !== $p[0] || n !== $p[1] || r !== $p[2] || i !== $p[3]) && ($p = [
 		t,
 		n,
 		r,
 		i
-	], Qp = Yp(Math.min(Math.max(t, 0), 1), n, Math.min(Math.max(r, 0), 1), i)), Qp);
+	], em = Zp(Math.min(Math.max(t, 0), 1), n, Math.min(Math.max(r, 0), 1), i)), em);
 }
-var em = Yp(.42, 0, .58, 1), tm = (e, t, n) => {
+var nm = Zp(.42, 0, .58, 1), rm = (e, t, n) => {
 	let r = Math.min(Math.max((n - e) / (t - e), 0), 1);
 	return r * r * (3 - 2 * r);
 };
-function nm() {
+function im() {
 	return {
 		ox: 0,
 		oy: 0,
@@ -17780,38 +17800,38 @@ function nm() {
 		hold: 0
 	};
 }
-var rm = 1.4, im = .22, am = .5, om = 100, sm = .45, cm = .2, lm = .55;
-function um(e, t, n, r, i, a, o) {
-	let s = Jp(i), c = Math.min(Math.max(e, 0), 1) * s, l = c - i.anticipation, u = tm(0, Math.max(i.anticipation, .001), c), d = Math.min(Math.max(l / i.travel, 0), 1), f = $p(i)(d), p = i.type === "center", m = i.type === "horizontal", h = p ? 1 : rm, g = t.x + t.w / 2, _ = t.y + t.h / 2, v = Math.min(t.w, t.h) / 2, y = m ? t.h : t.w, b = p ? 0 : Math.max(0, y / 2 - v), x = m ? Math.PI / 2 : 0, S = Math.cos(x), C = Math.sin(x), w = 0;
+var am = 1.4, om = .22, sm = .5, cm = 100, lm = .45, um = .2, dm = .55;
+function fm(e, t, n, r, i, a, o) {
+	let s = Xp(i), c = Math.min(Math.max(e, 0), 1) * s, l = c - i.anticipation, u = rm(0, Math.max(i.anticipation, .001), c), d = Math.min(Math.max(l / i.travel, 0), 1), f = tm(i)(d), p = i.type === "center", m = i.type === "horizontal", h = p ? 1 : am, g = t.x + t.w / 2, _ = t.y + t.h / 2, v = Math.min(t.w, t.h) / 2, y = m ? t.h : t.w, b = p ? 0 : Math.max(0, y / 2 - v), x = m ? Math.PI / 2 : 0, S = Math.cos(x), C = Math.sin(x), w = 0;
 	if (!p && a) {
 		let e = m ? a.y - _ : a.x - g;
 		w = Math.min(Math.max(e / Math.max(y / 2, 1), -1), 1);
 	}
-	let T = w * y / 2 * i.orientation, E = w * i.orientation * sm, D = x + E, O = tm(0, .45, f), k = Math.cos(D), A = Math.sin(D), j = 0;
+	let T = w * y / 2 * i.orientation, E = w * i.orientation * lm, D = x + E, O = rm(0, .45, f), k = Math.cos(D), A = Math.sin(D), j = 0;
 	for (let e = 0; e < 4; e++) {
 		let t = (e & 1 ? n : 0) - g - T * S, i = (e & 2 ? r : 0) - _ - T * C;
 		j = Math.max(j, Math.hypot((k * t + A * i) * h, -A * t + k * i));
 	}
-	let M = j + (i.swell + 60) * h, N = 1 - tm(cm, lm, d), P = v + Math.max(i.launchGap, 0), F = l < 0 ? P + i.inhale * (1 - u) : P + (M + om - P) * f, I = Math.min(am * Math.max(i.gatherGlow, 0), 1), L = v - i.rimSoftness, R = j + (i.rimSoftness + i.swell) * h, z = o ?? nm(), B = tm(0, .1, f);
-	return z.ox = g + T * B * S, z.oy = _ + T * B * C, z.tilt = x + E * B, z.spine = b * (1 - O), z.radius = F, z.moved = f, z.squash = 1 + (h - 1) * tm(0, .5, f), z.time = c, z.energy = tm(0, .05, d) * N, z.swell = i.swell * tm(0, .3, f), z.width = n, z.height = r, z.gravity = i.pull * u * (1 - tm(0, im, l)), z.glow = l < 0 ? I * u : (I + (1 - I) * tm(0, .07, d)) * N, z.clearRadius = L + (R - L) * em((l - i.linger) / Math.max(i.rimFade, .01)), z.hairClearRadius = L + (R - L) * em((l - i.linger - i.hairlineLinger) / Math.max(i.hairlineFade, .01)), z.rim = i.rimStrength * tm(0, .1, d) * (1 - tm(.9, 1, c / s)), z.sparkle = tm(0, Math.max(i.anticipation, .001) * .35, c), z.flying = Math.max(l, 0), z.launched = l > 0, z.hasCleared = F > M, z.ring = p, z.sideways = m, z.hold = p ? v : 0, z;
+	let M = j + (i.swell + 60) * h, N = 1 - rm(um, dm, d), P = v + Math.max(i.launchGap, 0), F = l < 0 ? P + i.inhale * (1 - u) : P + (M + cm - P) * f, I = Math.min(sm * Math.max(i.gatherGlow, 0), 1), L = v - i.rimSoftness, R = j + (i.rimSoftness + i.swell) * h, z = o ?? im(), B = rm(0, .1, f);
+	return z.ox = g + T * B * S, z.oy = _ + T * B * C, z.tilt = x + E * B, z.spine = b * (1 - O), z.radius = F, z.moved = f, z.squash = 1 + (h - 1) * rm(0, .5, f), z.time = c, z.energy = rm(0, .05, d) * N, z.swell = i.swell * rm(0, .3, f), z.width = n, z.height = r, z.gravity = i.pull * u * (1 - rm(0, om, l)), z.glow = l < 0 ? I * u : (I + (1 - I) * rm(0, .07, d)) * N, z.clearRadius = L + (R - L) * nm((l - i.linger) / Math.max(i.rimFade, .01)), z.hairClearRadius = L + (R - L) * nm((l - i.linger - i.hairlineLinger) / Math.max(i.hairlineFade, .01)), z.rim = i.rimStrength * rm(0, .1, d) * (1 - rm(.9, 1, c / s)), z.sparkle = rm(0, Math.max(i.anticipation, .001) * .35, c), z.flying = Math.max(l, 0), z.launched = l > 0, z.hasCleared = F > M, z.ring = p, z.sideways = m, z.hold = p ? v : 0, z;
 }
-var dm = /* @__PURE__ */ new Float32Array(21), fm = (e, t, n) => {
+var pm = /* @__PURE__ */ new Float32Array(21), mm = (e, t, n) => {
 	let r = Math.sin(e * t + n) * 43758.5453;
 	return r - Math.floor(r);
 };
-function pm(e, t, n, r, i) {
-	let a = 4 * (Math.max(t / 2 - r, 0) + Math.max(n / 2 - r, 0) + .5 * Math.PI * r), o = dm;
+function hm(e, t, n, r, i) {
+	let a = 4 * (Math.max(t / 2 - r, 0) + Math.max(n / 2 - r, 0) + .5 * Math.PI * r), o = pm;
 	for (let t = 0; t < 7; t++) {
-		let n = fm(t, 12.9898, 1.3), r = fm(t, 78.233, 4.1), s = fm(t, 39.425, 2.7), c = a * (t + .35 * n) / 7 + e * (-22 + 44 * r) * (1 + 2 * i), l = a / 7 * (.2 + .25 * s), u = (.25 + .3 * i) * Math.sin(e * (1.1 + 1.2 * n) * (1 + i) + t * 2.4);
+		let n = mm(t, 12.9898, 1.3), r = mm(t, 78.233, 4.1), s = mm(t, 39.425, 2.7), c = a * (t + .35 * n) / 7 + e * (-22 + 44 * r) * (1 + 2 * i), l = a / 7 * (.2 + .25 * s), u = (.25 + .3 * i) * Math.sin(e * (1.1 + 1.2 * n) * (1 + i) + t * 2.4);
 		o[t * 3] = c, o[t * 3 + 1] = l, o[t * 3 + 2] = (.2 + 2.6 * r) * (1 + u);
 	}
 	return o;
 }
-var mm = .22, hm = .3, gm = (e, t, n) => {
+var gm = .22, _m = .3, vm = (e, t, n) => {
 	let r = Math.sin(e * 12.9898 + t * 78.233 + n * 37.719) * 43758.5453;
 	return r - Math.floor(r);
 };
-function _m(e) {
+function ym(e) {
 	let t = [];
 	for (let n = 0; n < Math.round(e.particleCount); n++) {
 		let r = n + 1, i = (e) => r * e % 1, a = i(.5497004779);
@@ -17834,30 +17854,30 @@ function _m(e) {
 	}
 	return t;
 }
-function vm(e, t, n, r, i = {
+function bm(e, t, n, r, i = {
 	x: 0,
 	y: 0,
 	a: 0
 }) {
 	let a = .5 + .5 * Math.sin(t.time * e.twinkleRate + e.phase), o = e.brightness * (.7 + .3 * a), s = Math.min(Math.max(r.particleSpread, 0), 1), c = n.x + n.w / 2, l = n.y + n.h / 2;
 	if (!t.launched) {
-		let a = t.time / e.hop + e.hopOffset, s = Math.floor(a), u = a - s, d = tm(0, .25, u) * (1 - tm(.55, 1, u)), f = 1 - tm(r.anticipation * .75, r.anticipation, t.time), p = t.sparkle * d * f * o * r.gatherDots;
+		let a = t.time / e.hop + e.hopOffset, s = Math.floor(a), u = a - s, d = rm(0, .25, u) * (1 - rm(.55, 1, u)), f = 1 - rm(r.anticipation * .75, r.anticipation, t.time), p = t.sparkle * d * f * o * r.gatherDots;
 		if (t.ring) {
-			let t = gm(e.index, s, 1) * 2 * Math.PI, a = Math.min(n.w, n.h) / 2 + r.particleGap + r.particleFlight, o = a + Math.max(r.particleReach - a, 0) * gm(e.index, s, 2) - r.particleFlight * u * u;
+			let t = vm(e.index, s, 1) * 2 * Math.PI, a = Math.min(n.w, n.h) / 2 + r.particleGap + r.particleFlight, o = a + Math.max(r.particleReach - a, 0) * vm(e.index, s, 2) - r.particleFlight * u * u;
 			return i.x = c + Math.cos(t) * o, i.y = l + Math.sin(t) * o, i.a = p, i;
 		}
-		let m = (t.sideways ? n.h : n.w) / 2, h = (t.sideways ? n.w : n.h) / 2, g = (gm(e.index, s, 1) * 2 - 1) * (m + 24), _ = r.particleGap + r.particleFlight, v = _ + Math.max(r.particleReach - _, 0) * gm(e.index, s, 2), y = Math.min(n.w, n.h) / 2, b = h + v, x = Math.min(Math.max(g, -m + y), m - y), S = t.sideways ? c + b : c + g, C = t.sideways ? l + g : l - b, w = (t.sideways ? c + h : c + x) - S, T = (t.sideways ? l + x : l - h) - C, E = Math.max(Math.hypot(w, T), 1), D = r.particleFlight * u * u;
+		let m = (t.sideways ? n.h : n.w) / 2, h = (t.sideways ? n.w : n.h) / 2, g = (vm(e.index, s, 1) * 2 - 1) * (m + 24), _ = r.particleGap + r.particleFlight, v = _ + Math.max(r.particleReach - _, 0) * vm(e.index, s, 2), y = Math.min(n.w, n.h) / 2, b = h + v, x = Math.min(Math.max(g, -m + y), m - y), S = t.sideways ? c + b : c + g, C = t.sideways ? l + g : l - b, w = (t.sideways ? c + h : c + x) - S, T = (t.sideways ? l + x : l - h) - C, E = Math.max(Math.hypot(w, T), 1), D = r.particleFlight * u * u;
 		return i.x = S + w / E * D, i.y = C + T / E * D, i.a = p, i;
 	}
-	let u = (1 - tm(e.life * .55, e.life, t.flying)) * o, d = e.sway * Math.sin(e.swayRate * t.flying + e.phase) * Math.min(t.flying / .25, 1);
+	let u = (1 - rm(e.life * .55, e.life, t.flying)) * o, d = e.sway * Math.sin(e.swayRate * t.flying + e.phase) * Math.min(t.flying / .25, 1);
 	if (t.ring) {
 		let r = Math.min(n.w, n.h) / 2, a = r + ((t.radius - r) * e.pace + e.drift * t.flying) * s, o = Math.cos(e.heading), c = Math.sin(e.heading);
 		return i.x = t.ox + o * a - c * d, i.y = t.oy + c * a + o * d, i.a = u, i;
 	}
-	let f = Math.min(n.w, n.h) / 2, p = 1 + mm * t.moved * e.pace * s, m = e.column * (t.sideways ? n.h : n.w) / 2 * p + d, h = (f + (t.radius - f) * e.pace * s) * (1 - hm * e.column * e.column) + e.drift * t.flying * s, g = Math.cos(t.tilt), _ = Math.sin(t.tilt);
+	let f = Math.min(n.w, n.h) / 2, p = 1 + gm * t.moved * e.pace * s, m = e.column * (t.sideways ? n.h : n.w) / 2 * p + d, h = (f + (t.radius - f) * e.pace * s) * (1 - _m * e.column * e.column) + e.drift * t.flying * s, g = Math.cos(t.tilt), _ = Math.sin(t.tilt);
 	return i.x = t.ox + g * m + _ * h, i.y = t.oy + _ * m - g * h, i.a = u, i;
 }
-function ym(e) {
+function xm(e) {
 	let t = (e) => {
 		let t = e / 255;
 		return t <= .04045 ? t / 12.92 : ((t + .055) / 1.055) ** 2.4;
@@ -17873,7 +17893,7 @@ function ym(e) {
 	];
 }
 // ui/src/components/liquid-glass/glass-wave-renderer.ts
-var bm = "#version 300 es\nin vec2 aPos;\nout vec2 vUv;\nvoid main() {\n  vUv = aPos * 0.5 + 0.5;\n  gl_Position = vec4(aPos, 0.0, 1.0);\n}", xm = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nuniform sampler2D uTex;\nuniform vec2 uStep;\nuniform float uSigma;\nout vec4 outColor;\nvoid main() {\n  float r = ceil(uSigma * 3.0);\n  vec4 acc = vec4(0.0);\n  float wsum = 0.0;\n  for (float i = -48.0; i <= 48.0; i += 1.0) {\n    if (abs(i) > r) continue;\n    float w = exp(-0.5 * i * i / (uSigma * uSigma));\n    acc += texture(uTex, vUv + uStep * i) * w;\n    wsum += w;\n  }\n  outColor = acc / wsum;\n}", Sm = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nuniform sampler2D uTex;\nuniform float uLod;\nout vec4 outColor;\nvoid main() { outColor = textureLod(uTex, vUv, uLod); }", Cm = `#version 300 es
+var Sm = "#version 300 es\nin vec2 aPos;\nout vec2 vUv;\nvoid main() {\n  vUv = aPos * 0.5 + 0.5;\n  gl_Position = vec4(aPos, 0.0, 1.0);\n}", Cm = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nuniform sampler2D uTex;\nuniform vec2 uStep;\nuniform float uSigma;\nout vec4 outColor;\nvoid main() {\n  float r = ceil(uSigma * 3.0);\n  vec4 acc = vec4(0.0);\n  float wsum = 0.0;\n  for (float i = -48.0; i <= 48.0; i += 1.0) {\n    if (abs(i) > r) continue;\n    float w = exp(-0.5 * i * i / (uSigma * uSigma));\n    acc += texture(uTex, vUv + uStep * i) * w;\n    wsum += w;\n  }\n  outColor = acc / wsum;\n}", wm = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nuniform sampler2D uTex;\nuniform float uLod;\nout vec4 outColor;\nvoid main() { outColor = textureLod(uTex, vUv, uLod); }", Tm = `#version 300 es
 precision highp float;
 uniform vec2 uSize;
 uniform vec2 uPx;
@@ -18199,37 +18219,37 @@ void main() {
   // premultiplied, so it lies as well over the page where the canvas is clear.
   float over = clamp(total + noise, 0.0, 1.0);
   outColor = vec4(col * own * (1.0 - over) + clamp(rgb + noise, 0.0, 1.0) * over, 1.0 - (1.0 - own) * (1.0 - over));
-}`, wm = "#version 300 es\nin vec3 aDot;\nuniform vec2 uSize;\nuniform float uPoint;\nout float vA;\nvoid main() {\n  vec2 clip = vec2(aDot.x / uSize.x * 2.0 - 1.0, 1.0 - aDot.y / uSize.y * 2.0);\n  gl_Position = vec4(clip, 0.0, 1.0);\n  gl_PointSize = uPoint;\n  vA = aDot.z;\n}", Tm = "#version 300 es\nprecision highp float;\nin float vA;\nuniform float uScale;\nuniform float uPoint;\nuniform float uLight;\nout vec4 outColor;\nvoid main() {\n  float a = fract(vA);\n  float size = floor(vA) / 10.0;\n  float r = length(gl_PointCoord - 0.5) * uPoint;\n  float edge = size * uScale * 0.5;\n  float cov = clamp(edge - r + 0.5, 0.0, 1.0);\n  // white particles on a dark surface, near-black on a light one\n  outColor = vec4(mix(vec3(1.0), vec3(0.05), uLight) * a * cov, a * cov);\n}";
-function Em(e, t, n) {
+}`, Em = "#version 300 es\nin vec3 aDot;\nuniform vec2 uSize;\nuniform float uPoint;\nout float vA;\nvoid main() {\n  vec2 clip = vec2(aDot.x / uSize.x * 2.0 - 1.0, 1.0 - aDot.y / uSize.y * 2.0);\n  gl_Position = vec4(clip, 0.0, 1.0);\n  gl_PointSize = uPoint;\n  vA = aDot.z;\n}", Dm = "#version 300 es\nprecision highp float;\nin float vA;\nuniform float uScale;\nuniform float uPoint;\nuniform float uLight;\nout vec4 outColor;\nvoid main() {\n  float a = fract(vA);\n  float size = floor(vA) / 10.0;\n  float r = length(gl_PointCoord - 0.5) * uPoint;\n  float edge = size * uScale * 0.5;\n  float cov = clamp(edge - r + 0.5, 0.0, 1.0);\n  // white particles on a dark surface, near-black on a light one\n  outColor = vec4(mix(vec3(1.0), vec3(0.05), uLight) * a * cov, a * cov);\n}";
+function Om(e, t, n) {
 	let r = e.createShader(t);
 	if (e.shaderSource(r, n), e.compileShader(r), !e.getShaderParameter(r, e.COMPILE_STATUS)) throw Error(`${t === e.VERTEX_SHADER ? "vertex" : "fragment"} shader: ${e.isContextLost() ? "context lost" : e.getShaderInfoLog(r)}`);
 	return r;
 }
-function Dm(e, t, n) {
+function km(e, t, n) {
 	let r = e.createProgram();
-	if (e.attachShader(r, Em(e, e.VERTEX_SHADER, t)), e.attachShader(r, Em(e, e.FRAGMENT_SHADER, n)), e.bindAttribLocation(r, 0, "aPos"), e.bindAttribLocation(r, 0, "aDot"), e.linkProgram(r), !e.getProgramParameter(r, e.LINK_STATUS)) throw Error(e.getProgramInfoLog(r) || "link");
+	if (e.attachShader(r, Om(e, e.VERTEX_SHADER, t)), e.attachShader(r, Om(e, e.FRAGMENT_SHADER, n)), e.bindAttribLocation(r, 0, "aPos"), e.bindAttribLocation(r, 0, "aDot"), e.linkProgram(r), !e.getProgramParameter(r, e.LINK_STATUS)) throw Error(e.getProgramInfoLog(r) || "link");
 	let i = /* @__PURE__ */ new Map();
 	return {
 		p: r,
 		loc: (t) => (i.has(t) || i.set(t, e.getUniformLocation(r, t)), i.get(t))
 	};
 }
-var Om = [
+var Am = [
 	"uC0",
 	"uC1",
 	"uC2",
 	"uR0",
 	"uR1",
 	"uR2"
-], km = 7;
-function Am(e) {
+], jm = 7;
+function Mm(e) {
 	let t = e;
 	return {
 		w: t.naturalWidth || t.videoWidth || t.displayWidth || t.width || 1,
 		h: t.naturalHeight || t.videoHeight || t.displayHeight || t.height || 1
 	};
 }
-var jm = class {
+var Nm = class {
 	canvas;
 	gl;
 	quad;
@@ -18266,7 +18286,7 @@ var jm = class {
 			stencil: !1,
 			preserveDrawingBuffer: !1
 		});
-		this.ok = !!n, this.gl = n, n ? (this.main = Dm(n, bm, Cm), this.blur = Dm(n, bm, xm), this.copy = Dm(n, bm, Sm), this.dot = Dm(n, wm, Tm), this.quad = n.createBuffer(), n.bindBuffer(n.ARRAY_BUFFER, this.quad), n.bufferData(n.ARRAY_BUFFER, new Float32Array([
+		this.ok = !!n, this.gl = n, n ? (this.main = km(n, Sm, Tm), this.blur = km(n, Sm, Cm), this.copy = km(n, Sm, wm), this.dot = km(n, Em, Dm), this.quad = n.createBuffer(), n.bindBuffer(n.ARRAY_BUFFER, this.quad), n.bufferData(n.ARRAY_BUFFER, new Float32Array([
 			-1,
 			-1,
 			1,
@@ -18321,7 +18341,7 @@ var jm = class {
 	}
 	setScreen(e, t, n, r, i = "content") {
 		if (!this.ok) return;
-		let a = this.gl, { w: o, h: s } = Am(e);
+		let a = this.gl, { w: o, h: s } = Mm(e);
 		this.sizePt.w = t, this.sizePt.h = n;
 		let c = this.screens[i];
 		c && (c.w !== o || c.h !== s) && (this.dropScreen(c), c = null), c ? (a.bindTexture(a.TEXTURE_2D, c.sharp), a.pixelStorei(a.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !1), a.texImage2D(a.TEXTURE_2D, 0, a.RGBA, a.RGBA, a.UNSIGNED_BYTE, e), a.generateMipmap(a.TEXTURE_2D)) : c = {
@@ -18330,7 +18350,7 @@ var jm = class {
 			far: null,
 			w: o,
 			h: s
-		}, c.near = this.blurred(c.sharp, c.w, c.h, km, c.near), c.far = this.blurred(c.sharp, c.w, c.h, Math.max(r, km), c.far), this.screens[i] = c, this.farBlur = r;
+		}, c.near = this.blurred(c.sharp, c.w, c.h, jm, c.near), c.far = this.blurred(c.sharp, c.w, c.h, Math.max(r, jm), c.far), this.screens[i] = c, this.farBlur = r;
 	}
 	setSize(e, t) {
 		this.sizePt.w = Math.max(e, 1), this.sizePt.h = Math.max(t, 1);
@@ -18345,7 +18365,7 @@ var jm = class {
 		if (!this.ok) return;
 		let i = this.screens[e];
 		if (!i) return;
-		let { w: a, h: o } = Am(t);
+		let { w: a, h: o } = Mm(t);
 		if (n < 0 || r < 0 || n + a > i.w || r + o > i.h) return;
 		let s = this.gl;
 		s.bindTexture(s.TEXTURE_2D, i.sharp), s.pixelStorei(s.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !1), s.texSubImage2D(s.TEXTURE_2D, 0, n, r, s.RGBA, s.UNSIGNED_BYTE, t), s.generateMipmap(s.TEXTURE_2D);
@@ -18353,12 +18373,12 @@ var jm = class {
 	reblur(e) {
 		if (!this.ok) return;
 		let t = this.screens[e];
-		t && (t.near = this.blurred(t.sharp, t.w, t.h, km, t.near), t.far = this.blurred(t.sharp, t.w, t.h, Math.max(this.farBlur, km), t.far));
+		t && (t.near = this.blurred(t.sharp, t.w, t.h, jm, t.near), t.far = this.blurred(t.sharp, t.w, t.h, Math.max(this.farBlur, jm), t.far));
 	}
 	setBlur(e) {
 		if (this.ok && e !== this.farBlur) {
 			this.farBlur = e;
-			for (let t of [this.screens.content, this.screens.revealed]) t && (t.far = this.blurred(t.sharp, t.w, t.h, Math.max(e, km), t.far));
+			for (let t of [this.screens.content, this.screens.revealed]) t && (t.far = this.blurred(t.sharp, t.w, t.h, Math.max(e, jm), t.far));
 		}
 	}
 	clear() {
@@ -18388,7 +18408,7 @@ var jm = class {
 		let d = a ? null : this.blankTexture();
 		for (let e = 0; e < 6; e++) {
 			let t = e < 3 ? a : o, n = t ? e % 3 == 0 ? t.sharp : e % 3 == 1 ? t.near.tex : t.far.tex : d;
-			s.activeTexture(s.TEXTURE0 + e), s.bindTexture(s.TEXTURE_2D, n), s.uniform1i(u.loc(Om[e]), e);
+			s.activeTexture(s.TEXTURE0 + e), s.bindTexture(s.TEXTURE_2D, n), s.uniform1i(u.loc(Am[e]), e);
 		}
 		s.uniform2f(u.loc("uSize"), this.sizePt.w, this.sizePt.h), s.uniform2f(u.loc("uPx"), c, l);
 		let f = !!e;
@@ -18399,12 +18419,12 @@ var jm = class {
 		let p = a ? Math.min(Math.max(i.gain ?? 1, 0), 1) : 0, m = e.energy * p, h = e.gravity * p, g = this.field;
 		g[0] = e.ox, g[1] = e.oy, g[2] = e.spine, g[3] = e.radius, g[4] = e.squash, g[5] = e.time, g[6] = m, g[7] = e.swell, g[8] = e.width, g[9] = e.height, g[10] = h, g[11] = e.glow, g[12] = e.clearRadius, g[13] = e.rim, g[14] = e.tilt, g[15] = +!!e.ring, g[16] = e.hold, g[17] = +!!e.launched, g[18] = e.hairClearRadius, s.uniform1fv(u.loc("uF"), g);
 		let _ = m > 0;
-		s.uniform1i(u.loc("uContent"), +!e.hasCleared), s.uniform1i(u.loc("uRevealed"), +!!e.launched), s.uniform1i(u.loc("uLens"), _ || h > 0 ? 1 : 0), s.uniform1i(u.loc("uSame"), i.same || o === a ? 1 : 0), s.uniform1i(u.loc("uRound"), +!!i.round), s.uniform1f(u.loc("uFloor"), Math.min(Math.max(i.floor ?? +!this.alpha, 0), 1)), s.uniform1f(u.loc("uRelease"), Math.max(i.release ?? 0, 0)), s.uniform1f(u.loc("uAmplitude"), t.amplitude), s.uniform1f(u.loc("uLensWidth"), t.lensWidth), s.uniform1f(u.loc("uAberration"), t.aberration), s.uniform1f(u.loc("uBlur"), _ ? Math.max(t.blur, km) : 0), s.uniform1f(u.loc("uBlurAhead"), t.blurAhead), s.uniform1f(u.loc("uBlurBehind"), t.blurBehind), s.uniform1f(u.loc("uNear"), km);
+		s.uniform1i(u.loc("uContent"), +!e.hasCleared), s.uniform1i(u.loc("uRevealed"), +!!e.launched), s.uniform1i(u.loc("uLens"), _ || h > 0 ? 1 : 0), s.uniform1i(u.loc("uSame"), i.same || o === a ? 1 : 0), s.uniform1i(u.loc("uRound"), +!!i.round), s.uniform1f(u.loc("uFloor"), Math.min(Math.max(i.floor ?? +!this.alpha, 0), 1)), s.uniform1f(u.loc("uRelease"), Math.max(i.release ?? 0, 0)), s.uniform1f(u.loc("uAmplitude"), t.amplitude), s.uniform1f(u.loc("uLensWidth"), t.lensWidth), s.uniform1f(u.loc("uAberration"), t.aberration), s.uniform1f(u.loc("uBlur"), _ ? Math.max(t.blur, jm) : 0), s.uniform1f(u.loc("uBlurAhead"), t.blurAhead), s.uniform1f(u.loc("uBlurBehind"), t.blurBehind), s.uniform1f(u.loc("uNear"), jm);
 		let v = Math.min(t.palette.colors.length, 9);
 		if (this.palKey !== t.palette) {
 			this.palKey = t.palette;
-			for (let e = 0; e < v; e++) this.pal.set(ym(t.palette.colors[e]), e * 3);
-			this.ahead.set(ym(t.palette.ahead)), this.behind.set(ym(t.palette.behind));
+			for (let e = 0; e < v; e++) this.pal.set(xm(t.palette.colors[e]), e * 3);
+			this.ahead.set(xm(t.palette.ahead)), this.behind.set(xm(t.palette.behind));
 		}
 		if (s.uniform3fv(u.loc("uPal"), this.pal), s.uniform1i(u.loc("uPalCount"), Math.max(v, 1)), s.uniform3fv(u.loc("uAhead"), this.ahead), s.uniform3fv(u.loc("uBehind"), this.behind), s.uniform1f(u.loc("uLead"), t.lead), s.uniform1f(u.loc("uTail"), t.tail), s.uniform1f(u.loc("uStrength"), t.strength), s.uniform1f(u.loc("uRimWidth"), t.rimWidth), s.uniform1f(u.loc("uRimSoftness"), t.rimSoftness), s.uniform1f(u.loc("uCorner"), t.cornerRadius), s.uniform1f(u.loc("uUneven"), t.rimUnevenness), s.uniform1f(u.loc("uPulse"), t.rimPulse), s.uniform1f(u.loc("uHairW"), t.hairlineWidth), s.uniform1f(u.loc("uHairO"), t.hairlineOpacity), s.uniform1f(u.loc("uHairWhite"), t.hairlineWhite), s.uniform1f(u.loc("uLight"), +!!i.light), s.uniform3fv(u.loc("uLumps"), n), this.quadDraw(u), r && r.count > 0) {
 			let e = this.dot;
@@ -18435,13 +18455,13 @@ var jm = class {
 		]) e.deleteProgram(t.p);
 		e.deleteBuffer(this.quad), e.deleteBuffer(this.dots);
 	}
-}, Mm = [
+}, Pm = [
 	"top",
 	"bottom",
 	"left",
 	"right",
 	"center"
-], Nm = {
+], Fm = {
 	look: "wave",
 	wave: {},
 	letGo: 240,
@@ -18499,14 +18519,14 @@ var jm = class {
 			.7671
 		]
 	}
-}, Pm = "\nhtml[data-sweep] { view-transition-name: root !important; }\nhtml[data-sweep] [data-sweep-unnamed] { view-transition-name: none !important; }\nhtml[data-sweep] [data-glass-gather] { view-transition-name: sweep-lean !important; }\nhtml[data-sweep] [data-sweep-band] { view-transition-name: sweep-band !important; }\nhtml[data-sweep] [data-sweep-kept] { view-transition-name: sweep-keep !important; }\n@keyframes sweep-hold { from { opacity: 1; } to { opacity: 1; } }\nhtml[data-sweep]::view-transition { pointer-events: none; }\nhtml[data-sweep]::view-transition-group(*) { animation: sweep-hold 86400s linear both; }\nhtml[data-sweep]::view-transition-image-pair(*) { isolation: auto; }\nhtml[data-sweep]::view-transition-old(*),\nhtml[data-sweep]::view-transition-new(*) { animation: none; mix-blend-mode: normal; opacity: 1; }\nhtml[data-sweep]::view-transition-old(root) { z-index: 2; }\nhtml[data-sweep]::view-transition-new(root) { z-index: 1; }\nhtml[data-sweep]::view-transition-group(sweep-lean) { z-index: 2147483645; }\nhtml[data-sweep]::view-transition-group(sweep-band) { z-index: 2147483646; }\nhtml[data-sweep]::view-transition-group(sweep-keep) { z-index: 2147483647; }\nhtml[data-sweep]::view-transition-old(sweep-lean),\nhtml[data-sweep]::view-transition-old(sweep-band),\nhtml[data-sweep]::view-transition-old(sweep-keep) { display: none; }\nhtml[data-sweep]::view-transition-old(sweep-keep):only-child { display: block; }\n", Fm = 200, Im = [
+}, Im = "\nhtml[data-sweep] { view-transition-name: root !important; }\nhtml[data-sweep] [data-sweep-unnamed] { view-transition-name: none !important; }\nhtml[data-sweep] [data-glass-gather] { view-transition-name: sweep-lean !important; }\nhtml[data-sweep] [data-sweep-band] { view-transition-name: sweep-band !important; }\nhtml[data-sweep] [data-sweep-kept] { view-transition-name: sweep-keep !important; }\n@keyframes sweep-hold { from { opacity: 1; } to { opacity: 1; } }\nhtml[data-sweep]::view-transition { pointer-events: none; }\nhtml[data-sweep]::view-transition-group(*) { animation: sweep-hold 86400s linear both; }\nhtml[data-sweep]::view-transition-image-pair(*) { isolation: auto; }\nhtml[data-sweep]::view-transition-old(*),\nhtml[data-sweep]::view-transition-new(*) { animation: none; mix-blend-mode: normal; opacity: 1; }\nhtml[data-sweep]::view-transition-old(root) { z-index: 2; }\nhtml[data-sweep]::view-transition-new(root) { z-index: 1; }\nhtml[data-sweep]::view-transition-group(sweep-lean) { z-index: 2147483645; }\nhtml[data-sweep]::view-transition-group(sweep-band) { z-index: 2147483646; }\nhtml[data-sweep]::view-transition-group(sweep-keep) { z-index: 2147483647; }\nhtml[data-sweep]::view-transition-old(sweep-lean),\nhtml[data-sweep]::view-transition-old(sweep-band),\nhtml[data-sweep]::view-transition-old(sweep-keep) { display: none; }\nhtml[data-sweep]::view-transition-old(sweep-keep):only-child { display: block; }\n", Lm = 200, Rm = [
 	"pointerdown",
 	"wheel",
 	"keydown"
-], Lm = "\nattribute vec2 a;\nvoid main() { gl_Position = vec4(a, 0.0, 1.0); }", Rm = "\nprecision mediump float;\nuniform vec2  uRes;\nuniform float uTime;\nuniform float uProgress;    // 0..1 along the travel\nuniform float uAlpha;\nuniform float uTight;\nuniform vec2  uTravel;      // where the crest starts and ends, in screens from the side it leaves\nuniform float uFrom;        // 0 top, 1 bottom, 2 left, 3 right, 4 a ring from uOrigin\nuniform vec2  uOrigin;      // where the ring opens, in pixels from the top left corner\nuniform float uEdge;        // how far in from the edges its colour is left, in pixels (0: none)\nuniform float uWake;        // how long the wake behind the front is, in pixels (0: a crest)\nuniform float uLine;        // how thick the pale line at the front is, in pixels\nuniform float uDots;        // how many specks of light the wake carries, 0..1\nuniform float uDpr;\nuniform float uLinger;      // how far past an edge the front is when its colour has gone, in screens\nuniform vec4  uUnder;       // what a ring comes out from under: its centre and half size, in pixels (no size: nothing)\nuniform float uUnderR;      // its corner radius, in pixels\nuniform float uUnderA;      // 0..1, how much of it is still kept clear of the band\nuniform float uDusk;        // 0..1, how much the page away from uOrigin darkens (while it leans in)\nuniform float uTones;       // how far the colours run across the band and along it\nuniform float uStops;       // 1: four colours of its own, 0: the palette\nuniform vec3  uC0;\nuniform vec3  uC1;\nuniform vec3  uC2;\nuniform vec3  uC3;\nuniform float uHue;\nuniform float uBrightness;\nuniform float uSwell;\nuniform float uCurve;       // how far the ends trail the middle, in screen heights\nuniform float uCenter;      // where the curve centres, 0..1 across\nuniform vec3  uPalA;\nuniform vec3  uPalB;\nuniform vec3  uPalC;\nuniform vec3  uPalD;\n\n#define PI 3.14159265359\n\nvec3 pal(float t) {\n  if (uStops < 0.5) return uPalA + uPalB * cos(2.0 * PI * (uPalC * t + uPalD));\n  // Four colours in a ring, each run into the next.\n  float f = fract(t) * 4.0;\n  float k = smoothstep(0.0, 1.0, fract(f));\n  if (f < 1.0) return mix(uC0, uC1, k);\n  if (f < 2.0) return mix(uC1, uC2, k);\n  if (f < 3.0) return mix(uC2, uC3, k);\n  return mix(uC3, uC0, k);\n}\n\n// The page under the band darkens a little while it leans in, least at the point it leans towards.\nvec4 dusked(vec4 c) {\n  if (uDusk <= 0.0) return c;\n  vec2 at = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);\n  float near = exp(-distance(at, uOrigin) / (0.45 * min(uRes.x, uRes.y)));\n  return vec4(c.rgb, c.a + (1.0 - c.a) * uDusk * (1.0 - near));\n}\n\nvoid main() {\n  vec2 uv = gl_FragCoord.xy / uRes;\n  vec2 s = vec2(uv.x, 1.0 - uv.y);   // from the top left corner\n  // What a ring comes out from under is left clear: the band is drawn around it, not over it.\n  float clear = 1.0;\n  if (uUnder.z > 0.0) {\n    vec2 q = abs(s * uRes - uUnder.xy) - uUnder.zw + uUnderR;\n    float edge = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uUnderR;\n    clear = mix(1.0, smoothstep(-0.5 * uDpr, 0.5 * uDpr, edge), uUnderA);\n  }\n  float pos = uTravel.x + uProgress * (uTravel.y - uTravel.x);\n  float cross = s.x;\n  float unit = uRes.y;   // what d is measured in, in pixels\n  float d;\n  if (uFrom > 3.5) {\n    // A ring: how far out from where it opened, in screen heights.\n    d = distance(s * uRes, uOrigin) / uRes.y - pos;\n  } else {\n    // A band: away from the side it leaves, down the screen from the top.\n    bool sideways = uFrom > 1.5;\n    float axis = sideways ? s.x : s.y;\n    if (sideways) cross = s.y;\n    if (mod(uFrom, 2.0) > 0.5) axis = 1.0 - axis;\n    float shape = sideways ? uRes.x / uRes.y : uRes.y / uRes.x;\n    if (sideways) unit = uRes.x;\n\n    // The ends trail the middle on a parabola.\n    float c = (cross - uCenter) / 0.5;\n    float cc = clamp(c, -1.0, 1.0);\n    d = axis - pos + uCurve * cc * cc;\n    // Measured square to the band, not along its travel: its slanted ends would come out thinner.\n    // Past the end of the curve (a band centred on something near a side of the screen runs\n    // straight from there on) the measure is let go over a quarter of the screen, not at once:\n    // the band would change its width along a line.\n    float bend = 2.0 * uCurve * cc / 0.5 * (1.0 - smoothstep(1.0, 1.5, abs(c))) * shape;\n    d /= sqrt(1.0 + bend * bend);\n  }\n  if (uWake > 0.5 && uStops > 0.5) {\n    // A front with a wake. From the front back: a pale line, the light colour, the vivid one,\n    // then the deep one thinning out; ahead of it, a faint dark haze.\n    float far = d * unit;\n    vec2 at = s * uRes;\n    float turn = uFrom > 3.5 ? atan(at.y - uOrigin.y, at.x - uOrigin.x) / (2.0 * PI) : cross;\n    float uneven = 1.0 + uTones * (sin(turn * 2.0 * PI * 3.0 + uTime * 0.6) * 0.18 + sin(turn * 2.0 * PI * 7.0 - uTime * 0.4) * 0.08);\n    float b = max(-far, 0.0) / (uWake * uneven);\n    float a = max(far, 0.0) / (uWake * 0.3);\n    vec3 wakeCol = b < 0.07 ? mix(uC3, uC2, b / 0.07) : b < 0.22 ? mix(uC2, uC1, (b - 0.07) / 0.15) : mix(uC1, uC0, clamp((b - 0.22) / 0.4, 0.0, 1.0));\n    float wakeA = step(far, 0.0) * min(0.9 * exp(-b * 4.5) + 0.35 * (1.0 - smoothstep(0.35, 1.0, b)), 1.0);\n    float hazeA = step(0.0, far) * 0.45 * exp(-a * a * 1.6);\n    vec3 rgb = uC0 * 0.45 * hazeA + wakeCol * wakeA;\n    float alpha = hazeA + wakeA;\n\n    // Specks of light in the wake, each in a cell of its own, coming and going.\n    vec2 cell = floor(at / (16.0 * uDpr));\n    float h = fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);\n    vec2 spot = (cell + 0.2 + 0.6 * vec2(fract(h * 17.0), fract(h * 71.0))) * 16.0 * uDpr;\n    float speck = step(1.0 - uDots * 0.35, h) * (1.0 - smoothstep(0.5 * uDpr, 1.5 * uDpr, distance(at, spot)));\n    speck *= (0.5 + 0.5 * sin(uTime * 3.0 + h * 40.0)) * step(far, 0.0) * (1.0 - smoothstep(0.1, 1.0, b));\n    rgb = rgb * (1.0 - speck) + vec3(speck);\n    alpha = alpha * (1.0 - speck) + speck;\n\n    // The colour it leaves on the edges of the screen: pale as it arrives, then vivid, then deep, then gone.\n    float behindIt = max(-d, 0.0);\n    float inset = min(min(at.x, uRes.x - at.x), min(at.y, uRes.y - at.y)) / max(uEdge, 1.0);\n    float age = clamp(behindIt / uLinger, 0.0, 1.0);\n    vec3 rimCol = age < 0.12 ? mix(uC3, uC2, age / 0.12) : age < 0.4 ? mix(uC2, uC1, (age - 0.12) / 0.28) : mix(uC1, uC0, (age - 0.4) / 0.6);\n    rimCol = mix(rimCol, uC0, clamp(inset * 0.6, 0.0, 1.0));\n    float rimA = exp(-inset * inset) * smoothstep(0.0, 0.04, behindIt) * (1.0 - smoothstep(0.55, 1.0, age)) * step(0.5, uEdge);\n    rgb = rgb * (1.0 - rimA) + rimCol * rimA;\n    alpha = alpha * (1.0 - rimA) + rimA;\n\n    // The line at the front, over all of it.\n    float line = 0.85 * exp(-far * far / (uLine * uLine));\n    rgb = rgb * (1.0 - line) + mix(uC3, vec3(1.0), 0.6) * line;\n    alpha = alpha * (1.0 - line) + line;\n\n    float k = min(uAlpha, 1.0);\n    gl_FragColor = dusked(vec4(rgb * uBrightness * k, alpha * k) * clear);\n    return;\n  }\n\n  float band = exp(-d * d * uTight);\n\n  // The slope of the crest, as if it stood up from the page: the colours turn with it.\n  float slope = -2.0 * d * uTight * band;\n  vec3 N = normalize(vec3(0.0, -slope * 0.18, 1.0));\n\n  // A short, faint wake behind the crest, and a halo while it is mid-screen.\n  float behind = max(-d, 0.0);\n  float trail = smoothstep(0.0, 0.08, behind) * (1.0 - smoothstep(0.12, 0.65, behind)) * 0.10;\n  float halo = exp(-d * d * 2.5) * 0.05 * 4.0 * uProgress * (1.0 - uProgress);\n  // The colour it leaves on the edges of the screen, where it has passed.\n  vec2 px = s * uRes;\n  float inset = min(min(px.x, uRes.x - px.x), min(px.y, uRes.y - px.y)) / max(uEdge, 1.0);\n  float rim = exp(-inset * inset) * smoothstep(0.0, 0.12, behind) * step(0.5, uEdge);\n  float intensity = clamp(max(band, trail) + halo * (1.0 - band) + rim, 0.0, 1.0);\n\n  float ripple = sin(cross * 12.0 + uv.y * 3.0 + uTime * 0.40) * 0.015;\n  float t = N.y * 0.08 + uv.y * 0.90 + cross * 0.16 + ripple + uHue + uTime * 0.04;\n  // Several tones at once: the colours run across the band, front to back, and drift along it.\n  float along = uFrom > 3.5 ? atan(s.y * uRes.y - uOrigin.y, s.x * uRes.x - uOrigin.x) / (2.0 * PI) : cross;\n  t += uTones * (d * 2.4 + sin(along * 2.0 * PI * 2.0 + uTime * 0.30) * 0.14 + sin(along * 2.0 * PI * 5.0 - uTime * 0.22) * 0.06);\n  // Neighbouring hues run into one another instead of standing in lanes (less so with tones on: they would run into one).\n  float near = mix(0.18, 0.05, clamp(uTones, 0.0, 1.0));\n  vec3 col = (pal(t) * 0.50 + pal(t - near) * 0.25 + pal(t + near) * 0.25) * uBrightness;\n\n  vec3 H = normalize(normalize(vec3(0.35, 0.55, 0.9)) + vec3(0.0, 0.0, 1.0));\n  float fresnel = pow(1.0 - clamp(N.z, 0.0, 1.0), 3.0);\n  float spec = pow(clamp(dot(N, H), 0.0, 1.0), 80.0);\n\n  // Weaker as it comes on and as it leaves the screen.\n  float entry = mix(0.2, 1.0, 4.0 * uProgress * (1.0 - uProgress));\n  float bodyA = intensity * uAlpha * entry;\n  float high = band * uAlpha * entry * uSwell;\n  vec3 emit = (col * fresnel * 0.55 + vec3(spec) * 1.1) * high;\n  gl_FragColor = dusked(vec4(col * bodyA + emit, min(bodyA + (fresnel * 0.4 + spec * 0.9) * high, 1.0)) * clear);\n}", zm;
-function Bm() {
-	if (zm !== void 0) return zm;
-	zm = null;
+], zm = "\nattribute vec2 a;\nvoid main() { gl_Position = vec4(a, 0.0, 1.0); }", Bm = "\nprecision mediump float;\nuniform vec2  uRes;\nuniform float uTime;\nuniform float uProgress;    // 0..1 along the travel\nuniform float uAlpha;\nuniform float uTight;\nuniform vec2  uTravel;      // where the crest starts and ends, in screens from the side it leaves\nuniform float uFrom;        // 0 top, 1 bottom, 2 left, 3 right, 4 a ring from uOrigin\nuniform vec2  uOrigin;      // where the ring opens, in pixels from the top left corner\nuniform float uEdge;        // how far in from the edges its colour is left, in pixels (0: none)\nuniform float uWake;        // how long the wake behind the front is, in pixels (0: a crest)\nuniform float uLine;        // how thick the pale line at the front is, in pixels\nuniform float uDots;        // how many specks of light the wake carries, 0..1\nuniform float uDpr;\nuniform float uLinger;      // how far past an edge the front is when its colour has gone, in screens\nuniform vec4  uUnder;       // what a ring comes out from under: its centre and half size, in pixels (no size: nothing)\nuniform float uUnderR;      // its corner radius, in pixels\nuniform float uUnderA;      // 0..1, how much of it is still kept clear of the band\nuniform float uDusk;        // 0..1, how much the page away from uOrigin darkens (while it leans in)\nuniform float uTones;       // how far the colours run across the band and along it\nuniform float uStops;       // 1: four colours of its own, 0: the palette\nuniform vec3  uC0;\nuniform vec3  uC1;\nuniform vec3  uC2;\nuniform vec3  uC3;\nuniform float uHue;\nuniform float uBrightness;\nuniform float uSwell;\nuniform float uCurve;       // how far the ends trail the middle, in screen heights\nuniform float uCenter;      // where the curve centres, 0..1 across\nuniform vec3  uPalA;\nuniform vec3  uPalB;\nuniform vec3  uPalC;\nuniform vec3  uPalD;\n\n#define PI 3.14159265359\n\nvec3 pal(float t) {\n  if (uStops < 0.5) return uPalA + uPalB * cos(2.0 * PI * (uPalC * t + uPalD));\n  // Four colours in a ring, each run into the next.\n  float f = fract(t) * 4.0;\n  float k = smoothstep(0.0, 1.0, fract(f));\n  if (f < 1.0) return mix(uC0, uC1, k);\n  if (f < 2.0) return mix(uC1, uC2, k);\n  if (f < 3.0) return mix(uC2, uC3, k);\n  return mix(uC3, uC0, k);\n}\n\n// The page under the band darkens a little while it leans in, least at the point it leans towards.\nvec4 dusked(vec4 c) {\n  if (uDusk <= 0.0) return c;\n  vec2 at = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);\n  float near = exp(-distance(at, uOrigin) / (0.45 * min(uRes.x, uRes.y)));\n  return vec4(c.rgb, c.a + (1.0 - c.a) * uDusk * (1.0 - near));\n}\n\nvoid main() {\n  vec2 uv = gl_FragCoord.xy / uRes;\n  vec2 s = vec2(uv.x, 1.0 - uv.y);   // from the top left corner\n  // What a ring comes out from under is left clear: the band is drawn around it, not over it.\n  float clear = 1.0;\n  if (uUnder.z > 0.0) {\n    vec2 q = abs(s * uRes - uUnder.xy) - uUnder.zw + uUnderR;\n    float edge = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uUnderR;\n    clear = mix(1.0, smoothstep(-0.5 * uDpr, 0.5 * uDpr, edge), uUnderA);\n  }\n  float pos = uTravel.x + uProgress * (uTravel.y - uTravel.x);\n  float cross = s.x;\n  float unit = uRes.y;   // what d is measured in, in pixels\n  float d;\n  if (uFrom > 3.5) {\n    // A ring: how far out from where it opened, in screen heights.\n    d = distance(s * uRes, uOrigin) / uRes.y - pos;\n  } else {\n    // A band: away from the side it leaves, down the screen from the top.\n    bool sideways = uFrom > 1.5;\n    float axis = sideways ? s.x : s.y;\n    if (sideways) cross = s.y;\n    if (mod(uFrom, 2.0) > 0.5) axis = 1.0 - axis;\n    float shape = sideways ? uRes.x / uRes.y : uRes.y / uRes.x;\n    if (sideways) unit = uRes.x;\n\n    // The ends trail the middle on a parabola.\n    float c = (cross - uCenter) / 0.5;\n    float cc = clamp(c, -1.0, 1.0);\n    d = axis - pos + uCurve * cc * cc;\n    // Measured square to the band, not along its travel: its slanted ends would come out thinner.\n    // Past the end of the curve (a band centred on something near a side of the screen runs\n    // straight from there on) the measure is let go over a quarter of the screen, not at once:\n    // the band would change its width along a line.\n    float bend = 2.0 * uCurve * cc / 0.5 * (1.0 - smoothstep(1.0, 1.5, abs(c))) * shape;\n    d /= sqrt(1.0 + bend * bend);\n  }\n  if (uWake > 0.5 && uStops > 0.5) {\n    // A front with a wake. From the front back: a pale line, the light colour, the vivid one,\n    // then the deep one thinning out; ahead of it, a faint dark haze.\n    float far = d * unit;\n    vec2 at = s * uRes;\n    float turn = uFrom > 3.5 ? atan(at.y - uOrigin.y, at.x - uOrigin.x) / (2.0 * PI) : cross;\n    float uneven = 1.0 + uTones * (sin(turn * 2.0 * PI * 3.0 + uTime * 0.6) * 0.18 + sin(turn * 2.0 * PI * 7.0 - uTime * 0.4) * 0.08);\n    float b = max(-far, 0.0) / (uWake * uneven);\n    float a = max(far, 0.0) / (uWake * 0.3);\n    vec3 wakeCol = b < 0.07 ? mix(uC3, uC2, b / 0.07) : b < 0.22 ? mix(uC2, uC1, (b - 0.07) / 0.15) : mix(uC1, uC0, clamp((b - 0.22) / 0.4, 0.0, 1.0));\n    float wakeA = step(far, 0.0) * min(0.9 * exp(-b * 4.5) + 0.35 * (1.0 - smoothstep(0.35, 1.0, b)), 1.0);\n    float hazeA = step(0.0, far) * 0.45 * exp(-a * a * 1.6);\n    vec3 rgb = uC0 * 0.45 * hazeA + wakeCol * wakeA;\n    float alpha = hazeA + wakeA;\n\n    // Specks of light in the wake, each in a cell of its own, coming and going.\n    vec2 cell = floor(at / (16.0 * uDpr));\n    float h = fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);\n    vec2 spot = (cell + 0.2 + 0.6 * vec2(fract(h * 17.0), fract(h * 71.0))) * 16.0 * uDpr;\n    float speck = step(1.0 - uDots * 0.35, h) * (1.0 - smoothstep(0.5 * uDpr, 1.5 * uDpr, distance(at, spot)));\n    speck *= (0.5 + 0.5 * sin(uTime * 3.0 + h * 40.0)) * step(far, 0.0) * (1.0 - smoothstep(0.1, 1.0, b));\n    rgb = rgb * (1.0 - speck) + vec3(speck);\n    alpha = alpha * (1.0 - speck) + speck;\n\n    // The colour it leaves on the edges of the screen: pale as it arrives, then vivid, then deep, then gone.\n    float behindIt = max(-d, 0.0);\n    float inset = min(min(at.x, uRes.x - at.x), min(at.y, uRes.y - at.y)) / max(uEdge, 1.0);\n    float age = clamp(behindIt / uLinger, 0.0, 1.0);\n    vec3 rimCol = age < 0.12 ? mix(uC3, uC2, age / 0.12) : age < 0.4 ? mix(uC2, uC1, (age - 0.12) / 0.28) : mix(uC1, uC0, (age - 0.4) / 0.6);\n    rimCol = mix(rimCol, uC0, clamp(inset * 0.6, 0.0, 1.0));\n    float rimA = exp(-inset * inset) * smoothstep(0.0, 0.04, behindIt) * (1.0 - smoothstep(0.55, 1.0, age)) * step(0.5, uEdge);\n    rgb = rgb * (1.0 - rimA) + rimCol * rimA;\n    alpha = alpha * (1.0 - rimA) + rimA;\n\n    // The line at the front, over all of it.\n    float line = 0.85 * exp(-far * far / (uLine * uLine));\n    rgb = rgb * (1.0 - line) + mix(uC3, vec3(1.0), 0.6) * line;\n    alpha = alpha * (1.0 - line) + line;\n\n    float k = min(uAlpha, 1.0);\n    gl_FragColor = dusked(vec4(rgb * uBrightness * k, alpha * k) * clear);\n    return;\n  }\n\n  float band = exp(-d * d * uTight);\n\n  // The slope of the crest, as if it stood up from the page: the colours turn with it.\n  float slope = -2.0 * d * uTight * band;\n  vec3 N = normalize(vec3(0.0, -slope * 0.18, 1.0));\n\n  // A short, faint wake behind the crest, and a halo while it is mid-screen.\n  float behind = max(-d, 0.0);\n  float trail = smoothstep(0.0, 0.08, behind) * (1.0 - smoothstep(0.12, 0.65, behind)) * 0.10;\n  float halo = exp(-d * d * 2.5) * 0.05 * 4.0 * uProgress * (1.0 - uProgress);\n  // The colour it leaves on the edges of the screen, where it has passed.\n  vec2 px = s * uRes;\n  float inset = min(min(px.x, uRes.x - px.x), min(px.y, uRes.y - px.y)) / max(uEdge, 1.0);\n  float rim = exp(-inset * inset) * smoothstep(0.0, 0.12, behind) * step(0.5, uEdge);\n  float intensity = clamp(max(band, trail) + halo * (1.0 - band) + rim, 0.0, 1.0);\n\n  float ripple = sin(cross * 12.0 + uv.y * 3.0 + uTime * 0.40) * 0.015;\n  float t = N.y * 0.08 + uv.y * 0.90 + cross * 0.16 + ripple + uHue + uTime * 0.04;\n  // Several tones at once: the colours run across the band, front to back, and drift along it.\n  float along = uFrom > 3.5 ? atan(s.y * uRes.y - uOrigin.y, s.x * uRes.x - uOrigin.x) / (2.0 * PI) : cross;\n  t += uTones * (d * 2.4 + sin(along * 2.0 * PI * 2.0 + uTime * 0.30) * 0.14 + sin(along * 2.0 * PI * 5.0 - uTime * 0.22) * 0.06);\n  // Neighbouring hues run into one another instead of standing in lanes (less so with tones on: they would run into one).\n  float near = mix(0.18, 0.05, clamp(uTones, 0.0, 1.0));\n  vec3 col = (pal(t) * 0.50 + pal(t - near) * 0.25 + pal(t + near) * 0.25) * uBrightness;\n\n  vec3 H = normalize(normalize(vec3(0.35, 0.55, 0.9)) + vec3(0.0, 0.0, 1.0));\n  float fresnel = pow(1.0 - clamp(N.z, 0.0, 1.0), 3.0);\n  float spec = pow(clamp(dot(N, H), 0.0, 1.0), 80.0);\n\n  // Weaker as it comes on and as it leaves the screen.\n  float entry = mix(0.2, 1.0, 4.0 * uProgress * (1.0 - uProgress));\n  float bodyA = intensity * uAlpha * entry;\n  float high = band * uAlpha * entry * uSwell;\n  vec3 emit = (col * fresnel * 0.55 + vec3(spec) * 1.1) * high;\n  gl_FragColor = dusked(vec4(col * bodyA + emit, min(bodyA + (fresnel * 0.4 + spec * 0.9) * high, 1.0)) * clear);\n}", Vm;
+function Hm() {
+	if (Vm !== void 0) return Vm;
+	Vm = null;
 	let e = document.createElement("canvas"), t = e.getContext("webgl", {
 		alpha: !0,
 		antialias: !1,
@@ -18518,7 +18538,7 @@ function Bm() {
 	let n = (e, n) => {
 		let r = t.createShader(e);
 		return r ? (t.shaderSource(r, n), t.compileShader(r), r) : null;
-	}, r = n(t.VERTEX_SHADER, Lm), i = n(t.FRAGMENT_SHADER, Rm), a = t.createProgram();
+	}, r = n(t.VERTEX_SHADER, zm), i = n(t.FRAGMENT_SHADER, Bm), a = t.createProgram();
 	if (!r || !i || !a) return null;
 	if (t.attachShader(a, r), t.attachShader(a, i), t.linkProgram(a), !t.getProgramParameter(a, t.LINK_STATUS)) return console.warn("[sweep] the band shader failed to compile", t.getShaderInfoLog(i)), null;
 	t.useProgram(a), t.bindBuffer(t.ARRAY_BUFFER, t.createBuffer()), t.bufferData(t.ARRAY_BUFFER, new Float32Array([
@@ -18536,8 +18556,8 @@ function Bm() {
 	let s = {};
 	for (let e of /* @__PURE__ */ "uRes.uTime.uProgress.uAlpha.uTight.uTravel.uHue.uBrightness.uSwell.uCurve.uCenter.uFrom.uOrigin.uEdge.uWake.uLine.uDots.uDpr.uLinger.uUnder.uUnderR.uUnderA.uDusk.uTones.uStops.uC0.uC1.uC2.uC3.uPalA.uPalB.uPalC.uPalD".split(".")) s[e] = t.getUniformLocation(a, e);
 	return e.setAttribute("aria-hidden", "true"), e.setAttribute("data-glass-skip", ""), e.setAttribute("data-sweep-band", ""), e.style.cssText = "position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;margin:0", e.addEventListener("webglcontextlost", () => {
-		e.remove(), zm = void 0;
-	}), Vm(), zm = {
+		e.remove(), Vm = void 0;
+	}), Um(), Vm = {
 		canvas: e,
 		gl: t,
 		at: s,
@@ -18545,12 +18565,12 @@ function Bm() {
 		born: performance.now()
 	};
 }
-function Vm() {
+function Um() {
 	if (document.querySelector("style[data-sweep-css]")) return;
 	let e = document.createElement("style");
-	e.setAttribute("data-sweep-css", ""), e.textContent = Pm, document.head.appendChild(e);
+	e.setAttribute("data-sweep-css", ""), e.textContent = Im, document.head.appendChild(e);
 }
-function Hm(e) {
+function Wm(e) {
 	let t = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_ELEMENT), n = t.nextNode();
 	for (; n;) {
 		let r = !0;
@@ -18558,30 +18578,30 @@ function Hm(e) {
 			let t = getComputedStyle(n), i = t.getPropertyValue("view-transition-name");
 			i && i !== "none" && (n.setAttribute("data-sweep-unnamed", ""), e.add(n)), r = t.display !== "none";
 		}
-		n = r ? t.nextNode() : Um(t);
+		n = r ? t.nextNode() : Gm(t);
 	}
 }
-function Um(e) {
+function Gm(e) {
 	do
 		if (e.nextSibling()) return e.currentNode;
 	while (e.parentNode());
 	return null;
 }
-function Wm(e) {
+function Km(e) {
 	for (let t of e) t.removeAttribute("data-sweep-unnamed");
 	e.clear();
 }
-var Gm, Km = 334836, qm = 9e6, Jm = {
+var qm, Jm = 334836, Ym = 9e6, Xm = {
 	anticipation: 0,
 	pull: 0,
 	inhale: 0,
 	gatherGlow: 0,
 	gatherDots: 0
 };
-function Ym() {
-	if (Gm !== void 0) return Gm;
-	Gm = null;
-	let e = document.createElement("canvas"), t = new jm(e, { alpha: !0 });
+function Zm() {
+	if (qm !== void 0) return qm;
+	qm = null;
+	let e = document.createElement("canvas"), t = new Nm(e, { alpha: !0 });
 	if (!t.ok) return null;
 	e.setAttribute("aria-hidden", "true"), e.setAttribute("data-glass-skip", ""), e.setAttribute("data-sweep-band", ""), e.style.cssText = "position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;margin:0";
 	let n = () => {
@@ -18596,36 +18616,36 @@ function Ym() {
 	e.addEventListener("webglcontextlost", () => {
 		e.remove();
 		for (let e of r.pictures) e.remove();
-		Gm = void 0;
-	}), Vm();
+		qm = void 0;
+	}), Um();
 	try {
 		let e = document.createElement("style");
 		e.setAttribute("data-sweep-cut", ""), document.head.appendChild(e);
 		let t = e.sheet;
 		t && (t.insertRule("html[data-sweep]::view-transition-old(root) {}", 0), t.insertRule("html[data-sweep]::view-transition-new(sweep-lean) {}", 1), r.cut = [t.cssRules[0], t.cssRules[1]]);
 	} catch {}
-	return Gm = r, r;
+	return qm = r, r;
 }
-var Xm = (e) => {
-	let [t, n, r] = ih(e);
+var Qm = (e) => {
+	let [t, n, r] = oh(e);
 	return [
 		t * 255,
 		n * 255,
 		r * 255
 	];
-}, Zm = (e, t, n) => [
+}, $m = (e, t, n) => [
 	e[0] + (t[0] - e[0]) * n,
 	e[1] + (t[1] - e[1]) * n,
 	e[2] + (t[2] - e[2]) * n
 ];
-function Qm(e, t) {
+function eh(e, t) {
 	if (e) {
 		let [t, n, r, i] = [
 			0,
 			1,
 			2,
 			3
-		].map((t) => Xm(e[t % e.length]));
+		].map((t) => Qm(e[t % e.length]));
 		return {
 			colors: [
 				n,
@@ -18633,8 +18653,8 @@ function Qm(e, t) {
 				t,
 				i,
 				n,
-				Zm(r, i, .5),
-				Zm(n, t, .5)
+				$m(r, i, .5),
+				$m(n, t, .5)
 			],
 			ahead: i,
 			behind: t
@@ -18655,45 +18675,45 @@ function Qm(e, t) {
 			5,
 			6
 		].map((e) => n(e / 7)),
-		ahead: Zm(n(.2), [
+		ahead: $m(n(.2), [
 			255,
 			255,
 			255
 		], .45),
-		behind: Zm(n(.7), [
+		behind: $m(n(.7), [
 			0,
 			0,
 			0
 		], .3)
 	};
 }
-var $m = null;
-function eh(e) {
-	if (!$m) {
+var th = null;
+function nh(e) {
+	if (!th) {
 		let e = document.createElement("canvas");
-		e.width = e.height = 1, $m = e.getContext("2d", { willReadFrequently: !0 });
+		e.width = e.height = 1, th = e.getContext("2d", { willReadFrequently: !0 });
 	}
-	if (!$m) return !1;
-	$m.clearRect(0, 0, 1, 1), $m.fillStyle = e, $m.fillRect(0, 0, 1, 1);
-	let [t, n, r] = $m.getImageData(0, 0, 1, 1).data, i = (e) => (e /= 255) <= .04045 ? e / 12.92 : ((e + .055) / 1.055) ** 2.4;
+	if (!th) return !1;
+	th.clearRect(0, 0, 1, 1), th.fillStyle = e, th.fillRect(0, 0, 1, 1);
+	let [t, n, r] = th.getImageData(0, 0, 1, 1).data, i = (e) => (e /= 255) <= .04045 ? e / 12.92 : ((e + .055) / 1.055) ** 2.4;
 	return .2126 * i(t) + .7152 * i(n) + .0722 * i(r) > .3;
 }
-function th({ point: e, keep: t, under: n, span: r, above: i, work: a, change: o, S: s, from: c, colors: l, taken: u, engine: d, w: f }) {
-	ch = !0;
+function rh({ point: e, keep: t, under: n, span: r, above: i, work: a, change: o, S: s, from: c, colors: l, taken: u, engine: d, w: f }) {
+	uh = !0;
 	let p = t instanceof HTMLElement ? t : null, m = p?.contains(document.activeElement) ? document.activeElement : null;
 	p && (p.inert = !0);
 	let h = () => {
 		p && p.inert && (p.inert = !1, m?.isConnected && document.activeElement === document.body && m.focus({ preventScroll: !0 }));
-	}, { canvas: g, renderer: _, pictures: v } = f, y = document.documentElement, b = innerWidth, x = innerHeight, S = u?.lean.canvas.isConnected ? u : null, C = !S, w = S ? S.lean : C ? null : uh(e, r, t, i), T = S?.gather ?? 0, E = S?.haze ?? 0, D = fh(t, e, s.sink, T), O = () => s.beat > 0 ? ah(s.beat) : void 0, k = c === "center", A = k ? "center" : c === "left" || c === "right" ? "horizontal" : "vertical", j = c === "right", M = c === "top", N = $(Math.sqrt(b * x / Km), .6, 2.2), P = b / N, F = x / N, I = qp(A), L = I;
+	}, { canvas: g, renderer: _, pictures: v } = f, y = document.documentElement, b = innerWidth, x = innerHeight, S = u?.lean.canvas.isConnected ? u : null, C = !S, w = S ? S.lean : C ? null : fh(e, r, t, i), T = S?.gather ?? 0, E = S?.haze ?? 0, D = mh(t, e, s.sink, T), O = () => s.beat > 0 ? sh(s.beat) : void 0, k = c === "center", A = k ? "center" : c === "left" || c === "right" ? "horizontal" : "vertical", j = c === "right", M = c === "top", N = $(Math.sqrt(b * x / Jm), .6, 2.2), P = b / N, F = x / N, I = Yp(A), L = I;
 	for (let [e, t] of Object.entries({
-		...k && !C ? Jm : null,
+		...k && !C ? Xm : null,
 		...s.wave
 	})) typeof t == "number" && Number.isFinite(t) && (L[e] = t);
-	I.palette = Qm(l, s.palette), I.cornerRadius = 0, I.hairlineWidth /= Math.sqrt(N), I.particleSize /= Math.sqrt(N);
-	let R = eh(Yf(document.body)), z = R ? Kp(I) : I, B = Jp(z), ee = _m(z), V = {
+	I.palette = eh(l, s.palette), I.cornerRadius = 0, I.hairlineWidth /= Math.sqrt(N), I.particleSize /= Math.sqrt(N);
+	let R = nh(Zf(document.body)), z = R ? Jp(I) : I, B = Xp(z), ee = ym(z), V = {
 		data: new Float32Array(ee.length * 3),
 		count: 0
-	}, H = nm(), te = {
+	}, H = im(), te = {
 		x: 0,
 		y: 0,
 		a: 0
@@ -18731,11 +18751,11 @@ function th({ point: e, keep: t, under: n, span: r, above: i, work: a, change: o
 		y: re.y / N,
 		w: re.w / N,
 		h: re.h / N
-	}, G = Math.min(2, devicePixelRatio || 1, Math.sqrt(qm / (b * x))), ae = Math.max(1, Math.round(b * G)), oe = Math.max(1, Math.round(x * G)), se = (e) => e.hasAttribute("data-glass-skip") || e === t, K = (e, t) => {
+	}, G = Math.min(2, devicePixelRatio || 1, Math.sqrt(Ym / (b * x))), ae = Math.max(1, Math.round(b * G)), oe = Math.max(1, Math.round(x * G)), se = (e) => e.hasAttribute("data-glass-skip") || e === t, K = (e, t) => {
 		let n = v[e];
 		n.isConnected || document.body.appendChild(n), (n.width !== ae || n.height !== oe) && (n.width = ae, n.height = oe);
 		let r = n.getContext("2d");
-		return r ? (r.setTransform(j ? -G : G, 0, 0, M ? -G : G, j ? ae : 0, M ? oe : 0), r.globalAlpha = 1, r.fillStyle = Yf(document.body), r.fillRect(0, 0, b, x), Sf(r, document.body, {
+		return r ? (r.setTransform(j ? -G : G, 0, 0, M ? -G : G, j ? ae : 0, M ? oe : 0), r.globalAlpha = 1, r.fillStyle = Zf(document.body), r.fillRect(0, 0, b, x), wf(r, document.body, {
 			origin: {
 				left: 0,
 				top: 0
@@ -18776,19 +18796,19 @@ function th({ point: e, keep: t, under: n, span: r, above: i, work: a, change: o
 		let e = !!ge && !H.hasCleared;
 		ge?.skipTransition(), w?.end(), w = null, h(), e && J && (J = !1, K(1, "content"));
 	}, be = (e) => {
-		ye(), e instanceof PointerEvent && e.isPrimary && e.button === 0 && oh(e);
+		ye(), e instanceof PointerEvent && e.isPrimary && e.button === 0 && ch(e);
 	}, xe = () => {
 		ge = null, Y?.cancel(), Y = null, ve();
-		for (let e of Im) removeEventListener(e, be, !0);
-		y.removeAttribute("data-sweep"), Wm(_e), t?.removeAttribute("data-sweep-kept"), ue === "run" && ye();
+		for (let e of Rm) removeEventListener(e, be, !0);
+		y.removeAttribute("data-sweep"), Km(_e), t?.removeAttribute("data-sweep-kept"), ue === "run" && ye();
 	}, Se = () => {
 		pe = performance.now(), me = he.gather, ue = "run";
 	}, Ce = (e) => e.catch(() => {}).then(() => {
 		ye(), J = !1, K(0, "content"), requestAnimationFrame(Se);
 	}), we = () => {
-		ue = "turn", w?.still(), K(0, "content"), document.body.appendChild(g), Hm(_e), y.setAttribute("data-sweep", ""), U && t?.setAttribute("data-sweep-kept", "");
+		ue = "turn", w?.still(), K(0, "content"), document.body.appendChild(g), Wm(_e), y.setAttribute("data-sweep", ""), U && t?.setAttribute("data-sweep-kept", "");
 		let e = Promise.resolve(), n = !1, r = document.startViewTransition(async () => {
-			e = Promise.resolve().then(o), n = !await Promise.race([e.then(() => !0, () => !0), ah(Fm).then(() => !1)]), n || (J = K(1, "revealed"), Hm(_e));
+			e = Promise.resolve().then(o), n = !await Promise.race([e.then(() => !0, () => !0), sh(Lm).then(() => !1)]), n || (J = K(1, "revealed"), Wm(_e));
 		});
 		ge = r, r.finished.catch(() => {}).then(xe), r.ready.then(() => {
 			if (n) r.skipTransition(), Ce(e);
@@ -18801,7 +18821,7 @@ function th({ point: e, keep: t, under: n, span: r, above: i, work: a, change: o
 						pseudoElement: "::view-transition-old(sweep-keep)"
 					}), Y.pause();
 				} catch {}
-				for (let e of Im) addEventListener(e, be, {
+				for (let e of Rm) addEventListener(e, be, {
 					capture: !0,
 					passive: !0
 				});
@@ -18809,22 +18829,22 @@ function th({ point: e, keep: t, under: n, span: r, above: i, work: a, change: o
 			}
 		}, () => void Ce(e));
 	}, Te = () => {
-		w?.end(), w = null, D.end(), ge?.skipTransition(), ve(), _.lost || _.clear(), g.remove(), ch = !1, h();
+		w?.end(), w = null, D.end(), ge?.skipTransition(), ve(), _.lost || _.clear(), g.remove(), uh = !1, h();
 	};
-	Promise.all([a, ah(C ? 0 : s.gather)]).then(O).then(() => {
+	Promise.all([a, sh(C ? 0 : s.gather)]).then(O).then(() => {
 		fe = performance.now(), q = he.gather, ue = "snap";
 	}, Te);
 	let Ee = U ? Math.max(...[U.left, U.right].flatMap((e) => [U.top, U.bottom].map((t) => Math.hypot(e - (U.left + U.width / 2), t - (U.top + U.height / 2))))) : 0;
 	return d.drive(() => {
-		if (!ch) return !1;
+		if (!uh) return !1;
 		let e = performance.now(), { gather: t, haze: n } = he;
 		if (C && ue === "snap") return we(), !0;
 		if (C && ue === "waiting") return !0;
 		if (ue === "waiting" || ue === "snap") {
 			let r = $((e - de) / (s.gather + s.beat));
-			if (t = T + Math.max(0, s.hold - T) * nh(r) * r, n = E, ue === "snap") {
+			if (t = T + Math.max(0, s.hold - T) * ih(r) * r, n = E, ue === "snap") {
 				let r = Math.max(s.strike, q), i = r > 0 ? s.snap * (1 - q / r) : 0, a = i > 0 ? $((e - fe) / i) : 1;
-				if (t = q + (r - q) * rh(a), n = E + (1 - E) * nh(a), a >= 1) return he = {
+				if (t = q + (r - q) * ah(a), n = E + (1 - E) * ih(a), a >= 1) return he = {
 					gather: t,
 					haze: n
 				}, w?.lean(t, n), D.to(t), we(), !0;
@@ -18833,18 +18853,18 @@ function th({ point: e, keep: t, under: n, span: r, above: i, work: a, change: o
 			if (_.lost) return Te(), !1;
 			let r = e - pe, i = $(r / (B * 1e3)), a = Math.max(0, 1 - Math.max(0, r - z.anticipation * 1e3) / Math.max(1, s.letGo)) ** 2;
 			if (t = me * a, n = Math.min(1, me) * a, i >= 1) return Te(), !1;
-			if (um(i, ie, P, F, z, null, H), ge) {
+			if (fm(i, ie, P, F, z, null, H), ge) {
 				if (H.hasCleared) ye();
 				else if (f.cut) {
 					f.cut[0].style.clipPath = ce();
 					let e = w?.canvas.getBoundingClientRect();
 					f.cut[1].style.clipPath = e ? ce(e.left, e.top) : "";
 				}
-				Y && (Y.currentTime = nh($((H.radius * N - Ee - 24) / (.3 * x))) * 1e3);
+				Y && (Y.currentTime = ih($((H.radius * N - Ee - 24) / (.3 * x))) * 1e3);
 			}
 			let o = 0;
-			for (let e of ee) vm(e, H, ie, z, te), te.a <= .002 || (V.data[o * 3] = te.x, V.data[o * 3 + 1] = te.y, V.data[o * 3 + 2] = Math.floor(e.size * 10) + Math.min(te.a, .999), o++);
-			V.count = o, _.setSize(P, F), _.setBlur(z.blur), _.render(H, z, pm(i * B, P, F, 0, z.rimPulse), V, {
+			for (let e of ee) bm(e, H, ie, z, te), te.a <= .002 || (V.data[o * 3] = te.x, V.data[o * 3 + 1] = te.y, V.data[o * 3 + 2] = Math.floor(e.size * 10) + Math.min(te.a, .999), o++);
+			V.count = o, _.setSize(P, F), _.setBlur(z.blur), _.render(H, z, hm(i * B, P, F, 0, z.rimPulse), V, {
 				floor: 0,
 				gain: 1,
 				round: !0,
@@ -18859,15 +18879,15 @@ function th({ point: e, keep: t, under: n, span: r, above: i, work: a, change: o
 		}, w?.lean(t, n), D.to(t), !0;
 	}), !0;
 }
-var nh = (e) => e * e * (3 - 2 * e), rh = (e) => 1 - (1 - e) ** 3, ih = (e) => {
+var ih = (e) => e * e * (3 - 2 * e), ah = (e) => 1 - (1 - e) ** 3, oh = (e) => {
 	let t = e.replace("#", ""), n = parseInt(t.length === 3 ? t.replace(/./g, "$&$&") : t, 16) || 0;
 	return [
 		(n >> 16) / 255,
 		(n >> 8 & 255) / 255,
 		(n & 255) / 255
 	];
-}, ah = (e) => new Promise((t) => setTimeout(t, e));
-function oh(e) {
+}, sh = (e) => new Promise((t) => setTimeout(t, e));
+function ch(e) {
 	let t = (t) => {
 		if (r(), t.target !== document.documentElement) return;
 		let n = document.elementFromPoint(e.clientX, e.clientY);
@@ -18877,7 +18897,7 @@ function oh(e) {
 	};
 	addEventListener("click", t, !0);
 }
-function sh({ zone: e, along: t, lag: n, center: r, sideways: i, far: a }) {
+function lh({ zone: e, along: t, lag: n, center: r, sideways: i, far: a }) {
 	let o = n + e, s = Math.ceil((o + e + 1.5 * t) / 4), c = s * 4, l = document.createElement("canvas");
 	l.width = i ? s : 96, l.height = i ? 96 : s;
 	let u = l.getContext("2d");
@@ -18899,18 +18919,18 @@ function sh({ zone: e, along: t, lag: n, center: r, sideways: i, far: a }) {
 		read: p
 	};
 }
-var ch = !1, lh = () => typeof document < "u" && !document.hidden && typeof document.startViewTransition == "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches, uh = (e, t, n, r) => Vp(e, {
+var uh = !1, dh = () => typeof document < "u" && !document.hidden && typeof document.startViewTransition == "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches, fh = (e, t, n, r) => Up(e, {
 	span: t ?? Math.min(innerWidth, innerHeight),
 	keep: n,
-	soft: dh(n),
+	soft: ph(n),
 	above: r,
 	skip: n && ((e) => e === n)
-}), dh = (e) => {
+}), ph = (e) => {
 	if (!e?.hasAttribute("data-sweep-keep")) return 0;
 	let t = getComputedStyle(e);
 	return Math.max(0, Math.min(parseFloat(t.paddingTop), parseFloat(t.paddingRight), parseFloat(t.paddingBottom), parseFloat(t.paddingLeft)) || 0);
 };
-function fh(e, t, n, r) {
+function mh(e, t, n, r) {
 	let i = n > 0 && e instanceof HTMLElement ? e : null;
 	if (!i) return {
 		to: (e) => {},
@@ -18921,21 +18941,21 @@ function fh(e, t, n, r) {
 		transform: i.style.transform
 	};
 	return i.style.transformOrigin = `${t.x - a.left}px ${t.y - a.top}px`, {
-		to: (e) => void (i.style.transform = `scale(${(1 / (1 + n * kp.pull * Math.max(0, e - r))).toFixed(4)})`),
+		to: (e) => void (i.style.transform = `scale(${(1 / (1 + n * jp.pull * Math.max(0, e - r))).toFixed(4)})`),
 		end: () => {
 			i.style.transformOrigin = o.origin, i.style.transform = o.transform;
 		}
 	};
 }
-var ph = null;
-function mh({ at: e, keep: t, under: n = t, span: r, above: i, tune: a, work: o, change: s, ...c }) {
+var hh = null;
+function gh({ at: e, keep: t, under: n = t, span: r, above: i, tune: a, work: o, change: s, ...c }) {
 	let l = {
-		...Nm,
+		...Fm,
 		...a
-	}, u = c.from ?? l.from, d = c.colors === void 0 ? l.colors : c.colors, f = ph;
-	ph = null;
-	let p = lh() && !ch ? np() : null, m = p && l.look === "wave" ? Ym() : null;
-	if (p && m) return th({
+	}, u = c.from ?? l.from, d = c.colors === void 0 ? l.colors : c.colors, f = hh;
+	hh = null;
+	let p = dh() && !uh ? ip() : null, m = p && l.look === "wave" ? Zm() : null;
+	if (p && m) return rh({
 		point: e,
 		keep: t,
 		under: n,
@@ -18950,12 +18970,12 @@ function mh({ at: e, keep: t, under: n = t, span: r, above: i, tune: a, work: o,
 		engine: p,
 		w: m
 	});
-	let h = p && Bm();
+	let h = p && Hm();
 	if (!p || !h) return f?.lean.end(), !1;
-	ch = !0;
+	uh = !0;
 	let g = t instanceof HTMLElement ? t : null, _ = g?.contains(document.activeElement) ? document.activeElement : null;
 	g && (g.inert = !0);
-	let { canvas: v, gl: y, at: b } = h, x = document.documentElement, S = innerWidth, C = innerHeight, w = Math.min(2, devicePixelRatio || 1), T = f?.lean.canvas.isConnected ? f : null, E = T ? T.lean : uh(e, r, t, i), D = T?.gather ?? 0, O = T?.haze ?? 0, k = fh(t, e, l.sink, D), A = () => l.beat > 0 ? ah(l.beat) : void 0, j = d?.length ? d : null, M = u === "center", N = u === "left" || u === "right", P = u === "bottom" || u === "right", F = l.wake > 0 && !!j, I = Math.max(.2, l.linger), L = F ? I : Math.max(.2, Math.sqrt(4.6 / l.tight)), R = Math.hypot(Math.max(e.x, S - e.x), Math.max(e.y, C - e.y)) / C, z = M ? {
+	let { canvas: v, gl: y, at: b } = h, x = document.documentElement, S = innerWidth, C = innerHeight, w = Math.min(2, devicePixelRatio || 1), T = f?.lean.canvas.isConnected ? f : null, E = T ? T.lean : fh(e, r, t, i), D = T?.gather ?? 0, O = T?.haze ?? 0, k = mh(t, e, l.sink, D), A = () => l.beat > 0 ? sh(l.beat) : void 0, j = d?.length ? d : null, M = u === "center", N = u === "left" || u === "right", P = u === "bottom" || u === "right", F = l.wake > 0 && !!j, I = Math.max(.2, l.linger), L = F ? I : Math.max(.2, Math.sqrt(4.6 / l.tight)), R = Math.hypot(Math.max(e.x, S - e.x), Math.max(e.y, C - e.y)) / C, z = M ? {
 		start: 0,
 		end: R + L
 	} : {
@@ -18985,7 +19005,7 @@ function mh({ at: e, keep: t, under: n = t, span: r, above: i, tune: a, work: o,
 			o(...ee(t, i - l.curve * n * n));
 		}
 		return o(...ee(1.02, i + 3)), o(...ee(-.02, i + 3)), `polygon(${a.join(", ")})`;
-	}, H = N ? S : C, te = M ? 0 : Math.max(0, l.soft) * .5 * H / Math.sqrt(l.tight), U = te > 0 ? sh({
+	}, H = N ? S : C, te = M ? 0 : Math.max(0, l.soft) * .5 * H / Math.sqrt(l.tight), U = te > 0 ? lh({
 		zone: te,
 		along: H,
 		lag: l.curve * H,
@@ -18993,7 +19013,7 @@ function mh({ at: e, keep: t, under: n = t, span: r, above: i, tune: a, work: o,
 		sideways: N,
 		far: P
 	}) : null, W = ((M ? R : 1 + l.curve + te / H) - z.start) / (z.end - z.start);
-	v.width = Math.round(S * w), v.height = Math.round(C * w), v.style.width = `${S}px`, v.style.height = `${C}px`, y.viewport(0, 0, v.width, v.height), y.uniform2f(b.uRes, v.width, v.height), y.uniform1f(b.uTight, l.tight), y.uniform2f(b.uTravel, z.start, z.end), y.uniform1f(b.uHue, h.hue), y.uniform1f(b.uBrightness, x.getAttribute("data-theme") === "dark" ? l.dim : l.brightness), y.uniform1f(b.uSwell, l.swell), y.uniform1f(b.uCurve, l.curve), y.uniform1f(b.uCenter, B), y.uniform1f(b.uFrom, Mm.indexOf(u)), y.uniform2f(b.uOrigin, e.x * w, e.y * w), y.uniform1f(b.uEdge, l.edge * w), y.uniform1f(b.uTones, l.tones), y.uniform1f(b.uWake, l.wake * w), y.uniform1f(b.uLine, Math.max(.5, l.line) * w), y.uniform1f(b.uDots, l.dots), y.uniform1f(b.uDpr, w), y.uniform1f(b.uLinger, I);
+	v.width = Math.round(S * w), v.height = Math.round(C * w), v.style.width = `${S}px`, v.style.height = `${C}px`, y.viewport(0, 0, v.width, v.height), y.uniform2f(b.uRes, v.width, v.height), y.uniform1f(b.uTight, l.tight), y.uniform2f(b.uTravel, z.start, z.end), y.uniform1f(b.uHue, h.hue), y.uniform1f(b.uBrightness, x.getAttribute("data-theme") === "dark" ? l.dim : l.brightness), y.uniform1f(b.uSwell, l.swell), y.uniform1f(b.uCurve, l.curve), y.uniform1f(b.uCenter, B), y.uniform1f(b.uFrom, Pm.indexOf(u)), y.uniform2f(b.uOrigin, e.x * w, e.y * w), y.uniform1f(b.uEdge, l.edge * w), y.uniform1f(b.uTones, l.tones), y.uniform1f(b.uWake, l.wake * w), y.uniform1f(b.uLine, Math.max(.5, l.line) * w), y.uniform1f(b.uDots, l.dots), y.uniform1f(b.uDpr, w), y.uniform1f(b.uLinger, I);
 	let ne = M && n ? n.getBoundingClientRect() : null, re = () => {
 		let e = n?.isConnected ? n.getBoundingClientRect() : null;
 		if (!n || !e || e.width <= 0) return;
@@ -19001,8 +19021,8 @@ function mh({ at: e, keep: t, under: n = t, span: r, above: i, tune: a, work: o,
 		y.uniform4f(b.uUnder, (e.left + e.width / 2) * w, (e.top + e.height / 2) * w, e.width / 2 * w, e.height / 2 * w), y.uniform1f(b.uUnderR, t * w);
 	};
 	y.uniform4f(b.uUnder, 0, 0, 0, 0), ne && re();
-	let ie = ne ? Math.max(Math.hypot(ne.left - e.x, ne.top - e.y), Math.hypot(ne.right - e.x, ne.top - e.y), Math.hypot(ne.left - e.x, ne.bottom - e.y), Math.hypot(ne.right - e.x, ne.bottom - e.y)) : 0, G = [(ie + 24) / (z.end * C), (ie + 24) / (z.end * C) + .3 / z.end].map((e) => $(e, 0, .98)), ae = (e) => 1 - nh($((e - G[0]) / Math.max(.001, G[1] - G[0])));
-	if (y.uniform1f(b.uStops, +!!j), j) for (let e = 0; e < 4; e++) y.uniform3f(b[`uC${e}`], ...ih(j[e % j.length]));
+	let ie = ne ? Math.max(Math.hypot(ne.left - e.x, ne.top - e.y), Math.hypot(ne.right - e.x, ne.top - e.y), Math.hypot(ne.left - e.x, ne.bottom - e.y), Math.hypot(ne.right - e.x, ne.bottom - e.y)) : 0, G = [(ie + 24) / (z.end * C), (ie + 24) / (z.end * C) + .3 / z.end].map((e) => $(e, 0, .98)), ae = (e) => 1 - ih($((e - G[0]) / Math.max(.001, G[1] - G[0])));
+	if (y.uniform1f(b.uStops, +!!j), j) for (let e = 0; e < 4; e++) y.uniform3f(b[`uC${e}`], ...oh(j[e % j.length]));
 	let { a: oe, b: se, c: K, d: ce } = l.palette;
 	y.uniform3f(b.uPalA, oe[0], oe[1], oe[2]), y.uniform3f(b.uPalB, se[0], se[1], se[2]), y.uniform3f(b.uPalC, K[0], K[1], K[2]), y.uniform3f(b.uPalD, ce[0], ce[1], ce[2]), y.clearColor(0, 0, 0, 0), y.clear(y.COLOR_BUFFER_BIT), document.body.appendChild(v);
 	let le = l.hold >= l.strike, ue = "waiting", de = performance.now(), fe = 0, q = 0, pe = 0, me = 1, he = 1, J = {
@@ -19013,19 +19033,19 @@ function mh({ at: e, keep: t, under: n = t, span: r, above: i, tune: a, work: o,
 	}, ge = null, Y = [], _e = /* @__PURE__ */ new Set(), ve = () => {
 		ge?.skipTransition(), E?.end(), E = null;
 	}, ye = (e) => {
-		ve(), e instanceof PointerEvent && e.isPrimary && e.button === 0 && oh(e);
+		ve(), e instanceof PointerEvent && e.isPrimary && e.button === 0 && ch(e);
 	}, be = () => {
 		ge = null;
 		for (let e of Y) e.cancel();
 		Y = [];
-		for (let e of Im) removeEventListener(e, ye, !0);
-		x.removeAttribute("data-sweep"), Wm(_e), t?.removeAttribute("data-sweep-kept"), ue === "run" && ve();
+		for (let e of Rm) removeEventListener(e, ye, !0);
+		x.removeAttribute("data-sweep"), Km(_e), t?.removeAttribute("data-sweep-kept"), ue === "run" && ve();
 	}, xe = () => {
 		pe = performance.now(), me = J.strength, he = J.gather, ue = "run";
 	}, Se = () => {
-		ue = "turn", E?.still(), Hm(_e), x.setAttribute("data-sweep", ""), ne && t?.setAttribute("data-sweep-kept", "");
+		ue = "turn", E?.still(), Wm(_e), x.setAttribute("data-sweep", ""), ne && t?.setAttribute("data-sweep-kept", "");
 		let e = Promise.resolve(), n = !1, r = document.startViewTransition(async () => {
-			e = Promise.resolve().then(s), n = !await Promise.race([e.then(() => !0, () => !0), ah(Fm).then(() => !1)]), n || Hm(_e);
+			e = Promise.resolve().then(s), n = !await Promise.race([e.then(() => !0, () => !0), sh(Lm).then(() => !1)]), n || Wm(_e);
 		});
 		ge = r, r.finished.catch(() => {}).then(be), r.ready.then(() => {
 			if (n) {
@@ -19090,7 +19110,7 @@ function mh({ at: e, keep: t, under: n = t, span: r, above: i, tune: a, work: o,
 				});
 				e.pause(), Y.push(e);
 			} catch {}
-			for (let e of Im) addEventListener(e, ye, {
+			for (let e of Rm) addEventListener(e, ye, {
 				capture: !0,
 				passive: !0
 			});
@@ -19099,30 +19119,30 @@ function mh({ at: e, keep: t, under: n = t, span: r, above: i, tune: a, work: o,
 			ve(), xe();
 		}));
 	}, Ce = () => {
-		E?.end(), E = null, k.end(), ge?.skipTransition(), v.remove(), ch = !1, g && (g.inert = !1, _?.isConnected && document.activeElement === document.body && _.focus({ preventScroll: !0 }));
+		E?.end(), E = null, k.end(), ge?.skipTransition(), v.remove(), uh = !1, g && (g.inert = !1, _?.isConnected && document.activeElement === document.body && _.focus({ preventScroll: !0 }));
 	};
-	return Promise.all([o, ah(l.gather)]).then(A).then(() => {
+	return Promise.all([o, sh(l.gather)]).then(A).then(() => {
 		fe = performance.now(), q = J.gather, ue = "snap";
 	}, Ce), p.drive(() => {
-		if (!ch) return !1;
+		if (!uh) return !1;
 		let e = performance.now(), { gather: t, haze: n, progress: r, strength: i } = J, a = {
 			along: 0,
 			ring: 0
 		};
 		if (ue === "waiting" || ue === "snap") {
 			let a = $((e - de) / (l.gather + l.beat));
-			if (t = D + Math.max(0, l.hold - D) * nh(a) * a, n = le ? Math.max(O, Math.min(1, t)) : O, i = (le ? 1 : .55) * nh(a), r = l.peek * nh(a), ue === "snap") {
+			if (t = D + Math.max(0, l.hold - D) * ih(a) * a, n = le ? Math.max(O, Math.min(1, t)) : O, i = (le ? 1 : .55) * ih(a), r = l.peek * ih(a), ue === "snap") {
 				let r = Math.max(l.strike, q), a = r > 0 ? l.snap * (1 - q / r) : 0, o = a > 0 ? $((e - fe) / a) : 1;
-				t = q + (r - q) * rh(o), n = O + (1 - O) * nh(o), i = Math.max(i, nh(o)), o >= 1 && Se();
+				t = q + (r - q) * ah(o), n = O + (1 - O) * ih(o), i = Math.max(i, ih(o)), o >= 1 && Se();
 			}
 		} else if (ue === "run") {
 			let o = e - pe, s = $(o / l.run), c = Math.max(0, 1 - o / l.release) ** 2;
 			t = he * c, n = Math.min(1, he) * c;
 			let u = l.rippleRun > 0 ? $(o / l.rippleRun) : 1;
 			a = {
-				along: kp.peek + (1 - kp.peek) * (1 - (1 - u) ** 2.4),
-				ring: l.ripple * (1 - u) ** 1.2 * nh($(o / l.ramp))
-			}, r = l.peek + (1 - l.peek) * (1 - (1 - s) ** 2.4), i = (F ? 1 - nh($((s - .7) / .3)) : (1 - s) ** 1.2) * (me + (1 - me) * nh($(o / l.ramp)));
+				along: jp.peek + (1 - jp.peek) * (1 - (1 - u) ** 2.4),
+				ring: l.ripple * (1 - u) ** 1.2 * ih($(o / l.ramp))
+			}, r = l.peek + (1 - l.peek) * (1 - (1 - s) ** 2.4), i = (F ? 1 - ih($((s - .7) / .3)) : (1 - s) ** 1.2) * (me + (1 - me) * ih($(o / l.ramp)));
 			for (let e of Y) e.currentTime = $(r) * 1e3;
 			if (ge && r >= W && ve(), s >= 1) return Ce(), !1;
 		}
@@ -19134,7 +19154,7 @@ function mh({ at: e, keep: t, under: n = t, span: r, above: i, tune: a, work: o,
 		}, E?.lean(t, n), k.to(t), E?.ripple(a.along, a.ring), y.uniform1f(b.uTime, (e - h.born) / 1e3), y.uniform1f(b.uProgress, r), y.uniform1f(b.uAlpha, $(i * l.alpha, 0, 1.5)), y.uniform1f(b.uUnderA, ue === "run" ? ae(r) : 1), y.uniform1f(b.uDusk, $(l.dusk) * $(t)), ne && re(), y.clear(y.COLOR_BUFFER_BIT), y.drawArrays(y.TRIANGLE_STRIP, 0, 4), !0;
 	}), !0;
 }
-function hh(e, t = Nm.from) {
+function _h(e, t = Fm.from) {
 	let n = e.getBoundingClientRect(), r = t === "center" && e.matches("[role=\"slider\"]"), i = {
 		x: r ? n.right - n.height / 2 : n.left + n.width / 2,
 		y: n.top + n.height / 2
@@ -19152,7 +19172,7 @@ function hh(e, t = Nm.from) {
 	} : t === "right" ? {
 		x: innerWidth,
 		y: i.y
-	} : i, c = t === "center" && a < i.y ? (i.y - a) / kp.reach : 1e400, l = r && e.querySelector("[data-glass-slide=\"disc\"]") || e;
+	} : i, c = t === "center" && a < i.y ? (i.y - a) / jp.reach : 1e400, l = r && e.querySelector("[data-glass-slide=\"disc\"]") || e;
 	return {
 		at: s,
 		keep: e.closest("[data-sweep-keep]") ?? e,
@@ -19163,7 +19183,7 @@ function hh(e, t = Nm.from) {
 	};
 }
 // ui/src/components/liquid-glass/glass-action-button.tsx
-var gh = {
+var vh = {
 	sm: {
 		host: "h-8 pl-4 text-[13px]",
 		drop: "size-8 [&_svg]:size-3.5",
@@ -19185,43 +19205,43 @@ var gh = {
 		merged: 42,
 		cap: 48
 	}
-}, _h = {
+}, yh = {
 	clear: "border border-black/10 bg-white/60 text-neutral-900 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900",
 	tinted: ""
-}, vh = {
+}, bh = {
 	duration: .25,
 	gap: .01
-}, yh = .25, bh = .54, xh = .6, Sh = "\n@keyframes glass-letter{from{opacity:0;filter:blur(10px) brightness(0)}}\n[data-glass-letter]{animation:glass-letter var(--glass-letter-time,.4s) var(--glass-letter-ease,ease-out) both;animation-delay:calc(var(--glass-c,0) * .01s)}\n@keyframes glass-fade{from{opacity:0}}\n@media (prefers-reduced-motion:reduce){[data-glass-letter]{animation:glass-fade .15s ease-out both}}\n", Ch = (e) => `linear-gradient(${e},transparent,#000 8px,#000 calc(100% - 8px),transparent)`, wh = {
-	maskImage: `${Ch("to right")},${Ch("to bottom")}`,
+}, xh = .25, Sh = .54, Ch = .6, wh = "\n@keyframes glass-letter{from{opacity:0;filter:blur(10px) brightness(0)}}\n[data-glass-letter]{animation:glass-letter var(--glass-letter-time,.4s) var(--glass-letter-ease,ease-out) both;animation-delay:calc(var(--glass-c,0) * .01s)}\n@keyframes glass-fade{from{opacity:0}}\n@media (prefers-reduced-motion:reduce){[data-glass-letter]{animation:glass-fade .15s ease-out both}}\n", Th = (e) => `linear-gradient(${e},transparent,#000 8px,#000 calc(100% - 8px),transparent)`, Eh = {
+	maskImage: `${Th("to right")},${Th("to bottom")}`,
 	maskComposite: "intersect",
-	WebkitMaskImage: `${Ch("to right")},${Ch("to bottom")}`,
+	WebkitMaskImage: `${Th("to right")},${Th("to bottom")}`,
 	WebkitMaskComposite: "source-in"
-}, Th = { scale: "var(--glass-bend, 1)" }, Eh = "duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none", Dh = {
+}, Dh = { scale: "var(--glass-bend, 1)" }, Oh = "duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none", kh = {
 	viewBox: "0 0 24 24",
 	fill: "none",
 	stroke: "currentColor",
 	strokeLinecap: "round",
 	strokeLinejoin: "round",
 	"aria-hidden": !0
-}, Oh = () => /* @__PURE__ */ (0, X.jsxs)("svg", {
-	...Dh,
+}, Ah = () => /* @__PURE__ */ (0, X.jsxs)("svg", {
+	...kh,
 	strokeWidth: "2",
 	children: [/* @__PURE__ */ (0, X.jsx)("path", { d: "M4 12h14" }), /* @__PURE__ */ (0, X.jsx)("path", { d: "m11 5 7 7-7 7" })]
-}), kh = () => /* @__PURE__ */ (0, X.jsx)("svg", {
-	...Dh,
+}), jh = () => /* @__PURE__ */ (0, X.jsx)("svg", {
+	...kh,
 	strokeWidth: "2.5",
 	"data-glass-spin": "",
 	children: /* @__PURE__ */ (0, X.jsx)("path", { d: "M21 12a9 9 0 1 1-6.22-8.56" })
-}), Ah = () => /* @__PURE__ */ (0, X.jsx)("svg", {
-	...Dh,
+}), Mh = () => /* @__PURE__ */ (0, X.jsx)("svg", {
+	...kh,
 	strokeWidth: "2.5",
 	children: /* @__PURE__ */ (0, X.jsx)("path", {
 		"data-glass-draw": "",
 		d: "M4.5 12.75l6 6 9-13.5"
 	})
 });
-function jh({ children: e, onAction: t, onActionError: n, pendingLabel: r, successLabel: i, errorLabel: a, resetAfter: o = 0, resetKey: s, icon: c, sweep: l = !1, material: u = "clear", size: d = "md", tint: f, disabled: p = !1, className: m = "", type: h = "button", ...g }) {
-	let _ = gh[d], [v, y] = (0, k.useState)("idle"), [b, x] = (0, k.useState)(!1), [S, C] = (0, k.useState)(!1), [w, T] = (0, k.useState)(), [E, D] = (0, k.useState)(0), O = (0, k.useRef)(null), A = (0, k.useRef)(!0), j = v === "pending" ? r ?? e : v === "success" ? i ?? e : b ? a ?? e : e;
+function Nh({ children: e, onAction: t, onActionError: n, pendingLabel: r, successLabel: i, errorLabel: a, resetAfter: o = 0, resetKey: s, icon: c, sweep: l = !1, material: u = "clear", size: d = "md", tint: f, disabled: p = !1, className: m = "", type: h = "button", ...g }) {
+	let _ = vh[d], [v, y] = (0, k.useState)("idle"), [b, x] = (0, k.useState)(!1), [S, C] = (0, k.useState)(!1), [w, T] = (0, k.useState)(), [E, D] = (0, k.useState)(0), O = (0, k.useRef)(null), A = (0, k.useRef)(!0), j = v === "pending" ? r ?? e : v === "success" ? i ?? e : b ? a ?? e : e;
 	(0, k.useEffect)(() => {
 		let e = O.current;
 		if (!e) return;
@@ -19250,18 +19270,18 @@ function jh({ children: e, onAction: t, onActionError: n, pendingLabel: r, succe
 		if (!c) return void a.then(o, s);
 		let d = () => {
 			let e;
-			return (0, ni.flushSync)(() => {
+			return (0, ii.flushSync)(() => {
 				o(), e = c.change?.();
 			}), e;
-		}, f = hh(e, c.from);
-		u === "clear" && (f.under = null), mh({
+		}, f = _h(e, c.from);
+		u === "clear" && (f.under = null), gh({
 			...f,
 			colors: c.colors,
 			tune: c.tune,
 			work: a,
 			change: d
 		}) ? a.catch(s) : a.then(d, s);
-	}, F = S ? { "data-glass-in": "" } : {}, I = typeof j == "string", L = S ? I ? vh.duration + vh.gap * Math.max(0, Array.from(j).length - 1) : yh : 0, R = Math.max(L, S ? bh : 0) + xh;
+	}, F = S ? { "data-glass-in": "" } : {}, I = typeof j == "string", L = S ? I ? bh.duration + bh.gap * Math.max(0, Array.from(j).length - 1) : xh : 0, R = Math.max(L, S ? Sh : 0) + Ch;
 	return /* @__PURE__ */ (0, X.jsxs)("button", {
 		type: h,
 		"data-glass-host": "",
@@ -19272,10 +19292,10 @@ function jh({ children: e, onAction: t, onActionError: n, pendingLabel: r, succe
 		disabled: p,
 		onClick: (e) => P(e.currentTarget),
 		style: { paddingRight: _.merged },
-		className: `inline-flex shrink-0 cursor-pointer items-center rounded-full font-semibold whitespace-nowrap outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-default ${_.host} ${_h[u]} ${m}`,
+		className: `inline-flex shrink-0 cursor-pointer items-center rounded-full font-semibold whitespace-nowrap outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-default ${_.host} ${yh[u]} ${m}`,
 		...g,
 		children: [
-			/* @__PURE__ */ (0, X.jsx)(Tp, {
+			/* @__PURE__ */ (0, X.jsx)(Dp, {
 				material: u,
 				tint: f,
 				droplet: v === "idle" ? "apart" : "merged",
@@ -19285,15 +19305,15 @@ function jh({ children: e, onAction: t, onActionError: n, pendingLabel: r, succe
 			/* @__PURE__ */ (0, X.jsx)("style", {
 				href: "liquid-glass-letters",
 				precedence: "default",
-				children: Sh
+				children: wh
 			}),
 			/* @__PURE__ */ (0, X.jsxs)("span", {
 				"aria-hidden": !0,
-				className: `relative -m-4 box-content inline-flex overflow-hidden p-4 transition-[width] ${Eh}`,
+				className: `relative -m-4 box-content inline-flex overflow-hidden p-4 transition-[width] ${Oh}`,
 				style: {
 					width: w,
-					...wh,
-					...Th
+					...Eh,
+					...Dh
 				},
 				children: [/* @__PURE__ */ (0, X.jsx)("span", {
 					ref: O,
@@ -19310,7 +19330,7 @@ function jh({ children: e, onAction: t, onActionError: n, pendingLabel: r, succe
 			}),
 			/* @__PURE__ */ (0, X.jsx)("span", {
 				"aria-hidden": !0,
-				className: `shrink-0 transition-[width] ${Eh}`,
+				className: `shrink-0 transition-[width] ${Oh}`,
 				style: { width: v === "idle" ? _.apart - _.merged : 0 }
 			}),
 			v === "idle" && /* @__PURE__ */ (0, X.jsx)("span", {
@@ -19322,15 +19342,15 @@ function jh({ children: e, onAction: t, onActionError: n, pendingLabel: r, succe
 			/* @__PURE__ */ (0, X.jsx)("span", {
 				"aria-hidden": !0,
 				"data-glass-drop": "",
-				className: `pointer-events-none absolute top-0 right-0 flex items-center justify-center transition-[translate] [&_svg]:shrink-0 ${Eh} ${_.drop}`,
+				className: `pointer-events-none absolute top-0 right-0 flex items-center justify-center transition-[translate] [&_svg]:shrink-0 ${Oh} ${_.drop}`,
 				style: {
-					...Th,
+					...Dh,
 					translate: v === "idle" ? void 0 : "-3px"
 				},
 				children: /* @__PURE__ */ (0, X.jsx)("span", {
 					className: "flex",
 					...F,
-					children: v === "pending" ? /* @__PURE__ */ (0, X.jsx)(kh, {}) : v === "success" ? /* @__PURE__ */ (0, X.jsx)(Ah, {}) : c ?? /* @__PURE__ */ (0, X.jsx)(Oh, {})
+					children: v === "pending" ? /* @__PURE__ */ (0, X.jsx)(jh, {}) : v === "success" ? /* @__PURE__ */ (0, X.jsx)(Mh, {}) : c ?? /* @__PURE__ */ (0, X.jsx)(Ah, {})
 				}, v)
 			}),
 			/* @__PURE__ */ (0, X.jsx)("span", {
@@ -19346,27 +19366,27 @@ function jh({ children: e, onAction: t, onActionError: n, pendingLabel: r, succe
 	});
 }
 // node_modules/@ui-sdk/core/dist/foundation/platform/layout.js
-var Mh = (e) => e.transform !== "none" || e.translate !== "none" || e.scale !== "none" || e.rotate !== "none";
-function Nh(e, t) {
+var Ph = (e) => e.transform !== "none" || e.translate !== "none" || e.scale !== "none" || e.rotate !== "none";
+function Fh(e, t) {
 	for (let n = e; n && n !== t;) {
-		if (n !== e && (n.scrollLeft || n.scrollTop) || Mh(getComputedStyle(n))) return !0;
+		if (n !== e && (n.scrollLeft || n.scrollTop) || Ph(getComputedStyle(n))) return !0;
 		n = n.parentElement;
 	}
 	return !1;
 }
-function Ph(e, t) {
+function Ih(e, t) {
 	let n = {
 		x: e.offsetLeft + t.clientLeft,
 		y: e.offsetTop + t.clientTop
 	};
-	if (t === e.ownerDocument.body || Nh(e, t)) return n;
-	let r = e.getBoundingClientRect(), i = t.getBoundingClientRect(), a = Ih(t), o = (r.left - i.left) * a.width / i.width + t.scrollLeft, s = (r.top - i.top) * a.height / i.height + t.scrollTop;
+	if (t === e.ownerDocument.body || Fh(e, t)) return n;
+	let r = e.getBoundingClientRect(), i = t.getBoundingClientRect(), a = Rh(t), o = (r.left - i.left) * a.width / i.width + t.scrollLeft, s = (r.top - i.top) * a.height / i.height + t.scrollTop;
 	return {
 		x: Math.abs(o - n.x) < 1 ? o : n.x,
 		y: Math.abs(s - n.y) < 1 ? s : n.y
 	};
 }
-function Fh(e) {
+function Lh(e) {
 	let t = 0, n = 0;
 	for (let r = e; r; r = r.offsetParent) {
 		let e = r.offsetParent;
@@ -19374,7 +19394,7 @@ function Fh(e) {
 			t += r.offsetLeft, n += r.offsetTop;
 			continue;
 		}
-		let i = Ph(r, e);
+		let i = Ih(r, e);
 		t += i.x, n += i.y;
 	}
 	return {
@@ -19382,15 +19402,15 @@ function Fh(e) {
 		y: n
 	};
 }
-function Ih(e) {
+function Rh(e) {
 	let t = getComputedStyle(e), n = (...e) => e.reduce((e, n) => e + (parseFloat(t.getPropertyValue(n)) || 0), 0), r = t.boxSizing !== "border-box", i = parseFloat(t.width) + (r ? n("padding-left", "padding-right", "border-left-width", "border-right-width") : 0), a = parseFloat(t.height) + (r ? n("padding-top", "padding-bottom", "border-top-width", "border-bottom-width") : 0);
 	return {
 		width: Number.isFinite(i) ? i : e.offsetWidth,
 		height: Number.isFinite(a) ? a : e.offsetHeight
 	};
 }
-function Lh(e, t) {
-	let n = Fh(e), r = Fh(t), i = n.x - r.x - t.clientLeft, a = n.y - r.y - t.clientTop, { width: o, height: s } = Ih(e), c = {
+function zh(e, t) {
+	let n = Lh(e), r = Lh(t), i = n.x - r.x - t.clientLeft, a = n.y - r.y - t.clientTop, { width: o, height: s } = Rh(e), c = {
 		width: t.scrollWidth,
 		height: t.scrollHeight
 	};
@@ -19404,10 +19424,10 @@ function Lh(e, t) {
 	};
 }
 // node_modules/@ui-sdk/core/dist/foundation/selection/indicator.js
-function Rh(e) {
+function Bh(e) {
 	let t = () => {
 		let t = e.list(), n = e.active();
-		e.write(n && t ? Lh(n, t) : void 0);
+		e.write(n && t ? zh(n, t) : void 0);
 	}, n = typeof ResizeObserver > "u" ? void 0 : new ResizeObserver(t), r = /* @__PURE__ */ new Set(), i = () => {
 		let i = e.list(), a = new Set(i ? [i, ...i.querySelectorAll(e.itemSelector)] : []);
 		for (let e of r) a.has(e) || (r.delete(e), n?.unobserve(e));
@@ -19418,24 +19438,24 @@ function Rh(e) {
 		a(), n?.disconnect();
 	};
 }
-function zh(e, t, n) {
+function Vh(e, t, n) {
 	if (!e || !t) return "none";
 	let [r, i] = n === "vertical" ? [e.top, t.top] : [e.left, t.left];
 	return i === r ? "none" : n === "vertical" ? i > r ? "down" : "up" : i > r ? "right" : "left";
 }
 // node_modules/@ui-sdk/core/dist/foundation/focus/roving-focus.js
-ti();
-function Bh() {
+ri();
+function Hh() {
 	let e;
 	return (t, n) => (e === void 0 && n && (e = t), e === t);
 }
-function Vh(e, t) {
-	let { store: n } = e, r = t.key, i = t.remember ?? !0, a = he(), o = Bh(), s = null, c = !1, l = (e) => {
+function Uh(e, t) {
+	let { store: n } = e, r = t.key, i = t.remember ?? !0, a = ge(), o = Hh(), s = null, c = !1, l = (e) => {
 		c = !0, n.set({ [r]: e }), c = !1;
 	}, u = null, d = null, f = () => t.orientation?.() ?? "vertical", p = (e) => t.disabled?.(e) ?? !1, m = (e) => t.focusable?.(e) ?? !0, h = (e) => t.preferred?.(e) ?? !1;
 	function g(e = h) {
 		let t = a.list();
-		return !t.length || u && !t.some(({ part: e }) => e.key === u.key && m(e)) ? void 0 : Ci(t.map(({ part: t }) => ({
+		return !t.length || u && !t.some(({ part: e }) => e.key === u.key && m(e)) ? void 0 : Ti(t.map(({ part: t }) => ({
 			key: t.key,
 			disabled: p(t),
 			focusable: m(t),
@@ -19448,7 +19468,7 @@ function Vh(e, t) {
 	}
 	let v = !1, y = !1;
 	function b(e) {
-		y ||= e, v || (v = !0, Ht(() => {
+		y ||= e, v || (v = !0, Wt(() => {
 			v = !1, _(), C(), y && t.onItemsChange?.(), y = !1;
 		}));
 	}
@@ -19498,7 +19518,7 @@ function Vh(e, t) {
 				d === e && (d = null);
 			};
 			e.addEventListener("focus", c), e.addEventListener("blur", f);
-			let m = p(t), g = h(t), _ = $n(t, () => {
+			let m = p(t), g = h(t), _ = tr(t, () => {
 				(p(t) !== m || h(t) !== g) && (m = p(t), g = h(t), b(!1));
 			});
 			return b(!0), () => {
@@ -19527,15 +19547,15 @@ function Vh(e, t) {
 			if (e.defaultPrevented || e.altKey) return;
 			let r = T(), i = r.find((e) => e.el === n);
 			if (!i) return;
-			let a = $r(n), o;
+			let a = ti(n), o;
 			if (t.move) o = t.move(e, {
 				from: i,
 				items: r,
 				rtl: a
 			});
 			else if (!e.ctrlKey && !e.metaKey) {
-				let n = xi(e.key, f(), a);
-				n !== void 0 && (o = r[Ti(r.indexOf(i), n, r.length, t.loop?.() ?? !1)]?.key);
+				let n = Ci(e.key, f(), a);
+				n !== void 0 && (o = r[Di(r.indexOf(i), n, r.length, t.loop?.() ?? !1)]?.key);
 			}
 			if (o === void 0) return;
 			e.preventDefault();
@@ -19566,7 +19586,7 @@ function Vh(e, t) {
 	return E;
 }
 // node_modules/@ui-sdk/core/dist/components/radio/radio-api.js
-function Hh(e, t = {}) {
+function Wh(e, t = {}) {
 	let n = e.value === void 0 ? e.defaultValue ?? null : e.value;
 	return {
 		value: n,
@@ -19582,7 +19602,7 @@ function Hh(e, t = {}) {
 		...t
 	};
 }
-function Uh(e) {
+function Gh(e) {
 	return {
 		disabled: !!e.disabled,
 		readOnly: !!e.readOnly,
@@ -19593,12 +19613,12 @@ function Uh(e) {
 		...e.value === void 0 ? {} : { value: e.value }
 	};
 }
-var Wh = (e) => e instanceof HTMLButtonElement;
-function Gh(e, t = {
+var Kh = (e) => e instanceof HTMLButtonElement;
+function qh(e, t = {
 	group: "group",
 	item: "root"
 }) {
-	let { id: n, store: r, options: i, element: a, props: o } = e, s = Jr(e), c = !1, l = (e) => !e.props?.disabled && !Pe(r.get()), u = Vh(e, {
+	let { id: n, store: r, options: i, element: a, props: o } = e, s = Xr(e), c = !1, l = (e) => !e.props?.disabled && !Ie(r.get()), u = Uh(e, {
 		slot: t.item,
 		key: "stop",
 		remember: !1,
@@ -19608,11 +19628,11 @@ function Gh(e, t = {
 		claims: (e, t) => (e.value ?? t.key) === t.key,
 		move(e, { from: t, items: n, rtl: r }) {
 			if (e.shiftKey) return;
-			let a = Si(e.key, r);
-			if (a !== void 0) return n[Ti(n.indexOf(t), a, n.length, i().loop ?? !0)].key;
+			let a = wi(e.key, r);
+			if (a !== void 0) return n[Di(n.indexOf(t), a, n.length, i().loop ?? !0)].key;
 		}
 	}), d = (e, t, n) => [...n.filter((e) => e !== t), ...e !== null && p(e) && !n.includes(e) ? [e] : []];
-	zt(e, ["exiting", "stop"], (e, t) => {
+	Vt(e, ["exiting", "stop"], (e, t) => {
 		if (!("value" in e) || e.value === t.value) return;
 		let n = e.value ?? null, r = u.stopFor((e) => e.key === n);
 		return {
@@ -19629,7 +19649,7 @@ function Gh(e, t = {
 	});
 	let p = (e) => !!a("indicator", e)?.isConnected, m = () => {
 		let e = a(t.group);
-		if (be(e)) return e;
+		if (Se(e)) return e;
 		let { value: n } = r.get();
 		return n === null ? void 0 : a("input", n);
 	}, h = {
@@ -19641,16 +19661,16 @@ function Gh(e, t = {
 				reason: n,
 				event: i
 			}, c = r.get();
-			if (Pe(c) || c.readOnly || e !== null && o(t.item, e)?.disabled) return !1;
+			if (Ie(c) || c.readOnly || e !== null && o(t.item, e)?.disabled) return !1;
 			let l = s("value", e, a);
-			return l && n !== "restore" && Oe(m()), l;
+			return l && n !== "restore" && Ae(m()), l;
 		},
 		focus: () => u.focus(),
-		form: () => be(a(t.group))?.form ?? So(e, "input")[0]?.el?.form ?? null,
+		form: () => Se(a(t.group))?.form ?? wo(e, "input")[0]?.el?.form ?? null,
 		internal: {
 			check: (e, t) => h.setValue(e, t),
 			reset() {
-				ve(i().value, i().defaultValue) || s("value", r.get().initial, { reason: "reset" });
+				be(i().value, i().defaultValue) || s("value", r.get().initial, { reason: "reset" });
 			},
 			restore(e) {
 				s("value", e || null, { reason: "restore" });
@@ -19665,15 +19685,15 @@ function Gh(e, t = {
 			group: () => a(t.group),
 			radio: (e) => a(t.item, e),
 			itemProps: (e) => o(t.item, e) ?? {},
-			anchor: () => (u.items()[0] ?? So(e, t.item)[0])?.el,
+			anchor: () => (u.items()[0] ?? wo(e, t.item)[0])?.el,
 			onKeyDown(e, t) {
 				if (e.altKey || e.ctrlKey || e.metaKey) return;
 				if (e.key === "Enter") {
-					e.preventDefault(), e.repeat || De(h.form());
+					e.preventDefault(), e.repeat || ke(h.form());
 					return;
 				}
 				if (e.key === " ") {
-					Wh(t) || e.preventDefault();
+					Kh(t) || e.preventDefault();
 					return;
 				}
 				let n = u.keydown(e, t);
@@ -19686,17 +19706,17 @@ function Gh(e, t = {
 	};
 	return h;
 }
-var Kh = Gh;
-function qh(e, t, n) {
+var Jh = qh;
+function Yh(e, t, n) {
 	return {
 		checked: e.value === t,
-		disabled: !!n.disabled || Pe(e),
+		disabled: !!n.disabled || Ie(e),
 		readOnly: e.readOnly,
 		required: e.required
 	};
 }
-function Jh(e, t, n) {
-	let { checked: r, disabled: i } = qh(e, t, n);
+function Xh(e, t, n) {
+	let { checked: r, disabled: i } = Yh(e, t, n);
 	return {
 		"data-checked": r ? "" : void 0,
 		"data-unchecked": r ? void 0 : "",
@@ -19706,13 +19726,13 @@ function Jh(e, t, n) {
 	};
 }
 // node_modules/@ui-sdk/core/dist/components/radio/radio-parts.js
-function Yh(e, t, n) {
-	let r = Le(e, {
+function Zh(e, t, n) {
+	let r = ze(e, {
 		value: () => n.get().value,
 		state: () => n.get().value ?? "",
 		restore: t.internal.restore,
 		valueMissing: () => n.get().required && n.get().value === null,
-		message: () => Se("radio"),
+		message: () => we("radio"),
 		anchor: t.internal.anchor,
 		focus: t.focus,
 		reset: t.internal.reset,
@@ -19721,7 +19741,7 @@ function Yh(e, t, n) {
 	}), i = (n) => {
 		n.target === e && t.focus();
 	}, a = null, o = (e) => {
-		a = Pe(n.get()) ? e.target?.closest?.("label") ?? null : null;
+		a = Ie(n.get()) ? e.target?.closest?.("label") ?? null : null;
 	}, s = (t) => {
 		let n = a;
 		a = null;
@@ -19732,24 +19752,24 @@ function Yh(e, t, n) {
 		r(), e.removeEventListener("click", i), e.removeEventListener("focusin", s), c.removeEventListener("pointerdown", o, !0);
 	};
 }
-var Xh = (e) => ({
+var Qh = (e) => ({
 	"aria-orientation": e.orientation,
 	"data-orientation": e.orientation,
 	"aria-required": e.required ? "true" : void 0,
 	"aria-readonly": e.readOnly ? "true" : void 0,
-	"aria-disabled": Pe(e) ? "true" : void 0,
-	"data-disabled": Pe(e) ? "" : void 0,
+	"aria-disabled": Ie(e) ? "true" : void 0,
+	"data-disabled": Ie(e) ? "" : void 0,
 	"data-readonly": e.readOnly ? "" : void 0,
 	"data-required": e.required ? "" : void 0
 });
-function Zh(e, t, n = () => ({})) {
+function $h(e, t, n = () => ({})) {
 	return {
 		group: e({
 			role: "radiogroup",
 			keys: { none: "Focus stays on a radio, whose keydown handles them." },
 			state: t,
-			attrs: Xh,
-			bind: (e, { api: t, store: n }) => Yh(e, t, n)
+			attrs: Qh,
+			bind: (e, { api: t, store: n }) => Zh(e, t, n)
 		}),
 		item: e({
 			role: "radio",
@@ -19766,14 +19786,14 @@ function Zh(e, t, n = () => ({})) {
 				value: "string",
 				disabled: "boolean"
 			},
-			selects: Tn({
+			selects: Dn({
 				value: ({ key: e }) => [e, null],
 				stop: ({ key: e }) => [e, null],
 				exiting: []
 			}),
-			state: (e, { key: t, props: n }) => qh(e, t, n),
+			state: (e, { key: t, props: n }) => Yh(e, t, n),
 			attrs: (e, { key: t, props: r, api: i }) => {
-				let { checked: a, disabled: o } = qh(e, t, r);
+				let { checked: a, disabled: o } = Yh(e, t, r);
 				return {
 					type: "button",
 					"aria-checked": String(a),
@@ -19783,7 +19803,7 @@ function Zh(e, t, n = () => ({})) {
 						key: t,
 						props: r
 					}),
-					...Jh(e, t, r),
+					...Xh(e, t, r),
 					...n(e, t, i)
 				};
 			},
@@ -19795,18 +19815,18 @@ function Zh(e, t, n = () => ({})) {
 			},
 			on: {
 				mousedown: (e, { store: t, key: n, props: r }) => {
-					qh(t.get(), n, r).disabled && e.preventDefault();
+					Yh(t.get(), n, r).disabled && e.preventDefault();
 				},
 				keydown: (e, { api: t, el: n }) => t.internal.onKeyDown(e, n),
 				keyup: (e, { api: t, el: n, key: r, props: i }) => {
-					e.key === " " && !Wh(n) && !i.disabled && t.internal.check(r, {
+					e.key === " " && !Kh(n) && !i.disabled && t.internal.check(r, {
 						reason: "item-press",
 						event: e
 					});
 				}
 			},
 			bind(e, t) {
-				let n = t.api.internal.roving.bind(e, t), r = Be(e);
+				let n = t.api.internal.roving.bind(e, t), r = He(e);
 				return () => {
 					r(), n();
 				};
@@ -19827,9 +19847,9 @@ function Zh(e, t, n = () => ({})) {
 				disabled: e.disabled || r.disabled ? "" : void 0,
 				"aria-hidden": "true",
 				tabindex: "-1",
-				style: Ae
+				style: Me
 			}),
-			bind: (e, { api: t, store: n, key: r }) => Ie(e, {
+			bind: (e, { api: t, store: n, key: r }) => Re(e, {
 				checked: () => n.get().value === r,
 				subscribe: n.subscribe,
 				focus: t.focus,
@@ -19847,17 +19867,17 @@ function Zh(e, t, n = () => ({})) {
 	};
 }
 // node_modules/@ui-sdk/core/dist/components/segmented-control/segmented-control.js
-var Qh = {
+var eg = {
 	group: "root",
 	item: "item"
-}, $h = [
+}, tg = [
 	"left",
 	"right",
 	"top",
 	"bottom",
 	"width",
 	"height"
-], eg = (e) => bi(e.orientation, "horizontal"), tg = /* @__PURE__ */ yr({
+], ng = (e) => Si(e.orientation, "horizontal"), rg = /* @__PURE__ */ xr({
 	name: "segmented-control",
 	options: {
 		value: "string",
@@ -19872,19 +19892,19 @@ var Qh = {
 		orientation: "string",
 		controller: "value"
 	},
-	state: (e) => Hh(e, {
-		orientation: eg(e),
+	state: (e) => Wh(e, {
+		orientation: ng(e),
 		direction: "none"
 	}),
 	sync: (e) => ({
-		...Uh(e),
-		orientation: eg(e)
+		...Gh(e),
+		orientation: ng(e)
 	}),
-	api: (e) => Kh(e, Qh),
+	api: (e) => Jh(e, eg),
 	slots: (e) => {
-		let { group: t, item: n, input: r } = Zh(e, (e) => ({
+		let { group: t, item: n, input: r } = $h(e, (e) => ({
 			value: e.value,
-			disabled: Pe(e),
+			disabled: Ie(e),
 			readOnly: e.readOnly,
 			required: e.required,
 			orientation: e.orientation ?? "horizontal"
@@ -19906,7 +19926,7 @@ var Qh = {
 				}),
 				bind(e, { api: t, store: n }) {
 					let r = n.get().value, i = (e) => e === null ? void 0 : t.internal.radio(e)?.getBoundingClientRect();
-					return Rh({
+					return Bh({
 						list: () => t.internal.group() ?? e.parentElement,
 						active: () => {
 							let { value: e } = n.get();
@@ -19915,11 +19935,11 @@ var Qh = {
 						itemSelector: "[role=\"radio\"]",
 						subscribe: (t) => n.subscribe(() => {
 							if (n.get().value === r) return;
-							let a = zh(i(r), i(n.get().value), n.get().orientation ?? "horizontal");
+							let a = Vh(i(r), i(n.get().value), n.get().orientation ?? "horizontal");
 							r = n.get().value, e.setAttribute("data-activation-direction", a), n.set({ direction: a }), t();
 						}),
 						write(t) {
-							for (let n of $h) t ? e.style.setProperty(`--segmented-control-indicator-${n}`, `${t[n]}px`) : e.style.removeProperty(`--segmented-control-indicator-${n}`);
+							for (let n of tg) t ? e.style.setProperty(`--segmented-control-indicator-${n}`, `${t[n]}px`) : e.style.removeProperty(`--segmented-control-indicator-${n}`);
 						}
 					});
 				}
@@ -19930,20 +19950,20 @@ var Qh = {
 		actions: ["setValue"],
 		closed: !0
 	}
-}), ng = k.createContext(null), rg = () => () => {}, ig = () => 0;
-function ag(e, t) {
-	let n = e ? () => Sr(e.instance) : ig;
-	return k.useSyncExternalStore(e ? e.instance.subscribe : rg, n, n), e ? {
+}), ig = k.createContext(null), ag = () => () => {}, og = () => 0;
+function sg(e, t) {
+	let n = e ? () => wr(e.instance) : og;
+	return k.useSyncExternalStore(e ? e.instance.subscribe : ag, n, n), e ? {
 		name: e.name,
 		disabled: e.disabled,
 		props: (n) => {
-			let r = n["aria-labelledby"], i = id(e, "control", {
+			let r = n["aria-labelledby"], i = od(e, "control", {
 				id: (t ?? n).id,
 				describedBy: n["aria-describedby"]
 			}, {
 				...n,
 				id: void 0,
-				"aria-labelledby": Un(r) ? void 0 : r
+				"aria-labelledby": Gn(r) ? void 0 : r
 			});
 			return {
 				...i,
@@ -19953,8 +19973,8 @@ function ag(e, t) {
 		}
 	} : null;
 }
-function og(e, t) {
-	let n = Ru(t), r = k.isValidElement(n) ? n.props["aria-describedby"] : void 0;
+function cg(e, t) {
+	let n = Bu(t), r = k.isValidElement(n) ? n.props["aria-describedby"] : void 0;
 	if (r === void 0 || !k.isValidElement(n)) return [e, n];
 	let i = k.cloneElement(n, { "aria-describedby": void 0 });
 	return [{
@@ -19962,17 +19982,17 @@ function og(e, t) {
 		"aria-describedby": r
 	}, i];
 }
-function sg(e, t, n, r) {
+function lg(e, t, n, r) {
 	return !e && !r ? n : (i, a) => {
-		let [o, s] = e ? og(i, n) : [i, n];
-		return k.createElement(k.Fragment, null, zu(t, e ? e.props(o) : o, s, a), r);
+		let [o, s] = e ? cg(i, n) : [i, n];
+		return k.createElement(k.Fragment, null, Vu(t, e ? e.props(o) : o, s, a), r);
 	};
 }
 // node_modules/@ui-sdk/react/dist/segmented-control.js
-var cg = jd(tg, { indicator: "span" });
-function lg({ value: e, defaultValue: t, onValueChange: n, disabled: r, readOnly: i, required: a, name: o, form: s, loop: c, orientation: l, controller: u, debug: d, render: f, ...p }) {
-	let m = ag(k.useContext(ng));
-	return Ad(Yu(tg, {
+var ug = Nd(rg, { indicator: "span" });
+function dg({ value: e, defaultValue: t, onValueChange: n, disabled: r, readOnly: i, required: a, name: o, form: s, loop: c, orientation: l, controller: u, debug: d, render: f, ...p }) {
+	let m = sg(k.useContext(ig));
+	return Md(Zu(rg, {
 		value: e,
 		defaultValue: t,
 		onValueChange: n,
@@ -19987,36 +20007,36 @@ function lg({ value: e, defaultValue: t, onValueChange: n, disabled: r, readOnly
 		debug: d
 	}), "root", {}, {
 		...p,
-		render: sg(m, "div", f)
+		render: lg(m, "div", f)
 	});
 }
-function ug(e) {
-	return Ad(tg, "input", e, {}, "input");
+function fg(e) {
+	return Md(rg, "input", e, {}, "input");
 }
-function dg({ value: e, disabled: t, render: n, ...r }) {
-	let i = /* @__PURE__ */ (0, X.jsx)(ug, {
+function pg({ value: e, disabled: t, render: n, ...r }) {
+	let i = /* @__PURE__ */ (0, X.jsx)(fg, {
 		value: e,
 		disabled: t
 	});
-	return Ad(tg, "item", {
+	return Md(rg, "item", {
 		value: e,
 		disabled: t
 	}, {
 		...r,
-		render: sg(null, "button", n, i)
+		render: lg(null, "button", n, i)
 	}, "button");
 }
-cg.Indicator;
+ug.Indicator;
 // ui/src/components/liquid-glass/glass-lens.tsx
-var fg = 80, pg = fg * 1.35 / 120, mg = .12, hg = .35, gg = 100, _g = 80;
-function vg(e, t, n) {
+var mg = 80, hg = mg * 1.35 / 120, gg = .12, _g = .35, vg = 100, yg = 80;
+function bg(e, t, n) {
 	let r = getComputedStyle(e).borderTopLeftRadius;
 	return r.endsWith("%") ? Math.min(t, n) * parseFloat(r) / 100 : parseFloat(r) || 0;
 }
-var yg = /* @__PURE__ */ new WeakMap();
-function bg(e, t, n, r, i, a, o, s) {
-	let c = yg.get(t);
-	c || yg.set(t, c = /* @__PURE__ */ new Map());
+var xg = /* @__PURE__ */ new WeakMap();
+function Sg(e, t, n, r, i, a, o, s) {
+	let c = xg.get(t);
+	c || xg.set(t, c = /* @__PURE__ */ new Map());
 	let l = c.get(n);
 	if (!l) {
 		let e = t.cloneNode(!0);
@@ -20024,8 +20044,8 @@ function bg(e, t, n, r, i, a, o, s) {
 	}
 	l.complete && l.naturalWidth && e.drawImage(l, r, i, a, o);
 }
-var xg = (e) => !!e && e !== "transparent" && !/rgba\(.*,\s*0\)$/.test(e) && !/\/\s*0\)$/.test(e);
-function Sg(e, t, n, r, i, a) {
+var Cg = (e) => !!e && e !== "transparent" && !/rgba\(.*,\s*0\)$/.test(e) && !/\/\s*0\)$/.test(e);
+function wg(e, t, n, r, i, a) {
 	let o = n.getBoundingClientRect(), s;
 	try {
 		s = Intl.getCanonicalLocales(document.documentElement.lang)[0];
@@ -20037,13 +20057,13 @@ function Sg(e, t, n, r, i, a) {
 		let u = n.getBoundingClientRect(), d = u.left - o.left, f = u.top - o.top;
 		if (n instanceof SVGSVGElement) {
 			if (u.width < 1 || u.height < 1) return;
-			bg(e, n, i(l.color), d, f, u.width, u.height, a), bg(t, n, r, d, f, u.width, u.height, a);
+			Sg(e, n, i(l.color), d, f, u.width, u.height, a), Sg(t, n, r, d, f, u.width, u.height, a);
 		} else {
 			if (l.display !== "contents" && u.width > 1 && u.height > 1) {
 				let t = Math.min(parseFloat(l.borderTopLeftRadius) || 0, u.width / 2, u.height / 2);
-				xg(l.backgroundColor) && (e.beginPath(), e.roundRect(d, f, u.width, u.height, t), e.fillStyle = l.backgroundColor, e.fill());
+				Cg(l.backgroundColor) && (e.beginPath(), e.roundRect(d, f, u.width, u.height, t), e.fillStyle = l.backgroundColor, e.fill());
 				let n = parseFloat(l.borderTopWidth) || 0;
-				n > 0 && l.borderTopStyle !== "none" && xg(l.borderTopColor) && (e.beginPath(), e.roundRect(d + n / 2, f + n / 2, u.width - n, u.height - n, Math.max(0, t - n / 2)), e.lineWidth = n, e.strokeStyle = l.borderTopColor, e.stroke());
+				n > 0 && l.borderTopStyle !== "none" && Cg(l.borderTopColor) && (e.beginPath(), e.roundRect(d + n / 2, f + n / 2, u.width - n, u.height - n, Math.max(0, t - n / 2)), e.lineWidth = n, e.strokeStyle = l.borderTopColor, e.stroke());
 			}
 			for (let a of n.childNodes) if (a instanceof Element) c(a);
 			else if (a.nodeType === Node.TEXT_NODE && a.textContent?.trim()) {
@@ -20062,10 +20082,10 @@ function Sg(e, t, n, r, i, a) {
 	};
 	c(n);
 }
-function Cg({ value: e, orientation: t, disabled: n = !1 }) {
+function Tg({ value: e, orientation: t, disabled: n = !1 }) {
 	let r = (0, k.useRef)(null), i = (0, k.useRef)(null);
 	return (0, k.useEffect)(() => {
-		let e = r.current, a = e?.parentElement, o = e?.getContext("2d"), s = n ? null : np();
+		let e = r.current, a = e?.parentElement, o = e?.getContext("2d"), s = n ? null : ip();
 		if (!e || !a || !o || !s) return;
 		let c = window.matchMedia("(prefers-reduced-motion: reduce)"), l = null, u = !1, d = !1, f = !1, p = -1, m = !1, h = null, g = null, _ = !1, v = !1, y = 0, b = 0, x = null, S = [
 			0,
@@ -20180,11 +20200,11 @@ function Cg({ value: e, orientation: t, disabled: n = !1 }) {
 					h: M.x,
 					r: l.r
 				});
-				let i = r ? Mf.drag : Mf.slide, o = wf(k, n.x, i, e), c = wf(A, n.y, i, e), p = wf(j, n.w, i, e), m = wf(M, n.h, i, e), y = n.r !== null && wf(N, n.r, i, e), b = !r && Math.hypot(k.x - n.x, A.x - n.y) > (d ? l.h : l.w) * .06;
+				let i = r ? Pf.drag : Pf.slide, o = Ef(k, n.x, i, e), c = Ef(A, n.y, i, e), p = Ef(j, n.w, i, e), m = Ef(M, n.h, i, e), y = n.r !== null && Ef(N, n.r, i, e), b = !r && Math.hypot(k.x - n.x, A.x - n.y) > (d ? l.h : l.w) * .06;
 				!H || b || f || _ || v || s.light(U, { brief: !0 }), H = b;
 				let x = f || b || _;
 				!x || v ? delete a.dataset.glassTraveling : "glassMoving" in a.dataset && (a.dataset.glassTraveling = "");
-				let S = wf(P, +!!x, Mf.press, e), C = wf(F, +!v, Mf.press, e);
+				let S = Ef(P, +!!x, Pf.press, e), C = Ef(F, +!v, Pf.press, e);
 				if (v && F.x < .02) return V(), !1;
 				let w = o || c || p || m || S || y || C;
 				return w || f || _ || s.lit(U) || V(), w;
@@ -20193,7 +20213,7 @@ function Cg({ value: e, orientation: t, disabled: n = !1 }) {
 				if (!u || !l) return null;
 				let t = $(F.x, 0, 1.15);
 				if (t < .02) return null;
-				let n = $(P.x, -.12, 1.15), r = $(P.x), i = 1 - r, o = Math.max(l.h, M.x), c = Math.round(o * .3 + 6), d = Math.round(o * 1.1 + 8), f = a.getBoundingClientRect(), p = M.x / fg * t, m = 1 + hg * n, h = j.x / 2 * (1 + mg * n) * t, g = M.x / 2 * m * t, _ = Q(fg * .42, 62 * pg, r), v = l.r === null, y = v ? 999 : Math.min(N.x * m * t, h, g);
+				let n = $(P.x, -.12, 1.15), r = $(P.x), i = 1 - r, o = Math.max(l.h, M.x), c = Math.round(o * .3 + 6), d = Math.round(o * 1.1 + 8), f = a.getBoundingClientRect(), p = M.x / mg * t, m = 1 + _g * n, h = j.x / 2 * (1 + gg * n) * t, g = M.x / 2 * m * t, _ = Q(mg * .42, 62 * hg, r), v = l.r === null, y = v ? 999 : Math.min(N.x * m * t, h, g);
 				return {
 					left: -16,
 					top: -c,
@@ -20209,19 +20229,19 @@ function Cg({ value: e, orientation: t, disabled: n = !1 }) {
 					bevel: v ? _ : Math.min(_, y / p * 1.2),
 					band: v ? void 0 : _ * .35,
 					shadow: .12 * Q(.55, 1, r),
-					shadowSoftness: 34 * pg * Q(.6, 1, r),
-					shadowOffset: 22 * pg * Q(.5, 1, r),
+					shadowSoftness: 34 * hg * Q(.6, 1, r),
+					shadowOffset: 22 * hg * Q(.5, 1, r),
 					strength: r,
 					color: S,
 					surface: C,
 					edgeClear: 0,
 					refraction: {
 						paint: (e, t) => {
-							e.translate(16, c), t.translate(16, c), Sg(e, t, a, w, O, () => {
+							e.translate(16, c), t.translate(16, c), wg(e, t, a, w, O, () => {
 								U.dirty = !0, s.wake();
 							});
 						},
-						refract: Q(6, 37, r) * pg * Q(.06, 1, r),
+						refract: Q(6, 37, r) * hg * Q(.06, 1, r),
 						magnify: .12 * r,
 						dispersion: .12 * r,
 						blurCenter: Q(.35, 4, i),
@@ -20233,7 +20253,7 @@ function Cg({ value: e, orientation: t, disabled: n = !1 }) {
 					reflection: {
 						height: o,
 						paint: (t, n) => {
-							Cf(t, document.body, {
+							Tf(t, document.body, {
 								left: f.left - 16,
 								top: f.top - c,
 								width: a.offsetWidth + 32,
@@ -20267,7 +20287,7 @@ function Cg({ value: e, orientation: t, disabled: n = !1 }) {
 				i[1],
 				i[2]
 			];
-			let o = s.resolveColor(Yf(a.parentElement));
+			let o = s.resolveColor(Zf(a.parentElement));
 			C = [
 				o[0],
 				o[1],
@@ -20281,8 +20301,8 @@ function Cg({ value: e, orientation: t, disabled: n = !1 }) {
 			];
 			let l = getComputedStyle(t);
 			u || (w = l.color);
-			let d = vg(e, r.width, r.height);
-			(l.overflowX !== "visible" || l.overflowY !== "visible") && (d = Math.max(d, vg(t, r.width, r.height)));
+			let d = bg(e, r.width, r.height);
+			(l.overflowX !== "visible" || l.overflowY !== "visible") && (d = Math.max(d, bg(t, r.width, r.height)));
 			let f = r.width, p = r.height;
 			return {
 				x: r.left - n.left + f / 2,
@@ -20325,12 +20345,12 @@ function Cg({ value: e, orientation: t, disabled: n = !1 }) {
 						button: 0
 					})), e.el.click()) : _ = !1;
 				}
-				_ && (e.type === "pointercancel" ? K() : b = window.setTimeout(K, _g)), h = g = null, s.wake();
+				_ && (e.type === "pointercancel" ? K() : b = window.setTimeout(K, yg)), h = g = null, s.wake();
 			}
 		}, ue = (e) => {
 			if (m = !1, e.button !== 0 || p !== -1 || c.matches || !l || !U.visible) return;
 			let t = e.target instanceof Element ? e.target.closest("[role=\"radio\"], [role=\"tab\"]") : null;
-			t && (clearTimeout(y), clearTimeout(b), v && V(), z(), f = !0, p = e.pointerId, G = !1, re = ae(e), ie = oe(e), !u && !t.querySelector("[data-glass-highlight]") && !t.matches(":disabled, [aria-disabled=\"true\"], [data-disabled]") ? y = window.setTimeout(se, gg) : te(), addEventListener("pointermove", ce), addEventListener("pointerup", le), addEventListener("pointercancel", le), s.wake());
+			t && (clearTimeout(y), clearTimeout(b), v && V(), z(), f = !0, p = e.pointerId, G = !1, re = ae(e), ie = oe(e), !u && !t.querySelector("[data-glass-highlight]") && !t.matches(":disabled, [aria-disabled=\"true\"], [data-disabled]") ? y = window.setTimeout(se, vg) : te(), addEventListener("pointermove", ce), addEventListener("pointerup", le), addEventListener("pointercancel", le), s.wake());
 		}, de = () => {
 			m = !0;
 		}, fe = (e) => {
@@ -20356,7 +20376,7 @@ function Cg({ value: e, orientation: t, disabled: n = !1 }) {
 		};
 	}, [n, t]), (0, k.useEffect)(() => {
 		i.current?.(!0);
-	}, [e]), /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsx)(wp, {}), /* @__PURE__ */ (0, X.jsx)("canvas", {
+	}, [e]), /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsx)(Ep, {}), /* @__PURE__ */ (0, X.jsx)("canvas", {
 		ref: r,
 		"aria-hidden": !0,
 		style: {
@@ -20370,18 +20390,18 @@ function Cg({ value: e, orientation: t, disabled: n = !1 }) {
 	})] });
 }
 // ui/src/components/liquid-glass/glass-tabs.tsx
-var wg = {
+var Eg = {
 	sm: "h-7 px-3 text-xs gap-1.5 [&_svg]:size-3.5",
 	md: "h-8 px-3.5 text-[13px] gap-1.5 [&_svg]:size-4",
 	lg: "h-10 px-4 text-sm gap-2 [&_svg]:size-4"
-}, Tg = {
+}, Dg = {
 	sm: "rounded-[18px]",
 	md: "rounded-[20px]",
 	lg: "rounded-[24px]"
 };
-function Eg({ options: e, value: t, onValueChange: n, orientation: r = "horizontal", name: i, size: a = "md", highlightClassName: o = "bg-white dark:bg-neutral-700", className: s = "", ...c }) {
-	let l = r === "vertical", u = /(^|\s)!?rounded-/.test(s) ? "" : l ? Tg[a] : "rounded-full";
-	return /* @__PURE__ */ (0, X.jsxs)(lg, {
+function Og({ options: e, value: t, onValueChange: n, orientation: r = "horizontal", name: i, size: a = "md", highlightClassName: o = "bg-white dark:bg-neutral-700", className: s = "", ...c }) {
+	let l = r === "vertical", u = /(^|\s)!?rounded-/.test(s) ? "" : l ? Dg[a] : "rounded-full";
+	return /* @__PURE__ */ (0, X.jsxs)(dg, {
 		"aria-label": c["aria-label"],
 		value: t,
 		onValueChange: (e) => {
@@ -20391,15 +20411,15 @@ function Eg({ options: e, value: t, onValueChange: n, orientation: r = "horizont
 		name: i,
 		"data-glass-host": "",
 		className: `relative isolate inline-flex ${l ? "flex-col items-stretch" : "items-center"} gap-1 ${u} bg-black/[0.05] p-1 dark:bg-white/[0.08] ${s}`,
-		children: [/* @__PURE__ */ (0, X.jsx)(Cg, {
+		children: [/* @__PURE__ */ (0, X.jsx)(Tg, {
 			value: t,
 			orientation: r
 		}), e.map((e) => {
 			let n = e.value === t;
-			return /* @__PURE__ */ (0, X.jsxs)(dg, {
+			return /* @__PURE__ */ (0, X.jsxs)(pg, {
 				value: e.value,
 				"aria-label": e["aria-label"],
-				className: `relative inline-flex cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap transition-colors duration-200 outline-none [[data-glass-moving]_&]:transition-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] [&_svg]:shrink-0 ${wg[a]} ${n ? "text-neutral-900 dark:text-white [[data-glass-traveling]_&]:text-neutral-500 dark:[[data-glass-traveling]_&]:text-neutral-400" : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"}`,
+				className: `relative inline-flex cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap transition-colors duration-200 outline-none [[data-glass-moving]_&]:transition-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] [&_svg]:shrink-0 ${Eg[a]} ${n ? "text-neutral-900 dark:text-white [[data-glass-traveling]_&]:text-neutral-500 dark:[[data-glass-traveling]_&]:text-neutral-400" : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"}`,
 				children: [
 					n && /* @__PURE__ */ (0, X.jsx)("span", {
 						"aria-hidden": !0,
@@ -20420,11 +20440,11 @@ function Eg({ options: e, value: t, onValueChange: n, orientation: r = "horizont
 	});
 }
 // ui/src/components/liquid-glass/glass-badge.tsx
-var Dg = 80, Og = Dg * 1.35 / 120, kg = 3.5, Ag = 1.6;
-function jg({ children: e, dotColor: t, speed: n = .4, tint: r = .82, className: i = "" }) {
+var kg = 80, Ag = kg * 1.35 / 120, jg = 3.5, Mg = 1.6;
+function Ng({ children: e, dotColor: t, speed: n = .4, tint: r = .82, className: i = "" }) {
 	let a = (0, k.useRef)(null);
 	return (0, k.useEffect)(() => {
-		let i = a.current, o = i?.parentElement, s = i?.getContext("2d"), c = np();
+		let i = a.current, o = i?.parentElement, s = i?.getContext("2d"), c = ip();
 		if (!i || !o || !s || !c) return;
 		let l = 0, u = 0, d = [
 			1,
@@ -20437,7 +20457,7 @@ function jg({ children: e, dotColor: t, speed: n = .4, tint: r = .82, className:
 			at: 0
 		}, x = () => {
 			l = o.offsetWidth, u = o.offsetHeight;
-			let e = c.resolveColor(Yf(o.parentElement));
+			let e = c.resolveColor(Zf(o.parentElement));
 			d = [
 				e[0],
 				e[1],
@@ -20446,7 +20466,7 @@ function jg({ children: e, dotColor: t, speed: n = .4, tint: r = .82, className:
 			let n = "glassReady" in o.dataset;
 			n && delete o.dataset.glassReady;
 			let r = getComputedStyle(o), i = c.resolveColor(r.backgroundColor);
-			n && (o.dataset.glassReady = ""), f = qf([
+			n && (o.dataset.glassReady = ""), f = Yf([
 				i[0],
 				i[1],
 				i[2]
@@ -20456,7 +20476,7 @@ function jg({ children: e, dotColor: t, speed: n = .4, tint: r = .82, className:
 			ctx: s,
 			dirty: !0,
 			visible: !1,
-			step: (e, t) => (_ = t, t || !S.visible ? !1 : (v += ((y ? kg : 1) - v) * Math.min(1, e * Ag), g += e * n * v, !0)),
+			step: (e, t) => (_ = t, t || !S.visible ? !1 : (v += ((y ? jg : 1) - v) * Math.min(1, e * Mg), g += e * n * v, !0)),
 			lens: (t) => {
 				if ((t || !l) && x(), l < 2 || u < 2) return null;
 				let n = Math.round(u * .9 + 6), i = o.getBoundingClientRect();
@@ -20465,17 +20485,17 @@ function jg({ children: e, dotColor: t, speed: n = .4, tint: r = .82, className:
 					top: -8,
 					width: l + 12,
 					height: u + 8 + n,
-					unit: u / Dg,
+					unit: u / kg,
 					cx: 6 + l / 2,
 					cy: 8 + u / 2,
 					hx: l / 2,
 					hy: u / 2,
 					radius: 999,
 					bodyX: 0,
-					bevel: Dg * .42,
+					bevel: kg * .42,
 					shadow: .1,
-					shadowSoftness: 30 * Og,
-					shadowOffset: 12 * Og,
+					shadowSoftness: 30 * Ag,
+					shadowOffset: 12 * Ag,
 					strength: 1,
 					color: d,
 					surface: d,
@@ -20490,7 +20510,7 @@ function jg({ children: e, dotColor: t, speed: n = .4, tint: r = .82, className:
 								let e = Math.max(1, Math.round(v / 4)), t = Math.max(1, Math.round(y / 4));
 								b.small.width = e, b.small.height = t;
 								let r = b.small.getContext("2d");
-								r && (r.setTransform(a / 4, 0, 0, a / 4, 6 * a / 4, 8 * a / 4), r.fillStyle = qf(d), r.fillRect(-6, -8, v, y), Sf(r, o.offsetParent ?? document.body, {
+								r && (r.setTransform(a / 4, 0, 0, a / 4, 6 * a / 4, 8 * a / 4), r.fillStyle = Yf(d), r.fillRect(-6, -8, v, y), wf(r, o.offsetParent ?? document.body, {
 									origin: {
 										left: i.left,
 										top: i.top
@@ -20517,7 +20537,7 @@ function jg({ children: e, dotColor: t, speed: n = .4, tint: r = .82, className:
 							t.textAlign = "left";
 							for (let n = -(g % 1 * C) - C; n < l + C; n += C) t.fillStyle = p, t.fillText(e, n + 6, x), t.fillStyle = m, t.fillRect(n - 2, u / 2 - 1.5, 4, 4);
 						},
-						refract: 22 * Og,
+						refract: 22 * Ag,
 						magnify: .1,
 						dispersion: .12,
 						blurCenter: 0,
@@ -20529,7 +20549,7 @@ function jg({ children: e, dotColor: t, speed: n = .4, tint: r = .82, className:
 					reflection: r > .6 ? void 0 : {
 						height: u,
 						paint: (e, t) => {
-							Cf(e, document.body, {
+							Tf(e, document.body, {
 								left: i.left - 6,
 								top: i.top - 8,
 								width: l + 12,
@@ -20577,7 +20597,7 @@ function jg({ children: e, dotColor: t, speed: n = .4, tint: r = .82, className:
 		"data-glass-host": "",
 		className: `pointer-events-none inline-flex h-[22px] w-16 items-center overflow-visible rounded-full bg-[#3291FF] text-xs leading-none font-semibold tracking-[-0.01em] [:where(&)]:text-white ${i}`,
 		children: [
-			/* @__PURE__ */ (0, X.jsx)(wp, {}),
+			/* @__PURE__ */ (0, X.jsx)(Ep, {}),
 			/* @__PURE__ */ (0, X.jsx)("canvas", {
 				ref: a,
 				"aria-hidden": !0,
@@ -20622,7 +20642,7 @@ function jg({ children: e, dotColor: t, speed: n = .4, tint: r = .82, className:
 	});
 }
 // ui/src/components/liquid-glass/glass-card.tsx
-var Mg = {
+var Pg = {
 	bendMode: "radial",
 	borderColor: "#000000",
 	borderAlpha: 0,
@@ -20641,47 +20661,47 @@ var Mg = {
 	light: 0,
 	cursorLight: !1,
 	shadow: 0
-}, Ng = "0 16.5px 36px rgba(0, 0, 0, 0.08), 0 26.4px 55.9px rgba(0, 0, 0, 0.08)", Pg = .85, Fg = {
+}, Fg = "0 16.5px 36px rgba(0, 0, 0, 0.08), 0 26.4px 55.9px rgba(0, 0, 0, 0.08)", Ig = .85, Lg = {
 	tintColor: "#282828",
 	tint: .62,
 	borderColor: "#ffffff",
 	borderAlpha: .45,
 	outlineColor: "#000000",
 	outlineAlpha: .17
-}, Ig = 3, Lg = {
+}, Rg = 3, zg = {
 	clear: "border border-transparent bg-white/(--glass-card-tint) text-neutral-900 backdrop-blur-(--glass-card-blur) backdrop-saturate-150 dark:border-white/45 dark:bg-[#282828]/(--glass-card-tint-dark) dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900",
 	tinted: ""
 };
-function Rg({ children: e, material: t = "clear", tint: n, blur: r = Ig, live: i = !1, optics: a, className: o = "", style: s, ...c }) {
+function Bg({ children: e, material: t = "clear", tint: n, blur: r = Rg, live: i = !1, optics: a, className: o = "", style: s, ...c }) {
 	let l = /(^|\s)!?rounded-/.test(o) ? "" : "rounded-[28px]", u = {
-		"--glass-card-tint": `${Math.min(1, Math.max(0, n ?? Pg)) * 100}%`,
-		"--glass-card-tint-dark": `${Math.min(1, Math.max(0, n ?? Fg.tint)) * 100}%`,
+		"--glass-card-tint": `${Math.min(1, Math.max(0, n ?? Ig)) * 100}%`,
+		"--glass-card-tint-dark": `${Math.min(1, Math.max(0, n ?? Lg.tint)) * 100}%`,
 		"--glass-card-blur": `${Math.max(0, r)}px`
 	}, d = (0, k.useMemo)(() => ({
-		...Mg,
+		...Pg,
 		...a,
 		dark: {
-			tintColor: Fg.tintColor,
-			tint: n ?? Fg.tint,
-			borderColor: a?.borderColor ?? Fg.borderColor,
-			borderAlpha: a?.borderAlpha ?? Fg.borderAlpha,
-			outlineColor: a?.outlineColor ?? Fg.outlineColor,
-			outlineAlpha: a?.outlineAlpha ?? Fg.outlineAlpha,
+			tintColor: Lg.tintColor,
+			tint: n ?? Lg.tint,
+			borderColor: a?.borderColor ?? Lg.borderColor,
+			borderAlpha: a?.borderAlpha ?? Lg.borderAlpha,
+			outlineColor: a?.outlineColor ?? Lg.outlineColor,
+			outlineAlpha: a?.outlineAlpha ?? Lg.outlineAlpha,
 			...a?.dark
 		}
 	}), [a, n]);
 	return /* @__PURE__ */ (0, X.jsxs)("div", {
 		"data-glass-host": "",
-		className: `${l} ${Lg[t]} ${o}`,
+		className: `${l} ${zg[t]} ${o}`,
 		style: {
 			...u,
 			...s
 		},
 		...c,
 		children: [
-			/* @__PURE__ */ (0, X.jsx)(Tp, {
+			/* @__PURE__ */ (0, X.jsx)(Dp, {
 				material: t,
-				tint: n ?? Pg,
+				tint: n ?? Ig,
 				blur: r,
 				live: i,
 				swell: !1,
@@ -20692,7 +20712,7 @@ function Rg({ children: e, material: t = "clear", tint: n, blur: r = Ig, live: i
 				className: "pointer-events-none absolute inset-0 rounded-[inherit]",
 				style: {
 					zIndex: -2,
-					boxShadow: Ng
+					boxShadow: Fg
 				}
 			}),
 			e
@@ -20700,8 +20720,8 @@ function Rg({ children: e, material: t = "clear", tint: n, blur: r = Ig, live: i
 	});
 }
 // node_modules/@ui-sdk/core/dist/foundation/focus/roving-scope.js
-var zg = (e) => !!e.props.disabled?.(), Bg = (e) => e.props.focusable?.() ?? !0;
-function Vg(e) {
+var Vg = (e) => !!e.props.disabled?.(), Hg = (e) => e.props.focusable?.() ?? !0;
+function Ug(e) {
 	let t = !1;
 	return () => {
 		t || (t = !0, queueMicrotask(() => {
@@ -20709,34 +20729,34 @@ function Vg(e) {
 		}));
 	};
 }
-var Hg = { stop: !0 };
-function Ug(e, t, n) {
+var Wg = { stop: !0 };
+function Gg(e, t, n) {
 	let r = [
-		gn(e, Hg, n),
-		En(e, "stop", t, n),
-		En(e, "stop", null, n)
+		vn(e, Wg, n),
+		On(e, "stop", t, n),
+		On(e, "stop", null, n)
 	];
 	return () => r.forEach((e) => e());
 }
 // node_modules/@ui-sdk/core/dist/components/toolbar/toolbar-fields.js
-ti();
-function Wg(e, t) {
+ri();
+function Kg(e, t) {
 	if (!(e instanceof HTMLInputElement || e instanceof HTMLTextAreaElement) || e.selectionStart === null) return;
 	let n = t ? e.value.length : 0;
 	e.setSelectionRange(n, n);
 }
-function Gg(e, t) {
-	return t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement ? wi(e.key, {
+function qg(e, t) {
+	return t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement ? Ei(e.key, {
 		start: t.selectionStart,
 		end: t.selectionEnd,
 		length: t.value.length,
-		rtl: $r(t),
+		rtl: ti(t),
 		usesUpDown: t instanceof HTMLTextAreaElement || t.type === "number"
 	}) : !1;
 }
 // node_modules/@ui-sdk/core/dist/components/toolbar/toolbar.js
-ti();
-var Kg = (e, t) => e.elements[t] ?? (e.bound ? "button" : "unknown"), qg = (e) => e === "horizontal" ? "vertical" : "horizontal", Jg = (e) => e.disabled || e.formDisabled, Yg = (e, t) => !!(t.disabled || t.groupDisabled || Jg(e)), Xg = (e, t) => !Yg(e, t) || (t.focusableWhenDisabled ?? !0), Zg = /* @__PURE__ */ new Set([
+ri();
+var Jg = (e, t) => e.elements[t] ?? (e.bound ? "button" : "unknown"), Yg = (e) => e === "horizontal" ? "vertical" : "horizontal", Xg = (e) => e.disabled || e.formDisabled, Zg = (e, t) => !!(t.disabled || t.groupDisabled || Xg(e)), Qg = (e, t) => !Zg(e, t) || (t.focusableWhenDisabled ?? !0), $g = /* @__PURE__ */ new Set([
 	"Enter",
 	" ",
 	"ArrowUp",
@@ -20744,50 +20764,50 @@ var Kg = (e, t) => e.elements[t] ?? (e.bound ? "button" : "unknown"), qg = (e) =
 	"ArrowLeft",
 	"ArrowRight"
 ]);
-function Qg(e) {
-	let { store: t, options: n, props: r } = e, i = () => t.get().orientation, a = Vh(e, {
+function e_(e) {
+	let { store: t, options: n, props: r } = e, i = () => t.get().orientation, a = Uh(e, {
 		slot: "button",
 		key: "stop",
 		orientation: i,
 		loop: () => n().loop ?? !0,
-		disabled: zg,
-		focusable: Bg
+		disabled: Vg,
+		focusable: Hg
 	}), o = /* @__PURE__ */ new Map();
 	function s(e, t) {
 		if (e.shiftKey || o.get(t)?.(e)) return;
 		let n = a.keydown(e, t), r = n && n.key !== n.from && a.items().find((e) => e.key === n.key);
 		if (!r) return;
-		let s = xi(e.key, i(), $r(t));
-		Wg(r.el, s === "last" || typeof s == "number" && s > 0);
+		let s = Ci(e.key, i(), ti(t));
+		Kg(r.el, s === "last" || typeof s == "number" && s > 0);
 	}
 	let c = {
 		bind: a.bind,
 		claim: (e) => a.tabIndex(t.get(), e) === "0",
-		queueCheck: Vg(a.check),
+		queueCheck: Ug(a.check),
 		keydown: s,
 		stop: () => t.get().stop,
-		follow: (e, n) => Ug(t, e, n),
+		follow: (e, n) => Gg(t, e, n),
 		orientation: i,
-		disabled: () => Jg(t.get())
+		disabled: () => Xg(t.get())
 	}, l = {
 		...c,
 		disabled: () => !0
 	}, u = (e, t) => r(e, t) ?? {};
 	function d(e, n, r) {
-		let { slot: i, key: l } = e, d = () => Yg(t.get(), u(i, l)), f = () => Xg(t.get(), u(i, l)), p = a.bind(n, {
+		let { slot: i, key: l } = e, d = () => Zg(t.get(), u(i, l)), f = () => Qg(t.get(), u(i, l)), p = a.bind(n, {
 			key: l,
 			props: {
 				disabled: d,
 				focusable: f
 			}
-		}), m = [d(), f()], h = $n(e, () => {
+		}), m = [d(), f()], h = tr(e, () => {
 			(m[0] !== d() || m[1] !== f()) && (m = [d(), f()], c.queueCheck());
 		});
 		r && o.set(n, r);
 		let g = (e) => {
 			if (d()) {
 				if (e instanceof KeyboardEvent) {
-					if (!Zg.has(e.key)) return;
+					if (!$g.has(e.key)) return;
 					s(e, n), r?.(e) || e.preventDefault(), e.stopImmediatePropagation();
 				} else e.type !== "pointerdown" && e.preventDefault(), e.stopImmediatePropagation();
 			}
@@ -20815,7 +20835,7 @@ function Qg(e) {
 			}) === "0",
 			keydown: (e) => s(e, e.target),
 			setElement(e, n) {
-				let r = mt(n), { elements: i } = t.get();
+				let r = gt(n), { elements: i } = t.get();
 				(i[e] ?? "button") !== r && t.set({ elements: {
 					...i,
 					[e]: r
@@ -20824,9 +20844,9 @@ function Qg(e) {
 		}
 	};
 }
-var $g = Qg;
-function e_(e, t, n, r) {
-	let i = Yg(e, n), a = Xg(e, n);
+var t_ = e_;
+function n_(e, t, n, r) {
+	let i = Zg(e, n), a = Qg(e, n);
 	return {
 		disabled: i,
 		focusable: a,
@@ -20837,10 +20857,10 @@ function e_(e, t, n, r) {
 		}
 	};
 }
-var t_ = (e) => ({
+var r_ = (e) => ({
 	orientation: e.orientation === "vertical" ? "vertical" : "horizontal",
 	disabled: !!e.disabled
-}), n_ = /* @__PURE__ */ yr({
+}), i_ = /* @__PURE__ */ xr({
 	name: "toolbar",
 	options: {
 		orientation: "string",
@@ -20849,14 +20869,14 @@ var t_ = (e) => ({
 		controller: "value"
 	},
 	state: (e) => ({
-		...t_(e),
+		...r_(e),
 		formDisabled: !1,
 		stop: null,
 		elements: {},
 		bound: !1
 	}),
-	sync: t_,
-	api: $g,
+	sync: r_,
+	api: t_,
 	slots: (e) => ({
 		root: e({
 			role: "toolbar",
@@ -20867,21 +20887,21 @@ var t_ = (e) => ({
 			],
 			state: (e) => ({
 				orientation: e.orientation,
-				disabled: Jg(e)
+				disabled: Xg(e)
 			}),
 			attrs: (e) => ({
 				"aria-orientation": e.orientation,
 				"data-orientation": e.orientation,
-				"data-disabled": Jg(e) ? "" : void 0
+				"data-disabled": Xg(e) ? "" : void 0
 			}),
 			on: { keydown: (e, { api: t }) => t.internal.keydown(e) },
 			bind: (e, { store: t }) => {
-				let n = [bo(t, "bound", { now: !0 }), Fe(e, t)];
+				let n = [So(t, "bound", { now: !0 }), Le(e, t)];
 				return () => n.forEach((e) => e());
 			}
 		}),
 		button: e({
-			...ht((e, { key: t }) => Kg(e, t)),
+			..._t((e, { key: t }) => Jg(e, t)),
 			focus: "roving",
 			press: { none: "The author's click does the work, and Enter and Space on other elements send one." },
 			props: {
@@ -20893,18 +20913,18 @@ var t_ = (e) => ({
 					from: "group.disabled"
 				}
 			},
-			selects: Tn({
+			selects: Dn({
 				stop: ({ key: e }) => [e, null],
 				elements: ({ key: e }) => [e]
 			}),
 			state: (e, { props: t }) => ({
-				disabled: Yg(e, t),
+				disabled: Zg(e, t),
 				orientation: e.orientation
 			}),
 			attrs: (e, { key: t, props: n, api: r }) => {
-				let i = e_(e, t, n, r);
+				let i = n_(e, t, n, r);
 				return {
-					...gt(Kg(e, t), {
+					...vt(Jg(e, t), {
 						type: "button",
 						disabled: i.disabled,
 						focusable: i.focusable,
@@ -20914,8 +20934,8 @@ var t_ = (e) => ({
 				};
 			},
 			on: {
-				keydown: (e, { el: t }) => vt(e, t),
-				keyup: (e, { el: t }) => yt(e, t)
+				keydown: (e, { el: t }) => bt(e, t),
+				keyup: (e, { el: t }) => xt(e, t)
 			},
 			bind(e, t) {
 				return t.api.internal.setElement(t.key, e), t.api.internal.join(t, e);
@@ -20929,17 +20949,17 @@ var t_ = (e) => ({
 					from: "group.disabled"
 				}
 			},
-			selects: Tn({
+			selects: Dn({
 				stop: ({ key: e }) => [e, null],
 				elements: [],
 				bound: []
 			}),
 			state: (e, { props: t }) => ({
-				disabled: Yg(e, t),
+				disabled: Zg(e, t),
 				orientation: e.orientation
 			}),
 			attrs: (e, { key: t, props: n, api: r }) => {
-				let i = e_(e, t, n, r);
+				let i = n_(e, t, n, r);
 				return {
 					tabindex: i.tabindex,
 					"aria-disabled": i.disabled ? "true" : void 0,
@@ -20958,17 +20978,17 @@ var t_ = (e) => ({
 					from: "group.disabled"
 				}
 			},
-			selects: Tn({
+			selects: Dn({
 				stop: ({ key: e }) => [e, null],
 				elements: [],
 				bound: []
 			}),
 			state: (e, { props: t }) => ({
-				disabled: Yg(e, t),
+				disabled: Zg(e, t),
 				orientation: e.orientation
 			}),
 			attrs: (e, { key: t, props: n, api: r }) => {
-				let i = e_(e, t, n, r), a = i.disabled && !i.focusable;
+				let i = n_(e, t, n, r), a = i.disabled && !i.focusable;
 				return {
 					tabindex: i.tabindex,
 					disabled: a ? "" : void 0,
@@ -20977,7 +20997,7 @@ var t_ = (e) => ({
 					...i.data
 				};
 			},
-			bind: (e, t) => t.api.internal.join(t, e, (t) => Gg(t, e))
+			bind: (e, t) => t.api.internal.join(t, e, (t) => qg(t, e))
 		}),
 		group: e({
 			role: "group",
@@ -20986,50 +21006,50 @@ var t_ = (e) => ({
 				disabled: "boolean"
 			},
 			state: (e, { props: t }) => ({
-				disabled: !!t.disabled || Jg(e),
+				disabled: !!t.disabled || Xg(e),
 				orientation: e.orientation
 			}),
 			attrs: (e, { props: t }) => ({
-				"data-disabled": t.disabled || Jg(e) ? "" : void 0,
+				"data-disabled": t.disabled || Xg(e) ? "" : void 0,
 				"data-orientation": e.orientation
 			})
 		}),
 		separator: e({
 			role: "separator",
-			state: (e) => ({ orientation: qg(e.orientation) }),
+			state: (e) => ({ orientation: Yg(e.orientation) }),
 			attrs: (e) => ({
-				"aria-orientation": qg(e.orientation),
-				"data-orientation": qg(e.orientation)
+				"aria-orientation": Yg(e.orientation),
+				"data-orientation": Yg(e.orientation)
 			})
 		})
 	})
-}), r_ = k.createContext(null), i_ = k.createContext(!1), a_ = jd(n_, {
+}), a_ = k.createContext(null), o_ = k.createContext(!1), s_ = Nd(i_, {
 	button: "button",
 	link: "a",
 	input: "input",
 	separator: "div"
 });
-function o_({ orientation: e, loop: t, disabled: n, controller: r, debug: i, ...a }) {
-	let o = Yu(n_, {
+function c_({ orientation: e, loop: t, disabled: n, controller: r, debug: i, ...a }) {
+	let o = Zu(i_, {
 		orientation: e,
 		loop: t,
 		disabled: n,
 		controller: r,
 		debug: i
 	});
-	return /* @__PURE__ */ (0, X.jsx)(r_.Provider, {
+	return /* @__PURE__ */ (0, X.jsx)(a_.Provider, {
 		value: o,
-		children: Ad(o, "root", {}, a)
+		children: Md(o, "root", {}, a)
 	});
 }
-var s_ = a_.Button;
-a_.Link, a_.Input;
-function c_({ disabled: e, children: t, ...n }) {
-	let r = (e) => /* @__PURE__ */ (0, X.jsx)(i_.Provider, {
+var l_ = s_.Button;
+s_.Link, s_.Input;
+function u_({ disabled: e, children: t, ...n }) {
+	let r = (e) => /* @__PURE__ */ (0, X.jsx)(o_.Provider, {
 		value: e.disabled,
 		children: typeof t == "function" ? t(e) : t
 	});
-	return Ad(n_, "group", {
+	return Md(i_, "group", {
 		id: k.useId(),
 		disabled: e
 	}, {
@@ -21037,7 +21057,7 @@ function c_({ disabled: e, children: t, ...n }) {
 		children: r
 	});
 }
-var l_ = a_.Separator, u_ = 120, d_ = .6, f_ = {
+var d_ = s_.Separator, f_ = 120, p_ = .6, m_ = {
 	tint: .6,
 	darkTint: .6,
 	dark: [
@@ -21051,34 +21071,34 @@ var l_ = a_.Separator, u_ = 120, d_ = .6, f_ = {
 	saturation: 1.5,
 	bendCurve: 12,
 	bendDepth: .7
-}, p_ = .92, m_ = {
+}, h_ = .92, g_ = {
 	alpha: .08,
 	darkAlpha: .79,
 	width: .3
 };
-f_.tint, f_.blur, m_.alpha, m_.width, f_.frostMix, f_.frostEdge, f_.saturation, f_.bendDepth, f_.bendCurve, m_.darkAlpha;
-var h_ = 16, g_ = 1, __ = 28, v_ = 56, y_ = Uf, b_ = ":is([role=option],[role=menuitem],[data-glass-item])", x_ = ":is([role=option],[role=menuitem],[data-glass-item],[data-glass-pick])", S_ = ":is([role=listbox],[role=menu],[data-glass-list])", C_ = .07, w_ = [
+m_.tint, m_.blur, g_.alpha, g_.width, m_.frostMix, m_.frostEdge, m_.saturation, m_.bendDepth, m_.bendCurve, g_.darkAlpha;
+var __ = 16, v_ = 1, y_ = 28, b_ = 56, x_ = Gf, S_ = ":is([role=option],[role=menuitem],[data-glass-item])", C_ = ":is([role=option],[role=menuitem],[data-glass-item],[data-glass-pick])", w_ = ":is([role=listbox],[role=menu],[data-glass-list])", T_ = .07, E_ = [
 	"--glass-ride-x",
 	"--glass-ride-y",
 	"--glass-zoom",
 	"--glass-clip",
 	"--glass-soft"
-], T_ = {
+], D_ = {
 	omega: 28,
 	zeta: 1
-}, E_ = {
+}, O_ = {
 	omega: 16,
 	zeta: 1
-}, D_ = .3, O_ = 1.08, k_ = 1.04, A_ = .08, j_ = .16, M_ = .7, N_ = {
+}, k_ = .3, A_ = 1.08, j_ = 1.04, M_ = .08, N_ = .16, P_ = .7, F_ = {
 	lift: .55,
 	bloom: 7,
 	alpha: .65
-}, P_ = {
+}, I_ = {
 	duration: .4,
 	gap: .01,
 	blur: 10
-}, F_ = 1.06, I_ = 2, L_ = (e, t) => e * (window.devicePixelRatio || 1) >= I_ ? `blur(${e.toFixed(t)}px)` : "";
-function R_(e, t, n, r, i) {
+}, L_ = 1.06, R_ = 2, z_ = (e, t) => e * (window.devicePixelRatio || 1) >= R_ ? `blur(${e.toFixed(t)}px)` : "";
+function B_(e, t, n, r, i) {
 	let a = Math.min(e.r, e.hx, e.hy), o = (o) => {
 		let s = Math.abs(t * o) + r * o, c = Math.abs(n * o) + i * o;
 		if (s > e.hx + .5 || c > e.hy + .5) return !1;
@@ -21093,9 +21113,9 @@ function R_(e, t, n, r, i) {
 	}
 	return s;
 }
-var z_ = `
-${Vf}
-${[...w_, "--glass-list-lit"].map((e) => `@property ${e}{syntax:'*';inherits:false}`).join("\n")}
+var V_ = `
+${Uf}
+${[...E_, "--glass-list-lit"].map((e) => `@property ${e}{syntax:'*';inherits:false}`).join("\n")}
 [data-glass-popup]{isolation:isolate;overflow:visible!important;background:transparent}
 [data-glass-popup][data-glass-off]{background:rgb(255 255 255 / .86);border:1px solid rgb(0 0 0 / .1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 :is(.dark,[data-theme=dark]) [data-glass-popup][data-glass-off]{background:rgb(23 23 23 / .86);border-color:rgb(255 255 255 / .14)}
@@ -21112,9 +21132,9 @@ ${[...w_, "--glass-list-lit"].map((e) => `@property ${e}{syntax:'*';inherits:fal
 [data-glass-card-shadow]{position:absolute;inset:0;z-index:-2;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:0 20px 48px oklch(0 0 0 / .105),0 3px 10px oklch(0 0 0 / .045)}
 [data-glass-popup][data-glass-tone=dark]>[data-glass-card-shadow]{box-shadow:0 22px 55px oklch(0 0 0 / .34)}
 [data-glass-popup][data-glass-off]>[data-glass-card-shadow]{opacity:1!important}
-[data-glass-anchor][data-glass-label=in] :is([data-glass-char],svg){animation:glass-char var(--glass-letter-time,${P_.duration}s) var(--glass-letter-ease,ease-out) both;animation-delay:calc(var(--glass-at,0s) + var(--glass-c,0) * ${P_.gap}s)}
+[data-glass-anchor][data-glass-label=in] :is([data-glass-char],svg){animation:glass-char var(--glass-letter-time,${I_.duration}s) var(--glass-letter-ease,ease-out) both;animation-delay:calc(var(--glass-at,0s) + var(--glass-c,0) * ${I_.gap}s)}
 [data-glass-anchor][data-glass-morphing] :is([data-glass-char],svg){opacity:0}
-@keyframes glass-char{from{opacity:0;filter:blur(${P_.blur}px) brightness(0)}to{opacity:1;filter:blur(0) brightness(1)}}
+@keyframes glass-char{from{opacity:0;filter:blur(${I_.blur}px) brightness(0)}to{opacity:1;filter:blur(0) brightness(1)}}
 @keyframes glass-char-fade{from{opacity:0}}
 @keyframes glass-hold{to{opacity:0}}
 [data-glass-popup]:not([data-glass-off])[data-ending-style]>[data-glass-hold]{animation:glass-hold 60s linear forwards}
@@ -21123,7 +21143,7 @@ ${[...w_, "--glass-list-lit"].map((e) => `@property ${e}{syntax:'*';inherits:fal
 [data-glass-anchor][data-glass-label=in] :is([data-glass-char],svg){animation:glass-char-fade .15s ease-out both!important}
 [data-glass-popup]:not([data-glass-off])[data-ending-style]>[data-glass-hold]{animation:none}
 }
-`, B_ = () => ({
+`, H_ = () => ({
 	canvas: document.createElement("canvas"),
 	ctx: null,
 	key: "",
@@ -21140,8 +21160,8 @@ ${[...w_, "--glass-list-lit"].map((e) => `@property ${e}{syntax:'*';inherits:fal
 	scrolled: !1,
 	timer: 0
 });
-function V_(e, t, n) {
-	let r, i = () => Bf(r) === "quick", a = t === "morph", o = t === "grow", s = n === "bottom" ? -1 : 1, c = null, l = null, u = null, d = null, f = null, p = null, m = {
+function U_(e, t, n) {
+	let r, i = () => Hf(r) === "quick", a = t === "morph", o = t === "grow", s = n === "bottom" ? -1 : 1, c = null, l = null, u = null, d = null, f = null, p = null, m = {
 		x: 0,
 		v: 0
 	}, h = {
@@ -21199,8 +21219,8 @@ function V_(e, t, n) {
 		y: 0
 	}, F = 0, I = !1, L = !1, R = "", z = (e) => {
 		R !== e && (R = e, l && (e ? l.dataset.glassLabel = e : delete l.dataset.glassLabel));
-	}, B = 0, ee = (e, t) => 1 - Gf(2, 2.4, e / Math.max(t, 1)), V = () => {
-		let e = a ? kf : Tf, t = a ? Af : Df;
+	}, B = 0, ee = (e, t) => 1 - qf(2, 2.4, e / Math.max(t, 1)), V = () => {
+		let e = a ? jf : Df, t = a ? Mf : kf;
 		if (B <= 0) return e;
 		if (B >= 1) return t;
 		let n = { ...e };
@@ -21214,35 +21234,35 @@ function V_(e, t, n) {
 		1,
 		1,
 		1
-	], he = d_, J = f_.tint, ge = [
+	], he = p_, J = m_.tint, ge = [
 		1,
 		1,
 		1
 	], Y = !0, _e = 24, ve = () => !!u && u.hasAttribute("data-open") && !u.hasAttribute("data-ending-style"), ye = () => d?.getAnimations().forEach((e) => e.finish()), be = 0, xe = 0, Se = -1, Ce = -1, we = (e, t, n, r) => {
 		if (!u) return !1;
 		if (o) {
-			let r = n ? e : Gf(Wf.contentFrom, Math.max(Wf.contentTo, Wf.contentFrom + .01), $(m.x));
-			xe = !n && !e ? Math.min(r, Math.max(0, xe - t / Math.max(Wf.closeFade, .01))) : r, be = xe > 0 ? 99 : 0;
+			let r = n ? e : qf(Kf.contentFrom, Math.max(Kf.contentTo, Kf.contentFrom + .01), $(m.x));
+			xe = !n && !e ? Math.min(r, Math.max(0, xe - t / Math.max(Kf.closeFade, .01))) : r, be = xe > 0 ? 99 : 0;
 		} else if (a) {
-			let r = n ? e : Gf(0, Math.max(Z.contentFade, .01), $(v.x));
+			let r = n ? e : qf(0, Math.max(Z.contentFade, .01), $(v.x));
 			xe = !n && !e && Z.closeSoft > .5 ? Math.min(r, Math.max(0, xe - t / Math.max(Z.closeFade, .01))) : r, be = xe > 0 ? 99 : 0;
-		} else r === void 0 ? n ? (be = e ? 99 : 0, xe = e) : e ? (xe = 1, m.x > y_.itemsAt && (be = Math.min(be + t, 99))) : (xe = Math.max(0, xe - t / C_), xe || (be = 0)) : (be = r, xe = Math.max(0, xe - t / C_));
+		} else r === void 0 ? n ? (be = e ? 99 : 0, xe = e) : e ? (xe = 1, m.x > x_.itemsAt && (be = Math.min(be + t, 99))) : (xe = Math.max(0, xe - t / T_), xe || (be = 0)) : (be = r, xe = Math.max(0, xe - t / T_));
 		let i = u.style, s = (e, t) => {
 			i.getPropertyValue(e) !== t && i.setProperty(e, t);
-		}, c = u.querySelectorAll(b_), l = c.length;
+		}, c = u.querySelectorAll(S_), l = c.length;
 		if (be === 0) Se = -1;
 		else if (Se < 0 || l !== Ce) {
 			Se = 0, Ce = l;
 			for (let e of c) Se = Math.max(Se, parseFloat(e.style.getPropertyValue("--glass-i") || getComputedStyle(e).getPropertyValue("--glass-i")) || 0);
 		}
-		let d = Math.max(y_.itemsFade, .01);
-		s("--glass-items", (Se < 0 ? be : Math.min(be, Math.max(Se, l) * y_.itemsGap + d)).toFixed(3)), s("--glass-out", xe.toFixed(3)), s("--glass-gap", String(y_.itemsGap)), s("--glass-fade", String(d));
-		let f = !a && !o && (!!e || r !== void 0) && be < l * y_.itemsGap + y_.itemsFade;
+		let d = Math.max(x_.itemsFade, .01);
+		s("--glass-items", (Se < 0 ? be : Math.min(be, Math.max(Se, l) * x_.itemsGap + d)).toFixed(3)), s("--glass-out", xe.toFixed(3)), s("--glass-gap", String(x_.itemsGap)), s("--glass-fade", String(d));
+		let f = !a && !o && (!!e || r !== void 0) && be < l * x_.itemsGap + x_.itemsFade;
 		return f !== "glassArriving" in u.dataset && (f ? u.dataset.glassArriving = "" : delete u.dataset.glassArriving), a || o ? !1 : e ? f : xe > 0;
 	}, Te = /* @__PURE__ */ new WeakMap(), Ee = (e, t, n) => {
 		let r = Te.get(e);
 		r || Te.set(e, r = {}), r[t] !== n && (r[t] = n, e.style.setProperty(t, n));
-	}, De = null, Oe = () => De?.isConnected && u?.contains(De) ? De : De = u?.querySelector(S_) ?? null, ke = () => {
+	}, De = null, Oe = () => De?.isConnected && u?.contains(De) ? De : De = u?.querySelector(w_) ?? null, ke = () => {
 		let e = u?.getBoundingClientRect();
 		return e && e.width > 2 && e.height > 2 ? e : null;
 	}, Ae = !1, je = () => {
@@ -21263,10 +21283,10 @@ function V_(e, t, n) {
 	}, Pe = (e) => {
 		let t = I && ve(), n = V(), r = t ? m.x < n.coverUntil : U || f?.held === !0 || F > 0;
 		F = Math.max(0, F - e);
-		let i = wf(M, r ? H : 0, {
+		let i = Ef(M, r ? H : 0, {
 			omega: r ? n.riseSpeed : t ? n.coverFadeSpeed : n.fadeSpeed,
 			zeta: 1
-		}, e), a = wf(N, r || M.x > .004 ? 1 : 0, {
+		}, e), a = Ef(N, r || M.x > .004 ? 1 : 0, {
 			omega: n.spreadSpeed,
 			zeta: 1
 		}, e);
@@ -21275,24 +21295,24 @@ function V_(e, t, n) {
 		if (!l) return !1;
 		let n = !ve() && m.x < .004;
 		if (t) return O.x = k.x = A.x = O.v = k.v = A.v = j.v = 0, j.x = 1, M.x = M.v = N.x = N.v = F = 0, f && (f.grow = 1), re = 0, ie = n, z(""), !1;
-		n && !ie && (a && Z.closeSoft > .5 || (re = j_), a && Z.closeSoft <= .5 && M.x < M_ && Ne(void 0, void 0, M_ - Math.max(M.x, 0), !1, !1), a && z("in")), n || z(""), ie = n;
+		n && !ie && (a && Z.closeSoft > .5 || (re = N_), a && Z.closeSoft <= .5 && M.x < P_ && Ne(void 0, void 0, P_ - Math.max(M.x, 0), !1, !1), a && z("in")), n || z(""), ie = n;
 		let r = re > 0;
 		re = Math.max(0, re - e);
 		let i = (te || r) && n ? 1 : 0;
 		f && (f.pull = n);
-		let o = (U || f?.held === !0) && n, s = o ? Math.min(O_, Fe()) : i ? Math.min(k_, Fe()) : 1, c = wf(O, +!!o, Mf.press, e), u = wf(k, i, Mf.hoverX, e), d = wf(A, i, Mf.hoverY, e), p = wf(j, s, Mf.press, e);
+		let o = (U || f?.held === !0) && n, s = o ? Math.min(A_, Fe()) : i ? Math.min(j_, Fe()) : 1, c = Ef(O, +!!o, Pf.press, e), u = Ef(k, i, Pf.hoverX, e), d = Ef(A, i, Pf.hoverY, e), p = Ef(j, s, Pf.press, e);
 		f && (f.grow = j.x);
 		let h = Pe(e);
 		return c || u || d || p || h || r;
 	}, Le = () => ({
 		frost: J,
-		blur: f_.blur,
-		bendCurve: f_.bendCurve,
-		bendDepth: f_.bendDepth,
-		borderAlpha: Y ? m_.alpha : m_.darkAlpha,
-		borderWidth: m_.width,
+		blur: m_.blur,
+		bendCurve: m_.bendCurve,
+		bendDepth: m_.bendDepth,
+		borderAlpha: Y ? g_.alpha : g_.darkAlpha,
+		borderWidth: g_.width,
 		color: ge,
-		saturation: f_.saturation,
+		saturation: m_.saturation,
 		borderShade: +!Y
 	}), Re = () => {
 		if (!l) return null;
@@ -21302,18 +21322,18 @@ function V_(e, t, n) {
 		}, r = t === 1 && n.x === 1 && n.y === 1 ? e : new DOMRect(e.left + (e.width - l.offsetWidth) / 2, e.top + (e.height - l.offsetHeight) / 2, l.offsetWidth, l.offsetHeight);
 		if (r.width < 2 || r.height < 2) return null;
 		B = ee(r.width, r.height);
-		let i = Q(1, Math.min(O_, Fe()), $(O.x, -.12, 1.15)), c = r.height * A_, d = ke(), p = $(h.x, 0, 1.1), C = Math.round(g.x * 128) / 128, w = a ? 0 : C;
+		let i = Q(1, Math.min(A_, Fe()), $(O.x, -.12, 1.15)), c = r.height * M_, d = ke(), p = $(h.x, 0, 1.1), C = Math.round(g.x * 128) / 128, w = a ? 0 : C;
 		d && (q = d.top < r.top ? -1 : 1);
-		let E = d ? p * Gf(0, .6, $(m.x)) : 0, D = {
+		let E = d ? p * qf(0, .6, $(m.x)) : 0, D = {
 			cx: r.left + r.width / 2,
-			cy: r.top + r.height / 2 + q * (y_.triggerSag * E - y_.triggerJolt * w) + (a ? s * Z.throw * C : 0),
+			cy: r.top + r.height / 2 + q * (x_.triggerSag * E - x_.triggerJolt * w) + (a ? s * Z.throw * C : 0),
 			hx: (r.width / 2 * i + c * k.x) * n.x - 1.5 * E + 3.2 * w,
 			hy: (r.height / 2 * i + c * A.x) * n.y + E - 2 * w
 		}, F, R = 0;
 		if (ae = !1, d && !a && !o) {
-			let e = $(m.x, -.04, 1.08), t = $(e), n = q < 0 ? r.top : r.bottom, i = q < 0 ? d.bottom : d.top, a = q < 0 ? d.top : d.bottom, o = q * y_.panelJolt * w * Gf(0, .35, t), s = Q(n - q * 6, i - q * y_.neckPull * p, Gf(0, D_, t)) + o, c = Q(n - q, a, e) + o * .5, l = Q(r.width * .3, d.width / 2, e) * (1 - .012 * w), u = Math.max(Math.abs(c - s) / 2, .5);
-			R = Gf(0, 48, q * (c - n));
-			let f = 1 - Gf(2, 2.4, r.width / r.height), h = Math.max(Q(y_.neckSoftness, y_.smallNeckSoftness, f) * p * Gf(0, 90, q * (c - n)), .05);
+			let e = $(m.x, -.04, 1.08), t = $(e), n = q < 0 ? r.top : r.bottom, i = q < 0 ? d.bottom : d.top, a = q < 0 ? d.top : d.bottom, o = q * x_.panelJolt * w * qf(0, .35, t), s = Q(n - q * 6, i - q * x_.neckPull * p, qf(0, k_, t)) + o, c = Q(n - q, a, e) + o * .5, l = Q(r.width * .3, d.width / 2, e) * (1 - .012 * w), u = Math.max(Math.abs(c - s) / 2, .5);
+			R = qf(0, 48, q * (c - n));
+			let f = 1 - qf(2, 2.4, r.width / r.height), h = Math.max(Q(x_.neckSoftness, x_.smallNeckSoftness, f) * p * qf(0, 90, q * (c - n)), .05);
 			ae = h > 2 * Math.max(q * (s - (D.cy + q * D.hy)), 0), F = {
 				x: Q(D.cx, d.left + d.width / 2, t) - D.cx,
 				y: (s + c) / 2 - D.cy,
@@ -21323,19 +21343,19 @@ function V_(e, t, n) {
 				k: h,
 				neck: {
 					x: 0,
-					w: Math.max(r.width * Q(.2, .6, $(p)), f * r.height * Q(y_.smallNeck, y_.smallNeckWide, $(p)))
+					w: Math.max(r.width * Q(.2, .6, $(p)), f * r.height * Q(x_.smallNeck, x_.smallNeckWide, $(p)))
 				},
 				fade: {
-					amount: $(y_.smallEdgeFade) * f,
-					reach: y_.smallEdgeReach
+					amount: $(x_.smallEdgeFade) * f,
+					reach: x_.smallEdgeReach
 				},
 				material: Le()
 			};
 		}
 		let z;
 		if (d && a && u) {
-			let e = Math.abs(d.height - r.height) >= Math.abs(d.width - r.width), t = m.x, n = _.x, i = $(1 - Z.pinch * (t - n), .5, 1.3), a = Math.max(Q(Q(Math.min(D.hx, D.hy), D.hx, $(Z.seed)), d.width / 2, e ? n : t) * (e ? i : 1), 1), o = Math.max(Q(D.hy, d.height / 2, e ? t : n) * (e ? 1 : i), 1), c = Q(D.cx, d.left + d.width / 2, e ? n : t), l = Q(D.cy, d.top + d.height / 2, e ? t : n) - s * Z.drop * ($(t) - Math.min(T.x, $(t))), f = Math.min(Q(Math.min(a, o), _e, Gf(Math.min(Z.cornersFrom, .99), 1, $(v.x))), a, o), p = Oe();
-			R = Gf(0, 48, 2 * Math.max(a - D.hx, o - D.hy)), F = {
+			let e = Math.abs(d.height - r.height) >= Math.abs(d.width - r.width), t = m.x, n = _.x, i = $(1 - Z.pinch * (t - n), .5, 1.3), a = Math.max(Q(Q(Math.min(D.hx, D.hy), D.hx, $(Z.seed)), d.width / 2, e ? n : t) * (e ? i : 1), 1), o = Math.max(Q(D.hy, d.height / 2, e ? t : n) * (e ? 1 : i), 1), c = Q(D.cx, d.left + d.width / 2, e ? n : t), l = Q(D.cy, d.top + d.height / 2, e ? t : n) - s * Z.drop * ($(t) - Math.min(T.x, $(t))), f = Math.min(Q(Math.min(a, o), _e, qf(Math.min(Z.cornersFrom, .99), 1, $(v.x))), a, o), p = Oe();
+			R = qf(0, 48, 2 * Math.max(a - D.hx, o - D.hy)), F = {
 				x: c - D.cx,
 				y: l - D.cy,
 				hx: a,
@@ -21351,8 +21371,8 @@ function V_(e, t, n) {
 				hx: a,
 				hy: o,
 				r: f,
-				zoomX: Q(1, $(y * $(h / y, 1 / F_, F_), .1, 1.5), $(Z.zoom)),
-				zoomY: Q(1, $(y * $(g / y, 1 / F_, F_), .1, 1.5), $(Z.zoom)),
+				zoomX: Q(1, $(y * $(h / y, 1 / L_, L_), .1, 1.5), $(Z.zoom)),
+				zoomY: Q(1, $(y * $(g / y, 1 / L_, L_), .1, 1.5), $(Z.zoom)),
 				list: p && {
 					L: d.left + u.clientLeft + p.offsetLeft,
 					T: d.top + u.clientTop + p.offsetTop,
@@ -21369,8 +21389,8 @@ function V_(e, t, n) {
 					half: Math.max(t + o * c, .5),
 					mid: e + (n - e) * i + s * Math.sign(n - e) * o * (i - c)
 				};
-			}, c = s(D.cx, D.hx, d.left + d.width / 2, d.width / 2, o ? x.x : y.x, o ? S.x : b.x), l = s(D.cy, D.hy, d.top + d.height / 2, d.height / 2, o ? y.x : x.x, o ? b.x : S.x), f = c.half, p = l.half, h = c.mid, g = l.mid, _ = Math.min(f, p), v = $(e), C = Q(Math.min(D.hx, D.hy), Math.min(_e, _), v), w = Math.min(_, Math.max(C, 2 * Wf.round * _)), T = Math.min(_, Q(C, w, 1 - Gf(Wf.roundFrom, Math.max(Wf.roundUntil, Wf.roundFrom + .01), v))), E = Oe();
-			R = Gf(0, 48, 2 * Math.max(f - D.hx, p - D.hy)), F = {
+			}, c = s(D.cx, D.hx, d.left + d.width / 2, d.width / 2, o ? x.x : y.x, o ? S.x : b.x), l = s(D.cy, D.hy, d.top + d.height / 2, d.height / 2, o ? y.x : x.x, o ? b.x : S.x), f = c.half, p = l.half, h = c.mid, g = l.mid, _ = Math.min(f, p), v = $(e), C = Q(Math.min(D.hx, D.hy), Math.min(_e, _), v), w = Math.min(_, Math.max(C, 2 * Kf.round * _)), T = Math.min(_, Q(C, w, 1 - qf(Kf.roundFrom, Math.max(Kf.roundUntil, Kf.roundFrom + .01), v))), E = Oe();
+			R = qf(0, 48, 2 * Math.max(f - D.hx, p - D.hy)), F = {
 				x: h - D.cx,
 				y: g - D.cy,
 				hx: f,
@@ -21394,15 +21414,15 @@ function V_(e, t, n) {
 				}
 			};
 		}
-		let te = $(m.x), U = d ? o ? Gf(Wf.frostFrom, Math.max(Wf.frostTo, Wf.frostFrom + .01), te) : a ? Gf(Z.frostFrom, Math.max(Z.frostTo, Z.frostFrom + .01), $(v.x)) : (1 - Gf(0, .35, $(p))) * Gf(.35, .8, te) : 0, W = {
+		let te = $(m.x), U = d ? o ? qf(Kf.frostFrom, Math.max(Kf.frostTo, Kf.frostFrom + .01), te) : a ? qf(Z.frostFrom, Math.max(Z.frostTo, Z.frostFrom + .01), $(v.x)) : (1 - qf(0, .35, $(p))) * qf(.35, .8, te) : 0, W = {
 			y: D.cy - (r.top + r.height / 2),
 			sx: 1 + (3.2 * w - 1.5 * E) / (r.width / 2),
 			sy: 1 + (E - 2 * w) / (r.height / 2)
-		}, ne = d ? .75 * q * y_.panelJolt * w * Gf(0, .35, $(m.x)) : 0, re = V(), ie = I && F && re.cover > 0 ? Gf(0, 1, te) : 0, G = $(N.x), oe = a && L && Z.closeSoft > .5 && !ve(), se = oe ? 1 - Gf(0, 1, te) : 0, K = r.height * t * (L ? re.selectReach + re.selectSpread * G : re.reach + re.spread * G), ce = M.x > .004 ? {
+		}, ne = d ? .75 * q * x_.panelJolt * w * qf(0, .35, $(m.x)) : 0, re = V(), ie = I && F && re.cover > 0 ? qf(0, 1, te) : 0, G = $(N.x), oe = a && L && Z.closeSoft > .5 && !ve(), se = oe ? 1 - qf(0, 1, te) : 0, K = r.height * t * (L ? re.selectReach + re.selectSpread * G : re.reach + re.spread * G), ce = M.x > .004 ? {
 			x: Q(Q(P.x, 0, se), F?.x ?? 0, ie),
 			y: Q(Q(P.y - W.y, 0, se), F?.y ?? 0, ie),
 			r: Q(Q(K, Math.min(K, r.height * t * Z.closeGlowReach), se), Math.max(K, 2 * re.cover * Math.hypot(F?.hx ?? 0, F?.hy ?? 0)), ie),
-			amount: Math.max(0, M.x) * re.amount * (L && !oe ? Gf(Math.min(re.selectLeave, .99), 1, te) : 1),
+			amount: Math.max(0, M.x) * re.amount * (L && !oe ? qf(Math.min(re.selectLeave, .99), 1, te) : 1),
 			blob: I || L ? 1 : 0,
 			spill: re.halo
 		} : void 0, le = {
@@ -21415,7 +21435,7 @@ function V_(e, t, n) {
 			top: pe(r.top),
 			right: pe(r.right),
 			bottom: pe(r.bottom)
-		}, he = !!H && U >= .999 && te >= Wf.labelTo;
+		}, he = !!H && U >= .999 && te >= Kf.labelTo;
 		return {
 			a: r,
 			c: d,
@@ -21441,9 +21461,9 @@ function V_(e, t, n) {
 			e && (n === r ? e.style.removeProperty(t) : e.style.getPropertyValue(t) !== n && e.style.setProperty(t, n));
 		}, n = Oe();
 		if (t(l, "--glass-sway-y", `${e.sway.y.toFixed(2)}px`, "0.00px"), t(l, "--glass-sway-sx", e.sway.sx.toFixed(4), "1.0000"), t(l, "--glass-sway-sy", e.sway.sy.toFixed(4), "1.0000"), o) {
-			let r = e.grow ? Gf(Wf.labelFrom, Math.max(Wf.labelTo, Wf.labelFrom + .01), e.t) : 0;
-			l && r > 0 != "glassMorphing" in l.dataset && (r > 0 ? l.dataset.glassMorphing = "" : delete l.dataset.glassMorphing), t(l, "--glass-label", (1 - r).toFixed(3), "1.000"), t(l, "--glass-label-blur", `${(Wf.labelBlur * r).toFixed(2)}px`, "0.00px");
-			let i = e.grow, a = i?.list, o = $((e.t - Wf.contentZoomFrom) / Math.max(1 - Wf.contentZoomFrom, .01)), s = i && a && xe > 0 ? 1 + Wf.contentZoom * (1 - o) ** 1.5 : 1, c = Math.abs(s - 1) > 5e-4, u = i && a && c && !i.alongY ? i.dir * (s - 1) * a.W / 2 : 0, d = i && a && c && i.alongY ? i.dir * (s - 1) * a.H / 2 : 0;
+			let r = e.grow ? qf(Kf.labelFrom, Math.max(Kf.labelTo, Kf.labelFrom + .01), e.t) : 0;
+			l && r > 0 != "glassMorphing" in l.dataset && (r > 0 ? l.dataset.glassMorphing = "" : delete l.dataset.glassMorphing), t(l, "--glass-label", (1 - r).toFixed(3), "1.000"), t(l, "--glass-label-blur", `${(Kf.labelBlur * r).toFixed(2)}px`, "0.00px");
+			let i = e.grow, a = i?.list, o = $((e.t - Kf.contentZoomFrom) / Math.max(1 - Kf.contentZoomFrom, .01)), s = i && a && xe > 0 ? 1 + Kf.contentZoom * (1 - o) ** 1.5 : 1, c = Math.abs(s - 1) > 5e-4, u = i && a && c && !i.alongY ? i.dir * (s - 1) * a.W / 2 : 0, d = i && a && c && i.alongY ? i.dir * (s - 1) * a.H / 2 : 0;
 			t(n, "--glass-zoom", c ? s.toFixed(4) : "", ""), t(n, "--glass-ride-x", u ? `${u.toFixed(2)}px` : "", ""), t(n, "--glass-ride-y", d ? `${d.toFixed(2)}px` : "", "");
 			let f = a ? a.L + a.W / 2 : 0, p = a ? a.T + a.H / 2 : 0, m = i && a ? [
 				a.H / 2 + (i.cy - i.hy - d - p) / s,
@@ -21451,30 +21471,30 @@ function V_(e, t, n) {
 				a.H / 2 - (i.cy + i.hy - d - p) / s,
 				a.W / 2 + (i.cx - i.hx - u - f) / s
 			] : null;
-			t(n, "--glass-clip", i && m && xe > 0 && m.some((e) => e > .5) ? `inset(${m.map((e) => `${e.toFixed(1)}px`).join(" ")} round ${(i.r / s).toFixed(1)}px)` : "", ""), t(n, "--glass-soft", L_(xe > 0 && xe < 1 ? Wf.contentBlur * (1 - xe) : 0, 1), "");
+			t(n, "--glass-clip", i && m && xe > 0 && m.some((e) => e > .5) ? `inset(${m.map((e) => `${e.toFixed(1)}px`).join(" ")} round ${(i.r / s).toFixed(1)}px)` : "", ""), t(n, "--glass-soft", z_(xe > 0 && xe < 1 ? Kf.contentBlur * (1 - xe) : 0, 1), "");
 			return;
 		}
 		if (!a) return t(n, "--glass-ride-y", `${e.ride.toFixed(2)}px`, "0.00px");
-		let r = Gf(0, Z.labelOut, e.t);
+		let r = qf(0, Z.labelOut, e.t);
 		l && r > 0 != "glassMorphing" in l.dataset && (r > 0 ? l.dataset.glassMorphing = "" : delete l.dataset.glassMorphing), t(l, "--glass-label", (1 - r).toFixed(3), "1.000"), t(l, "--glass-label-blur", `${(Z.labelBlur * r).toFixed(2)}px`, "0.00px");
 		let i = e.morph, s = i?.list, c = (t, n) => {
 			if (!e.lit) return "";
 			let r = Math.hypot(t - e.lit.x, n - e.lit.y) / Math.max(e.lit.r, 1), i = e.lit.amount * Math.exp(-r * r);
-			return i < .02 ? "" : `brightness(${(1 + i * N_.lift).toFixed(3)}) drop-shadow(0 0 ${(N_.bloom * Math.min(i, 1)).toFixed(1)}px rgb(255 255 255 / ${(N_.alpha * Math.min(i / 2, 1)).toFixed(3)}))`;
+			return i < .02 ? "" : `brightness(${(1 + i * F_.lift).toFixed(3)}) drop-shadow(0 0 ${(F_.bloom * Math.min(i, 1)).toFixed(1)}px rgb(255 255 255 / ${(F_.alpha * Math.min(i / 2, 1)).toFixed(3)}))`;
 		};
 		if (t(l, "--glass-lit", c(0, 0), ""), t(n, "--glass-list-lit", i && e.lit?.blob ? c(i.cx - e.body.cx, i.cy - e.body.cy) : "", ""), !i || !s || !e.c || Math.abs(m.x - 1) < .001 && Math.abs(_.x - 1) < .001 && v.x > .999 && T.x > .9995) {
-			for (let e of w_) t(n, e, "", "");
+			for (let e of E_) t(n, e, "", "");
 			return;
 		}
-		let u = R_(i, (s.L + s.W / 2 - (e.c.left + e.c.width / 2)) * i.zoomX, (s.T + s.H / 2 - (e.c.top + e.c.height / 2)) * i.zoomY, s.W / 2 * i.zoomX, s.H / 2 * i.zoomY), d = i.zoomX * u, f = i.zoomY * u, p = s.L + s.W / 2, h = s.T + s.H / 2, g = i.cx + (p - (e.c.left + e.c.width / 2)) * d, y = i.cy + (h - (e.c.top + e.c.height / 2)) * f, b = [
+		let u = B_(i, (s.L + s.W / 2 - (e.c.left + e.c.width / 2)) * i.zoomX, (s.T + s.H / 2 - (e.c.top + e.c.height / 2)) * i.zoomY, s.W / 2 * i.zoomX, s.H / 2 * i.zoomY), d = i.zoomX * u, f = i.zoomY * u, p = s.L + s.W / 2, h = s.T + s.H / 2, g = i.cx + (p - (e.c.left + e.c.width / 2)) * d, y = i.cy + (h - (e.c.top + e.c.height / 2)) * f, b = [
 			s.H / 2 + (i.cy - i.hy - y) / f,
 			s.W / 2 - (i.cx + i.hx - g) / d,
 			s.H / 2 - (i.cy + i.hy - y) / f,
 			s.W / 2 + (i.cx - i.hx - g) / d
-		], x = Z.contentBlur * (1 - Gf(0, 1, $(v.x)));
-		t(n, "--glass-ride-x", `${(g - p).toFixed(2)}px`, ""), t(n, "--glass-ride-y", `${(y - h).toFixed(2)}px`, ""), t(n, "--glass-zoom", `${d.toFixed(4)} ${f.toFixed(4)}`, ""), t(n, "--glass-clip", `inset(${b.map((e) => `${e.toFixed(1)}px`).join(" ")} round ${(i.r / d).toFixed(1)}px / ${(i.r / f).toFixed(1)}px)`, ""), t(n, "--glass-soft", L_(x, 2), "");
+		], x = Z.contentBlur * (1 - qf(0, 1, $(v.x)));
+		t(n, "--glass-ride-x", `${(g - p).toFixed(2)}px`, ""), t(n, "--glass-ride-y", `${(y - h).toFixed(2)}px`, ""), t(n, "--glass-zoom", `${d.toFixed(4)} ${f.toFixed(4)}`, ""), t(n, "--glass-clip", `inset(${b.map((e) => `${e.toFixed(1)}px`).join(" ")} round ${(i.r / d).toFixed(1)}px / ${(i.r / f).toFixed(1)}px)`, ""), t(n, "--glass-soft", z_(x, 2), "");
 	}, Ue = (e, t, n, r, i = 0) => {
-		let a = t.a.height * t.sc / u_;
+		let a = t.a.height * t.sc / f_;
 		return {
 			width: e.W,
 			height: e.H,
@@ -21486,19 +21506,19 @@ function V_(e, t, n) {
 			radius: 999,
 			bodyX: 0,
 			blob: t.blob,
-			bevel: u_ * .42,
+			bevel: f_ * .42,
 			shadow: .12 * Q(.55, 1, t.t),
 			shadowSoftness: 34 * Q(.6, 1, t.t),
 			shadowOffset: 22 * Q(.5, 1, t.t),
 			strength: 1 - i,
 			tune: {
-				bendCurve: Q(1.6, f_.bendCurve, i),
-				bendDepth: Q(1, f_.bendDepth, i),
-				saturation: Q(1, f_.saturation, i),
-				frostEdge: f_.frostEdge,
+				bendCurve: Q(1.6, m_.bendCurve, i),
+				bendDepth: Q(1, m_.bendDepth, i),
+				saturation: Q(1, m_.saturation, i),
+				frostEdge: m_.frostEdge,
 				fresnel: 1 - i
 			},
-			color: i > 0 ? Kf(me, ge, i) : me,
+			color: i > 0 ? Jf(me, ge, i) : me,
 			border: i > 0 ? Y ? [
 				0,
 				0,
@@ -21508,8 +21528,8 @@ function V_(e, t, n) {
 				1,
 				1
 			] : void 0,
-			borderAlpha: i > 0 ? i * (Y ? m_.alpha : m_.darkAlpha) : void 0,
-			borderWidth: i > 0 ? m_.width : void 0,
+			borderAlpha: i > 0 ? i * (Y ? g_.alpha : g_.darkAlpha) : void 0,
+			borderWidth: i > 0 ? g_.width : void 0,
 			surface: pe,
 			edgeClear: .2,
 			cursorLight: i < .5,
@@ -21522,7 +21542,7 @@ function V_(e, t, n) {
 			} : t.lit),
 			refraction: {
 				paint: (t) => {
-					let i = qf(pe), a = i !== n.fill;
+					let i = Yf(pe), a = i !== n.fill;
 					n.fill = i, t.fillStyle = i, t.fillRect(0, 0, e.W, e.H);
 					let o = t.canvas, s = `${o.width}:${o.height}:${e.L}:${e.T}:${Math.round(scrollX)}:${Math.round(scrollY)}`, d = performance.now();
 					n.ctx ||= n.canvas.getContext("2d");
@@ -21537,7 +21557,7 @@ function V_(e, t, n) {
 					}), g = d - n.at > 120, _ = h && n.scrolled;
 					n.scrolled = !1;
 					let v = !!n.ctx && (n.stale || s !== n.key && !h || !G && g && !_);
-					if (clearTimeout(n.timer), n.timer = 0, _ && g && !v && !G && mp((e) => n.timer = e, () => {
+					if (clearTimeout(n.timer), n.timer = 0, _ && g && !v && !G && gp((e) => n.timer = e, () => {
 						n.stale = !0, f && (f.repaint = !0), p && (p.repaint = !0), c?.wake();
 					}), n.ctx && v) {
 						n.stale = !1, n.key = s, n.at = d, n.size = `${o.width}:${o.height}`, n.left = e.L, n.top = e.T, n.sx = scrollX, n.sy = scrollY, (n.canvas.width !== o.width || n.canvas.height !== o.height) && (n.canvas.width = o.width, n.canvas.height = o.height), n.ctx.setTransform(1, 0, 0, 1, 0, 0), n.ctx.clearRect(0, 0, o.width, o.height), n.ctx.setTransform(t.getTransform());
@@ -21546,7 +21566,7 @@ function V_(e, t, n) {
 							touched: !1,
 							loose: !1
 						};
-						Sf(n.ctx, document.body, {
+						wf(n.ctx, document.body, {
 							origin: {
 								left: e.L,
 								top: e.T
@@ -21567,8 +21587,8 @@ function V_(e, t, n) {
 				blurCenter: .35,
 				blurEdge: 2.2,
 				frost: Q(he, J, i),
-				blur: f_.blur * i,
-				blurMix: f_.frostMix
+				blur: m_.blur * i,
+				blurMix: m_.frostMix
 			},
 			screenX: t.body.cx,
 			screenY: t.body.cy
@@ -21576,7 +21596,7 @@ function V_(e, t, n) {
 	}, We = (e, t) => ({
 		height: t,
 		paint: (t, n) => {
-			Cf(t, document.body, {
+			Tf(t, document.body, {
 				left: e.L,
 				top: e.T,
 				width: e.W,
@@ -21603,7 +21623,7 @@ function V_(e, t, n) {
 		screenY: e.grow.cy
 	} : null, Ke = () => {
 		if (!l || !c) return;
-		let t = c.resolveColor(Yf(l.parentElement));
+		let t = c.resolveColor(Zf(l.parentElement));
 		pe = [
 			t[0],
 			t[1],
@@ -21618,11 +21638,11 @@ function V_(e, t, n) {
 			0,
 			0,
 			0
-		], he = d_, J = n ? f_.tint : f_.darkTint, ge = n ? [
+		], he = p_, J = n ? m_.tint : m_.darkTint, ge = n ? [
 			1,
 			1,
 			1
-		] : f_.dark, "glassFill" in l.dataset) {
+		] : m_.dark, "glassFill" in l.dataset) {
 			let e = "glassReady" in l.dataset;
 			e && delete l.dataset.glassReady;
 			let t = c.resolveColor(getComputedStyle(l).backgroundColor);
@@ -21630,7 +21650,7 @@ function V_(e, t, n) {
 				t[0],
 				t[1],
 				t[2]
-			], he = 1, J = p_, ge = me, n = .2126 * me[0] + .7152 * me[1] + .0722 * me[2] > .5);
+			], he = 1, J = h_, ge = me, n = .2126 * me[0] + .7152 * me[1] + .0722 * me[2] > .5);
 		}
 		Y = n;
 		let r = n ? "light" : "dark";
@@ -21641,10 +21661,10 @@ function V_(e, t, n) {
 		}
 	}, qe = (e) => {
 		let t = e?.parentElement, n = e?.getContext("2d");
-		if (c = np(), !e || !t || !n || !c) return () => {};
+		if (c = ip(), !e || !t || !n || !c) return () => {};
 		let s = c;
 		l = t, t.dataset.glassAnchor = "", r && (t.dataset.glassTempo = r);
-		let d = B_(), O = [d], k = (e, t) => {
+		let d = H_(), O = [d], k = (e, t) => {
 			let n = +!!ve(), r = !!ke();
 			if (t) {
 				m.x = _.x = v.x = T.x = n, m.v = _.v = v.v = T.v = h.x = h.v = g.x = g.v = 0;
@@ -21659,17 +21679,17 @@ function V_(e, t, n) {
 			if (o) {
 				if (se = !!n, n && !r) return G = !0;
 				let t = n ? {
-					omega: 2 * Math.PI / Math.max(i() ? Rf.menu.open : Wf.open, .05),
-					zeta: 1 - $(Wf.openBounce, 0, .95)
+					omega: 2 * Math.PI / Math.max(i() ? Bf.menu.open : Kf.open, .05),
+					zeta: 1 - $(Kf.openBounce, 0, .95)
 				} : {
-					omega: 2 * Math.PI / Math.max(i() ? Rf.menu.close : Wf.close, .05),
-					zeta: 1 - $(Wf.closeBounce, 0, .95)
+					omega: 2 * Math.PI / Math.max(i() ? Bf.menu.close : Kf.close, .05),
+					zeta: 1 - $(Kf.closeBounce, 0, .95)
 				};
-				G = wf(m, n, t, e);
-				let a = i() ? Rf.menu.open / Math.max(Wf.open, .05) : 1, o = (e, r) => n ? {
+				G = Ef(m, n, t, e);
+				let a = i() ? Bf.menu.open / Math.max(Kf.open, .05) : 1, o = (e, r) => n ? {
 					omega: 2 * Math.PI / Math.max(e * a, .05),
 					zeta: 1 - $(r, 0, .95)
-				} : t, s = wf(y, n, o(Wf.reach, Wf.reachBounce), e), c = wf(b, n, o(Wf.size, Wf.sizeBounce), e), l = wf(x, n, o(Wf.reachAcross, Wf.reachAcrossBounce), e), u = wf(S, n, o(Wf.sizeAcross, Wf.sizeAcrossBounce), e);
+				} : t, s = Ef(y, n, o(Kf.reach, Kf.reachBounce), e), c = Ef(b, n, o(Kf.size, Kf.sizeBounce), e), l = Ef(x, n, o(Kf.reachAcross, Kf.reachAcrossBounce), e), u = Ef(S, n, o(Kf.sizeAcross, Kf.sizeAcrossBounce), e);
 				if (G = G || s || c || l || u, we(n, e, !1), !n && m.x <= .012 && Math.abs(m.v) <= .15) {
 					m.x = m.v = 0;
 					for (let e of C) e.x = e.v = 0;
@@ -21678,14 +21698,14 @@ function V_(e, t, n) {
 				return G;
 			}
 			if (i()) {
-				let t = a ? Rf.morph : Rf.stretch;
+				let t = a ? Bf.morph : Bf.stretch;
 				e *= n ? t.open : t.close;
 			}
 			if (n) E = 0, Ae = !1;
 			else if (a && ue === null && m.x > .004 && E < Z.closeDelay) return E += e, G = !0;
 			let s = a && Z.closeSoft > .5;
 			if (!n && ue === null && ce.length > 1 && m.x > .004 && !s) {
-				let e = (u?.querySelectorAll(b_).length ?? 0) * y_.itemsGap + y_.itemsFade, t = ce.length - 1, n = (t) => a ? Math.abs(t.open - 1) < .012 && Math.abs(t.cross - 1) < .012 && t.calm > .95 && Math.abs(t.rc) < .01 && t.drop > .995 : t.open >= .995 && t.bridge <= .02 && t.reveal >= e;
+				let e = (u?.querySelectorAll(S_).length ?? 0) * x_.itemsGap + x_.itemsFade, t = ce.length - 1, n = (t) => a ? Math.abs(t.open - 1) < .012 && Math.abs(t.cross - 1) < .012 && t.calm > .95 && Math.abs(t.rc) < .01 && t.drop > .995 : t.open >= .995 && t.bridge <= .02 && t.reveal >= e;
 				for (; t > 0 && n(ce[t]);) t--;
 				ue = ce[Math.min(t + 1, ce.length - 1)].t;
 			}
@@ -21694,7 +21714,7 @@ function V_(e, t, n) {
 				ce = ce.filter((t) => t.t <= e), le = e, ue = null, m.v = _.v = v.v = h.v = g.v = 0, se = m.x > .02;
 			}
 			if (ue !== null) {
-				if (ue -= e * (a ? Z.closePace : y_.closeSpeed / Math.max(y_.openSpeed, .1)), ue <= 0) return ue = null, ce = [], m.x = m.v = _.x = _.v = v.x = v.v = T.x = T.v = h.x = h.v = g.x = g.v = 0, se = K = oe = !1, we(0, e, !0), je(), ye(), Me(), G = Ae;
+				if (ue -= e * (a ? Z.closePace : x_.closeSpeed / Math.max(x_.openSpeed, .1)), ue <= 0) return ue = null, ce = [], m.x = m.v = _.x = _.v = v.x = v.v = T.x = T.v = h.x = h.v = g.x = g.v = 0, se = K = oe = !1, we(0, e, !0), je(), ye(), Me(), G = Ae;
 				let t = ce.length - 2;
 				for (; t > 0 && ce[t].t > ue;) t--;
 				let n = ce[t], r = ce[t + 1], i = $((ue - n.t) / Math.max(r.t - n.t, 1e-4));
@@ -21708,19 +21728,19 @@ function V_(e, t, n) {
 				n && !se && (se = !0, m.x > .02 ? w = Math.max(Z.openDelay, Z.dropDelay) : (w = 0, g.v += Z.kick / r)), n || (se = !1);
 				let i = n === 1 && w < Z.openDelay;
 				n && (w += e);
-				let a = i || wf(m, n, n ? {
+				let a = i || Ef(m, n, n ? {
 					omega: Z.openSpeed,
 					zeta: Z.openDamping
-				} : t, e), o = i || wf(_, n, n ? {
+				} : t, e), o = i || Ef(_, n, n ? {
 					omega: Z.crossSpeed,
 					zeta: Z.crossDamping
-				} : t, e), c = i || wf(v, n, n ? {
+				} : t, e), c = i || Ef(v, n, n ? {
 					omega: Z.calmSpeed,
 					zeta: 1
-				} : t, e), l = n === 1 && w >= Z.dropDelay, u = n === 1 && !l || wf(T, l ? 1 : n, n ? {
+				} : t, e), l = n === 1 && w >= Z.dropDelay, u = n === 1 && !l || Ef(T, l ? 1 : n, n ? {
 					omega: Z.dropSpeed,
 					zeta: Math.min(Z.dropDamping, 1)
-				} : t, e), d = wf(g, 0, n || Ae ? {
+				} : t, e), d = Ef(g, 0, n || Ae ? {
 					omega: Z.swingSpeed / Math.sqrt(r),
 					zeta: Math.min(Z.swingDamping, .999)
 				} : t, e);
@@ -21736,20 +21756,20 @@ function V_(e, t, n) {
 					drop: T.x
 				})), G);
 			}
-			let c = Math.max(y_.weight, .1), l = y_.kick / c, d = wf(m, n, n ? {
-				omega: y_.openSpeed,
-				zeta: y_.openDamping
+			let c = Math.max(x_.weight, .1), l = x_.kick / c, d = Ef(m, n, n ? {
+				omega: x_.openSpeed,
+				zeta: x_.openDamping
 			} : {
-				omega: y_.closeSpeed,
+				omega: x_.closeSpeed,
 				zeta: .7
-			}, e), f = r && (!n || m.x < y_.detachAt), p = wf(h, +!!f, f || !n ? T_ : K ? E_ : {
-				omega: y_.snapSpeed,
+			}, e), f = r && (!n || m.x < x_.detachAt), p = Ef(h, +!!f, f || !n ? D_ : K ? O_ : {
+				omega: x_.snapSpeed,
 				zeta: 1
 			}, e);
 			n && !se && m.x > .02 && (se = !0, g.v += l * .5), n || (se = K = !1), oe && !ae && n && !K && (K = !0, g.v += l), !oe && ae && !n && (g.v += l * .5), oe = ae;
-			let k = wf(g, 0, {
-				omega: y_.recoilSpeed / Math.sqrt(c),
-				zeta: Math.min(y_.recoilDamping, .999)
+			let k = Ef(g, 0, {
+				omega: x_.recoilSpeed / Math.sqrt(c),
+				zeta: Math.min(x_.recoilDamping, .999)
 			}, e);
 			k && Math.abs(g.x) < .006 && Math.abs(g.v) < .02 && (g.x = g.v = 0, k = !1);
 			let A = we(n, e, !1);
@@ -21783,13 +21803,13 @@ function V_(e, t, n) {
 				let n = Ve();
 				if (!n || (He(n), n.onPanel || n.grow && n.parted && de)) return null;
 				let { a: r } = n, i = a ? Math.ceil(Math.abs(Z.throw) * Z.kick / (Math.sqrt(Math.max(Z.weight, .1)) * Math.max(Z.swingSpeed, 1))) : 0, o = Math.ceil(Math.max(0, n.stretch.x - 1) * r.width * .5), s = Math.ceil(Math.max(0, n.stretch.y - 1) * r.height * .5), c = {
-					L: Math.floor(r.left - h_ - o),
-					T: Math.floor(r.top - h_ - i - s),
-					W: Math.ceil(r.width + 2 * (h_ + o)) + 1,
-					H: Math.ceil(r.height * 1.8 + 2 * (h_ + s) + i) + 1
+					L: Math.floor(r.left - __ - o),
+					T: Math.floor(r.top - __ - i - s),
+					W: Math.ceil(r.width + 2 * (__ + o)) + 1,
+					H: Math.ceil(r.height * 1.8 + 2 * (__ + s) + i) + 1
 				}, l = n.sc * n.stretch.x, u = n.sc * n.stretch.y;
 				Ee(e, "transform-origin", `${r.left + r.width / 2 - c.L}px ${r.top + r.height / 2 - c.T}px`), Ee(e, "scale", l === 1 && u === 1 ? "" : l === u ? (1 / l).toFixed(6) : `${(1 / l).toFixed(6)} ${(1 / u).toFixed(6)}`);
-				let f = g_;
+				let f = v_;
 				return Ee(e, "clip-path", n.c && de && !n.parted ? `inset(${n.seam.top - c.T - f}px ${c.L + c.W - n.seam.right - f}px ${c.T + c.H - n.seam.bottom - f}px ${n.seam.left - c.L - f}px)` : ""), {
 					...Ue(c, n, d, Me, n.grow ? n.card : 0),
 					reflection: We(c, r.height),
@@ -21808,11 +21828,11 @@ function V_(e, t, n) {
 		};
 		f = A;
 		let j = () => t.matches(":disabled, [aria-disabled='true']"), N = (e) => {
-			j() || e.button > 0 || Lf.has(e) || (U = !0, Ne(e.clientX, e.clientY), Me());
+			j() || e.button > 0 || zf.has(e) || (U = !0, Ne(e.clientX, e.clientY), Me());
 		}, P = () => {
 			U = !1, Me();
 		}, I = null, L = (e) => {
-			if (Lf.has(e) || e.button !== 0 || e.pointerType === "touch" || !(e.target instanceof Element)) return;
+			if (zf.has(e) || e.button !== 0 || e.pointerType === "touch" || !(e.target instanceof Element)) return;
 			let n = e.target.closest("[aria-haspopup]");
 			n && t.contains(n) && !n.matches(":disabled, [data-disabled], [aria-disabled='true']") && (n.getAttribute("aria-expanded") === "true" || ve() || (e.stopPropagation(), I = {
 				id: e.pointerId,
@@ -21843,7 +21863,7 @@ function V_(e, t, n) {
 				altKey: e.altKey,
 				metaKey: e.metaKey
 			});
-			Lf.add(n), t.control.dispatchEvent(n), Me();
+			zf.add(n), t.control.dispatchEvent(n), Me();
 		}, B = (e) => {
 			e.pointerType !== "mouse" || j() || (te = !0, Me());
 		}, ee = () => {
@@ -21887,10 +21907,10 @@ function V_(e, t, n) {
 		setPanel: (e, t, n) => {
 			let r = e?.parentElement, i = e?.getContext("2d");
 			if (!e || !r || !i) return () => {};
-			let l = np();
+			let l = ip();
 			if (!l) return r.dataset.glassOff = "", () => {};
 			c = l, u = r, d = t;
-			let m = Je = B_(), h = {
+			let m = Je = H_(), h = {
 				canvas: e,
 				ctx: i,
 				dirty: !0,
@@ -21901,11 +21921,11 @@ function V_(e, t, n) {
 					t && Ke();
 					let r = Ve();
 					if (!r?.c || r.t < .004 && !ve()) return de = !1, null;
-					let { a: i, c: o } = r, c = Math.floor(Math.min(i.left, o.left) - __), l = a ? s * Z.drop : 0, u = Math.floor(Math.min(i.top, o.top) - __ - Math.max(l, 0)), d = {
+					let { a: i, c: o } = r, c = Math.floor(Math.min(i.left, o.left) - y_), l = a ? s * Z.drop : 0, u = Math.floor(Math.min(i.top, o.top) - y_ - Math.max(l, 0)), d = {
 						L: c,
 						T: u,
-						W: Math.ceil(Math.max(i.right, o.right) + __ - c),
-						H: Math.ceil(Math.max(i.bottom, o.bottom) + v_ + Math.max(-l, 0) - u)
+						W: Math.ceil(Math.max(i.right, o.right) + y_ - c),
+						H: Math.ceil(Math.max(i.bottom, o.bottom) + b_ + Math.max(-l, 0) - u)
 					}, p = r.seam.left - c, h = r.seam.top - u;
 					if (Ee(e, "clip-path", r.parted || r.morph ? "" : `path(evenodd,"M0 0H${d.W}V${d.H}H0Z M${p} ${h}H${r.seam.right - c}V${r.seam.bottom - u}H${p}Z")`), n && r.blob) {
 						let e = r.body.cx + r.blob.x, t = r.body.cy + r.blob.y;
@@ -21954,10 +21974,10 @@ function V_(e, t, n) {
 			};
 			p = h;
 			let g = (e) => !!e && !e.matches("[data-disabled], [aria-disabled='true']"), _ = (e) => {
-				e.button > 0 || !(e.target instanceof Element) || !g(e.target.closest(x_)) || (Ne(e.clientX, e.clientY, 1, !0), Me());
+				e.button > 0 || !(e.target instanceof Element) || !g(e.target.closest(C_)) || (Ne(e.clientX, e.clientY, 1, !0), Me());
 			}, v = (e) => {
 				if (e.key !== "Enter" && e.key !== " ") return;
-				let t = document.activeElement?.closest(x_) ?? r.querySelector(`${b_}[data-highlighted]`);
+				let t = document.activeElement?.closest(C_) ?? r.querySelector(`${S_}[data-highlighted]`);
 				if (!g(t) || !r.contains(t)) return;
 				let n = t.getBoundingClientRect();
 				Ne(n.left + n.width / 2, n.top + n.height / 2, 1, !0), Me();
@@ -21992,7 +22012,7 @@ function V_(e, t, n) {
 		}
 	};
 }
-var H_ = "[position-try-fallbacks:none]! data-[side=bottom]:-translate-y-1/2 data-[side=top]:translate-y-1/2 data-[side=bottom]:[transform:translateY(calc(var(--anchor-height)*-0.5))] data-[side=top]:[transform:translateY(calc(var(--anchor-height)*0.5))]", U_ = "data-[side=bottom]:[transform:translateY(calc(var(--anchor-height)*-1))] data-[side=top]:[transform:translateY(var(--anchor-height))]", W_ = (0, k.createContext)(null), G_ = {
+var W_ = "[position-try-fallbacks:none]! data-[side=bottom]:-translate-y-1/2 data-[side=top]:translate-y-1/2 data-[side=bottom]:[transform:translateY(calc(var(--anchor-height)*-0.5))] data-[side=top]:[transform:translateY(calc(var(--anchor-height)*0.5))]", G_ = "data-[side=bottom]:[transform:translateY(calc(var(--anchor-height)*-1))] data-[side=top]:[transform:translateY(var(--anchor-height))]", K_ = (0, k.createContext)(null), q_ = {
 	position: "absolute",
 	zIndex: -1,
 	maxWidth: "none",
@@ -22000,13 +22020,13 @@ var H_ = "[position-try-fallbacks:none]! data-[side=bottom]:-translate-y-1/2 dat
 	width: 0,
 	height: 0
 };
-function K_({ popup: e }) {
+function J_({ popup: e }) {
 	let t = (0, k.useRef)(null), n = (0, k.useRef)(null), r = (0, k.useRef)(null);
 	return (0, k.useEffect)(() => e.setPanel(t.current, n.current, r.current), [e]), /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [
 		/* @__PURE__ */ (0, X.jsx)("canvas", {
 			ref: t,
 			"aria-hidden": !0,
-			style: G_
+			style: q_
 		}),
 		/* @__PURE__ */ (0, X.jsx)("span", {
 			ref: n,
@@ -22020,23 +22040,23 @@ function K_({ popup: e }) {
 		})
 	] });
 }
-function q_({ popup: e }) {
+function Y_({ popup: e }) {
 	let t = (0, k.useRef)(null);
 	return (0, k.useEffect)(() => e.setTrigger(t.current), [e]), /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [
-		/* @__PURE__ */ (0, X.jsx)(wp, {}),
+		/* @__PURE__ */ (0, X.jsx)(Ep, {}),
 		/* @__PURE__ */ (0, X.jsx)("style", {
 			href: "liquid-glass-popup",
 			precedence: "default",
-			children: z_
+			children: V_
 		}),
 		/* @__PURE__ */ (0, X.jsx)("canvas", {
 			ref: t,
 			"aria-hidden": !0,
-			style: G_
+			style: q_
 		})
 	] });
 }
-function J_({ children: e, delay: t = 0, className: n }) {
+function X_({ children: e, delay: t = 0, className: n }) {
 	return /* @__PURE__ */ (0, X.jsxs)("span", {
 		className: n,
 		children: [/* @__PURE__ */ (0, X.jsx)("span", {
@@ -22053,9 +22073,9 @@ function J_({ children: e, delay: t = 0, className: n }) {
 		})]
 	});
 }
-var Y_ = (e) => k.Children.map(e, (e) => typeof e == "string" && e.trim() ? /* @__PURE__ */ (0, X.jsx)(J_, { children: e }) : e);
-function X_({ matchWidth: e = !1, opening: t = "stretch", from: n = "top", tempo: r } = {}) {
-	let i = (0, k.useMemo)(() => V_(e, t, n), [
+var Z_ = (e) => k.Children.map(e, (e) => typeof e == "string" && e.trim() ? /* @__PURE__ */ (0, X.jsx)(X_, { children: e }) : e);
+function Q_({ matchWidth: e = !1, opening: t = "stretch", from: n = "top", tempo: r } = {}) {
+	let i = (0, k.useMemo)(() => U_(e, t, n), [
 		e,
 		t,
 		n
@@ -22063,27 +22083,27 @@ function X_({ matchWidth: e = !1, opening: t = "stretch", from: n = "top", tempo
 	return i.setTempo(r), i;
 }
 // ui/src/components/liquid-glass/glass-button-group.tsx
-var Z_ = (0, k.createContext)({
+var $_ = (0, k.createContext)({
 	size: "md",
 	vertical: !1
-}), Q_ = (0, k.createContext)(!1);
-function $_({ children: e, orientation: t, disabled: n, loop: r, ...i }) {
-	return (0, k.useContext)(Q_) ? /* @__PURE__ */ (0, X.jsx)(c_, {
+}), e1 = (0, k.createContext)(!1);
+function t1({ children: e, orientation: t, disabled: n, loop: r, ...i }) {
+	return (0, k.useContext)(e1) ? /* @__PURE__ */ (0, X.jsx)(u_, {
 		disabled: n,
 		...i,
 		children: e
-	}) : /* @__PURE__ */ (0, X.jsx)(o_, {
+	}) : /* @__PURE__ */ (0, X.jsx)(c_, {
 		orientation: t,
 		disabled: n,
 		loop: r,
 		...i,
-		children: /* @__PURE__ */ (0, X.jsx)(Q_.Provider, {
+		children: /* @__PURE__ */ (0, X.jsx)(e1.Provider, {
 			value: !0,
 			children: e
 		})
 	});
 }
-var e1 = {
+var n1 = {
 	sm: {
 		pad: "p-0.5",
 		stacked: "rounded-[16px]"
@@ -22096,32 +22116,32 @@ var e1 = {
 		pad: "p-1",
 		stacked: "rounded-[24px]"
 	}
-}, t1 = {
+}, r1 = {
 	sm: "h-3.5",
 	md: "h-4",
 	lg: "h-5"
-}, n1 = {
+}, i1 = {
 	sm: "h-7 min-w-7 gap-1.5 px-3 text-[13px] [&_svg]:size-3.5",
 	md: "h-8 min-w-8 gap-2 px-3.5 text-sm [&_svg]:size-4",
 	lg: "h-10 min-w-10 gap-2 px-4.5 text-[15px] [&_svg]:size-[18px]"
-}, r1 = {
+}, a1 = {
 	sm: 12,
 	md: 14,
 	lg: 18
-}, i1 = {
+}, o1 = {
 	sm: 6,
 	md: 8,
 	lg: 8
-}, a1 = 1200, o1 = {
+}, s1 = 1200, c1 = {
 	shadowOffset: .35,
 	shadowSoftness: .35
-}, s1 = "bg-white text-neutral-900", c1 = {
+}, l1 = "bg-white text-neutral-900", u1 = {
 	clear: "border border-black/10 bg-white/60 text-neutral-900 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900",
 	tinted: ""
 };
-function l1({ children: e, orientation: t = "horizontal", size: n = "md", material: r = "tinted", tint: i, disabled: a, loop: o, tempo: s, className: c = "", ...l }) {
-	let u = t === "vertical", d = (0, k.useContext)(W_);
-	if (k.Children.toArray(e).some((e) => (0, k.isValidElement)(e) && e.type === l1)) return /* @__PURE__ */ (0, X.jsx)($_, {
+function d1({ children: e, orientation: t = "horizontal", size: n = "md", material: r = "tinted", tint: i, disabled: a, loop: o, tempo: s, className: c = "", ...l }) {
+	let u = t === "vertical", d = (0, k.useContext)(K_);
+	if (k.Children.toArray(e).some((e) => (0, k.isValidElement)(e) && e.type === d1)) return /* @__PURE__ */ (0, X.jsx)(t1, {
 		orientation: t,
 		disabled: a,
 		loop: o,
@@ -22130,21 +22150,21 @@ function l1({ children: e, orientation: t = "horizontal", size: n = "md", materi
 		...l,
 		children: e
 	});
-	let f = r === "tinted" && !/(^|\s)!?bg-/.test(c) ? s1 : "", p = /(^|\s)!?rounded-/.test(c) ? "" : u ? e1[n].stacked : "rounded-full";
-	return /* @__PURE__ */ (0, X.jsxs)($_, {
+	let f = r === "tinted" && !/(^|\s)!?bg-/.test(c) ? l1 : "", p = /(^|\s)!?rounded-/.test(c) ? "" : u ? n1[n].stacked : "rounded-full";
+	return /* @__PURE__ */ (0, X.jsxs)(t1, {
 		orientation: t,
 		disabled: a,
 		loop: o,
 		"data-glass-host": "",
 		"data-glass-tempo": s,
 		"data-glass-fill": d && r === "tinted" ? "" : void 0,
-		className: `inline-flex shrink-0 ${u ? "flex-col items-stretch" : "items-center"} ${p} ${e1[n].pad} font-semibold whitespace-nowrap select-none ${c1[r]} ${f} ${c}`,
+		className: `inline-flex shrink-0 ${u ? "flex-col items-stretch" : "items-center"} ${p} ${n1[n].pad} font-semibold whitespace-nowrap select-none ${u1[r]} ${f} ${c}`,
 		...l,
-		children: [d ? /* @__PURE__ */ (0, X.jsx)(q_, { popup: d }) : /* @__PURE__ */ (0, X.jsx)(Tp, {
+		children: [d ? /* @__PURE__ */ (0, X.jsx)(Y_, { popup: d }) : /* @__PURE__ */ (0, X.jsx)(Dp, {
 			material: r,
 			tint: i,
-			optics: u ? o1 : void 0
-		}), /* @__PURE__ */ (0, X.jsx)(Z_.Provider, {
+			optics: u ? c1 : void 0
+		}), /* @__PURE__ */ (0, X.jsx)($_.Provider, {
 			value: {
 				size: n,
 				vertical: u
@@ -22153,34 +22173,34 @@ function l1({ children: e, orientation: t = "horizontal", size: n = "md", materi
 		})]
 	});
 }
-function u1({ children: e, asChild: t = !1, reveal: n, className: r = "", type: i = "button", ...a }) {
-	let { size: o } = (0, k.useContext)(Z_), s = (0, k.useContext)(Q_), c = `inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full ${n1[o]} outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 [&_svg]:shrink-0`, [l, u] = (0, k.useState)(!1), d = (0, k.useRef)(0);
+function f1({ children: e, asChild: t = !1, reveal: n, className: r = "", type: i = "button", ...a }) {
+	let { size: o } = (0, k.useContext)($_), s = (0, k.useContext)(e1), c = `inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full ${i1[o]} outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 [&_svg]:shrink-0`, [l, u] = (0, k.useState)(!1), d = (0, k.useRef)(0);
 	(0, k.useEffect)(() => () => clearTimeout(d.current), []);
 	let f = n !== void 0 && !t, p = (e, t, n = 0) => {
 		clearTimeout(d.current);
 		let r = () => {
-			u(t), Cp(e.closest("[role=\"toolbar\"]") ?? e.closest("[data-glass-host]") ?? e);
+			u(t), Tp(e.closest("[role=\"toolbar\"]") ?? e.closest("[data-glass-host]") ?? e);
 		};
 		n ? d.current = window.setTimeout(r, n) : r();
 	}, { onPointerEnter: m, onPointerLeave: h, onFocus: g, onBlur: _, style: v, ...y } = a, b = f ? {
 		"aria-label": n,
 		...y,
 		style: {
-			"--glass-gap": `${i1[o]}px`,
+			"--glass-gap": `${o1[o]}px`,
 			...v,
-			paddingInline: `calc(${r1[o]}px * max(var(--glass-open, 0), ${+!!l}))`
+			paddingInline: `calc(${a1[o]}px * max(var(--glass-open, 0), ${+!!l}))`
 		},
 		onPointerEnter: (e) => (m?.(e), p(e.currentTarget, !0)),
-		onPointerLeave: (e) => (h?.(e), p(e.currentTarget, !1, e.pointerType === "touch" ? a1 : 0)),
+		onPointerLeave: (e) => (h?.(e), p(e.currentTarget, !1, e.pointerType === "touch" ? s1 : 0)),
 		onFocus: (e) => (g?.(e), e.currentTarget.matches(":focus-visible") && p(e.currentTarget, !0)),
 		onBlur: (e) => (_?.(e), p(e.currentTarget, !1))
-	} : a, x = f ? `transition-[padding] ${bp}` : "", S = f ? /* @__PURE__ */ (0, X.jsx)(xp, {
+	} : a, x = f ? `transition-[padding] ${Sp}` : "", S = f ? /* @__PURE__ */ (0, X.jsx)(Cp, {
 		word: n,
 		shown: l,
 		keep: !0,
 		children: e
-	}) : /* @__PURE__ */ (0, X.jsx)(yp, { children: e });
-	if (s) return /* @__PURE__ */ (0, X.jsx)(s_, {
+	}) : /* @__PURE__ */ (0, X.jsx)(xp, { children: e });
+	if (s) return /* @__PURE__ */ (0, X.jsx)(l_, {
 		render: t ? k.Children.only(e) : void 0,
 		type: i,
 		className: `${c} ${x} ${r}`,
@@ -22201,16 +22221,16 @@ function u1({ children: e, asChild: t = !1, reveal: n, className: r = "", type: 
 		children: S
 	});
 }
-function d1({ className: e = "" }) {
-	let { size: t, vertical: n } = (0, k.useContext)(Z_), r = (0, k.useContext)(Q_), i = /* @__PURE__ */ (0, X.jsx)("span", {
+function p1({ className: e = "" }) {
+	let { size: t, vertical: n } = (0, k.useContext)($_), r = (0, k.useContext)(e1), i = /* @__PURE__ */ (0, X.jsx)("span", {
 		role: "separator",
 		"aria-orientation": n ? "horizontal" : "vertical",
-		className: `shrink-0 bg-current opacity-20 ${n ? "mx-2.5 my-0.5 h-px" : `mx-0.5 ${t1[t]} w-px`} ${e}`
+		className: `shrink-0 bg-current opacity-20 ${n ? "mx-2.5 my-0.5 h-px" : `mx-0.5 ${r1[t]} w-px`} ${e}`
 	});
-	return r ? /* @__PURE__ */ (0, X.jsx)(l_, { render: i }) : i;
+	return r ? /* @__PURE__ */ (0, X.jsx)(d_, { render: i }) : i;
 }
 // ui/src/components/liquid-glass/glass-counter.tsx
-var f1 = {
+var m1 = {
 	stepDur: 130,
 	stagger: 90,
 	ease: [
@@ -22230,7 +22250,7 @@ var f1 = {
 	landDur: 740,
 	landPeak: 1.03
 };
-function p1([e, t, n, r]) {
+function h1([e, t, n, r]) {
 	let i = (e, t, n) => 3 * e * n * (1 - n) * (1 - n) + 3 * t * n * n * (1 - n) + n * n * n;
 	return (a) => {
 		if (a <= 0) return 0;
@@ -22240,27 +22260,27 @@ function p1([e, t, n, r]) {
 		return i(t, r, c);
 	};
 }
-p1(f1.ease);
-function m1(e) {
+h1(m1.ease);
+function g1(e) {
 	return e >= 1 ? 0 : Math.exp(-3 * e) * Math.cos(3 * Math.PI * e) * (1 - e);
 }
 (() => {
 	let e = 0;
-	for (let t = 1; t < 400; t++) e = Math.min(e, m1(t / 400));
+	for (let t = 1; t < 400; t++) e = Math.min(e, g1(t / 400));
 	return -e;
 })();
 // node_modules/@ui-sdk/core/dist/foundation/popups/modal-attribute.js
-function h1(e) {
+function _1(e) {
 	if (e !== null) return e === "false" ? !1 : e === "pointer" || e === "trap-focus" ? e : !0;
 }
 // node_modules/@ui-sdk/core/dist/foundation/popups/popup-slots.js
-function g1(e, t, n, r, i) {
+function v1(e, t, n, r, i) {
 	e.press?.keydown(t, n, r, i) || e.focus?.keydown(t) || e.popup.triggerKeydown(t);
 }
-function _1(e, t, n) {
-	ba(n, t) && e.popup.keydown(t);
+function y1(e, t, n) {
+	Sa(n, t) && e.popup.keydown(t);
 }
-function v1(e, t, n, r) {
+function b1(e, t, n, r) {
 	let { preset: i, control: a, contentProps: o, triggerElement: s, element: c, popup: l, press: u, rules: d, presentation: f } = t, { placement: p } = i;
 	i.resetStyles?.bind(e);
 	let m = !!o(n).inline;
@@ -22271,18 +22291,18 @@ function v1(e, t, n, r) {
 			side: i.side,
 			align: "center"
 		}, c("arrow")) : void 0,
-		rendered: r && ((e) => $n(r, e)),
+		rendered: r && ((e) => tr(r, e)),
 		initialFocus: u && (() => u.initialFocus(l.element(), o().initialFocus, d?.preferredFocus)),
 		backdrop: () => c("backdrop"),
 		...d?.bind?.()
 	});
 }
-function y1(e, t) {
+function x1(e, t) {
 	return e.get().trigger === null && e.set({ trigger: t }), () => {
 		e.get().trigger === t && !e.get().open && e.set({ trigger: null });
 	};
 }
-function b1(e) {
+function S1(e) {
 	return e({
 		props: {
 			id: "id",
@@ -22303,15 +22323,15 @@ function b1(e) {
 			pointerleave: (e, { api: t }) => t.internal.hover?.leave(e),
 			focusin: (e, { api: t, key: n, props: r }) => !r.disabled && t.internal.focus?.enter(n, r.payload, e),
 			focusout: (e, { api: t }) => t.internal.focus?.leave(e),
-			keydown: (e, { api: t, el: n, key: r, props: i }) => n && g1(t.internal, e, n, r, i)
+			keydown: (e, { api: t, el: n, key: r, props: i }) => n && v1(t.internal, e, n, r, i)
 		},
 		press: ({ api: e, key: t, props: n }, r) => e.internal.press?.press(t, n, r),
 		bind(e, { api: t, key: n, id: r, store: i }) {
-			return y1(i, n);
+			return x1(i, n);
 		}
 	});
 }
-function x1(e) {
+function C1(e) {
 	return e({
 		props: {
 			side: "string",
@@ -22326,7 +22346,7 @@ function x1(e) {
 			finalFocus: "string",
 			keepMounted: "boolean"
 		},
-		connect: va,
+		connect: ba,
 		role: (e, { api: t }) => t.internal.role,
 		roles: [
 			"dialog",
@@ -22345,38 +22365,38 @@ function x1(e) {
 		attrs: (e, { id: t, api: n }) => {
 			let { role: r, press: i, triggerName: a } = n.internal;
 			return {
-				...$a(e, t),
+				...to(e, t),
 				tabindex: r === "tooltip" ? void 0 : "-1",
 				...i?.contentAttrs(e, t, r),
 				...a?.contentAttrs(e, t)
 			};
 		},
 		on: {
-			keydown: (e, { api: t, el: n }) => n && _1(t.internal, e, n),
+			keydown: (e, { api: t, el: n }) => n && y1(t.internal, e, n),
 			pointerenter: (e, { api: t }) => t.internal.hover?.enter(e),
 			pointerleave: (e, { api: t }) => t.internal.hover?.leaveContent(e)
 		},
 		bind(e, t) {
-			return xo(t.store, "titled"), v1(e, t.api.internal, t.key, t);
+			return Co(t.store, "titled"), b1(e, t.api.internal, t.key, t);
 		}
 	});
 }
-function S1(e) {
+function w1(e) {
 	return e({ present: (e) => e.presentation === "sheet" });
 }
-function C1(e) {
+function T1(e) {
 	return e({
 		attrs: (e, { id: t }) => ({ id: `${t}-title` }),
-		bind: (e, { store: t }) => bo(t, "titled", { now: !0 })
+		bind: (e, { store: t }) => So(t, "titled", { now: !0 })
 	});
 }
-function w1(e) {
+function E1(e) {
 	return e({
 		attrs: (e, { id: t }) => ({ id: `${t}-description` }),
-		bind: (e, { store: t }) => bo(t, "described", { now: !0 })
+		bind: (e, { store: t }) => So(t, "described", { now: !0 })
 	});
 }
-function T1(e) {
+function D1(e) {
 	return e({
 		attrs: () => ({ type: "button" }),
 		press: ({ api: e }, t) => e.internal.control.hide({
@@ -22385,12 +22405,12 @@ function T1(e) {
 		})
 	});
 }
-function E1(e) {
+function O1(e) {
 	return e({
 		state: (e) => ({ open: e.open }),
 		attrs: (e) => ({
 			"aria-hidden": "true",
-			...Ei(e.open)
+			...Oi(e.open)
 		}),
 		bind(e, { api: t }) {
 			t.internal.popup.checkPlacement();
@@ -22398,14 +22418,14 @@ function E1(e) {
 	});
 }
 // node_modules/@ui-sdk/core/dist/components/popover/popover.js
-function D1(e) {
-	let t = To(e, { preset: yu });
+function k1(e) {
+	let t = Do(e, { preset: xu });
 	return {
 		...t,
-		internal: Object.assign(t.internal, { shortcutOf: (t) => Au(e, "trigger", t, { beside: !0 }) })
+		internal: Object.assign(t.internal, { shortcutOf: (t) => Mu(e, "trigger", t, { beside: !0 }) })
 	};
 }
-var O1 = /* @__PURE__ */ yr({
+var A1 = /* @__PURE__ */ xr({
 	name: "popover",
 	options: {
 		container: "value",
@@ -22414,7 +22434,7 @@ var O1 = /* @__PURE__ */ yr({
 		onOpenChange: "callback",
 		onOpenChangeComplete: "callback",
 		onPayloadChange: "callback",
-		modal: h1,
+		modal: _1,
 		openOnHover: "boolean",
 		delay: "number",
 		closeDelay: "number",
@@ -22424,13 +22444,13 @@ var O1 = /* @__PURE__ */ yr({
 		onDismissAttempt: "callback"
 	},
 	state: (e) => ({
-		...Eo(e),
-		apple: ui()
+		...Oo(e),
+		apple: fi()
 	}),
 	sync: (e) => e.open === void 0 ? {} : { open: e.open },
-	api: D1,
+	api: k1,
 	slots: (e) => {
-		let t = b1(e), n = x1(e);
+		let t = S1(e), n = C1(e);
 		return {
 			trigger: e({
 				props: {
@@ -22443,14 +22463,14 @@ var O1 = /* @__PURE__ */ yr({
 				state: t.state,
 				attrs: (e, n) => ({
 					...t.attrs(e, n),
-					"aria-keyshortcuts": n.props.shortcut ? fi(n.props.shortcut, e.apple) : void 0
+					"aria-keyshortcuts": n.props.shortcut ? mi(n.props.shortcut, e.apple) : void 0
 				}),
 				on: t.on,
 				press: t.press,
 				bind(e, n) {
 					let { api: r, key: i } = n, a = t.bind(e, n);
-					Ou(n.store);
-					let o = ku(() => n.props.shortcut, (e) => {
+					Au(n.store);
+					let o = ju(() => n.props.shortcut, (e) => {
 						n.props.disabled || (r.isOpen() ? r.internal.control.hide({
 							reason: "shortcut",
 							event: e
@@ -22461,7 +22481,7 @@ var O1 = /* @__PURE__ */ yr({
 							trigger: i,
 							payload: n.props.payload
 						}));
-					}, { layer: e }, (e) => $n(n, e));
+					}, { layer: e }, (e) => tr(n, e));
 					return () => {
 						o(), a?.();
 					};
@@ -22480,77 +22500,77 @@ var O1 = /* @__PURE__ */ yr({
 					payload: e.payload
 				})
 			}),
-			viewport: S1(e),
-			title: C1(e),
-			description: w1(e),
-			close: T1(e),
-			arrow: E1(e),
-			shortcut: ju(e, (e, t, n) => n && t.internal.shortcutOf(n))
+			viewport: w1(e),
+			title: T1(e),
+			description: E1(e),
+			close: D1(e),
+			arrow: O1(e),
+			shortcut: Nu(e, (e, t, n) => n && t.internal.shortcutOf(n))
 		};
 	},
 	agent: { actions: ["setOpen"] }
-}), k1 = /* @__PURE__ */ new WeakMap();
-function A1(e) {
-	let t = k1.get(e);
-	return t || k1.set(e, t = {
+}), j1 = /* @__PURE__ */ new WeakMap();
+function M1(e) {
+	let t = j1.get(e);
+	return t || j1.set(e, t = {
 		value: void 0,
 		listeners: /* @__PURE__ */ new Set()
 	}), t;
 }
-var j1 = () => () => {};
-function M1(e, t) {
+var N1 = () => () => {};
+function P1(e, t) {
 	let n = k.useCallback((t) => {
 		if (!e) return () => {};
-		let { listeners: n } = A1(e);
+		let { listeners: n } = M1(e);
 		return n.add(t), () => {
 			n.delete(t);
 		};
 	}, [e]);
-	return k.useSyncExternalStore(e ? n : j1, () => e ? k1.get(e)?.value : void 0, () => void 0) ?? t;
+	return k.useSyncExternalStore(e ? n : N1, () => e ? j1.get(e)?.value : void 0, () => void 0) ?? t;
 }
-function N1(e, t) {
+function F1(e, t) {
 	k.useLayoutEffect(() => {
 		if (!e) return;
-		let n = A1(e);
+		let n = M1(e);
 		return n.value = t, n.listeners.forEach((e) => e()), () => {
 			n.value === t && (n.value = void 0, n.listeners.forEach((e) => e()));
 		};
 	}, [e, t]);
 }
 // node_modules/@ui-sdk/react/dist/popup.js
-var P1 = k.createContext(void 0);
-function F1(e) {
-	let t = k.useContext(P1);
+var I1 = k.createContext(void 0);
+function L1(e) {
+	let t = k.useContext(I1);
 	return e ?? t;
 }
-function I1(e, t) {
+function R1(e, t) {
 	let n = k.useContext(t);
 	return e ?? n;
 }
-function L1(e, t) {
-	return /* @__PURE__ */ (0, X.jsx)(R1, {
+function z1(e, t) {
+	return /* @__PURE__ */ (0, X.jsx)(B1, {
 		element: e,
 		container: t
 	});
 }
-function R1({ element: e, container: t }) {
-	let n = ii(t), [r] = k.useState(z1);
+function B1({ element: e, container: t }) {
+	let n = oi(t), [r] = k.useState(V1);
 	k.useInsertionEffect(() => {
 		n && r.placed(n);
 	}, [r, n]);
-	let i = e, a = k.cloneElement(i, { ref: Lu(i.props.ref ?? null, r.track) }), o = t ? /* @__PURE__ */ (0, X.jsx)(P1.Provider, {
+	let i = e, a = k.cloneElement(i, { ref: zu(i.props.ref ?? null, r.track) }), o = t ? /* @__PURE__ */ (0, X.jsx)(I1.Provider, {
 		value: t,
 		children: a
 	}) : a;
-	return /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsx)(B1, {
+	return /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsx)(H1, {
 		tree: r,
 		target: n
-	}), n ? (0, ni.createPortal)(o, n) : o] });
+	}), n ? (0, ii.createPortal)(o, n) : o] });
 }
-function z1() {
+function V1() {
 	let e = [], t = !1, n, r = null, i = () => queueMicrotask(() => {
 		if (e = e.filter((e) => e.isConnected), t || n) return;
-		let r = e.map(V1);
+		let r = e.map(U1);
 		r.length && (n = () => r.forEach((e) => e()));
 	}), a = (t) => {
 		t instanceof HTMLElement && !e.includes(t) && (e = [...e.filter((e) => e.isConnected), t]);
@@ -22574,12 +22594,12 @@ function z1() {
 		}
 	};
 }
-function B1({ tree: e, target: t }) {
+function H1({ tree: e, target: t }) {
 	return k.useInsertionEffect(() => {
 		t && e.placing(t);
 	}, [e, t]), k.useLayoutEffect(() => (e.shown(), e.hidden), [e]), null;
 }
-function V1(e) {
+function U1(e) {
 	let t = e.ownerDocument;
 	e.contains(t.activeElement) && t.activeElement.blur();
 	for (let t of [e, ...e.querySelectorAll("[popover]")]) try {
@@ -22590,48 +22610,48 @@ function V1(e) {
 	let r = n.getPropertyValue("display"), i = n.getPropertyPriority("display");
 	return n.setProperty("display", "none", "important"), () => n.setProperty("display", r, i);
 }
-function H1(e, t) {
+function W1(e, t) {
 	return (n, r) => {
-		let i = zu("div", n, t, r);
-		return rd(e, "viewport") ? /* @__PURE__ */ (0, X.jsx)("div", {
-			...id(e, "viewport", {}),
+		let i = Vu("div", n, t, r);
+		return ad(e, "viewport") ? /* @__PURE__ */ (0, X.jsx)("div", {
+			...od(e, "viewport", {}),
 			children: i
 		}) : i;
 	};
 }
-function U1({ primitive: e, controller: t, fallback: n, children: r }) {
-	let i = M1(t, Od(e));
-	return i ? t ? /* @__PURE__ */ (0, X.jsx)(Dd, {
+function G1({ primitive: e, controller: t, fallback: n, children: r }) {
+	let i = P1(t, Ad(e));
+	return i ? t ? /* @__PURE__ */ (0, X.jsx)(kd, {
 		handle: i,
 		children: r
 	}) : r : n();
 }
 // node_modules/@ui-sdk/react/dist/popover.js
-var W1 = jd(O1, {
+var K1 = Nd(A1, {
 	trigger: "button",
 	title: "h2",
 	description: "p",
 	close: "button",
 	arrow: "div"
-}), G1 = k.createContext(void 0), K1 = k.createContext(null);
-function q1({ children: e, container: t, ...n }) {
-	let r = Yu(O1, n);
-	return N1(n.controller, r), /* @__PURE__ */ (0, X.jsx)(Dd, {
+}), q1 = k.createContext(void 0), J1 = k.createContext(null);
+function Y1({ children: e, container: t, ...n }) {
+	let r = Zu(A1, n);
+	return F1(n.controller, r), /* @__PURE__ */ (0, X.jsx)(kd, {
 		handle: r,
-		children: /* @__PURE__ */ (0, X.jsx)(G1.Provider, {
+		children: /* @__PURE__ */ (0, X.jsx)(q1.Provider, {
 			value: t,
 			children: e
 		})
 	});
 }
-function J1({ controller: e, ...t }) {
+function X1({ controller: e, ...t }) {
 	let { disabled: n, focusableWhenDisabled: r, payload: i, shortcut: a, render: o, ...s } = t;
-	return /* @__PURE__ */ (0, X.jsx)(K1.Provider, {
+	return /* @__PURE__ */ (0, X.jsx)(J1.Provider, {
 		value: { shortcut: a },
-		children: /* @__PURE__ */ (0, X.jsx)(U1, {
-			primitive: O1,
+		children: /* @__PURE__ */ (0, X.jsx)(G1, {
+			primitive: A1,
 			controller: e,
-			fallback: () => zu("button", {
+			fallback: () => Vu("button", {
 				type: "button",
 				disabled: n && !r,
 				"aria-disabled": n && r || void 0,
@@ -22640,12 +22660,12 @@ function J1({ controller: e, ...t }) {
 				open: !1,
 				disabled: !!n
 			}),
-			children: /* @__PURE__ */ (0, X.jsx)(W1.Trigger, { ...t })
+			children: /* @__PURE__ */ (0, X.jsx)(K1.Trigger, { ...t })
 		})
 	});
 }
-function Y1({ side: e, align: t, sideOffset: n, alignOffset: r, collisionPadding: i, arrowPadding: a, anchor: o, initialFocus: s, finalFocus: c, keepMounted: l, inline: u, container: d, render: f, ...p }) {
-	let m = F1(I1(d, G1)), h = {
+function Z1({ side: e, align: t, sideOffset: n, alignOffset: r, collisionPadding: i, arrowPadding: a, anchor: o, initialFocus: s, finalFocus: c, keepMounted: l, inline: u, container: d, render: f, ...p }) {
+	let m = L1(R1(d, q1)), h = {
 		side: e,
 		align: t,
 		sideOffset: n,
@@ -22657,56 +22677,56 @@ function Y1({ side: e, align: t, sideOffset: n, alignOffset: r, collisionPadding
 		finalFocus: c,
 		keepMounted: l,
 		inline: u
-	}, g = kd(O1), _ = Ad(g, "content", h, {
+	}, g = jd(A1), _ = Md(g, "content", h, {
 		...p,
-		render: H1(g, f)
+		render: W1(g, f)
 	});
-	return _ && (u ? _ : L1(_, m));
+	return _ && (u ? _ : z1(_, m));
 }
-var X1 = W1.Title, Z1 = W1.Description, Q1 = W1.Close;
-W1.Arrow;
+var Q1 = K1.Title, $1 = K1.Description, e0 = K1.Close;
+K1.Arrow;
 // ui/src/components/liquid-glass/glass-popover.tsx
-var $1 = {
-	center: H_,
-	edge: U_
+var t0 = {
+	center: W_,
+	edge: G_
 };
-function e0({ children: e, from: t = "bottom", tempo: n, ...r }) {
-	let i = X_({
+function n0({ children: e, from: t = "bottom", tempo: n, ...r }) {
+	let i = Q_({
 		opening: "morph",
 		from: t,
 		tempo: n
 	});
-	return /* @__PURE__ */ (0, X.jsx)(q1, {
+	return /* @__PURE__ */ (0, X.jsx)(Y1, {
 		...r,
-		children: /* @__PURE__ */ (0, X.jsx)(W_.Provider, {
+		children: /* @__PURE__ */ (0, X.jsx)(K_.Provider, {
 			value: i,
 			children: e
 		})
 	});
 }
-function t0({ children: e, className: t = "", ...n }) {
-	let r = (0, k.useContext)(W_);
-	return /* @__PURE__ */ (0, X.jsxs)(J1, {
+function r0({ children: e, className: t = "", ...n }) {
+	let r = (0, k.useContext)(K_);
+	return /* @__PURE__ */ (0, X.jsxs)(X1, {
 		"data-glass-host": "",
 		className: `inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 text-[15px] font-medium whitespace-nowrap text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 [&_svg]:size-4 [&_svg]:shrink-0 ${t}`,
 		...n,
-		children: [r && /* @__PURE__ */ (0, X.jsx)(q_, { popup: r }), /* @__PURE__ */ (0, X.jsx)("span", {
+		children: [r && /* @__PURE__ */ (0, X.jsx)(Y_, { popup: r }), /* @__PURE__ */ (0, X.jsx)("span", {
 			className: "inline-flex items-center gap-[inherit]",
-			children: Y_(e)
+			children: Z_(e)
 		})]
 	});
 }
-function n0({ children: e, className: t = "", over: n = "center", side: r = "bottom", align: i = "center", sideOffset: a, ...o }) {
-	let s = (0, k.useContext)(W_);
-	return /* @__PURE__ */ (0, X.jsxs)(Y1, {
+function i0({ children: e, className: t = "", over: n = "center", side: r = "bottom", align: i = "center", sideOffset: a, ...o }) {
+	let s = (0, k.useContext)(K_);
+	return /* @__PURE__ */ (0, X.jsxs)(Z1, {
 		"data-glass-popup": "",
 		"data-glass-skip": "",
 		side: n === "center" ? "bottom" : r,
 		align: i,
 		sideOffset: a ?? 0,
-		className: `group/glass w-72 max-w-[calc(100vw-1rem)] rounded-[26px] p-4 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 ${a === void 0 ? $1[n] : ""} ${t}`,
+		className: `group/glass w-72 max-w-[calc(100vw-1rem)] rounded-[26px] p-4 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 ${a === void 0 ? t0[n] : ""} ${t}`,
 		...o,
-		children: [s && /* @__PURE__ */ (0, X.jsx)(K_, { popup: s }), /* @__PURE__ */ (0, X.jsx)(W_.Provider, {
+		children: [s && /* @__PURE__ */ (0, X.jsx)(J_, { popup: s }), /* @__PURE__ */ (0, X.jsx)(K_.Provider, {
 			value: null,
 			children: /* @__PURE__ */ (0, X.jsx)("div", {
 				"data-glass-list": "",
@@ -22716,28 +22736,28 @@ function n0({ children: e, className: t = "", over: n = "center", side: r = "bot
 		})]
 	});
 }
-function r0({ className: e = "", ...t }) {
-	return /* @__PURE__ */ (0, X.jsx)(X1, {
+function a0({ className: e = "", ...t }) {
+	return /* @__PURE__ */ (0, X.jsx)(Q1, {
 		className: `px-1 text-base font-semibold tracking-tight ${e}`,
 		...t
 	});
 }
-function i0({ className: e = "", ...t }) {
-	return /* @__PURE__ */ (0, X.jsx)(Z1, {
+function o0({ className: e = "", ...t }) {
+	return /* @__PURE__ */ (0, X.jsx)($1, {
 		className: `-mt-2 px-1 text-sm leading-relaxed opacity-70 ${e}`,
 		...t
 	});
 }
-function a0({ variant: e = "quiet", className: t = "", ...n }) {
-	return /* @__PURE__ */ (0, X.jsx)(Q1, {
+function s0({ variant: e = "quiet", className: t = "", ...n }) {
+	return /* @__PURE__ */ (0, X.jsx)(e0, {
 		"data-glass-pick": "",
 		className: `inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap outline-none transition-[background-color,scale] duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] active:scale-[0.97] motion-reduce:active:scale-100 [&_svg]:size-4 [&_svg]:shrink-0 ${e === "solid" ? "bg-neutral-900 text-white hover:bg-neutral-800 group-data-[glass-tone=dark]/glass:bg-white group-data-[glass-tone=dark]/glass:text-neutral-900 group-data-[glass-tone=dark]/glass:hover:bg-neutral-200" : "bg-current/10 hover:bg-current/15"} ${t}`,
 		...n
 	});
 }
 // ui/src/useSigner.ts
-var o0 = (e) => e < 1048576 ? `${(e / 1024).toFixed(1)} KiB` : `${(e / 1048576).toFixed(1)} MiB`, s0 = (e) => e instanceof Error ? e.message : "Request failed. Try again.";
-function c0() {
+var c0 = (e) => e < 1048576 ? `${(e / 1024).toFixed(1)} KiB` : `${(e / 1048576).toFixed(1)} MiB`, l0 = (e) => e instanceof Error ? e.message : "Request failed. Try again.";
+function u0() {
 	let [e, t] = (0, k.useState)(), [n, r] = (0, k.useState)("Connecting…"), [i, a] = (0, k.useState)([]), [o, s] = (0, k.useState)(""), [c, l] = (0, k.useState)(!1), [u, d] = (0, k.useState)(!1), f = (0, k.useRef)([]), p = (0, k.useRef)(!1), m = (0, k.useRef)(!1), h = (0, k.useRef)(!1), g = (0, k.useRef)(null), _ = (0, k.useRef)(0), v = () => a(f.current.map((e) => ({ ...e })));
 	(0, k.useEffect)(() => {
 		let e = new AbortController();
@@ -22746,7 +22766,7 @@ function c0() {
 			let n = await e.json();
 			t(n), r("Local signer ready");
 		}).catch((t) => {
-			e.signal.aborted || (r("Signer unavailable"), s(s0(t)));
+			e.signal.aborted || (r("Signer unavailable"), s(l0(t)));
 		}), () => {
 			e.abort(), g.current?.abort();
 			for (let e of f.current) e.url && URL.revokeObjectURL(e.url);
@@ -22776,7 +22796,7 @@ function c0() {
 				if (!e.ok) throw Error("Sample unavailable. Try again.");
 				y([new File([await e.blob()], "sample.pdf", { type: "application/pdf" })]);
 			} catch (e) {
-				s(s0(e));
+				s(l0(e));
 			} finally {
 				m.current = !1, d(!1);
 			}
@@ -22817,7 +22837,7 @@ function c0() {
 					let i = await t.blob();
 					n.url = URL.createObjectURL(i), n.bytes = i.size, n.ms = Number(t.headers.get("X-Signing-MS")) || 0, n.state = "success", n.message = void 0;
 				} catch (e) {
-					t = !0, n.state = r.signal.aborted ? "cancelled" : "error", n.message = r.signal.aborted ? "Cancelled. Retry when ready." : s0(e);
+					t = !0, n.state = r.signal.aborted ? "cancelled" : "error", n.message = r.signal.aborted ? "Cancelled. Retry when ready." : l0(e);
 				}
 				v();
 			}
@@ -22858,15 +22878,258 @@ function c0() {
 		report: w
 	};
 }
+// ui/src/VerifyPDF.tsx
+var d0 = {
+	valid: "Integrity verified",
+	invalid: "Verification failed",
+	unsigned: "No signatures found",
+	modified: "Later changes detected",
+	unsupported: "Not fully supported"
+}, f0 = {
+	valid: "Signatures passed. A signature covers the complete uploaded file.",
+	invalid: "A signature or its signed bytes did not pass verification.",
+	unsigned: "This PDF has no embedded digital signatures.",
+	modified: "Signed bytes verify, but later bytes are not covered. Permitted changes were not assessed.",
+	unsupported: "At least one signature uses a profile or algorithm this demo cannot check."
+};
+function p0({ token: e, maxBytes: t }) {
+	let [n, r] = (0, k.useState)(), [i, a] = (0, k.useState)(), [o, s] = (0, k.useState)(""), [c, l] = (0, k.useState)(!1), [u, d] = (0, k.useState)(!1), f = (0, k.useRef)(null), p = (0, k.useRef)(null);
+	(0, k.useEffect)(() => () => p.current?.abort(), []);
+	let m = !e || c;
+	function h(e) {
+		if (m) return;
+		let n = e[0];
+		n && (a(void 0), r(void 0), e.length !== 1 || !/\.pdf$/i.test(n.name) || !n.size || n.size > (t || 8388608) ? s("Choose one nonempty PDF, up to 8 MiB.") : (r(n), s("")));
+	}
+	async function g() {
+		if (!n || !e || p.current) return;
+		let t = new AbortController();
+		p.current = t, l(!0), a(void 0), s("");
+		try {
+			let r = await fetch("/api/verify", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/pdf",
+					"X-Demo-Token": e
+				},
+				body: n,
+				signal: t.signal
+			}), i = await r.json();
+			if (!r.ok) throw Error(i.error || "Cannot check this PDF. Try again.");
+			a(i);
+		} catch (e) {
+			throw s(t.signal.aborted ? "Verification cancelled. You can retry." : e instanceof Error ? e.message : "Verification request failed."), e;
+		} finally {
+			p.current = null, l(!1);
+		}
+	}
+	let _ = () => {
+		r(void 0), a(void 0), s("");
+	};
+	return /* @__PURE__ */ (0, X.jsxs)("div", {
+		className: "workbench verify-workbench",
+		children: [/* @__PURE__ */ (0, X.jsxs)("section", {
+			className: "workspace",
+			"aria-labelledby": "verify-title",
+			children: [
+				/* @__PURE__ */ (0, X.jsxs)("div", {
+					className: "section-heading",
+					children: [/* @__PURE__ */ (0, X.jsx)("h2", {
+						id: "verify-title",
+						children: "Verify an existing PDF"
+					}), /* @__PURE__ */ (0, X.jsx)(ee, {
+						size: 18,
+						"aria-hidden": "true"
+					})]
+				}),
+				/* @__PURE__ */ (0, X.jsxs)("div", {
+					className: `dropzone ${u ? "dragging" : ""}`,
+					onDragOver: (e) => {
+						e.preventDefault(), m || d(!0);
+					},
+					onDragLeave: (e) => {
+						e.currentTarget.contains(e.relatedTarget) || d(!1);
+					},
+					onDrop: (e) => {
+						e.preventDefault(), d(!1), h(e.dataTransfer.files);
+					},
+					children: [
+						/* @__PURE__ */ (0, X.jsx)("div", {
+							className: "upload-art",
+							"aria-hidden": "true",
+							children: /* @__PURE__ */ (0, X.jsxs)("div", {
+								className: "paper-sheet",
+								children: [/* @__PURE__ */ (0, X.jsx)(ee, {}), /* @__PURE__ */ (0, X.jsx)("span", { children: "PDF" })]
+							})
+						}),
+						/* @__PURE__ */ (0, X.jsx)("h3", { children: "Drop a signed PDF here" }),
+						/* @__PURE__ */ (0, X.jsx)("p", { children: "Trusted PDFs · up to 8 MiB" }),
+						/* @__PURE__ */ (0, X.jsx)(Ap, {
+							size: "lg",
+							material: "tinted",
+							className: "bg-white text-slate-800",
+							icon: /* @__PURE__ */ (0, X.jsx)(ie, {}),
+							disabled: m,
+							onClick: () => f.current?.click(),
+							children: "Choose signed PDF"
+						}),
+						/* @__PURE__ */ (0, X.jsx)("input", {
+							id: "verify-file",
+							ref: f,
+							type: "file",
+							accept: "application/pdf,.pdf",
+							hidden: !0,
+							onChange: (e) => {
+								h(e.target.files || []), e.target.value = "";
+							}
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, X.jsxs)("div", {
+					className: "verify-selected",
+					children: [/* @__PURE__ */ (0, X.jsx)(H, { "aria-hidden": "true" }), /* @__PURE__ */ (0, X.jsxs)("div", { children: [/* @__PURE__ */ (0, X.jsx)("span", {
+						className: "file-name",
+						title: n?.name,
+						children: n?.name || "No file selected"
+					}), /* @__PURE__ */ (0, X.jsx)("span", {
+						className: "verify-file-size",
+						children: n ? c0(n.size) : "The uploaded file stays unchanged."
+					})] })]
+				}),
+				/* @__PURE__ */ (0, X.jsx)("p", {
+					className: "notice",
+					role: "status",
+					children: o
+				}),
+				/* @__PURE__ */ (0, X.jsxs)("div", {
+					className: "batch-actions",
+					children: [/* @__PURE__ */ (0, X.jsx)("div", {
+						className: "sign-slot",
+						children: /* @__PURE__ */ (0, X.jsx)(Nh, {
+							size: "lg",
+							material: "tinted",
+							className: "bg-teal-800 text-white w-full",
+							disabled: m || !n,
+							resetKey: n,
+							onAction: g,
+							pendingLabel: "Checking…",
+							successLabel: "Checked",
+							resetAfter: 1500,
+							children: "Verify PDF"
+						})
+					}), /* @__PURE__ */ (0, X.jsx)(Ap, {
+						size: "lg",
+						material: "tinted",
+						className: "bg-slate-100 text-slate-600",
+						icon: /* @__PURE__ */ (0, X.jsx)(ue, {}),
+						disabled: !n,
+						onClick: () => c ? p.current?.abort() : _(),
+						children: c ? "Cancel check" : "Clear file"
+					})]
+				}),
+				/* @__PURE__ */ (0, X.jsx)("p", {
+					className: "progress",
+					role: "status",
+					children: c ? "Checking embedded signatures…" : "Offline check. No document changes."
+				})
+			]
+		}), /* @__PURE__ */ (0, X.jsxs)("aside", {
+			className: "receipt-panel verify-result",
+			"aria-labelledby": "verify-result-title",
+			children: [
+				/* @__PURE__ */ (0, X.jsxs)("div", {
+					className: "receipt-heading",
+					children: [/* @__PURE__ */ (0, X.jsx)(ae, {}), /* @__PURE__ */ (0, X.jsx)("h2", {
+						id: "verify-result-title",
+						children: "Verification result"
+					})]
+				}),
+				/* @__PURE__ */ (0, X.jsxs)("div", {
+					className: "receipt-scene",
+					children: [/* @__PURE__ */ (0, X.jsxs)("div", {
+						className: "seal-rings",
+						"aria-hidden": "true",
+						children: [
+							/* @__PURE__ */ (0, X.jsx)("span", {}),
+							/* @__PURE__ */ (0, X.jsx)("span", {}),
+							/* @__PURE__ */ (0, X.jsx)("span", {})
+						]
+					}), /* @__PURE__ */ (0, X.jsxs)(Bg, {
+						className: "receipt-card p-6",
+						tint: .72,
+						children: [
+							/* @__PURE__ */ (0, X.jsx)("div", {
+								className: `receipt-seal ${i && i.status !== "valid" ? "attention" : ""}`,
+								children: /* @__PURE__ */ (0, X.jsx)(ee, { "aria-hidden": "true" })
+							}),
+							/* @__PURE__ */ (0, X.jsx)("strong", {
+								className: "verify-status",
+								role: "status",
+								children: c ? "Checking signatures" : i ? d0[i.status] : "Ready to verify"
+							}),
+							/* @__PURE__ */ (0, X.jsx)("p", {
+								className: "verify-summary",
+								children: i ? f0[i.status] : "Select an already signed PDF to check its integrity."
+							}),
+							/* @__PURE__ */ (0, X.jsx)("span", {
+								className: "verify-count",
+								children: i ? `${i.signatures.length} signature${i.signatures.length === 1 ? "" : "s"} found` : "—"
+							})
+						]
+					})]
+				}),
+				/* @__PURE__ */ (0, X.jsxs)("div", {
+					className: "signature-details",
+					tabIndex: 0,
+					"aria-label": "Signature details",
+					children: [i?.signatures.map((e, t) => /* @__PURE__ */ (0, X.jsxs)("article", {
+						className: "signature-detail",
+						children: [
+							/* @__PURE__ */ (0, X.jsxs)("h3", { children: [
+								"Signature ",
+								t + 1,
+								" ",
+								/* @__PURE__ */ (0, X.jsx)("span", { children: e.status === "valid" ? "Verified bytes" : e.status === "invalid" ? "Failed" : "Unsupported" })
+							] }),
+							/* @__PURE__ */ (0, X.jsx)("p", { children: e.message }),
+							e.subject && /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsxs)("dl", { children: [
+								/* @__PURE__ */ (0, X.jsx)("dt", { children: "Certificate subject" }),
+								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.subject }),
+								/* @__PURE__ */ (0, X.jsx)("dt", { children: "Issuer" }),
+								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.issuer }),
+								/* @__PURE__ */ (0, X.jsx)("dt", { children: "Certificate dates" }),
+								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.certificate_validity === "within_dates" ? "Within validity period" : e.certificate_validity === "expired" ? "Expired" : "Not yet valid" })
+							] }), /* @__PURE__ */ (0, X.jsxs)("details", { children: [/* @__PURE__ */ (0, X.jsx)("summary", { children: "Certificate fingerprint" }), /* @__PURE__ */ (0, X.jsx)("code", {
+								className: "fingerprint",
+								children: e.certificate_sha256
+							})] })] })
+						]
+					}, t)), !i?.signatures.length && /* @__PURE__ */ (0, X.jsx)("p", {
+						className: "verify-placeholder",
+						children: "Signature details appear here."
+					})]
+				}),
+				/* @__PURE__ */ (0, X.jsxs)("p", {
+					className: "verify-trust",
+					children: [
+						/* @__PURE__ */ (0, X.jsx)("strong", { children: "Trust and revocation: not checked." }),
+						/* @__PURE__ */ (0, X.jsx)("br", {}),
+						"A valid signature does not establish a trusted identity."
+					]
+				})
+			]
+		})]
+	});
+}
 // ui/src/App.tsx
-function l0({ item: e, running: t, remove: n }) {
+function m0({ item: e, running: t, remove: n }) {
 	return /* @__PURE__ */ (0, X.jsxs)("li", {
 		className: "document-row",
 		children: [
 			/* @__PURE__ */ (0, X.jsx)("span", {
 				className: "file-symbol",
 				"aria-hidden": "true",
-				children: /* @__PURE__ */ (0, X.jsx)(ee, {})
+				children: /* @__PURE__ */ (0, X.jsx)(H, {})
 			}),
 			/* @__PURE__ */ (0, X.jsxs)("div", {
 				className: "file-details",
@@ -22877,12 +23140,12 @@ function l0({ item: e, running: t, remove: n }) {
 				}), /* @__PURE__ */ (0, X.jsx)("span", {
 					className: `file-state ${e.state}`,
 					title: e.message,
-					children: e.state === "success" ? `Verified · ${e.ms?.toFixed(2)} ms · ${o0(e.bytes)} ` : e.message || `${o0(e.file.size)} · Ready`
+					children: e.state === "success" ? `Verified · ${e.ms?.toFixed(2)} ms · ${c0(e.bytes)} ` : e.message || `${c0(e.file.size)} · Ready`
 				})]
 			}),
 			/* @__PURE__ */ (0, X.jsxs)("div", {
 				className: "file-actions",
-				children: [e.url ? /* @__PURE__ */ (0, X.jsx)(Op, {
+				children: [e.url ? /* @__PURE__ */ (0, X.jsx)(Ap, {
 					asChild: !0,
 					size: "sm",
 					material: "tinted",
@@ -22896,21 +23159,21 @@ function l0({ item: e, running: t, remove: n }) {
 				}) : /* @__PURE__ */ (0, X.jsx)("span", {
 					className: "download-placeholder",
 					"aria-hidden": "true"
-				}), /* @__PURE__ */ (0, X.jsx)(Op, {
+				}), /* @__PURE__ */ (0, X.jsx)(Ap, {
 					size: "sm",
 					material: "tinted",
 					className: "bg-slate-100 text-slate-600 w-8 !px-0",
 					"aria-label": `Remove ${e.file.name}`,
 					disabled: t,
 					onClick: n,
-					icon: /* @__PURE__ */ (0, X.jsx)(ce, {})
+					icon: /* @__PURE__ */ (0, X.jsx)(ue, {})
 				})]
 			})
 		]
 	});
 }
-function u0() {
-	let e = c0(), t = (0, k.useRef)(null), [n, r] = (0, k.useState)(!1), [i, a] = (0, k.useState)("all"), o = e.items.filter((e) => e.state === "success"), s = e.items.filter((e) => e.state === "error" || e.state === "cancelled"), c = e.items.filter((e) => i === "all" || (i === "signed" ? e.state === "success" : e.state !== "success")), l = !e.info || e.running || e.loadingSample, u = e.items.length > 0 && o.length === e.items.length, d = e.items.map((e) => e.id).join(",");
+function h0() {
+	let e = u0(), [t, n] = (0, k.useState)("sign"), r = (0, k.useRef)(null), [i, a] = (0, k.useState)(!1), [o, s] = (0, k.useState)("all"), c = e.items.filter((e) => e.state === "success"), l = e.items.filter((e) => e.state === "error" || e.state === "cancelled"), u = e.items.filter((e) => o === "all" || (o === "signed" ? e.state === "success" : e.state !== "success")), d = !e.info || e.running || e.loadingSample, f = e.items.length > 0 && c.length === e.items.length, p = e.items.map((e) => e.id).join(",");
 	return /* @__PURE__ */ (0, X.jsxs)("div", {
 		className: "app-shell",
 		children: [
@@ -22928,7 +23191,7 @@ function u0() {
 						"aria-label": "PDF signer home",
 						children: [/* @__PURE__ */ (0, X.jsx)("span", {
 							className: "brand-mark",
-							children: /* @__PURE__ */ (0, X.jsx)(ie, {})
+							children: /* @__PURE__ */ (0, X.jsx)(ae, {})
 						}), /* @__PURE__ */ (0, X.jsx)("span", { children: "pdf-signer" })]
 					}),
 					/* @__PURE__ */ (0, X.jsxs)("div", {
@@ -22943,26 +23206,26 @@ function u0() {
 						className: "top-actions",
 						children: [/* @__PURE__ */ (0, X.jsx)("span", {
 							className: "badge-slot",
-							children: /* @__PURE__ */ (0, X.jsx)(jg, { children: "Demo" })
-						}), /* @__PURE__ */ (0, X.jsxs)(e0, {
+							children: /* @__PURE__ */ (0, X.jsx)(Ng, { children: "Demo" })
+						}), /* @__PURE__ */ (0, X.jsxs)(n0, {
 							tempo: "quick",
-							children: [/* @__PURE__ */ (0, X.jsxs)(t0, {
+							children: [/* @__PURE__ */ (0, X.jsxs)(r0, {
 								"aria-label": "How it works",
 								children: [/* @__PURE__ */ (0, X.jsx)(z, {}), /* @__PURE__ */ (0, X.jsx)("span", {
 									className: "help-label",
 									children: "How it works"
 								})]
-							}), /* @__PURE__ */ (0, X.jsxs)(n0, {
+							}), /* @__PURE__ */ (0, X.jsxs)(i0, {
 								over: "edge",
 								align: "end",
 								children: [
-									/* @__PURE__ */ (0, X.jsx)(r0, { children: "Signed. Then verified." }),
-									/* @__PURE__ */ (0, X.jsx)(i0, { children: "The demo embeds an RSA signature and public certificate in your PDF, then checks its integrity before download." }),
+									/* @__PURE__ */ (0, X.jsx)(a0, { children: "Signed. Then verified." }),
+									/* @__PURE__ */ (0, X.jsx)(o0, { children: "The demo embeds an RSA signature and public certificate in your PDF, then checks its integrity before download." }),
 									/* @__PURE__ */ (0, X.jsx)("p", {
 										className: "popover-note",
 										children: "The certificate is self-signed. A valid signature does not establish a trusted identity."
 									}),
-									/* @__PURE__ */ (0, X.jsx)(a0, {
+									/* @__PURE__ */ (0, X.jsx)(s0, {
 										variant: "solid",
 										children: "Got it"
 									})
@@ -22975,286 +23238,304 @@ function u0() {
 			/* @__PURE__ */ (0, X.jsxs)("main", { children: [
 				/* @__PURE__ */ (0, X.jsxs)("div", {
 					className: "intro",
-					children: [/* @__PURE__ */ (0, X.jsxs)("div", { children: [/* @__PURE__ */ (0, X.jsx)("h1", { children: "Make it signed." }), /* @__PURE__ */ (0, X.jsx)("p", { children: "Your PDFs. A real signature. All local." })] }), /* @__PURE__ */ (0, X.jsxs)("span", {
-						className: "local-label",
-						children: [/* @__PURE__ */ (0, X.jsx)(U, {}), " Private by design"]
+					children: [/* @__PURE__ */ (0, X.jsxs)("div", { children: [/* @__PURE__ */ (0, X.jsx)("h1", { children: "Make it signed." }), /* @__PURE__ */ (0, X.jsx)("p", { children: "Your PDFs. A real signature. All local." })] }), /* @__PURE__ */ (0, X.jsx)(Og, {
+						"aria-label": "PDF task",
+						value: t,
+						onValueChange: n,
+						options: [{
+							value: "sign",
+							label: "Sign PDFs"
+						}, {
+							value: "verify",
+							label: "Verify PDF"
+						}]
 					})]
 				}),
-				/* @__PURE__ */ (0, X.jsxs)("div", {
-					className: "workbench",
-					children: [/* @__PURE__ */ (0, X.jsxs)("section", {
-						id: "documents",
-						className: "workspace",
-						"aria-labelledby": "workspace-title",
-						tabIndex: -1,
-						children: [
-							/* @__PURE__ */ (0, X.jsxs)("div", {
-								className: "section-heading",
-								children: [/* @__PURE__ */ (0, X.jsx)("h2", {
-									id: "workspace-title",
-									children: "Documents"
-								}), /* @__PURE__ */ (0, X.jsxs)("span", {
-									id: "queue-count",
-									children: [e.items.length, " of 12 files"]
-								})]
-							}),
-							/* @__PURE__ */ (0, X.jsxs)("div", {
-								className: `dropzone ${n ? "dragging" : ""}`,
-								onDragOver: (e) => {
-									e.preventDefault(), l || r(!0);
-								},
-								onDragLeave: (e) => {
-									e.currentTarget.contains(e.relatedTarget) || r(!1);
-								},
-								onDrop: (t) => {
-									t.preventDefault(), r(!1), e.add(t.dataTransfer.files), a("all");
-								},
-								children: [
-									/* @__PURE__ */ (0, X.jsxs)("div", {
-										className: "upload-art",
-										"aria-hidden": "true",
-										children: [/* @__PURE__ */ (0, X.jsxs)("div", {
-											className: "paper-sheet",
-											children: [/* @__PURE__ */ (0, X.jsx)(ee, {}), /* @__PURE__ */ (0, X.jsx)("span", { children: "PDF" })]
-										}), /* @__PURE__ */ (0, X.jsx)("span", {
-											className: "upload-bubble",
-											children: /* @__PURE__ */ (0, X.jsx)(se, {})
-										})]
-									}),
-									/* @__PURE__ */ (0, X.jsx)("h3", { children: "Drop your PDFs here" }),
-									/* @__PURE__ */ (0, X.jsx)("p", { children: "Trusted, unsigned PDFs · 8 MiB each" }),
-									/* @__PURE__ */ (0, X.jsxs)("div", {
-										className: "choose-actions",
-										children: [/* @__PURE__ */ (0, X.jsx)(Op, {
+				/* @__PURE__ */ (0, X.jsx)("div", {
+					hidden: t !== "sign",
+					children: /* @__PURE__ */ (0, X.jsxs)("div", {
+						className: "workbench",
+						children: [/* @__PURE__ */ (0, X.jsxs)("section", {
+							id: "documents",
+							className: "workspace",
+							"aria-labelledby": "workspace-title",
+							tabIndex: -1,
+							children: [
+								/* @__PURE__ */ (0, X.jsxs)("div", {
+									className: "section-heading",
+									children: [/* @__PURE__ */ (0, X.jsx)("h2", {
+										id: "workspace-title",
+										children: "Documents"
+									}), /* @__PURE__ */ (0, X.jsxs)("span", {
+										id: "queue-count",
+										children: [e.items.length, " of 12 files"]
+									})]
+								}),
+								/* @__PURE__ */ (0, X.jsxs)("div", {
+									className: `dropzone ${i ? "dragging" : ""}`,
+									onDragOver: (e) => {
+										e.preventDefault(), d || a(!0);
+									},
+									onDragLeave: (e) => {
+										e.currentTarget.contains(e.relatedTarget) || a(!1);
+									},
+									onDrop: (t) => {
+										t.preventDefault(), a(!1), e.add(t.dataTransfer.files), s("all");
+									},
+									children: [
+										/* @__PURE__ */ (0, X.jsxs)("div", {
+											className: "upload-art",
+											"aria-hidden": "true",
+											children: [/* @__PURE__ */ (0, X.jsxs)("div", {
+												className: "paper-sheet",
+												children: [/* @__PURE__ */ (0, X.jsx)(H, {}), /* @__PURE__ */ (0, X.jsx)("span", { children: "PDF" })]
+											}), /* @__PURE__ */ (0, X.jsx)("span", {
+												className: "upload-bubble",
+												children: /* @__PURE__ */ (0, X.jsx)(ce, {})
+											})]
+										}),
+										/* @__PURE__ */ (0, X.jsx)("h3", { children: "Drop your PDFs here" }),
+										/* @__PURE__ */ (0, X.jsx)("p", { children: "Trusted, unsigned PDFs · 8 MiB each" }),
+										/* @__PURE__ */ (0, X.jsxs)("div", {
+											className: "choose-actions",
+											children: [/* @__PURE__ */ (0, X.jsx)(Ap, {
+												size: "lg",
+												material: "tinted",
+												className: "bg-white text-slate-800",
+												icon: /* @__PURE__ */ (0, X.jsx)(ie, {}),
+												disabled: d,
+												onClick: () => r.current?.click(),
+												children: "Choose PDFs"
+											}), /* @__PURE__ */ (0, X.jsx)(Ap, {
+												size: "lg",
+												disabled: d,
+												onClick: () => {
+													s("all"), e.sample();
+												},
+												"aria-label": "Try a sample PDF",
+												children: "Try a sample"
+											})]
+										}),
+										/* @__PURE__ */ (0, X.jsx)("input", {
+											id: "files",
+											ref: r,
+											type: "file",
+											accept: "application/pdf,.pdf",
+											multiple: !0,
+											hidden: !0,
+											onChange: (t) => {
+												e.add(t.target.files || []), t.target.value = "", s("all");
+											}
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, X.jsxs)("div", {
+									className: "queue-heading",
+									children: [/* @__PURE__ */ (0, X.jsx)(Og, {
+										"aria-label": "Filter documents",
+										value: o,
+										onValueChange: s,
+										size: "sm",
+										options: [
+											{
+												value: "all",
+												label: "All files"
+											},
+											{
+												value: "ready",
+												label: "Unsigned"
+											},
+											{
+												value: "signed",
+												label: "Signed"
+											}
+										]
+									}), /* @__PURE__ */ (0, X.jsxs)("span", {
+										className: "queue-caption",
+										children: [c.length, " verified"]
+									})]
+								}),
+								/* @__PURE__ */ (0, X.jsx)("div", {
+									className: "queue-region",
+									tabIndex: 0,
+									"aria-label": "Document list",
+									children: u.length ? /* @__PURE__ */ (0, X.jsx)("ul", {
+										className: "queue",
+										"aria-label": "Document queue",
+										children: u.map((t) => /* @__PURE__ */ (0, X.jsx)(m0, {
+											item: t,
+											running: e.running,
+											remove: () => e.remove(t.id)
+										}, t.id))
+									}) : /* @__PURE__ */ (0, X.jsxs)("div", {
+										className: "empty-queue",
+										children: [/* @__PURE__ */ (0, X.jsx)(H, { "aria-hidden": "true" }), /* @__PURE__ */ (0, X.jsx)("span", { children: e.items.length ? "No files in this view" : "Your documents will appear here" })]
+									})
+								}),
+								/* @__PURE__ */ (0, X.jsx)("p", {
+									className: "notice",
+									role: "status",
+									"aria-live": "polite",
+									children: e.notice
+								}),
+								/* @__PURE__ */ (0, X.jsxs)("div", {
+									className: "batch-actions",
+									children: [/* @__PURE__ */ (0, X.jsx)("div", {
+										className: "sign-slot",
+										children: /* @__PURE__ */ (0, X.jsx)(Nh, {
 											size: "lg",
 											material: "tinted",
-											className: "bg-white text-slate-800",
-											icon: /* @__PURE__ */ (0, X.jsx)(ne, {}),
-											disabled: l,
-											onClick: () => t.current?.click(),
-											children: "Choose PDFs"
-										}), /* @__PURE__ */ (0, X.jsx)(Op, {
-											size: "lg",
-											disabled: l,
-											onClick: () => {
-												a("all"), e.sample();
-											},
-											"aria-label": "Try a sample PDF",
-											children: "Try a sample"
-										})]
-									}),
-									/* @__PURE__ */ (0, X.jsx)("input", {
-										id: "files",
-										ref: t,
-										type: "file",
-										accept: "application/pdf,.pdf",
-										multiple: !0,
-										hidden: !0,
-										onChange: (t) => {
-											e.add(t.target.files || []), t.target.value = "", a("all");
-										}
-									})
-								]
-							}),
-							/* @__PURE__ */ (0, X.jsxs)("div", {
-								className: "queue-heading",
-								children: [/* @__PURE__ */ (0, X.jsx)(Eg, {
-									"aria-label": "Filter documents",
-									value: i,
-									onValueChange: a,
-									size: "sm",
-									options: [
-										{
-											value: "all",
-											label: "All files"
-										},
-										{
-											value: "ready",
-											label: "Unsigned"
-										},
-										{
-											value: "signed",
-											label: "Signed"
-										}
-									]
-								}), /* @__PURE__ */ (0, X.jsxs)("span", {
-									className: "queue-caption",
-									children: [o.length, " verified"]
-								})]
-							}),
-							/* @__PURE__ */ (0, X.jsx)("div", {
-								className: "queue-region",
-								tabIndex: 0,
-								"aria-label": "Document list",
-								children: c.length ? /* @__PURE__ */ (0, X.jsx)("ul", {
-									className: "queue",
-									"aria-label": "Document queue",
-									children: c.map((t) => /* @__PURE__ */ (0, X.jsx)(l0, {
-										item: t,
-										running: e.running,
-										remove: () => e.remove(t.id)
-									}, t.id))
-								}) : /* @__PURE__ */ (0, X.jsxs)("div", {
-									className: "empty-queue",
-									children: [/* @__PURE__ */ (0, X.jsx)(ee, { "aria-hidden": "true" }), /* @__PURE__ */ (0, X.jsx)("span", { children: e.items.length ? "No files in this view" : "Your documents will appear here" })]
-								})
-							}),
-							/* @__PURE__ */ (0, X.jsx)("p", {
-								className: "notice",
-								role: "status",
-								"aria-live": "polite",
-								children: e.notice
-							}),
-							/* @__PURE__ */ (0, X.jsxs)("div", {
-								className: "batch-actions",
-								children: [/* @__PURE__ */ (0, X.jsx)("div", {
-									className: "sign-slot",
-									children: /* @__PURE__ */ (0, X.jsx)(jh, {
+											className: "bg-teal-800 text-white w-full",
+											resetKey: p,
+											onAction: e.sign,
+											pendingLabel: "Signing…",
+											successLabel: "Verified",
+											disabled: d || !e.items.length || f,
+											children: l.length ? "Retry files" : "Sign PDFs"
+										})
+									}), /* @__PURE__ */ (0, X.jsxs)(d1, {
+										"aria-label": "Queue actions",
 										size: "lg",
 										material: "tinted",
-										className: "bg-teal-800 text-white w-full",
-										resetKey: d,
-										onAction: e.sign,
-										pendingLabel: "Signing…",
-										successLabel: "Verified",
-										disabled: l || !e.items.length || u,
-										children: s.length ? "Retry files" : "Sign PDFs"
-									})
-								}), /* @__PURE__ */ (0, X.jsxs)(l1, {
-									"aria-label": "Queue actions",
+										className: "bg-slate-100 text-slate-600",
+										children: [
+											/* @__PURE__ */ (0, X.jsx)(f1, {
+												"aria-label": "Cancel batch",
+												title: "Cancel batch",
+												disabled: !e.running,
+												onClick: e.cancel,
+												children: /* @__PURE__ */ (0, X.jsx)(ue, {})
+											}),
+											/* @__PURE__ */ (0, X.jsx)(p1, {}),
+											/* @__PURE__ */ (0, X.jsx)(f1, {
+												"aria-label": "Clear queue",
+												title: "Clear queue",
+												disabled: e.running || !e.items.length,
+												onClick: () => e.remove(),
+												children: /* @__PURE__ */ (0, X.jsx)(se, {})
+											})
+										]
+									})]
+								}),
+								/* @__PURE__ */ (0, X.jsx)("p", {
+									className: "progress",
+									role: "status",
+									children: e.running ? "Signing and verifying your PDFs…" : l.length ? `${l.length} need attention. Retry when ready.` : f ? "Ready to download." : "Every download is verified."
+								})
+							]
+						}), /* @__PURE__ */ (0, X.jsxs)("aside", {
+							className: "receipt-panel",
+							"aria-labelledby": "receipt-title",
+							children: [
+								/* @__PURE__ */ (0, X.jsxs)("div", {
+									className: "receipt-heading",
+									children: [/* @__PURE__ */ (0, X.jsx)(ae, {}), /* @__PURE__ */ (0, X.jsx)("h2", {
+										id: "receipt-title",
+										children: "Signature receipt"
+									})]
+								}),
+								/* @__PURE__ */ (0, X.jsxs)("div", {
+									className: "receipt-scene",
+									children: [/* @__PURE__ */ (0, X.jsxs)("div", {
+										className: "seal-rings",
+										"aria-hidden": "true",
+										children: [
+											/* @__PURE__ */ (0, X.jsx)("span", {}),
+											/* @__PURE__ */ (0, X.jsx)("span", {}),
+											/* @__PURE__ */ (0, X.jsx)("span", {})
+										]
+									}), /* @__PURE__ */ (0, X.jsxs)(Bg, {
+										className: "receipt-card p-6",
+										tint: .72,
+										children: [
+											/* @__PURE__ */ (0, X.jsx)("div", {
+												className: `receipt-seal ${l.length ? "attention" : ""}`,
+												children: /* @__PURE__ */ (0, X.jsx)(ae, { "aria-hidden": "true" })
+											}),
+											/* @__PURE__ */ (0, X.jsx)("span", {
+												className: "receipt-state",
+												children: e.running ? "Signing in progress" : l.length ? "Needs attention" : f ? "Integrity verified" : "Ready to sign"
+											}),
+											/* @__PURE__ */ (0, X.jsxs)("strong", {
+												className: "receipt-number",
+												children: [String(c.length).padStart(2, "0"), /* @__PURE__ */ (0, X.jsxs)("span", { children: [" / ", String(e.items.length).padStart(2, "0")] })]
+											}),
+											/* @__PURE__ */ (0, X.jsx)("span", {
+												className: "receipt-unit",
+												children: "PDFs signed"
+											}),
+											/* @__PURE__ */ (0, X.jsxs)("div", {
+												className: "receipt-metric",
+												children: [/* @__PURE__ */ (0, X.jsx)("span", { children: "Engine time" }), /* @__PURE__ */ (0, X.jsxs)("strong", { children: [c.length ? c.reduce((e, t) => e + (t.ms || 0), 0).toFixed(2) : "—", /* @__PURE__ */ (0, X.jsx)("small", { children: " ms" })] })]
+											})
+										]
+									})]
+								}),
+								/* @__PURE__ */ (0, X.jsxs)("ul", {
+									className: "verification-list",
+									children: [
+										/* @__PURE__ */ (0, X.jsxs)("li", { children: [/* @__PURE__ */ (0, X.jsx)(L, {}), " Original bytes preserved"] }),
+										/* @__PURE__ */ (0, X.jsxs)("li", { children: [/* @__PURE__ */ (0, X.jsx)(L, {}), " RSA / SHA-256 signature"] }),
+										/* @__PURE__ */ (0, X.jsxs)("li", { children: [/* @__PURE__ */ (0, X.jsx)(L, {}), " Verified before download"] })
+									]
+								}),
+								/* @__PURE__ */ (0, X.jsx)(Ap, {
 									size: "lg",
 									material: "tinted",
-									className: "bg-slate-100 text-slate-600",
+									className: "bg-white text-slate-800 w-full",
+									icon: /* @__PURE__ */ (0, X.jsx)(F, {}),
+									disabled: e.running || !(c.length || l.length),
+									onClick: e.report,
+									children: "Export report"
+								}),
+								/* @__PURE__ */ (0, X.jsxs)("div", {
+									className: "identity",
 									children: [
-										/* @__PURE__ */ (0, X.jsx)(u1, {
-											"aria-label": "Cancel batch",
-											title: "Cancel batch",
-											disabled: !e.running,
-											onClick: e.cancel,
-											children: /* @__PURE__ */ (0, X.jsx)(ce, {})
+										/* @__PURE__ */ (0, X.jsx)("span", {
+											className: "identity-label",
+											children: "Disposable test identity"
 										}),
-										/* @__PURE__ */ (0, X.jsx)(d1, {}),
-										/* @__PURE__ */ (0, X.jsx)(u1, {
-											"aria-label": "Clear queue",
-											title: "Clear queue",
-											disabled: e.running || !e.items.length,
-											onClick: () => e.remove(),
-											children: /* @__PURE__ */ (0, X.jsx)(ae, {})
+										/* @__PURE__ */ (0, X.jsx)("p", { children: "Self-signed. Not a trusted identity." }),
+										/* @__PURE__ */ (0, X.jsxs)(n0, {
+											tempo: "quick",
+											children: [/* @__PURE__ */ (0, X.jsxs)(r0, {
+												disabled: !e.info,
+												children: [/* @__PURE__ */ (0, X.jsx)(U, {}), "Certificate"]
+											}), /* @__PURE__ */ (0, X.jsxs)(i0, {
+												over: "edge",
+												align: "end",
+												children: [
+													/* @__PURE__ */ (0, X.jsx)(a0, { children: "Test certificate" }),
+													/* @__PURE__ */ (0, X.jsx)(o0, { children: "New identity on every server restart." }),
+													/* @__PURE__ */ (0, X.jsx)("code", {
+														className: "fingerprint",
+														children: e.info?.fingerprint
+													}),
+													/* @__PURE__ */ (0, X.jsxs)("p", {
+														className: "popover-note",
+														children: ["Expires ", e.info && new Date(e.info.expires).toLocaleString()]
+													}),
+													/* @__PURE__ */ (0, X.jsx)(s0, { children: "Close" })
+												]
+											})]
 										})
 									]
-								})]
-							}),
-							/* @__PURE__ */ (0, X.jsx)("p", {
-								className: "progress",
-								role: "status",
-								children: e.running ? "Signing and verifying your PDFs…" : s.length ? `${s.length} need attention. Retry when ready.` : u ? "Ready to download." : "Every download is verified."
-							})
-						]
-					}), /* @__PURE__ */ (0, X.jsxs)("aside", {
-						className: "receipt-panel",
-						"aria-labelledby": "receipt-title",
-						children: [
-							/* @__PURE__ */ (0, X.jsxs)("div", {
-								className: "receipt-heading",
-								children: [/* @__PURE__ */ (0, X.jsx)(ie, {}), /* @__PURE__ */ (0, X.jsx)("h2", {
-									id: "receipt-title",
-									children: "Signature receipt"
-								})]
-							}),
-							/* @__PURE__ */ (0, X.jsxs)("div", {
-								className: "receipt-scene",
-								children: [/* @__PURE__ */ (0, X.jsxs)("div", {
-									className: "seal-rings",
-									"aria-hidden": "true",
-									children: [
-										/* @__PURE__ */ (0, X.jsx)("span", {}),
-										/* @__PURE__ */ (0, X.jsx)("span", {}),
-										/* @__PURE__ */ (0, X.jsx)("span", {})
-									]
-								}), /* @__PURE__ */ (0, X.jsxs)(Rg, {
-									className: "receipt-card p-6",
-									tint: .72,
-									children: [
-										/* @__PURE__ */ (0, X.jsx)("div", {
-											className: `receipt-seal ${s.length ? "attention" : ""}`,
-											children: /* @__PURE__ */ (0, X.jsx)(ie, { "aria-hidden": "true" })
-										}),
-										/* @__PURE__ */ (0, X.jsx)("span", {
-											className: "receipt-state",
-											children: e.running ? "Signing in progress" : s.length ? "Needs attention" : u ? "Integrity verified" : "Ready to sign"
-										}),
-										/* @__PURE__ */ (0, X.jsxs)("strong", {
-											className: "receipt-number",
-											children: [String(o.length).padStart(2, "0"), /* @__PURE__ */ (0, X.jsxs)("span", { children: [" / ", String(e.items.length).padStart(2, "0")] })]
-										}),
-										/* @__PURE__ */ (0, X.jsx)("span", {
-											className: "receipt-unit",
-											children: "PDFs signed"
-										}),
-										/* @__PURE__ */ (0, X.jsxs)("div", {
-											className: "receipt-metric",
-											children: [/* @__PURE__ */ (0, X.jsx)("span", { children: "Engine time" }), /* @__PURE__ */ (0, X.jsxs)("strong", { children: [o.length ? o.reduce((e, t) => e + (t.ms || 0), 0).toFixed(2) : "—", /* @__PURE__ */ (0, X.jsx)("small", { children: " ms" })] })]
-										})
-									]
-								})]
-							}),
-							/* @__PURE__ */ (0, X.jsxs)("ul", {
-								className: "verification-list",
-								children: [
-									/* @__PURE__ */ (0, X.jsxs)("li", { children: [/* @__PURE__ */ (0, X.jsx)(L, {}), " Original bytes preserved"] }),
-									/* @__PURE__ */ (0, X.jsxs)("li", { children: [/* @__PURE__ */ (0, X.jsx)(L, {}), " RSA / SHA-256 signature"] }),
-									/* @__PURE__ */ (0, X.jsxs)("li", { children: [/* @__PURE__ */ (0, X.jsx)(L, {}), " Verified before download"] })
-								]
-							}),
-							/* @__PURE__ */ (0, X.jsx)(Op, {
-								size: "lg",
-								material: "tinted",
-								className: "bg-white text-slate-800 w-full",
-								icon: /* @__PURE__ */ (0, X.jsx)(F, {}),
-								disabled: e.running || !(o.length || s.length),
-								onClick: e.report,
-								children: "Export report"
-							}),
-							/* @__PURE__ */ (0, X.jsxs)("div", {
-								className: "identity",
-								children: [
-									/* @__PURE__ */ (0, X.jsx)("span", {
-										className: "identity-label",
-										children: "Disposable test identity"
-									}),
-									/* @__PURE__ */ (0, X.jsx)("p", { children: "Self-signed. Not a trusted identity." }),
-									/* @__PURE__ */ (0, X.jsxs)(e0, {
-										tempo: "quick",
-										children: [/* @__PURE__ */ (0, X.jsxs)(t0, {
-											disabled: !e.info,
-											children: [/* @__PURE__ */ (0, X.jsx)(H, {}), "Certificate"]
-										}), /* @__PURE__ */ (0, X.jsxs)(n0, {
-											over: "edge",
-											align: "end",
-											children: [
-												/* @__PURE__ */ (0, X.jsx)(r0, { children: "Test certificate" }),
-												/* @__PURE__ */ (0, X.jsx)(i0, { children: "New identity on every server restart." }),
-												/* @__PURE__ */ (0, X.jsx)("code", {
-													className: "fingerprint",
-													children: e.info?.fingerprint
-												}),
-												/* @__PURE__ */ (0, X.jsxs)("p", {
-													className: "popover-note",
-													children: ["Expires ", e.info && new Date(e.info.expires).toLocaleString()]
-												}),
-												/* @__PURE__ */ (0, X.jsx)(a0, { children: "Close" })
-											]
-										})]
-									})
-								]
-							})
-						]
-					})]
+								})
+							]
+						})]
+					})
 				}),
-				/* @__PURE__ */ (0, X.jsxs)("footer", { children: [/* @__PURE__ */ (0, X.jsxs)("span", { children: [/* @__PURE__ */ (0, X.jsx)(U, {}), " Keys stay in memory. Uploads are removed after signing."] }), /* @__PURE__ */ (0, X.jsx)("span", { children: "Local demo" })] })
+				/* @__PURE__ */ (0, X.jsx)("div", {
+					hidden: t !== "verify",
+					children: /* @__PURE__ */ (0, X.jsx)(p0, {
+						token: e.info?.token,
+						maxBytes: e.info?.max_bytes
+					})
+				}),
+				/* @__PURE__ */ (0, X.jsxs)("footer", { children: [/* @__PURE__ */ (0, X.jsxs)("span", { children: [/* @__PURE__ */ (0, X.jsx)(ne, {}), " Keys stay in memory. Uploads are not retained."] }), /* @__PURE__ */ (0, X.jsx)("span", { children: "Local demo" })] })
 			] })
 		]
 	});
 }
 // ui/src/main.tsx
-(0, le.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, X.jsx)(u0, {}));
+(0, de.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, X.jsx)(h0, {}));

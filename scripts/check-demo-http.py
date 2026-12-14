@@ -12,6 +12,9 @@ import urllib.error
 import urllib.request
 
 from pyhanko.pdf_utils.reader import PdfFileReader
+from pyhanko.pdf_utils.incremental_writer import IncrementalPdfFileWriter
+from pyhanko.sign import signers
+from pyhanko.sign.fields import SigSeedSubFilter
 from pyhanko_certvalidator import ValidationContext
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,8 +47,39 @@ def check(base):
         path = Path(tmp) / 'signed.pdf'; path.write_bytes(signed)
         result = subprocess.run(['pdfsig', '-nocert', str(path)], check=True, text=True, capture_output=True)
         require('Signature Validation: Signature is Valid.' in result.stdout, 'Poppler rejected output')
+    def verify_upload(payload):
+        request = urllib.request.Request(base + '/api/verify', data=payload, headers=headers)
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.load(response)
+    for payload, expected in [(signed, 'valid'), (source, 'unsigned'),
+                              (signed + b'\n% after signing\n', 'modified')]:
+        verification = verify_upload(payload)
+        require(verification['status'] == expected, 'uploaded PDF result mismatch')
+        require(verification['trust'] == verification['revocation'] == 'not_checked', 'unexpected trust claim')
+    # A separately generated identity and a different signing implementation.
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        key, certificate = folder / 'key.pem', folder / 'cert.pem'
+        subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-noenc', '-days', '1',
+                        '-keyout', str(key), '-out', str(certificate), '-subj', '/CN=External verification TEST ONLY',
+                        '-addext', 'keyUsage=critical,digitalSignature,nonRepudiation'], check=True, capture_output=True)
+        signer = signers.SimpleSigner.load(str(key), str(certificate))
+        require(signer is not None, 'cannot load external test identity')
+        payload = source
+        for index, (profile, digest) in enumerate([(SigSeedSubFilter.ADOBE_PKCS7_DETACHED, 'sha256'),
+                                                  (SigSeedSubFilter.PADES, 'sha384'),
+                                                  (SigSeedSubFilter.PADES, 'sha512')]):
+            metadata = signers.PdfSignatureMetadata(field_name=f'External{index}', md_algorithm=digest, subfilter=profile)
+            output = io.BytesIO()
+            signers.PdfSigner(metadata, signer=signer).sign_pdf(IncrementalPdfFileWriter(io.BytesIO(payload)), output=output)
+            payload = output.getvalue()
+            verification = verify_upload(payload)
+            require(verification['status'] == 'valid' and len(verification['signatures']) == index + 1, 'external/multiple signatures rejected')
+            require(all(item['certificate_sha256'] != info['fingerprint'] for item in verification['signatures']), 'expected embedded external certificates')
+            require(sum(item['covers_current_document'] for item in verification['signatures']) == 1, 'revision coverage was misreported')
     changed = signed.replace(b'TEST DATA ONLY', b'ALTERED DATA!!', 1)
     require(changed != signed and not inspect(changed, vc)['intact'], 'tampering was accepted')
+    require(verify_upload(changed)['status'] == 'invalid', 'uploaded tampering was accepted')
     for overrides, payload, code in [({'X-Demo-Token': 'invalid'}, source, 403),
                                       ({'Origin': 'http://attacker.example'}, source, 403),
                                       ({}, b'not a PDF', 422)]:
@@ -55,7 +89,7 @@ def check(base):
             require(error.code == code, 'unexpected error status')
         else:
             raise RuntimeError('invalid request was accepted')
-    print('HTTP demo passed: pyHanko, Poppler, coverage, identity, tamper rejection, and request boundaries.')
+    print('HTTP demo passed: pyHanko, Poppler, coverage, identity, tamper rejection, request boundaries, external detached/PAdES integrity, and multiple signature revisions.')
 
 
 def main():
