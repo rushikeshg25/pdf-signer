@@ -60,7 +60,8 @@ work/pdf-signer batch --manifest jobs.jsonl --workers 4 \
 Paths are relative to the manifest's directory. Absolute paths also work. The
 manifest must be a regular file; stdin and named pipes are not supported.
 Blank lines are allowed. Field names are exactly `input` and `output`; unknown
-fields, duplicate fields, missing paths, and lines over 64 KiB are rejected.
+fields, duplicate fields, missing paths, invalid UTF-8, and lines over 64 KiB are
+rejected. The byte limit excludes the LF or CRLF terminator.
 Do not make one job depend on another job's output: completion order is concurrent.
 
 Workers default to the smaller of four and Go's available processor count.
@@ -81,6 +82,8 @@ catches ordinary concurrent input edits, not every adversarial change.
 Stdout contains one JSON object per completed file. Batch records can arrive out
 of manifest order; `line` identifies the original physical line. A final object
 with `type: "summary"` reports admitted, successful, failed, and cancelled counts.
+It also includes `status`, an optional `error`, and `manifest_complete`. A malformed
+manifest can have zero failed jobs; check the overall status and EOF indicator.
 Diagnostics go to stderr. Result paths may contain sensitive names, so callers
 must choose where they store stdout and stderr.
 
@@ -159,3 +162,6 @@ go vet ./...
 The [implementation benchmark](../benchmark/implementation/README.md) documents
 independent validation and performance reproduction. [PLAN.md](PLAN.md) separates
 implemented behavior from remaining production decisions.
+
+See the [complete command reference](CLI.md) and [JSON output contract](JSON-OUTPUT.md)
+for integration details. The [quickstart](QUICKSTART.md) uses only disposable test material.
