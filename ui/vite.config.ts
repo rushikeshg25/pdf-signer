@@ -11,7 +11,7 @@ export default defineConfig({
     lib: { entry: fileURLToPath(new URL('./src/main.tsx', import.meta.url)), formats: ['es'], fileName: () => 'app.js', cssFileName: 'app' },
     sourcemap: false, minify: true,
     rolldownOptions: {
-      output: { inlineDynamicImports: true },
+      output: { codeSplitting: false },
       onwarn(warning, warn) {
         if (warning.code !== 'MODULE_LEVEL_DIRECTIVE') warn(warning);
       },
