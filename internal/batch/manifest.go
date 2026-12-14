@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"strings"
+	"unicode/utf8"
 )
 
 type Job struct {
@@ -29,6 +30,9 @@ func NewManifest(r io.Reader) *Manifest {
 func (m *Manifest) Next() (Job, error) {
 	for m.scanner.Scan() {
 		m.line++
+		if !utf8.Valid(m.scanner.Bytes()) {
+			return Job{}, fmt.Errorf("manifest line %d: invalid UTF-8", m.line)
+		}
 		line := strings.TrimSpace(m.scanner.Text())
 		if line == "" {
 			continue

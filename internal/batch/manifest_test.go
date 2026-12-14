@@ -21,3 +21,10 @@ func TestManifest(t *testing.T) {
 		}
 	}
 }
+
+func TestManifestRejectsInvalidUTF8(t *testing.T) {
+	data := "{\"input\":\"bad\xff.pdf\",\"output\":\"out.pdf\"}\n"
+	if j, err := NewManifest(strings.NewReader(data)).Next(); err == nil {
+		t.Fatalf("invalid UTF-8 changed into a different path: %q", j.Input)
+	}
+}
