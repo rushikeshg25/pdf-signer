@@ -1,1 +1,51 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PDF signer · Local demo</title><link rel="stylesheet" href="/app.css"><main><h1>PDF signer</h1><p>Local signing demo. Use disposable test documents.</p></main><script src="/app.js" defer></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF signer · Local demo</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="PDF signer home"><span class="brand-icon" aria-hidden="true">✓</span> pdf-signer <span class="demo-label">Demo</span></a>
+    <div class="top-actions"><span id="connection" role="status">Connecting…</span><button id="explain" class="text-button">How it works</button></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><h1>A signature you can verify.</h1><p>Sign a PDF, check its integrity, and take the proof with you.</p></div>
+      <p class="local-note"><span aria-hidden="true">⌁</span> Runs on your machine<br><small>No cloud account. No key setup.</small></p>
+    </section>
+    <div class="workbench">
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="section-heading"><h2 id="workspace-title">Your documents</h2><span id="queue-count">0 of 12 files</span></div>
+        <div id="dropzone" class="dropzone">
+          <svg width="44" height="52" viewBox="0 0 44 52" fill="none" aria-hidden="true"><path d="M8 2h19l13 13v35H8V2Z" stroke="currentColor" stroke-width="2"/><path d="M27 2v14h13M16 28h16M16 35h12" stroke="currentColor" stroke-width="2"/></svg>
+          <h3>Drop your PDFs here</h3>
+          <p>Use trusted, unsigned PDFs. Up to 8 MiB each.</p>
+          <div class="choose-actions"><button id="choose" class="button secondary">Choose PDFs</button><button id="sample" class="text-button">Try a sample PDF</button></div>
+          <input id="files" type="file" accept="application/pdf,.pdf" multiple aria-label="Choose PDFs" hidden>
+        </div>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+        <ul id="queue" class="queue" aria-label="Document queue"></ul>
+        <div class="batch-actions"><button id="sign" class="button primary" disabled>Sign documents</button><button id="cancel" class="button secondary" hidden>Cancel batch</button><button id="clear" class="text-button" disabled>Clear queue</button></div>
+        <p id="progress" class="progress" role="status" aria-live="polite">Add a PDF or try the sample to begin.</p>
+      </section>
+      <aside class="receipt" aria-labelledby="receipt-title">
+        <div class="paper-corner" aria-hidden="true"></div>
+        <div class="receipt-heading"><span class="seal" aria-hidden="true">✓</span><span>Signature receipt</span></div>
+        <h2 id="receipt-title">Proof, inside the PDF.</h2>
+        <p id="receipt-description">Each download contains a real digital signature. The original file stays unchanged.</p>
+        <ol class="steps"><li><span>1</span><div><strong>Check the document</strong><small>Confirm this PDF can be signed</small></div></li><li><span>2</span><div><strong>Sign with the demo key</strong><small>RSA with SHA-256</small></div></li><li><span>3</span><div><strong>Verify before download</strong><small>Check integrity and full-file coverage</small></div></li></ol>
+        <div class="receipt-result"><span id="result-label">Ready when you are</span><strong id="result-count">No documents signed yet</strong><span id="result-time">Results will appear here.</span></div>
+        <button id="report" class="text-button" disabled>Download result report</button>
+      </aside>
+    </div>
+    <section class="identity-strip" aria-labelledby="identity-title"><div><h2 id="identity-title">A test identity, just for this demo</h2><p>Signatures are real. This self-signed certificate does not establish a trusted signer identity.</p></div><details><summary>View certificate fingerprint</summary><code id="fingerprint">Connecting…</code><p id="expiry"></p></details></section>
+    <footer>Private keys stay in the demo process. Uploaded files are removed from the server after each request.<span>Downloads stay with you.</span></footer>
+  </main>
+  <dialog id="explanation"><button id="close-explanation" class="text-button dialog-close" aria-label="Close explanation">Close</button><h2>What are we signing?</h2><p>The signer hashes the PDF bytes, places that digest in a CMS signature, and signs it with a private RSA key. The signature and public certificate are embedded in the PDF.</p><p>Before a download is returned, the Go engine checks the signature, expected certificate, and complete-file coverage. A PDF reader can repeat the integrity check with the public key.</p><p><strong>Integrity and trust are separate.</strong> This demo generates a new test certificate at startup. Your reader may show an unknown signer even when the signature is valid.</p><p>The signature is invisible. It does not add a handwritten mark or establish a legally trusted identity.</p><button id="understood" class="button primary">Got it</button></dialog>
+  <noscript>This demo needs JavaScript for file selection and signing. You can also use the pdf-signer CLI.</noscript>
+</body>
+</html>
