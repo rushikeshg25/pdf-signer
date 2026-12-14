@@ -14,6 +14,12 @@ RUN GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -buildvcs=false \
     && mkdir /out/tmp && chmod 1777 /out/tmp
 
 FROM scratch
+ARG REVISION=unknown
+LABEL org.opencontainers.image.title="pdf-signer" \
+      org.opencontainers.image.description="Local PDF signing CLI and disposable demo UI" \
+      org.opencontainers.image.source="https://github.com/rushikeshg25/pdf-signer" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.revision=$REVISION
 COPY --from=build /out/pdf-signer /pdf-signer
 COPY --from=build /out/tmp /tmp
 COPY LICENSE THIRD_PARTY_NOTICES.md /licenses/
