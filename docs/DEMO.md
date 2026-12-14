@@ -15,7 +15,7 @@ Open **http://127.0.0.1:8080**. If that port is occupied, use
 ## Present the demo
 
 1. Click **Try a sample**, or choose trusted unsigned PDFs.
-2. Click **Sign documents**. The UI sends files sequentially to the existing Go
+2. Click **Sign PDFs**. The UI sends files sequentially to the existing Go
    engine, which verifies each output before returning it.
 3. Download a signed PDF. Its original content is preserved; the signature is
    embedded and invisible. Open your reader's signature panel to inspect it.
@@ -57,7 +57,7 @@ is closed. Saved downloads remain on disk; clearing the queue does not delete th
   the PDF parser a sandbox or enforce a hard parsing CPU/memory bound.
 - Upload timeout is 30 seconds; response timeout is 120 seconds. Cancellation is
   cooperative. Completed browser downloads remain available after cancellation.
-- A busy server returns 503; use **Retry remaining** when capacity is free.
+- A busy server returns 503; use **Retry files** when capacity is free.
   Unsupported PDFs get a per-file error while the rest of the queue continues.
 
 ## Verify the demo
@@ -84,7 +84,7 @@ The demo uses React 19, Tailwind CSS 4, and the original
 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) components. Glass
 buttons, a signing action, queue tabs, grouped tools, badge, popovers, and a small
 receipt card cover the existing workflow. Queue filters do not change which
-files are signed: **Sign documents** signs every remaining file in the queue.
+files are signed: **Sign PDFs** signs every remaining file in the queue.
 
 ```sh
 npm ci
@@ -106,13 +106,17 @@ hash. Dependency versions are pinned; upstream upgrades need fresh visual and
 browser checks. The library supplies its own no-WebGL and reduced-motion modes.
 
 The queue scrolls within reserved space. Feedback, signing controls, and receipt
-numbers also retain their space as state changes. Browser checks measure layout
+numbers also retain their space as state changes. Browser checks measure content layout
 shifts and anchor positions during delayed signing, errors, retry, and filtering,
-as well as narrow layouts. This is tested behavior, not a guarantee across every
+as well as narrow layouts. Raw CLS is reported separately because it includes
+the library's intentional, aria-hidden popover shadow animation. The content
+check excludes only that shadow; panel/control geometry must stay fixed.
+Keyboard, reduced-motion, and no-WebGL signing are checked too. This is tested behavior, not a guarantee across every
 browser, zoom level, or graphics driver.
 
 The local Content Security Policy permits inline styles because Liquid Glass
-injects component styles and calculated geometry. Scripts and network requests
+injects component styles and calculated geometry. Data images let its renderer
+rasterize inline SVG icons. Scripts and network requests
 remain same-origin only; there is no inline script or eval allowance. PDF bytes
 and filenames are never inserted as HTML. The API's host, origin, token, upload,
 and verification checks remain in force.

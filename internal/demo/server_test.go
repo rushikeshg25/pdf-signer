@@ -47,7 +47,7 @@ func TestFrontendPolicy(t *testing.T) {
 			t.Fatalf("%s: %d", path, w.Code)
 		}
 		policy := w.Header().Get("Content-Security-Policy")
-		for _, directive := range []string{"script-src 'self';", "connect-src 'self';", "frame-ancestors 'none';", "style-src 'self' 'unsafe-inline';"} {
+		for _, directive := range []string{"script-src 'self';", "connect-src 'self';", "frame-ancestors 'none';", "img-src 'self' data:;", "style-src 'self' 'unsafe-inline';"} {
 			if !strings.Contains(policy, directive) {
 				t.Fatalf("missing policy: %s", directive)
 			}

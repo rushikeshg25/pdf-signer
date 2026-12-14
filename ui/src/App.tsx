@@ -32,9 +32,9 @@ export default function App() {
     <a href="#documents" className="skip-link">Skip to documents</a>
     <header className="topbar">
       <a className="brand" href="/" aria-label="PDF signer home"><span className="brand-mark"><ShieldCheck /></span><span>pdf-signer</span></a>
-      <div className="connection" role="status"><span className={signer.info ? 'status-dot online' : 'status-dot'} />{signer.connection}</div>
-      <div className="top-actions"><GlassBadge>Demo</GlassBadge>
-        <GlassPopover><GlassPopoverTrigger aria-label="How it works"><CircleHelp /><span className="help-label">How it works</span></GlassPopoverTrigger>
+      <div className="connection" role="status"><span className={signer.info ? 'status-dot online' : 'status-dot'} /><span className="connection-label">{signer.connection}</span></div>
+      <div className="top-actions"><span className="badge-slot"><GlassBadge>Demo</GlassBadge></span>
+        <GlassPopover tempo="quick"><GlassPopoverTrigger aria-label="How it works"><CircleHelp /><span className="help-label">How it works</span></GlassPopoverTrigger>
           <GlassPopoverContent over="edge" align="end"><GlassPopoverTitle>Signed. Then verified.</GlassPopoverTitle><GlassPopoverDescription>The demo embeds an RSA signature and public certificate in your PDF, then checks its integrity before download.</GlassPopoverDescription><p className="popover-note">The certificate is self-signed. A valid signature does not establish a trusted identity.</p><GlassPopoverClose variant="solid">Got it</GlassPopoverClose></GlassPopoverContent>
         </GlassPopover>
       </div>
@@ -58,7 +58,7 @@ export default function App() {
             {visible.length ? <ul className="queue" aria-label="Document queue">{visible.map(item => <DocumentRow key={item.id} item={item} running={signer.running} remove={() => signer.remove(item.id)} />)}</ul> : <div className="empty-queue"><FileText aria-hidden="true" /><span>{signer.items.length ? 'No files in this view' : 'Your documents will appear here'}</span></div>}
           </div>
           <p className="notice" role="status" aria-live="polite">{signer.notice}</p>
-          <div className="batch-actions"><div className="sign-slot"><GlassActionButton size="lg" material="tinted" className="bg-teal-800 text-white w-full" resetKey={resetKey} onAction={signer.sign} pendingLabel="Signing…" successLabel="Signed & verified" disabled={blocked || !signer.items.length || completed}>{failed.length ? 'Retry remaining' : 'Sign documents'}</GlassActionButton></div>
+          <div className="batch-actions"><div className="sign-slot"><GlassActionButton size="lg" material="tinted" className="bg-teal-800 text-white w-full" resetKey={resetKey} onAction={signer.sign} pendingLabel="Signing…" successLabel="Verified" disabled={blocked || !signer.items.length || completed}>{failed.length ? 'Retry files' : 'Sign PDFs'}</GlassActionButton></div>
             <GlassButtonGroup aria-label="Queue actions" size="lg" material="tinted" className="bg-slate-100 text-slate-600">
               <GlassButtonGroupItem aria-label="Cancel batch" title="Cancel batch" disabled={!signer.running} onClick={signer.cancel}><X /></GlassButtonGroupItem><GlassButtonGroupSeparator />
               <GlassButtonGroupItem aria-label="Clear queue" title="Clear queue" disabled={signer.running || !signer.items.length} onClick={() => signer.remove()}><Trash2 /></GlassButtonGroupItem>
@@ -76,9 +76,9 @@ export default function App() {
             </GlassCard>
           </div>
           <ul className="verification-list"><li><Check /> Original bytes preserved</li><li><Check /> RSA / SHA-256 signature</li><li><Check /> Verified before download</li></ul>
-          <GlassButton size="lg" material="tinted" className="bg-white text-slate-800 w-full" icon={<ArrowDownToLine />} disabled={signer.running || !(success.length || failed.length)} onClick={signer.report} aria-label="Download result report">Export report</GlassButton>
+          <GlassButton size="lg" material="tinted" className="bg-white text-slate-800 w-full" icon={<ArrowDownToLine />} disabled={signer.running || !(success.length || failed.length)} onClick={signer.report}>Export report</GlassButton>
           <div className="identity"><span className="identity-label">Disposable test identity</span><p>Self-signed. Not a trusted identity.</p>
-            <GlassPopover><GlassPopoverTrigger disabled={!signer.info}><Fingerprint />Certificate</GlassPopoverTrigger><GlassPopoverContent over="edge" align="end"><GlassPopoverTitle>Test certificate</GlassPopoverTitle><GlassPopoverDescription>New identity on every server restart.</GlassPopoverDescription><code className="fingerprint">{signer.info?.fingerprint}</code><p className="popover-note">Expires {signer.info && new Date(signer.info.expires).toLocaleString()}</p><GlassPopoverClose>Close</GlassPopoverClose></GlassPopoverContent></GlassPopover>
+            <GlassPopover tempo="quick"><GlassPopoverTrigger disabled={!signer.info}><Fingerprint />Certificate</GlassPopoverTrigger><GlassPopoverContent over="edge" align="end"><GlassPopoverTitle>Test certificate</GlassPopoverTitle><GlassPopoverDescription>New identity on every server restart.</GlassPopoverDescription><code className="fingerprint">{signer.info?.fingerprint}</code><p className="popover-note">Expires {signer.info && new Date(signer.info.expires).toLocaleString()}</p><GlassPopoverClose>Close</GlassPopoverClose></GlassPopoverContent></GlassPopover>
           </div>
         </aside>
       </div>

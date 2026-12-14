@@ -22934,32 +22934,41 @@ function u0() {
 					/* @__PURE__ */ (0, X.jsxs)("div", {
 						className: "connection",
 						role: "status",
-						children: [/* @__PURE__ */ (0, X.jsx)("span", { className: e.info ? "status-dot online" : "status-dot" }), e.connection]
+						children: [/* @__PURE__ */ (0, X.jsx)("span", { className: e.info ? "status-dot online" : "status-dot" }), /* @__PURE__ */ (0, X.jsx)("span", {
+							className: "connection-label",
+							children: e.connection
+						})]
 					}),
 					/* @__PURE__ */ (0, X.jsxs)("div", {
 						className: "top-actions",
-						children: [/* @__PURE__ */ (0, X.jsx)(jg, { children: "Demo" }), /* @__PURE__ */ (0, X.jsxs)(e0, { children: [/* @__PURE__ */ (0, X.jsxs)(t0, {
-							"aria-label": "How it works",
-							children: [/* @__PURE__ */ (0, X.jsx)(z, {}), /* @__PURE__ */ (0, X.jsx)("span", {
-								className: "help-label",
-								children: "How it works"
+						children: [/* @__PURE__ */ (0, X.jsx)("span", {
+							className: "badge-slot",
+							children: /* @__PURE__ */ (0, X.jsx)(jg, { children: "Demo" })
+						}), /* @__PURE__ */ (0, X.jsxs)(e0, {
+							tempo: "quick",
+							children: [/* @__PURE__ */ (0, X.jsxs)(t0, {
+								"aria-label": "How it works",
+								children: [/* @__PURE__ */ (0, X.jsx)(z, {}), /* @__PURE__ */ (0, X.jsx)("span", {
+									className: "help-label",
+									children: "How it works"
+								})]
+							}), /* @__PURE__ */ (0, X.jsxs)(n0, {
+								over: "edge",
+								align: "end",
+								children: [
+									/* @__PURE__ */ (0, X.jsx)(r0, { children: "Signed. Then verified." }),
+									/* @__PURE__ */ (0, X.jsx)(i0, { children: "The demo embeds an RSA signature and public certificate in your PDF, then checks its integrity before download." }),
+									/* @__PURE__ */ (0, X.jsx)("p", {
+										className: "popover-note",
+										children: "The certificate is self-signed. A valid signature does not establish a trusted identity."
+									}),
+									/* @__PURE__ */ (0, X.jsx)(a0, {
+										variant: "solid",
+										children: "Got it"
+									})
+								]
 							})]
-						}), /* @__PURE__ */ (0, X.jsxs)(n0, {
-							over: "edge",
-							align: "end",
-							children: [
-								/* @__PURE__ */ (0, X.jsx)(r0, { children: "Signed. Then verified." }),
-								/* @__PURE__ */ (0, X.jsx)(i0, { children: "The demo embeds an RSA signature and public certificate in your PDF, then checks its integrity before download." }),
-								/* @__PURE__ */ (0, X.jsx)("p", {
-									className: "popover-note",
-									children: "The certificate is self-signed. A valid signature does not establish a trusted identity."
-								}),
-								/* @__PURE__ */ (0, X.jsx)(a0, {
-									variant: "solid",
-									children: "Got it"
-								})
-							]
-						})] })]
+						})]
 					})
 				]
 			}),
@@ -23107,9 +23116,9 @@ function u0() {
 										resetKey: d,
 										onAction: e.sign,
 										pendingLabel: "Signing…",
-										successLabel: "Signed & verified",
+										successLabel: "Verified",
 										disabled: l || !e.items.length || u,
-										children: s.length ? "Retry remaining" : "Sign documents"
+										children: s.length ? "Retry files" : "Sign PDFs"
 									})
 								}), /* @__PURE__ */ (0, X.jsxs)(l1, {
 									"aria-label": "Queue actions",
@@ -23204,7 +23213,6 @@ function u0() {
 								icon: /* @__PURE__ */ (0, X.jsx)(F, {}),
 								disabled: e.running || !(o.length || s.length),
 								onClick: e.report,
-								"aria-label": "Download result report",
 								children: "Export report"
 							}),
 							/* @__PURE__ */ (0, X.jsxs)("div", {
@@ -23215,26 +23223,29 @@ function u0() {
 										children: "Disposable test identity"
 									}),
 									/* @__PURE__ */ (0, X.jsx)("p", { children: "Self-signed. Not a trusted identity." }),
-									/* @__PURE__ */ (0, X.jsxs)(e0, { children: [/* @__PURE__ */ (0, X.jsxs)(t0, {
-										disabled: !e.info,
-										children: [/* @__PURE__ */ (0, X.jsx)(H, {}), "Certificate"]
-									}), /* @__PURE__ */ (0, X.jsxs)(n0, {
-										over: "edge",
-										align: "end",
-										children: [
-											/* @__PURE__ */ (0, X.jsx)(r0, { children: "Test certificate" }),
-											/* @__PURE__ */ (0, X.jsx)(i0, { children: "New identity on every server restart." }),
-											/* @__PURE__ */ (0, X.jsx)("code", {
-												className: "fingerprint",
-												children: e.info?.fingerprint
-											}),
-											/* @__PURE__ */ (0, X.jsxs)("p", {
-												className: "popover-note",
-												children: ["Expires ", e.info && new Date(e.info.expires).toLocaleString()]
-											}),
-											/* @__PURE__ */ (0, X.jsx)(a0, { children: "Close" })
-										]
-									})] })
+									/* @__PURE__ */ (0, X.jsxs)(e0, {
+										tempo: "quick",
+										children: [/* @__PURE__ */ (0, X.jsxs)(t0, {
+											disabled: !e.info,
+											children: [/* @__PURE__ */ (0, X.jsx)(H, {}), "Certificate"]
+										}), /* @__PURE__ */ (0, X.jsxs)(n0, {
+											over: "edge",
+											align: "end",
+											children: [
+												/* @__PURE__ */ (0, X.jsx)(r0, { children: "Test certificate" }),
+												/* @__PURE__ */ (0, X.jsx)(i0, { children: "New identity on every server restart." }),
+												/* @__PURE__ */ (0, X.jsx)("code", {
+													className: "fingerprint",
+													children: e.info?.fingerprint
+												}),
+												/* @__PURE__ */ (0, X.jsxs)("p", {
+													className: "popover-note",
+													children: ["Expires ", e.info && new Date(e.info.expires).toLocaleString()]
+												}),
+												/* @__PURE__ */ (0, X.jsx)(a0, { children: "Close" })
+											]
+										})]
+									})
 								]
 							})
 						]
