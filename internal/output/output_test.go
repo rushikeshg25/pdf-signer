@@ -15,7 +15,7 @@ func writeText(s string) func(*os.File) error {
 func TestNoPartialOutput(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "out.pdf")
-	published, err := Write(path, func(f *os.File) error {
+	published, err := Write(path, false, func(f *os.File) error {
 		if _, e := f.WriteString("partial"); e != nil {
 			return e
 		}
@@ -28,10 +28,10 @@ func TestNoPartialOutput(t *testing.T) {
 	if len(files) != 0 {
 		t.Fatal("partial or temporary output remains")
 	}
-	if ok, e := Write(path, writeText("complete")); !ok || e != nil {
+	if ok, e := Write(path, false, writeText("complete")); !ok || e != nil {
 		t.Fatal(e)
 	}
-	if ok, e := Write(path, writeText("replacement")); ok || !errors.Is(e, os.ErrExist) {
+	if ok, e := Write(path, false, writeText("replacement")); ok || !errors.Is(e, os.ErrExist) {
 		t.Fatal("existing output replaced", e)
 	}
 	b, _ := os.ReadFile(path)
@@ -49,7 +49,7 @@ func TestCompetingPublishers(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			ok, err := Write(path, writeText("complete"))
+			ok, err := Write(path, false, writeText("complete"))
 			if ok && err == nil {
 				successes.Add(1)
 			} else if !errors.Is(err, os.ErrExist) {
@@ -77,7 +77,7 @@ func TestSymlinkDestination(t *testing.T) {
 	if err := os.Symlink(target, out); err != nil {
 		t.Fatal(err)
 	}
-	if ok, err := Write(out, writeText("bad")); ok || err == nil {
+	if ok, err := Write(out, false, writeText("bad")); ok || err == nil {
 		t.Fatal("symlink destination accepted")
 	}
 	b, _ := os.ReadFile(target)
