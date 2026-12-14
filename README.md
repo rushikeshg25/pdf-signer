@@ -4,6 +4,17 @@ A local Go CLI for signing PDF files with RSA/SHA-256. It supports single files 
 streaming batches, verifies signatures before publishing by default, and never
 replaces an existing output.
 
+## Try the demo UI
+
+```sh
+go build -trimpath -o work/pdf-signer ./cmd/pdf-signer
+work/pdf-signer demo
+```
+
+Open **http://127.0.0.1:8080**, try the sample PDF, sign it, and download the
+verified result. The UI creates a disposable test identity; no key setup is needed.
+Read the [demo guide](docs/DEMO.md) for limits and presentation steps.
+
 ## Start here
 
 New to PDF signing? Follow the [first-signature walkthrough](docs/QUICKSTART.md)

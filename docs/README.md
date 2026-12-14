@@ -5,6 +5,7 @@ PDF and disposable identity, signs one file, and runs a two-file batch.
 
 | Goal | Guide |
 | --- | --- |
+| Present a real signing flow in your browser | [Demo UI](DEMO.md) |
 | Look up flags, defaults, and exit codes | [CLI reference](CLI.md) |
 | Use real inputs and understand policy | [Usage](USAGE.md) |
 | Consume file records and batch summaries | [JSON output](JSON-OUTPUT.md) |
