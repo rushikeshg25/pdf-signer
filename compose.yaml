@@ -1,0 +1,26 @@
+name: pdf-signer-demo
+services:
+  demo:
+    build:
+      context: .
+      args:
+        VERSION: ${PDF_SIGNER_VERSION:-dev-container}
+    image: pdf-signer:local
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 2.0
+    stop_grace_period: 10s
+    restart: "no"
+    healthcheck:
+      test: ["CMD", "/pdf-signer", "healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

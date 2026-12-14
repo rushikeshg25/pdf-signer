@@ -69,10 +69,10 @@ func record(r signing.Result, err error) Record {
 // and 130 for cancellation. JSON results go to stdout; diagnostics go to stderr.
 func Run(ctx context.Context, args []string, out, diagnostic io.Writer) int {
 	if len(args) > 1 && args[0] == "help" {
-		if len(args) == 2 && (args[1] == "sign" || args[1] == "batch") {
+		if len(args) == 2 && (args[1] == "sign" || args[1] == "batch" || args[1] == "demo" || args[1] == "healthcheck") {
 			return Run(ctx, []string{args[1], "--help"}, out, diagnostic)
 		}
-		fmt.Fprintln(diagnostic, "unknown help topic; use help sign or help batch")
+		fmt.Fprintln(diagnostic, "unknown help topic; use help sign, help batch, help demo, or help healthcheck")
 		return 2
 	}
 	if len(args) == 0 || args[0] == "help" || args[0] == "--help" || args[0] == "-h" {
@@ -80,7 +80,7 @@ func Run(ctx context.Context, args []string, out, diagnostic io.Writer) int {
 			fmt.Fprintln(diagnostic, "unexpected arguments after help")
 			return 2
 		}
-		fmt.Fprintln(diagnostic, "Usage: pdf-signer sign [options]\n       pdf-signer batch [options]\n       pdf-signer version\nRun a command with --help for options.")
+		fmt.Fprintln(diagnostic, "Usage: pdf-signer sign [options]\n       pdf-signer batch [options]\n       pdf-signer demo [options]\n       pdf-signer version\nRun a command with --help for options.")
 		return 0
 	}
 	if args[0] == "version" {
@@ -93,6 +93,12 @@ func Run(ctx context.Context, args []string, out, diagnostic io.Writer) int {
 			return 1
 		}
 		return 0
+	}
+	if args[0] == "demo" {
+		return runDemo(ctx, args[1:], diagnostic)
+	}
+	if args[0] == "healthcheck" {
+		return runHealthcheck(ctx, args[1:], diagnostic)
 	}
 	if args[0] != "sign" {
 		if args[0] == "batch" {

@@ -5,6 +5,9 @@ PDF and disposable identity, signs one file, and runs a two-file batch.
 
 | Goal | Guide |
 | --- | --- |
+| Run the complete demo without a host toolchain | [Docker](DOCKER.md) |
+| Sign mounted files with the container CLI | [Container CLI](CONTAINER-CLI.md) |
+| Present a real signing flow in your browser | [Demo UI](DEMO.md) |
 | Look up flags, defaults, and exit codes | [CLI reference](CLI.md) |
 | Use real inputs and understand policy | [Usage](USAGE.md) |
 | Consume file records and batch summaries | [JSON output](JSON-OUTPUT.md) |

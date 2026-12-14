@@ -7,8 +7,9 @@ directory. No command accepts positional file arguments.
 ```text
 pdf-signer sign [options]
 pdf-signer batch [options]
+pdf-signer demo [options]
 pdf-signer version
-pdf-signer help [sign|batch]
+pdf-signer help [sign|batch|demo]
 ```
 
 `--help` and `-h` show root help. `sign --help` and `batch --help` show command help.
@@ -85,3 +86,17 @@ A broken stdout pipe returns failure and stops new batch admission; completed
 outputs remain. A forced kill can leave no final summary.
 
 Read [the JSON contract](JSON-OUTPUT.md) before integrating with a scheduler.
+
+## `demo`
+
+`pdf-signer demo` serves the embedded demo at `127.0.0.1:8080`. Use `--listen`
+to choose another loopback address/port. It generates a disposable identity and
+does not accept `--key` or `--cert`. See the [demo guide](DEMO.md) for its separate
+upload limits, test-identity policy, and server lifecycle.
+
+## `healthcheck`
+
+`pdf-signer healthcheck` probes `http://127.0.0.1:8080/healthz` with a two-second
+timeout. `--url` accepts only an HTTP loopback `/healthz` endpoint. Exit 0 means
+ready; exit 1 means unavailable/unhealthy; exit 2 means invalid arguments.
+The container uses this command without needing a shell or curl.
