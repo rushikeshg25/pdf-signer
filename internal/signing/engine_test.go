@@ -3,9 +3,12 @@ package signing
 import (
 	"bytes"
 	"context"
+	"errors"
+	"net/http"
 	"os"
 	"path/filepath"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -93,4 +96,39 @@ func TestConcurrentEngine(t *testing.T) {
 		}(i)
 	}
 	wg.Wait()
+}
+
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+func TestIssuerChainSignsWithoutRevocationNetworkRequests(t *testing.T) {
+	k, c := testutil.Chain(t)
+	id, err := identity.Load(k, c, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(id.Chain) != 1 {
+		t.Fatal("missing issuer")
+	}
+	var requests atomic.Int32
+	previous := http.DefaultTransport
+	http.DefaultTransport = roundTripFunc(func(*http.Request) (*http.Response, error) {
+		requests.Add(1)
+		return nil, errors.New("network must not be used")
+	})
+	defer func() { http.DefaultTransport = previous }()
+	e, err := New(id, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	in := filepath.Join(dir, "in.pdf")
+	if err = os.WriteFile(in, testutil.PDF("", ""), 0600); err != nil {
+		t.Fatal(err)
+	}
+	r, err := e.Sign(context.Background(), in, filepath.Join(dir, "out.pdf"))
+	if err != nil || !r.Verified || requests.Load() != 0 {
+		t.Fatalf("verified=%v requests=%d err=%v", r.Verified, requests.Load(), err)
+	}
 }

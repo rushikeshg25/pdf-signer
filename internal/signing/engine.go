@@ -12,6 +12,7 @@ import (
 	pdf "github.com/digitorus/pdfsign"
 	"github.com/digitorus/pdfsign/revocation"
 	"github.com/rushikeshg25/pdf-signer/internal/identity"
+	"github.com/rushikeshg25/pdf-signer/internal/localfile"
 	"github.com/rushikeshg25/pdf-signer/internal/output"
 )
 
@@ -63,18 +64,11 @@ func (e *Engine) Sign(ctx context.Context, inputPath, outputPath string) (result
 	if err = e.identity.CheckTime(time.Now()); err != nil {
 		return result, err
 	}
-	in, err := os.Open(inputPath)
+	in, stat, err := localfile.Open(inputPath)
 	if err != nil {
 		return result, fmt.Errorf("open input: %w", err)
 	}
 	defer in.Close()
-	stat, err := in.Stat()
-	if err != nil {
-		return result, err
-	}
-	if !stat.Mode().IsRegular() {
-		return result, errors.New("input must be a regular file")
-	}
 	if existing, x := os.Stat(outputPath); x == nil && os.SameFile(stat, existing) {
 		return result, errors.New("input and output refer to the same file")
 	}

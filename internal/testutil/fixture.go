@@ -72,3 +72,51 @@ func Identity(t testing.TB, change func(*x509.Certificate)) (string, string) {
 	}
 	return kp, cp
 }
+
+// Chain creates a leaf and issuer with revocation URLs that must not be fetched
+// by the offline signing tool. All material remains in temporary test directories.
+func Chain(t testing.TB) (string, string) {
+	t.Helper()
+	rk, rc := Identity(t, func(c *x509.Certificate) {
+		c.Subject.CommonName = "Disposable TEST Root"
+		c.IsCA = true
+		c.KeyUsage |= x509.KeyUsageCertSign
+	})
+	lk, lc := Identity(t, func(c *x509.Certificate) {
+		c.Subject.CommonName = "Disposable TEST Leaf"
+		c.OCSPServer = []string{"http://ocsp.invalid/test"}
+		c.CRLDistributionPoints = []string{"http://crl.invalid/test"}
+	})
+	read := func(path string) []byte {
+		b, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return b
+	}
+	rootPEM := read(rc)
+	rootBlock, _ := pem.Decode(rootPEM)
+	leafBlock, _ := pem.Decode(read(lc))
+	keyBlock, _ := pem.Decode(read(rk))
+	root, err := x509.ParseCertificate(rootBlock.Bytes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	leaf, err := x509.ParseCertificate(leafBlock.Bytes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	key, err := x509.ParsePKCS8PrivateKey(keyBlock.Bytes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	der, err := x509.CreateCertificate(rand.Reader, leaf, root, leaf.PublicKey, key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	chain := append(pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der}), rootPEM...)
+	if err = os.WriteFile(lc, chain, 0600); err != nil {
+		t.Fatal(err)
+	}
+	return lk, lc
+}

@@ -7,11 +7,11 @@ import (
 	"flag"
 	"fmt"
 	"io"
-	"os"
 	"path/filepath"
 	"runtime"
 
 	"github.com/rushikeshg25/pdf-signer/internal/batch"
+	"github.com/rushikeshg25/pdf-signer/internal/localfile"
 )
 
 func runBatch(ctx context.Context, args []string, out, diagnostic io.Writer) int {
@@ -31,17 +31,12 @@ func runBatch(ctx context.Context, args []string, out, diagnostic io.Writer) int
 		fmt.Fprintln(diagnostic, "--manifest is required; workers must be 1..64 and max-jobs positive")
 		return 2
 	}
-	file, err := os.Open(*manifest)
+	file, _, err := localfile.Open(*manifest)
 	if err != nil {
 		fmt.Fprintln(diagnostic, err)
 		return 2
 	}
 	defer file.Close()
-	st, err := file.Stat()
-	if err != nil || !st.Mode().IsRegular() {
-		fmt.Fprintln(diagnostic, "manifest must be a regular file")
-		return 2
-	}
 	e, err := c.engine()
 	if err != nil {
 		fmt.Fprintln(diagnostic, err)

@@ -10,8 +10,8 @@ import (
 	"encoding/pem"
 	"errors"
 	"fmt"
+	"github.com/rushikeshg25/pdf-signer/internal/localfile"
 	"io"
-	"os"
 	"time"
 )
 
@@ -24,18 +24,11 @@ type Identity struct {
 
 // readPEM bounds identity input; key material is never included in error messages.
 func readPEM(path string) ([]byte, error) {
-	f, err := os.Open(path)
+	f, _, err := localfile.Open(path)
 	if err != nil {
 		return nil, err
 	}
 	defer f.Close()
-	stat, err := f.Stat()
-	if err != nil {
-		return nil, err
-	}
-	if !stat.Mode().IsRegular() {
-		return nil, errors.New("identity must be a regular file")
-	}
 	b, err := io.ReadAll(io.LimitReader(f, 1<<20+1))
 	if err != nil {
 		return nil, err

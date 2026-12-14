@@ -2,6 +2,7 @@ package identity
 
 import (
 	"crypto/x509"
+	"encoding/pem"
 	"github.com/rushikeshg25/pdf-signer/internal/testutil"
 	"os"
 	"strings"
@@ -86,5 +87,30 @@ func TestRejectLeadingPEMJunkAndExcessChain(t *testing.T) {
 		if _, err = Load(k, c, time.Now()); err == nil {
 			t.Fatal("malformed or excessive chain accepted")
 		}
+	}
+}
+
+func TestLeafFirstChainAndPKCS1(t *testing.T) {
+	k, c := testutil.Chain(t)
+	id, err := Load(k, c, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(k, pem.EncodeToMemory(&pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(id.Key)}), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = Load(k, c, time.Now()); err != nil {
+		t.Fatal("PKCS#1 rejected:", err)
+	}
+	raw, err := os.ReadFile(c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	leaf, root := pem.Decode(raw)
+	if err = os.WriteFile(c, append(root, pem.EncodeToMemory(leaf)...), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = Load(k, c, time.Now()); err == nil {
+		t.Fatal("root-first chain accepted")
 	}
 }

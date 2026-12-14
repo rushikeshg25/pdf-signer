@@ -9,6 +9,8 @@ import (
 )
 
 func main() {
+	// Let write errors reach the batch drain/cleanup path instead of dying on SIGPIPE.
+	signal.Ignore(syscall.SIGPIPE)
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	code := cli.Run(ctx, os.Args[1:], os.Stdout, os.Stderr)
 	stop()
