@@ -68,7 +68,7 @@ func TestLateManifestErrorsPreserveAdmittedResults(t *testing.T) {
 	}{{"malformed", jobs(2) + "{broken}", 10, 2}, {"limit", jobs(4), 2, 2}} {
 		t.Run(tc.name, func(t *testing.T) {
 			s, err := Run(context.Background(), strings.NewReader(tc.data), ".", 2, tc.limit, signer, func(Outcome) error { return nil })
-			if err == nil || s.Succeeded != tc.want || s.Admitted != tc.want {
+			if err == nil || s.Succeeded != tc.want || s.Admitted != tc.want || s.Status != "error" || s.Error == "" || s.ManifestComplete {
 				t.Fatalf("%+v %v", s, err)
 			}
 		})
@@ -106,7 +106,7 @@ func TestCancellationDrainsBoundedAdmittedWork(t *testing.T) {
 	cancel()
 	select {
 	case r := <-done:
-		if !errors.Is(r.err, context.Canceled) || r.s.Admitted > 13 || r.s.Cancelled != r.s.Admitted || r.s.Succeeded != 0 {
+		if !errors.Is(r.err, context.Canceled) || r.s.Admitted > 13 || r.s.Cancelled != r.s.Admitted || r.s.Succeeded != 0 || r.s.Status != "cancelled" || r.s.ManifestComplete {
 			t.Fatalf("%+v %v", r.s, r.err)
 		}
 	case <-time.After(5 * time.Second):
@@ -122,7 +122,27 @@ func TestBrokenResultPipeStopsAdmission(t *testing.T) {
 	})
 	writes := 0
 	s, err := Run(context.Background(), strings.NewReader(jobs(10000)), ".", 2, 10000, signer, func(Outcome) error { writes++; return errors.New("pipe closed") })
-	if err == nil || writes != 1 || s.Admitted >= 10000 || int(calls.Load()) != s.Admitted {
+	if err == nil || writes != 1 || s.Admitted >= 10000 || int(calls.Load()) != s.Admitted || s.Status != "error" {
 		t.Fatalf("%+v calls=%d writes=%d err=%v", s, calls.Load(), writes, err)
+	}
+}
+
+func TestCompleteManifestSummary(t *testing.T) {
+	signer := signFunc(func(context.Context, string, string) (signing.Result, error) { return signing.Result{}, nil })
+	for _, data := range []string{"", jobs(3)} {
+		s, err := Run(context.Background(), strings.NewReader(data), ".", 1, 10, signer, func(Outcome) error { return nil })
+		if err != nil || s.Status != "ok" || !s.ManifestComplete || s.Error != "" {
+			t.Fatalf("%+v %v", s, err)
+		}
+	}
+}
+
+func TestCancelledJobCannotProduceSuccessfulSummary(t *testing.T) {
+	signer := signFunc(func(context.Context, string, string) (signing.Result, error) {
+		return signing.Result{}, context.Canceled
+	})
+	s, err := Run(context.Background(), strings.NewReader(jobs(1)), ".", 1, 10, signer, func(Outcome) error { return nil })
+	if err == nil || s.Status != "error" || s.Error == "" || !s.ManifestComplete || s.Cancelled != 1 || s.Succeeded != 0 {
+		t.Fatalf("cancelled job was reported as successful: %+v %v", s, err)
 	}
 }

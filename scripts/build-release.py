@@ -17,11 +17,11 @@ def build(args):
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.+_-]{0,79}', args.version):
         raise ValueError('version must be a short alphanumeric release identifier')
     expected = re.search(r'^go (\S+)$', (ROOT/'go.mod').read_text(), re.M).group(1)
-    env = dict(os.environ, CGO_ENABLED='0', GOTOOLCHAIN='local', GOFLAGS='')
-    actual = subprocess.check_output([args.go,'env','GOVERSION'],env=env,text=True).strip()
+    env = dict(os.environ, CGO_ENABLED='0', GOTOOLCHAIN='local', GOFLAGS='', GOWORK='off')
+    actual = subprocess.check_output([args.go,'env','GOVERSION'],cwd=ROOT,env=env,text=True).strip()
     if actual != 'go'+expected:
         raise ValueError(f'use exactly Go {expected}; found {actual}')
-    goos, goarch = subprocess.check_output([args.go,'env','GOOS','GOARCH'],env=env,text=True).split()
+    goos, goarch = subprocess.check_output([args.go,'env','GOOS','GOARCH'],cwd=ROOT,env=env,text=True).split()
     if (goos,goarch) not in [('linux','amd64'),('linux','arm64'),('darwin','amd64'),('darwin','arm64')]:
         raise ValueError('release targets are Linux/macOS amd64/arm64')
     dest=args.output.resolve();dest.mkdir(parents=True,exist_ok=False)

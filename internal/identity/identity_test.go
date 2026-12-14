@@ -114,3 +114,23 @@ func TestLeafFirstChainAndPKCS1(t *testing.T) {
 		t.Fatal("root-first chain accepted")
 	}
 }
+
+func TestMalformedPEMBlockCannotBeSkipped(t *testing.T) {
+	k, c := testutil.Identity(t, nil)
+	for _, tc := range []struct{ path, label string }{{k, "PRIVATE KEY"}, {c, "CERTIFICATE"}} {
+		original, err := os.ReadFile(tc.path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		bad := []byte("-----BEGIN " + tc.label + "-----\nINVALID!\n-----END " + tc.label + "-----\n")
+		if err = os.WriteFile(tc.path, append(bad, original...), 0600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err = Load(k, c, time.Now()); err == nil {
+			t.Errorf("malformed %s was silently skipped", tc.label)
+		}
+		if err = os.WriteFile(tc.path, original, 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+}

@@ -19,6 +19,8 @@ func TestPreflight(t *testing.T) {
 		{"XFA", "/AcroForm << /XFA (unsupported) >>", "", false},
 		{"invalid form", "/AcroForm (invalid)", "", false},
 		{"invalid flags", "/AcroForm << /SigFlags (invalid) >>", "", false},
+		{"string field type", "/AcroForm << /Fields [<< /FT (Sig) >>] >>", "", false},
+		{"numeric field type", "/AcroForm << /Fields [<< /FT 42 >>] >>", "", false},
 		{"cyclic fields", "/AcroForm << /Fields [2 0 R] >>", "/Kids [2 0 R]", false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

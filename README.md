@@ -1,73 +1,98 @@
 # pdf-signer
 
-A project for high-performance PDF signing, with reproducible benchmarks and
-independent signature verification.
+A local Go CLI for signing PDF files with RSA/SHA-256. It supports single files and
+streaming batches, verifies signatures before publishing by default, and never
+replaces an existing output.
 
-## Build and use
+## Start here
 
-The local Go CLI supports single-file signing and streaming batch jobs. Outputs
-are verified before atomic publication by default; existing files are never
-replaced. Use the Go version pinned in `go.mod`.
+New to PDF signing? Follow the [first-signature walkthrough](docs/QUICKSTART.md)
+with a synthetic PDF and disposable test certificate.
+
+Use **Go 1.27.4**, as pinned in [go.mod](go.mod), on Linux or macOS. Output directories
+must exist. Supply an unencrypted PKCS#8 or PKCS#1 RSA key and its matching,
+leaf-first PEM certificate chain.
 
 ```sh
 mkdir -p work
 go build -trimpath -o work/pdf-signer ./cmd/pdf-signer
-work/pdf-signer sign --input input.pdf --output signed.pdf \
-  --key signing-key.pem --cert signing-chain.pem
+work/pdf-signer sign --input input.pdf --output work/signed.pdf \
+  --key /path/to/signing-key.pem --cert /path/to/signing-chain.pem
 ```
 
-Read the [usage guide](docs/USAGE.md) for batch manifests, limits, cancellation,
-durability, and trust boundaries. This is a local tool for trusted inputs; actual
-customer documents and production identity requirements still need validation.
+For batch work, create `jobs.jsonl`. Paths are relative to the manifest directory:
 
-## Understand the design
-
-- [Interactive PDF signing explainer](docs/pdf-signing-explained.html): byte ranges,
-  CMS, certificate trust, tampering, engine internals, and the measured comparisons.
-  Download the HTML file and open it in a browser; it has no runtime dependencies.
-- [Updated implementation plan](docs/PLAN.md): compatibility gates, a single-file
-  Go CLI, bounded batch processing, performance checks, and release criteria.
-
-## Benchmarks
-
-The original engine comparison is preserved below. New tool measurements and
-compatibility findings live separately in [benchmark/implementation](benchmark/implementation/README.md).
-They distinguish signing-only, verified, durable, and actual CLI workloads.
-
-The current recommendation is Go pdfsign: 1,643 signing operations/second in the
-small-report confirmation trials, with substantially lower measured memory use.
-OpenPDF was close at 1,585/s, with overlapping observed ranges. A separate
-30-minute Go run completed 2.41 million operations at 1,338/s; the laptop changed
-from AC to battery during that run. See the findings for validation and limits.
-
-- [Benchmark methodology and reproduction](benchmark/README.md)
-- [Findings and recommendation](benchmark/BENCHMARK.md)
-- [Measured result tables](benchmark/results/RESULTS.md)
-- [Raw measurements](benchmark/results/runs.jsonl)
-- [Hardware and runtime versions](benchmark/results/environment.json)
-- [Signature verification evidence](benchmark/results/validation/)
-
-```text
-pdf-signer/
-├── cmd/pdf-signer/       # Local signing CLI
-├── internal/             # Signing, verification, publication, and batch execution
-├── scripts/              # Reproducible local release packaging
-├── docs/
-│   ├── pdf-signing-explained.html
-│   └── PLAN.md
-├── benchmark/
-│   ├── runners/          # Java, Go, and Python signing adapters
-│   ├── scripts/          # Corpus generation, trials, and verification
-│   ├── results/          # Measurements and synthetic signed samples
-│   └── BENCHMARK.md      # Findings and limitations
-└── README.md
+```jsonl
+{"input":"reports/a.pdf","output":"signed/a.pdf"}
+{"input":"reports/b.pdf","output":"signed/b.pdf"}
 ```
 
-The root contains `cmd/pdf-signer` and its internal implementation. Benchmark
-runners remain separate from the user-facing CLI.
-Only synthetic documents and a public test certificate are published. Generated
-private keys, runtime dependencies, and temporary files are excluded from Git.
+```sh
+mkdir -p signed
+work/pdf-signer batch --manifest jobs.jsonl --workers 4 \
+  --key /path/to/signing-key.pem --cert /path/to/signing-chain.pem \
+  > work/results.jsonl
+```
 
-See [build and verification instructions](docs/BUILDING.md) for reproducible local
-archives. Original code is [MIT licensed](LICENSE); [dependency notices](THIRD_PARTY_NOTICES.md)
-are included with packaged binaries.
+Stdout contains JSON records; diagnostics go to stderr. Check the exit code and
+final batch summary. `status: "ok"` with `manifest_complete: true` means the batch
+finished successfully. Failed or interrupted batches keep any files already
+published. [Usage and failure behavior](docs/USAGE.md) explains safe retries.
+
+## What the tool guarantees
+
+- One invisible approval signature on an accepted unsigned, unencrypted input.
+- Source files stay unchanged; output publication is atomic and refuses collisions.
+- Default verification checks signature integrity, the expected signer certificate,
+  and coverage of the entire current PDF revision.
+- Bounded job/result queues, a reused signing identity, and fixed-size latency
+  histograms. PDF buffers still depend on document structure and worker count.
+- Optional `--durable` completion syncs the output and its containing directory.
+
+Use **trusted local PDFs and directories**. The 64 MiB default input limit does
+not bound decompression, memory use, or parser CPU time. This is not an upload
+sandbox. Reader trust still depends on the supplied certificate and the reader's
+policy; the CLI does not establish public trust, check revocation, or add timestamps.
+See the [tested compatibility contract](benchmark/implementation/COMPATIBILITY.md).
+
+## Performance evidence
+
+These are synthetic 20-page reports on a shared laptop, not a production SLA:
+
+| Measurement | Result | Boundary |
+| --- | ---: | --- |
+| Matched signing-only engine median | 1,221 PDFs/s | Output verification disabled; three trials |
+| Matched adapter median | 1,220 PDFs/s | Same library and atomic publication; three trials |
+| Verified engine, 30 minutes | 809 PDFs/s | 1,456,772 measured operations; verification enabled |
+| Sustained peak sampled RSS | 41.6 MiB | Engine process; excludes filesystem page cache |
+
+All 2,624 retained performance outputs passed independent validation. Intermediate
+slot outputs were not all independently checked. The short actual-CLI batches,
+durable mode, power trace, and source/binary hashes are reported separately in
+[the findings](benchmark/implementation/FINDINGS.md) and
+[reproduction instructions](benchmark/implementation/README.md).
+
+The [original four-engine comparison](benchmark/BENCHMARK.md) is historical
+evidence. Its Go/OpenPDF ranges overlapped and its output semantics differ from
+the new tool measurements. Do not compare their headline rates as a regression test.
+
+## Learn, build, and verify
+
+- [Documentation index](docs/README.md): command reference, JSON contract, internals, and operations.
+- [Usage guide](docs/USAGE.md): commands, identity policy, limits, cancellation, and durability.
+- [Build and verification guide](docs/BUILDING.md): deterministic archives and checksums.
+- [Interactive signing explainer](docs/pdf-signing-explained.html): download the HTML and open it locally.
+- [Implementation status and next steps](docs/PLAN.md): delivered scope and production requirements.
+
+```sh
+go test -race ./...
+go vet ./...
+```
+
+Linux/macOS CI runs those checks, reproducible builds, and independent PDF checks
+on Linux. The root contains the CLI; `benchmark/` contains separate runners and
+evidence. Only synthetic documents and public test certificates are published.
+Private keys, dependencies, and generated work files stay outside Git.
+
+Original code is [MIT licensed](LICENSE). Packaged binaries include
+[upstream notices](THIRD_PARTY_NOTICES.md) and the corresponding license texts.

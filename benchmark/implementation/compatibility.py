@@ -15,6 +15,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from checks import require
+
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -104,30 +106,30 @@ def run(binary, output):
             p = subprocess.run(cmd, capture_output=True, text=True)
             rejected = src.stem in ('encrypted', 'malformed', 'truncated')
             if rejected:
-                assert p.returncode == 1 and not dst.exists(), (src.name, p.stdout, p.stderr)
+                require(p.returncode == 1 and not dst.exists(), (src.name, p.stdout, p.stderr))
                 records.append({'fixture': src.name, 'expected': 'reject', 'rejected': True})
                 continue
-            assert p.returncode == 0, (src.name, p.stdout, p.stderr)
-            assert original == src.read_bytes(), 'source modified'
+            require(p.returncode == 0, (src.name, p.stdout, p.stderr))
+            require(original == src.read_bytes(), 'source modified')
             status = inspect(dst.read_bytes(), vc)
-            assert status['bottom_line'] and status['coverage']=='ENTIRE_FILE' and status['digest']=='sha256', status
+            require(status['bottom_line'] and status['coverage']=='ENTIRE_FILE' and status['digest']=='sha256', status)
             poppler = subprocess.run(['pdfsig', '-nocert', str(dst)], capture_output=True, text=True, check=True)
-            assert 'Signature Validation: Signature is Valid.' in poppler.stdout, poppler.stdout
+            require('Signature Validation: Signature is Valid.' in poppler.stdout, poppler.stdout)
             hashes_before, hashes_after = render(src, before), render(dst, after)
-            assert hashes_before and hashes_before == hashes_after, 'render mismatch: ' + src.name
+            require(hashes_before and hashes_before == hashes_after, 'render mismatch: ' + src.name)
             if src.stem=='form':
                 with dst.open('rb') as f:
                     fields = PdfFileReader(f).root['/AcroForm']['/Fields']
-                    assert str(fields[0].get_object()['/V']) == 'Preserve this value'
+                    require(str(fields[0].get_object()['/V']) == 'Preserve this value', "Validation failed: str(fields[0].get_object()['/V']) == 'Preserve this value'")
             records.append({'fixture': src.name, 'expected': 'sign', 'source_sha256': hashlib.sha256(original).hexdigest(),
                 'signature': status, 'poppler_valid': True, 'source_unchanged': True,
                 'rendered_pages_equal': len(hashes_before), 'signed_sha256': hashlib.sha256(dst.read_bytes()).hexdigest()})
         data = (signed / 'classic.pdf').read_bytes()
         tampered = data.replace(b'COMPATIBILITY', b'ALTERED-CONT!', 1)
-        assert tampered != data
-        assert not inspect(tampered, vc)['intact']
+        require(tampered != data, 'Validation failed: tampered != data')
+        require(not inspect(tampered, vc)['intact'], "Validation failed: not inspect(tampered, vc)['intact']")
         cms = re.search(rb'/Contents\s*<([0-9A-Fa-f]+)>', data)
-        assert cms
+        require(cms, 'Validation failed: cms')
         sig = PdfFileReader(io.BytesIO(data)).embedded_signatures[0]
         signature_hex = sig.signer_info['signature'].native.hex().encode()
         cms_hex = cms.group(1).lower()
@@ -135,23 +137,23 @@ def run(binary, output):
         modified = bytearray(data)
         offset = cms.start(1) + pos
         modified[offset] = ord('1') if modified[offset] == ord('0') else ord('0')
-        assert not inspect(bytes(modified), vc)['valid']
+        require(not inspect(bytes(modified), vc)['valid'], "Validation failed: not inspect(bytes(modified), vc)['valid']")
         try:
             truncated = inspect(data[:len(data)//2], vc)
-            assert not truncated['bottom_line']
-        except Exception as exc:
-            # Parsing failures also reject truncated input; assertions must escape.
-            if isinstance(exc, AssertionError):
-                raise
+        except Exception:
+            # A parse/validation exception is an expected rejection of truncation.
+            pass
+        else:
+            require(not truncated['bottom_line'], 'truncation was accepted')
         writer = IncrementalPdfFileWriter(io.BytesIO(data))
         writer.root[g.pdf_name('/UnsignedNote')] = g.pdf_string('Appended after signing')
         writer.update_root()
         appended = io.BytesIO(); writer.write(appended)
         appended_status = inspect(appended.getvalue(), vc)
-        assert appended_status['coverage'] != 'ENTIRE_FILE', appended_status
+        require(appended_status['coverage'] != 'ENTIRE_FILE', appended_status)
         p = subprocess.run([str(binary), 'sign', '--key', str(key), '--cert', str(cert),
             '--input', str(signed / 'classic.pdf'), '--output', str(folder / 'resigned.pdf')], capture_output=True)
-        assert p.returncode == 1 and not (folder / 'resigned.pdf').exists()
+        require(p.returncode == 1 and not (folder / 'resigned.pdf').exists(), "Validation failed: p.returncode == 1 and not (folder / 'resigned.pdf').exists()")
         result = {'schema': 1, 'captured_utc': dt.datetime.now(dt.timezone.utc).isoformat(),
             'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
             'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

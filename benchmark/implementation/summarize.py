@@ -4,12 +4,14 @@ import json
 import statistics
 from pathlib import Path
 
+from checks import require
+
 
 def render(results, output):
     rows = [json.loads(line) for line in (results/'runs.jsonl').read_text().splitlines()]
     cli = json.loads((results/'cli.json').read_text())
     summary = json.loads((results/'summary.json').read_text())
-    assert len(rows)==9 and len(cli)==4, 'full run required'
+    require(len(rows)==9 and len(cli)==4, 'full run required')
     lines = ['# First implementation: measured findings', '',
         'These results describe the host and input corpus recorded with the raw evidence.',
         'See [methodology and limitations](README.md) before comparing them with older results.', '',
@@ -28,7 +30,7 @@ def render(results, output):
         'Verified and durable modes each have one short trial; their rates are observations, not stable capacity estimates.', '',
         '## Sustained verified run', '']
     endurance=next(r for r in rows if r['endurance']);s=endurance['measurement'];samples=endurance['telemetry']
-    assert s['elapsed_s']>=1800 and all(r['warmup_s']>=30 and r['measurement']['elapsed_s']>=30 for r in rows), 'full 30-second/30-minute protocol required'
+    require(s['elapsed_s']>=1800 and all(r['warmup_s']>=30 and r['measurement']['elapsed_s']>=30 for r in rows), 'full 30-second/30-minute protocol required')
     lines += [f"The verified engine completed **{s['count']:,} measured operations** in **{s['elapsed_s']:,.2f} seconds**,",
         f"at **{s['docs_s']:,.2f} PDFs/s**. Peak sampled RSS was **{endurance['peak_sampled_rss_bytes']/2**20:.2f} MiB**.",
         f"The runner returned success, and all {endurance['retained_outputs_verified']} retained outputs passed both independent validators.",
@@ -38,7 +40,7 @@ def render(results, output):
     for window in range(6):
         start=endurance['warmup_s']+window*300;end=start+300
         values=[r['rss_bytes']/2**20 for r in samples if start<=r['elapsed_s']<end]
-        assert values,'missing memory window'
+        require(values, 'missing memory window')
         lines.append(f'| {window*5}–{(window+1)*5} minutes | {statistics.median(values):.2f} | {max(values):.2f} | {len(values)} |')
     states={str(r['power']['ac']) if r['power'] is not None else 'unavailable' for r in samples}
     lines += ['', 'Power samples observed: **'+', '.join(sorted(states))+'** (`True` means AC connected).',

@@ -75,7 +75,11 @@ func Open(input io.ReaderAt, size, maxBytes int64) (doc *pdf.Document, err error
 		if v.Err() != nil || v.Kind() != pdflib.Dict {
 			return errors.New("invalid form field")
 		}
-		if v.Key("FT").Name() == "Sig" || !v.Key("Lock").IsNull() || !v.Key("SV").IsNull() {
+		fieldType := v.Key("FT")
+		if fieldType.Err() != nil || (!fieldType.IsNull() && fieldType.Kind() != pdflib.Name) {
+			return errors.New("invalid form field type")
+		}
+		if fieldType.Name() == "Sig" || v.Key("Lock").Err() != nil || !v.Key("Lock").IsNull() || v.Key("SV").Err() != nil || !v.Key("SV").IsNull() {
 			return errors.New("signature fields or restrictions are unsupported")
 		}
 		kids := v.Key("Kids")

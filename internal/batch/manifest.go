@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"strings"
+	"unicode/utf8"
 )
 
 type Job struct {
@@ -19,9 +20,12 @@ type Manifest struct {
 	line    int
 }
 
+const MaxLineBytes = 64 << 10
+
 func NewManifest(r io.Reader) *Manifest {
 	s := bufio.NewScanner(r)
-	s.Buffer(make([]byte, 4096), 64<<10)
+	// Reserve space for the payload plus either LF or CRLF.
+	s.Buffer(make([]byte, 4096), MaxLineBytes+2)
 	return &Manifest{scanner: s}
 }
 
@@ -29,6 +33,12 @@ func NewManifest(r io.Reader) *Manifest {
 func (m *Manifest) Next() (Job, error) {
 	for m.scanner.Scan() {
 		m.line++
+		if len(m.scanner.Bytes()) > MaxLineBytes {
+			return Job{}, fmt.Errorf("manifest line %d: exceeds 64 KiB", m.line)
+		}
+		if !utf8.Valid(m.scanner.Bytes()) {
+			return Job{}, fmt.Errorf("manifest line %d: invalid UTF-8", m.line)
+		}
 		line := strings.TrimSpace(m.scanner.Text())
 		if line == "" {
 			continue
