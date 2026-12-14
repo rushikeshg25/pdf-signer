@@ -47,12 +47,14 @@ func (c *commonFlags) engine() (*signing.Engine, error) {
 
 type Record struct {
 	signing.Result
+	Type   string `json:"type"`
+	Line   int    `json:"line,omitempty"`
 	Status string `json:"status"`
 	Error  string `json:"error,omitempty"`
 }
 
 func record(r signing.Result, err error) Record {
-	v := Record{Result: r, Status: "ok"}
+	v := Record{Result: r, Type: "file", Status: "ok"}
 	if err != nil {
 		v.Status = "error"
 		v.Error = err.Error()
@@ -67,7 +69,7 @@ func record(r signing.Result, err error) Record {
 // and 130 for cancellation. JSON results go to stdout; diagnostics go to stderr.
 func Run(ctx context.Context, args []string, out, diagnostic io.Writer) int {
 	if len(args) == 0 || args[0] == "help" || args[0] == "--help" {
-		fmt.Fprintln(diagnostic, "Usage: pdf-signer sign [options]\n       pdf-signer version\nRun pdf-signer sign --help for options.")
+		fmt.Fprintln(diagnostic, "Usage: pdf-signer sign [options]\n       pdf-signer batch [options]\n       pdf-signer version\nRun a command with --help for options.")
 		return 0
 	}
 	if args[0] == "version" {
@@ -78,6 +80,9 @@ func Run(ctx context.Context, args []string, out, diagnostic io.Writer) int {
 		return 0
 	}
 	if args[0] != "sign" {
+		if args[0] == "batch" {
+			return runBatch(ctx, args[1:], out, diagnostic)
+		}
 		fmt.Fprintln(diagnostic, "unknown command; use --help")
 		return 2
 	}
