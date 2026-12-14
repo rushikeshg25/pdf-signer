@@ -1,0 +1,30 @@
+{
+  "captured_utc": "2026-12-14T06:36:00.797983+00:00",
+  "code_commit": "b40f57032e269325b1dd5d05209680211cdb6e1e",
+  "checks": {
+    "go_mod_verify": "passed",
+    "go_vet_all": "passed",
+    "go_test_race_count_1_all": "passed",
+    "two_release_builds_byte_identical": "passed",
+    "final_compatibility": "passed: 5 accepted, 3 rejected, 5 independent negative checks",
+    "html_structure": "parsed; duplicate IDs and broken section anchors absent; no browser claim"
+  },
+  "build_version": "dev",
+  "target": "linux/amd64",
+  "release_sha256": {
+    "pdf-signer": "a68236cac83d4a5560024daaa635c9aa70b8c173ce4a9b65cb41751f8d84808e",
+    "pdf-signer-dev-linux-amd64.tar.gz": "3de49ab9261b0a3a80595f954faaa9796b4a37ae88f9e8870c8bf40cae860915"
+  },
+  "ci": {
+    "commit": "8e0d2d6f9aa68dfcd4f19019ced238821971e6da",
+    "url": "https://github.com/rushikeshg25/pdf-signer/actions/runs/49228315082",
+    "linux": "passed",
+    "macos": "passed",
+    "independent_compatibility": "passed",
+    "reproducible_archives_linux_and_macos": "passed"
+  },
+  "limits": [
+    "CI is tied to the recorded code commit; check the pull request for the final documentation/benchmark commit status.",
+    "No production key, customer generator, hardware signer, or public-reader trust policy was tested."
+  ]
+}

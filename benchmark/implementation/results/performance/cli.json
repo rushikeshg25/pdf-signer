@@ -1,0 +1,123 @@
+[
+  {
+    "type": "summary",
+    "admitted": 512,
+    "succeeded": 512,
+    "failed": 0,
+    "cancelled": 0,
+    "elapsed_s": 1.969468581,
+    "successful_docs_s": 259.968605206198,
+    "p50_upper_ms": 3.991752525806391,
+    "p95_upper_ms": 6.428757360336451,
+    "p99_upper_ms": 8.55667604660782,
+    "workers": 1,
+    "all_outputs_independently_verified": 512,
+    "process_elapsed_s": 2.0352947959909216,
+    "peak_sampled_rss_bytes": 17039360,
+    "telemetry_interval_s": 1,
+    "telemetry": [
+      {
+        "elapsed_s": 0.001,
+        "rss_bytes": 208896,
+        "cpu_s": 0.0,
+        "power": {
+          "ac": true,
+          "percent": 67.8664456547478
+        }
+      },
+      {
+        "elapsed_s": 1.019,
+        "rss_bytes": 17039360,
+        "cpu_s": 1.25,
+        "power": {
+          "ac": true,
+          "percent": 67.8664456547478
+        }
+      }
+    ]
+  },
+  {
+    "type": "summary",
+    "admitted": 512,
+    "succeeded": 512,
+    "failed": 0,
+    "cancelled": 0,
+    "elapsed_s": 0.86505597,
+    "successful_docs_s": 591.8692174334107,
+    "p50_upper_ms": 2.999062754174598,
+    "p95_upper_ms": 5.844324873033138,
+    "p99_upper_ms": 7.071633096370098,
+    "workers": 2,
+    "all_outputs_independently_verified": 512,
+    "process_elapsed_s": 1.0187201579101384,
+    "peak_sampled_rss_bytes": 253952,
+    "telemetry_interval_s": 1,
+    "telemetry": [
+      {
+        "elapsed_s": 0.001,
+        "rss_bytes": 253952,
+        "cpu_s": 0.0,
+        "power": {
+          "ac": true,
+          "percent": 68.12692398768648
+        }
+      }
+    ]
+  },
+  {
+    "type": "summary",
+    "admitted": 512,
+    "succeeded": 512,
+    "failed": 0,
+    "cancelled": 0,
+    "elapsed_s": 0.496536579,
+    "successful_docs_s": 1031.1425616037043,
+    "p50_upper_ms": 3.628865932551264,
+    "p95_upper_ms": 5.844324873033138,
+    "p99_upper_ms": 10.353578016395462,
+    "workers": 4,
+    "all_outputs_independently_verified": 512,
+    "process_elapsed_s": 1.002533890074119,
+    "peak_sampled_rss_bytes": 507904,
+    "telemetry_interval_s": 1,
+    "telemetry": [
+      {
+        "elapsed_s": 0.001,
+        "rss_bytes": 507904,
+        "cpu_s": 0.0,
+        "power": {
+          "ac": true,
+          "percent": 68.34004262372721
+        }
+      }
+    ]
+  },
+  {
+    "type": "summary",
+    "admitted": 512,
+    "succeeded": 512,
+    "failed": 0,
+    "cancelled": 0,
+    "elapsed_s": 0.339692689,
+    "successful_docs_s": 1507.244684915783,
+    "p50_upper_ms": 4.830020556225733,
+    "p95_upper_ms": 11.38893581803501,
+    "p99_upper_ms": 13.780612339822364,
+    "workers": 8,
+    "all_outputs_independently_verified": 512,
+    "process_elapsed_s": 1.019176488975063,
+    "peak_sampled_rss_bytes": 380928,
+    "telemetry_interval_s": 1,
+    "telemetry": [
+      {
+        "elapsed_s": 0.001,
+        "rss_bytes": 380928,
+        "cpu_s": 0.0,
+        "power": {
+          "ac": true,
+          "percent": 68.64788065356382
+        }
+      }
+    ]
+  }
+]

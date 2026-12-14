@@ -1,164 +1,107 @@
-# PDF signer: implementation plan
+# PDF signer: implementation status and next steps
 
-Updated 5 December 2026. Status: **proposed implementation; benchmark phase complete**.
-The benchmark runners exist. The standalone signing tool does not exist yet.
+Updated 14 December 2026. **The first local Go CLI is implemented.**
+It uses pinned Digitorus pdfsign 1.0.0. The original cross-engine benchmark remains
+unchanged under `benchmark/results`; implementation evidence is separate under
+[`benchmark/implementation`](../benchmark/implementation/README.md).
 
-## Decision and evidence
+## Delivered
 
-Start with a small Go command-line tool using pinned Digitorus pdfsign 1.0.0.
-The [benchmark findings](../benchmark/BENCHMARK.md) support this choice for our
-synthetic 20-page reports: 1,642.71 operations/s confirmation median and 66.5 MiB
-peak sampled RSS. OpenPDF reached 1,584.99/s; the 3.6% gap and overlapping ranges
-do not establish decisive throughput superiority. Go's memory use and single-binary
-packaging strengthen the choice. Keep OpenPDF as a fallback candidate.
+| Milestone | Implemented behavior | Evidence and remaining boundary |
+| --- | --- | --- |
+| Compatibility | Classic xrefs, xref streams, object streams, forms, rotations; explicit negative cases | Five synthetic input classes pass two validators and all-page render comparison. Actual customer-generator inputs remain untested. |
+| Single-file CLI | RSA/SHA-256 invisible approval signature; identity reuse; default output verification; atomic no-replace publication | Cryptographic integrity, source preservation, alias/collision behavior, injected write/close/sync failures. Local trust checks are not public-reader trust. |
+| Batch execution | Streaming JSONL; bounded jobs/results; configurable workers; cancellation; fixed-size histogram | Unit, concurrency, and real-process signal tests. Per-worker PDF buffers still depend on input structure. |
+| Performance | Matched engine comparisons; separate verification/durability modes; finite CLI worker trials; sustained run | Raw source/binary hashes, telemetry, validation counts, and limitations are published with the findings. |
+| Local packaging | Exact-toolchain deterministic builds, checksums, upstream notices, Linux/macOS CI | Local artifact reproducibility and CI outcomes are recorded in the delivery evidence. No public binary release is implied. |
 
-The separate Go endurance run completed 2,407,759 operations in 1,800.09 timed
-seconds, at 1,337.57/s. It began on AC and ended on battery. It is neither an AC-only
-capacity estimate nor a sustained comparison with the other engines.
-
-**First measurable outcome:** a CLI that signs an explicitly supported PDF corpus,
-preserves inputs, publishes only complete outputs, and produces signatures that
-pass pyHanko and Poppler verification. Speed is accepted only after correctness.
-
-## Scope of the first version
-
-- Local batch processing in one persistent process, with a bounded worker pool.
-- One invisible approval signature per unsigned, unencrypted input PDF.
-- SHA-256 with an RSA key; RSA-2048 is the benchmark baseline. Declare the exact
-  supported key formats and sizes after compatibility tests.
-- Load and validate a caller-supplied PEM key and X.509 certificate chain once.
-  Check that the key matches the certificate, plus relevant validity and key-usage
-  constraints. Local checks do not establish a reader's trust or revocation status.
-- File input/output, explicit overwrite policy, per-file machine-readable results,
-  nonzero exit status if any requested item fails, and graceful cancellation.
-- Separate output locations; never sign in place or silently replace existing files.
-
-Initially reject encrypted inputs, existing signatures, certification restrictions,
-and unsupported PDF structures with explicit errors. Do not silently remove them
-or claim preservation. Expand supported input classes only after dedicated tests.
-Actual-generator PDFs, identity provider, timestamp needs, and storage requirements
-remain product inputs to establish before a production release.
-
-## Milestones and completion gates
-
-### 1. Establish the compatibility contract
-
-Build a small, versioned corpus covering classic cross-reference tables, cross-reference
-streams, object streams, forms, rotated pages, and documents from the intended PDF
-generator. Add malformed, truncated, encrypted, already-signed, and restricted inputs
-as explicit negative or deferred cases. Record which combinations are supported.
-Use synthetic or publishable documents in the public repository.
-
-**Gate:** every supported fixture signs and passes both validators with explicit test
-trust, expected algorithms, and complete current-revision coverage. Test changed
-content, altered CMS, truncation, and an appended unsigned revision separately.
-Check rendering for every supported fixture; test certificate mismatch and expiry.
-If required generator outputs fail, evaluate OpenPDF before building more on Go.
-
-### 2. Deliver the single-file CLI
-
-Suggested layout: `cmd/pdf-signer/` for arguments and exit status;
-`internal/signing/` for the library adapter; `internal/output/` for safe file
-publication; `benchmark/` remains independent; `docs/` keeps this plan and explainer.
-Start with direct functions; introduce interfaces only at tested boundaries.
-
-Proposed command shape, **not available yet**:
+The [usage guide](USAGE.md) is the current command contract:
 
 ```sh
 pdf-signer sign --input input.pdf --output signed.pdf \
   --key signing-key.pem --cert signing-chain.pem
+pdf-signer batch --manifest jobs.jsonl --workers 4 \
+  --key signing-key.pem --cert signing-chain.pem
 ```
 
-Write to a temporary file in the destination filesystem. Handle signing, write,
-close, and validation failures before publishing the final path. Use a no-replace
-publication primitive when overwrite is disabled; a check followed by plain rename
-is not sufficient under concurrent writers. Reject input/output aliases, including
-same-file and symlink cases, with tests. Clean up only temporary files owned by the job.
+The default verifies the generated signature before publication. `--verify=false`
+is an explicit signing-only mode, measured separately. `--durable` syncs both the
+file and containing directory. Existing paths are never replaced. A sync failure
+after publication is reported with `published: true` and an error.
 
-Define two explicit storage policies: cached completion, and durable completion.
-For durable local storage, sync the temporary file before publication and sync the
-containing directory afterward where supported. Report unsupported durability or
-sync failures rather than silently falling back. Measure both modes separately.
+The implementation accepts unencrypted PKCS#8/PKCS#1 RSA keys from 2048–8192 bits,
+with RSA-2048 used for independent benchmark evidence. It checks key/certificate
+binding, validity, signing usage, unsupported critical extensions, and adjacent
+issuer signatures. It does not establish an external trust anchor, check revocation,
+fetch certificate URLs, issue timestamps, or claim PAdES conformance.
 
-**Gate:** valid signatures and unchanged source files; no partial final files after
-injected signing/write/close/sync failures; safe collision and cancellation behavior.
-Verify certificate chains using the intended reader policy before claiming reader trust.
+The repository was deliberately kept small: one local CLI and internal packages
+for identity, input checks, signing/verification, publication, manifests, and batch
+execution. The comparison runner is a separate development module. No HTTP service,
+database, distributed queue, or key-management service was added.
 
-### 3. Add bounded batch execution
+## Documentation and reliability follow-up
 
-Load the identity once. Give each worker its own document state and output path.
-Stream a manifest through a bounded in-memory channel; do not load all PDF contents
-or all latency samples into memory. Record per-file status and elapsed time in JSONL.
-Use a bounded latency histogram for summaries and record its precision.
+The follow-up adds a [documentation index](README.md), an executable synthetic
+quickstart, command/JSON references, signing internals, and operational recovery
+guides. Batch summaries now report overall status and whether manifest parsing
+reached EOF; zero failed jobs alone no longer resembles successful completion.
+Cancelled jobs also prevent an overall successful result.
 
-Expose worker count; begin tuning at 1, 2, 4, and 8 workers. Eight was best for Go
-on the measured small corpus, not a universal default. Apply byte/file limits and
-backpressure. Stop admitting new files on cancellation, drain or abort current
-work according to the documented policy, and distinguish incomplete items from success.
-Do not promise a hard parse timeout until the library supports cancellation; use
-process isolation later if untrusted-input requirements demand enforced timeouts.
+Regression coverage checks malformed leading PEM blocks, invalid UTF-8 manifests,
+the exact 64 KiB line boundary, malformed PDF field types, help routing, foreign
+Go workspaces during release builds, and Python optimization of evidence checks.
+CI adds Python regressions, guide links, and quickstart validation. These changes
+have fresh correctness checks; the long performance results remain measurements
+of their recorded earlier source, not a new throughput claim for this follow-up.
 
-**Gate:** race detector and repeated collision/cancellation tests pass; batch size
-does not cause unbounded metadata growth; per-file errors remain attributable;
-every retained test output passes independent verification.
+## Next: establish real product requirements
 
-### 4. Rebenchmark the actual tool
+1. Obtain publishable or private-local samples from the actual PDF generator.
+   Include the largest expected documents, forms, fonts, images, and unusual layouts.
+   Run the same independent validation and rendering checks. Do not publish customer
+   material in this public repository.
+2. Establish the required signer identity and reader policy: trusted certificate
+   chain, revocation policy, timestamp needs, and signing profile. If HSM/KMS support
+   is required, test its sessions, concurrency limits, retries, and latency before
+   treating it as interchangeable with the current local RSA key.
+3. Establish representative file volume, arrival pattern, deadline, storage, and
+   maximum input sizes. Select worker count using that workload. A small synthetic
+   report rate is not a production SLA.
+4. Validate the intended output filesystem's hard-link and sync semantics. Define
+   audit retention, access controls, and private-key lifecycle outside the CLI.
+5. For hostile uploads, add enforced process/resource isolation and hard deadlines
+   before exposure. Input byte limits alone do not prevent decompression or parser
+   resource exhaustion. Current inputs and parent directories must be trusted.
 
-Compare the new CLI against the pinned Go adapter in alternating or shuffled trials
-under the same input, key, output semantics, affinity, and power conditions. Run at
-least three repetitions, 30-second warm-up, and at least 30 seconds measured.
-Publish raw results, ranges, p50/p95/p99, RSS, CPU, bytes written, and exact versions.
-Use a new result label/directory; preserve the original reference measurements.
+## Performance follow-up
 
-**Proposed regression gate:** investigate if median throughput falls below 90% of
-the freshly rerun adapter baseline in matched cached-output mode. This threshold
-is an engineering budget, not an observed result or a production SLA. Do not use
-the historical 1,643/s number as a fixed pass/fail target on a shared laptop.
+The matched signing-only regression budget remains 90% of a freshly rerun adapter
+median. It is an investigation trigger, not a universal speed target. Both variants
+must use matching input/key/affinity/storage semantics; historical 1,643/s results
+are not a fixed threshold on a shared laptop.
 
-Repeat a 30-minute trial with power state recorded throughout, plus a comparable
-OpenPDF endurance run if sustained throughput remains the selection criterion.
-Measure unique output creation, durable writes, and verify-every-output modes
-separately. Report whether validation is inside the timed boundary. Use bounded
-instrumentation to distinguish engine memory from measurement storage.
+The new harness distinguishes engine throughput from the actual CLI's finite-batch
+throughput. It also distinguishes cached, verified, and durable output. Independent
+validation covers retained outputs; built-in verification covers every operation
+only in the enabled modes. See the published findings for exact counts and hashes.
 
-**Gate:** no signing errors on the accepted corpus, all retained outputs verified,
-no unexplained memory growth after bounded instrumentation, and any performance
-regression explained or fixed. Preserve slow trials and failed runs as evidence.
+Further comparisons should repeat verified and durable modes, include larger and
+image-heavy PDFs, and use sustained unique-output creation on the intended storage.
+The finite unique-output CLI tests do not replace long storage-capacity tests.
+A comparable OpenPDF endurance run is still needed if sustained cross-engine
+throughput becomes the selection criterion. It was not added to this Go feature.
 
-### 5. Package a local release; then choose production requirements
+## Deferred until required
 
-Add reproducible builds, checksums, dependency/license notices, CI for compatibility
-and failure behavior, and a usage guide. Keep private keys out of the repository,
-logs, command-line password arguments, and reports. Use test identities only in CI.
+- Visible stamps, multiple signers, preservation of existing signatures, encrypted
+  PDFs, XFA, timestamps, and archival signing profiles need dedicated support.
+- HTTP uploads, authentication, quotas, and request queues require a service use case.
+- Multiple machines or distributed jobs require an agreed volume/deadline that the
+  measured single-host design cannot meet after storage and key-provider tuning.
+- PDF generation and email delivery remain separate workloads.
 
-**Gate:** a fresh checkout can build, sign, and independently verify documented
-samples; unsupported input behavior and durability limits are documented.
-
-Before production integration, decide the actual key provider and trust chain,
-revocation policy, timestamp/profile requirements, input limits, and audit retention.
-An HSM or KMS changes session handling, concurrency limits, latency, and retry
-behavior; rebenchmark with that provider. Do not assume the current adapter supports
-every provider through an interchangeable interface without testing it.
-
-## Deferred until there is a concrete requirement
-
-- HTTP uploads, authentication, quotas, and request queuing: only if callers need a service.
-- Distributed jobs or multiple machines: only if the measured single-host tool misses
-  an agreed volume/deadline after storage and key-provider limits are understood.
-- Visible stamps, multiple signers, PAdES profiles, timestamps, and archival validation:
-  require profile-specific implementation, validation, and fresh measurements.
-- PDF generation and email delivery: remain separate workloads, as in the source blog.
-
-## Revisit the engine choice when
-
-Required real PDFs fail compatibility, the required signing profile is unsupported,
-or matched trials show another implementation meets the actual latency, memory,
-durability, and throughput requirements better. A basic detached CMS signature is
-not by itself proof of PAdES conformance or universal reader trust.
-
-## Immediate next action
-
-Implement milestone 1's compatibility fixtures and checks, then milestone 2's
-single-file CLI. This plan does not mark those implementation steps as completed.
-The [interactive explainer](pdf-signing-explained.html) connects the design to the
-signature mechanism and the measured evidence.
+Revisit Go versus OpenPDF if required real documents or profiles fail, or matched
+measurements show another engine better meets the actual requirements. The original
+small-report ranges overlapped; the choice was supported by Go's memory use and
+packaging as well as throughput.

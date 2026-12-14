@@ -1,0 +1,30 @@
+{
+  "captured_utc": "2026-12-14T06:24:17.423947+00:00",
+  "kernel": "7.0.0-42-generic",
+  "architecture": "x86_64",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1370P",
+  "logical_cpus": 20,
+  "affinity": "0,2,4,6,8,10,12,13",
+  "power_before": {
+    "ac": true,
+    "percent": 15.81813876391191
+  },
+  "go": "go version go1.27.4 linux/amd64",
+  "source_commit": "a46c85dea3c2aae0b360ef7ec3de0d0e74ab6738",
+  "runner_sha256": "7aa32ba172a849ea4fb42b58d1cefd17a99a471a039dcd3fa6eb86f84deff6e9",
+  "cli_sha256": "79358f5fd69c0e76bc972f6e35605457cb11fde2dd1bb47ea3ef92b499a0758d",
+  "load_before": [
+    2.31640625,
+    2.5771484375,
+    2.875
+  ],
+  "filesystem": "ext2/ext3",
+  "notes": [
+    "Shared host; existing services unchanged. No CPU governor or power setting changes.",
+    "Engine comparison uses the same no-replace atomic output publication and measured slot removal in both modes.",
+    "Runner holds fixed histograms; latency quantiles are upper bucket bounds with at most 10% bucket width.",
+    "Engine timings exclude identity setup and JSONL CLI overhead. CLI runs are separate finite batches.",
+    "RSS and CPU telemetry cover warmup plus measurement; sample interval 1 s may miss short peaks.",
+    "All retained slot outputs independently verified; intermediate outputs are not all independently checked."
+  ]
+}
