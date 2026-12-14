@@ -1,0 +1,17 @@
+# Default-deny context; admit source extensions and named runtime assets only.
+**
+!Dockerfile
+!.dockerignore
+!go.mod
+!go.sum
+!cmd/**/*.go
+!internal/**/*.go
+!internal/demo/web/index.html
+!internal/demo/web/app.css
+!internal/demo/web/app.js
+!internal/demo/web/sample.pdf
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!LICENSES/**/LICENSE
+!LICENSES/**/PATENTS
+**/*_test.go

@@ -67,3 +67,6 @@ or a substitute for reviewing dependencies and release artifacts.
 Python regression tests use the standard library. The release test also invokes
 Go, selected by `TEST_GO` (default `go`). For contribution and review expectations,
 see [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+The [Docker guide](DOCKER.md) describes the separate image build and container CI.
+The image includes the same embedded UI; frontend assets do not require a Node build.
