@@ -16,14 +16,16 @@ import (
 )
 
 type Options struct {
-	MaxBytes int64
-	Durable  bool
+	MaxBytes   int64
+	Durable    bool
+	SkipVerify bool
 }
 type Engine struct {
 	identity *identity.Identity
 	options  Options
 }
 type Result struct {
+	Verified          bool    `json:"verified"`
 	Input             string  `json:"input"`
 	Output            string  `json:"output"`
 	Published         bool    `json:"published"`
@@ -104,6 +106,12 @@ func (e *Engine) Sign(ctx context.Context, inputPath, outputPath string) (result
 			return err
 		}
 		result.Bytes = info.Size()
+		if !e.options.SkipVerify {
+			if err = VerifyOutput(out, result.Bytes, e.identity.Certificate); err != nil {
+				return err
+			}
+			result.Verified = true
+		}
 		return ctx.Err()
 	})
 	return result, err
