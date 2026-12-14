@@ -26,8 +26,10 @@ def check(image):
             archive = Path(tmp) / 'runtime.tar'
             subprocess.run(['docker', 'export', '--output', str(archive), container], check=True)
             with tarfile.open(archive) as tar:
-                files = [entry.name for entry in tar if entry.isfile()]
-            allowed = {'pdf-signer', '.dockerenv', 'etc/hostname', 'etc/hosts', 'etc/resolv.conf'}
+                entries = [entry for entry in tar if entry.isfile()]
+                files = [entry.name for entry in entries]
+                require(all(entry.size == 0 for entry in entries if entry.name == 'dev/console'), 'unexpected console contents')
+            allowed = {'pdf-signer', '.dockerenv', 'etc/hostname', 'etc/hosts', 'etc/resolv.conf', 'dev/console'}
             require(all(name in allowed or name.startswith('licenses/') for name in files), 'unexpected runtime files: inspect the image before delivery')
             require('licenses/LICENSE' in files and 'licenses/upstream/go/LICENSE' in files, 'runtime license notices missing')
     finally:

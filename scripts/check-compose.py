@@ -42,6 +42,10 @@ def check(browser):
         if browser:
             subprocess.run(['npm', 'run', 'test:browser'], cwd=ROOT, env=dict(env, DEMO_URL=base), check=True)
         run('restart', '--timeout', '10', 'demo')
+        # Docker can assign a new host port when a port-0 container restarts.
+        bindings = metadata(cid)['NetworkSettings']['Ports']['8080/tcp']
+        require(len(bindings) == 1 and bindings[0]['HostIp'] == '127.0.0.1', 'restart changed loopback binding')
+        base = 'http://127.0.0.1:' + bindings[0]['HostPort']
         fresh = None
         for _ in range(100):
             try:
@@ -50,7 +54,7 @@ def check(browser):
             except (OSError, ValueError):
                 pass
             time.sleep(.1)
-        require(fresh and fresh['fingerprint'] != old['fingerprint'], 'restart reused the old test identity')
+        require(fresh and fresh['fingerprint'] != old['fingerprint'], 'restart did not become ready with a fresh identity')
         try:
             urllib.request.urlopen(urllib.request.Request(base + '/api/sign', data=b'pdf', headers={
                 'Origin': base, 'Content-Type': 'application/pdf', 'X-Demo-Token': old['token']}), timeout=5)

@@ -1,16 +1,17 @@
-# Default-deny build context: local keys, PDFs, caches, results and logs stay out.
+# Default-deny context; admit source extensions and named runtime assets only.
 **
 !Dockerfile
 !.dockerignore
 !go.mod
 !go.sum
-!cmd/
-!cmd/**
-!internal/
-!internal/**
+!cmd/**/*.go
+!internal/**/*.go
+!internal/demo/web/index.html
+!internal/demo/web/app.css
+!internal/demo/web/app.js
+!internal/demo/web/sample.pdf
 !LICENSE
 !THIRD_PARTY_NOTICES.md
-!LICENSES/
-!LICENSES/**
-# Test source is not needed to compile the shipped binary.
+!LICENSES/**/LICENSE
+!LICENSES/**/PATENTS
 **/*_test.go

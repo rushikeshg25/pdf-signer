@@ -95,6 +95,7 @@ With the developer Python/Node dependencies, OpenSSL 3, and Poppler installed:
 
 ```sh
 docker build -t pdf-signer:local .
+python3 scripts/check-docker-context.py
 python3 scripts/check-container-image.py
 python3 scripts/check-container-cli.py
 python3 scripts/check-compose.py --browser

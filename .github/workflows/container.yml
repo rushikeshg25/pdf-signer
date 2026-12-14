@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: docker compose config --quiet
+      - run: python scripts/check-docker-context.py
       - run: docker build --build-arg VERSION=ci --build-arg REVISION=${{ github.sha }} --tag pdf-signer:local .
       - run: python scripts/check-container-image.py
       - run: python scripts/check-container-cli.py
