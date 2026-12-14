@@ -1,0 +1,76 @@
+package batch
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"path/filepath"
+	"strings"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"github.com/rushikeshg25/pdf-signer/internal/signing"
+)
+
+type signFunc func(context.Context, string, string) (signing.Result, error)
+
+func (f signFunc) Sign(ctx context.Context, in, out string) (signing.Result, error) {
+	return f(ctx, in, out)
+}
+func jobs(n int) string {
+	var s strings.Builder
+	for i := range n {
+		fmt.Fprintf(&s, "{\"input\":\"in%d.pdf\",\"output\":\"out%d.pdf\"}\n", i, i)
+	}
+	return s.String()
+}
+
+func TestBoundedWorkersAndAttributableFailures(t *testing.T) {
+	var active, peak atomic.Int32
+	signer := signFunc(func(ctx context.Context, in, out string) (signing.Result, error) {
+		n := active.Add(1)
+		defer active.Add(-1)
+		for p := peak.Load(); n > p; p = peak.Load() {
+			if peak.CompareAndSwap(p, n) {
+				break
+			}
+		}
+		time.Sleep(time.Millisecond)
+		if !filepath.IsAbs(in) || !filepath.IsAbs(out) {
+			t.Errorf("unresolved paths: %s %s", in, out)
+		}
+		if filepath.Base(in) == "in4.pdf" {
+			return signing.Result{}, errors.New("expected failure")
+		}
+		return signing.Result{Published: true}, nil
+	})
+	seen := map[int]bool{}
+	summary, err := Run(context.Background(), strings.NewReader(jobs(30)), t.TempDir(), 3, 100, signer, func(o Outcome) error {
+		if seen[o.Job.Line] {
+			t.Error("duplicate result")
+		}
+		seen[o.Job.Line] = true
+		return nil
+	})
+	if err == nil || summary.Admitted != 30 || summary.Succeeded != 29 || summary.Failed != 1 || len(seen) != 30 || peak.Load() > 3 {
+		t.Fatalf("%+v peak=%d err=%v", summary, peak.Load(), err)
+	}
+}
+
+func TestLateManifestErrorsPreserveAdmittedResults(t *testing.T) {
+	signer := signFunc(func(context.Context, string, string) (signing.Result, error) {
+		return signing.Result{Published: true}, nil
+	})
+	for _, tc := range []struct {
+		name, data  string
+		limit, want int
+	}{{"malformed", jobs(2) + "{broken}", 10, 2}, {"limit", jobs(4), 2, 2}} {
+		t.Run(tc.name, func(t *testing.T) {
+			s, err := Run(context.Background(), strings.NewReader(tc.data), ".", 2, tc.limit, signer, func(Outcome) error { return nil })
+			if err == nil || s.Succeeded != tc.want || s.Admitted != tc.want {
+				t.Fatalf("%+v %v", s, err)
+			}
+		})
+	}
+}
