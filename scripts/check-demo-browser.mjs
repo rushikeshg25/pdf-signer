@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { mkdir, readFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+
+const base = process.env.DEMO_URL || 'http://127.0.0.1:18765';
+const browser = await chromium.launch(process.env.BROWSER_EXECUTABLE ? { executablePath: process.env.BROWSER_EXECUTABLE } : {});
+const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+const source = await readFile(new URL('../internal/demo/web/sample.pdf', import.meta.url));
+await mkdir('work/browser', { recursive: true });
+try {
+  await page.goto(base);
+  await page.getByText('Local signer ready', { exact: true }).waitFor();
+  await page.screenshot({ path: 'work/browser/demo-desktop.png', fullPage: true });
+  await page.getByRole('button', { name: 'How it works' }).click();
+  await page.getByRole('dialog').waitFor();
+  await page.getByRole('button', { name: 'Got it' }).click();
+  await page.getByRole('button', { name: 'Try a sample PDF' }).click();
+  await page.getByText('1 of 12 files', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Sign documents', exact: true }).click();
+  const link = page.getByRole('link', { name: 'Download', exact: true });
+  await link.waitFor();
+  assert.equal(await page.locator('.file-state.success').count(), 1);
+  const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+  await download.saveAs('work/browser/demo-signed.pdf');
+  const signed = await readFile('work/browser/demo-signed.pdf');
+  assert.ok(signed.subarray(0, source.length).equals(source));
+  assert.ok(signed.includes(Buffer.from('/ByteRange')));
+  const [report] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download result report' }).click()]);
+  await report.saveAs('work/browser/demo-report.json');
+  const result = JSON.parse(await readFile('work/browser/demo-report.json', 'utf8'));
+  assert.equal(result.files[0].verified, true);
+  assert.equal(result.demo, true);
+  assert.equal(Object.hasOwn(result, 'token'), false);
+  await page.screenshot({ path: 'work/browser/demo-verified.png', fullPage: true });
+  await page.getByRole('button', { name: 'Clear queue', exact: true }).click();
+  await page.locator('#files').setInputFiles({ name: '<bad>.pdf', mimeType: 'application/pdf', buffer: Buffer.from('invalid PDF') });
+  await page.getByRole('button', { name: 'Sign documents', exact: true }).click();
+  await page.locator('.file-state.error').waitFor();
+  assert.equal(await page.getByRole('link', { name: 'Download', exact: true }).count(), 0);
+  assert.equal(await page.locator('.file-name').textContent(), '<bad>.pdf');
+  await page.getByRole('button', { name: 'Clear queue', exact: true }).click();
+  // Delay a real route to make cancellation deterministic; no success is mocked.
+  await page.route('**/api/sign', async route => { await new Promise(resolve => setTimeout(resolve, 300)); await route.abort(); });
+  await page.locator('#files').setInputFiles({ name: 'cancel.pdf', mimeType: 'application/pdf', buffer: source });
+  await page.getByRole('button', { name: 'Sign documents', exact: true }).click();
+  await page.getByRole('button', { name: 'Cancel batch', exact: true }).click();
+  await page.getByText('Cancelled. Retry when ready.', { exact: true }).waitFor();
+  await page.unroute('**/api/sign');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: 'work/browser/demo-mobile.png', fullPage: true });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'mobile layout overflows');
+  assert.deepEqual(errors, [], 'browser runtime errors');
+  console.log('Browser passed: real signing/download, report, invalid PDF, cancellation, desktop/mobile, and no runtime errors.');
+} finally { await browser.close(); }
