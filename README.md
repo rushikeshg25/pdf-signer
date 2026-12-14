@@ -15,6 +15,9 @@ Open **http://127.0.0.1:8080**, try the sample PDF, sign it, and download the
 verified result. The UI creates a disposable test identity; no key setup is needed.
 Read the [demo guide](docs/DEMO.md) for limits and presentation steps.
 
+With Docker, run `docker compose up --build --wait` and open the same address.
+The [Docker guide](docs/DOCKER.md) covers startup, limits, and container CLI use.
+
 ## Start here
 
 New to PDF signing? Follow the [first-signature walkthrough](docs/QUICKSTART.md)
