@@ -24,6 +24,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: pip install -r benchmark/requirements.lock
       - run: npm ci
+      - run: npm run test:ui-source
       - run: npx playwright install --with-deps chromium
       - run: docker compose config --quiet
       - run: python scripts/check-docker-context.py

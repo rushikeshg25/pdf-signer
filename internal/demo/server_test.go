@@ -3,6 +3,7 @@ package demo
 import (
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 )
 
@@ -30,6 +31,29 @@ func TestLocalBoundaries(t *testing.T) {
 		}
 		if w.Header().Get("Cache-Control") != "no-store" || w.Header().Get("Content-Security-Policy") == "" {
 			t.Fatal("missing browser protections")
+		}
+	}
+}
+
+func TestFrontendPolicy(t *testing.T) {
+	s, err := New()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{"/", "/app.js", "/app.css"} {
+		w := httptest.NewRecorder()
+		s.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "http://localhost:8080"+path, nil))
+		if w.Code != http.StatusOK {
+			t.Fatalf("%s: %d", path, w.Code)
+		}
+		policy := w.Header().Get("Content-Security-Policy")
+		for _, directive := range []string{"script-src 'self';", "connect-src 'self';", "frame-ancestors 'none';", "img-src 'self' data:;", "style-src 'self' 'unsafe-inline';"} {
+			if !strings.Contains(policy, directive) {
+				t.Fatalf("missing policy: %s", directive)
+			}
+		}
+		if path == "/" && !strings.Contains(w.Body.String(), `type="module" src="/app.js"`) {
+			t.Fatal("missing module entry")
 		}
 	}
 }

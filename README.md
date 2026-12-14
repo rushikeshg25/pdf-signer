@@ -4,7 +4,7 @@ A local Go CLI for signing PDF files with RSA/SHA-256. It supports single files 
 streaming batches, verifies signatures before publishing by default, and never
 replaces an existing output.
 
-## Try the demo UI
+## Try the Liquid Glass demo UI
 
 ```sh
 go build -trimpath -o work/pdf-signer ./cmd/pdf-signer
