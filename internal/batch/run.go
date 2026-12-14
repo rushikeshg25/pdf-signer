@@ -7,6 +7,7 @@ import (
 	"io"
 	"path/filepath"
 	"sync"
+	"time"
 
 	"github.com/rushikeshg25/pdf-signer/internal/signing"
 )
@@ -20,11 +21,16 @@ type Outcome struct {
 	Err    error
 }
 type Summary struct {
-	Type      string `json:"type"`
-	Admitted  int    `json:"admitted"`
-	Succeeded int    `json:"succeeded"`
-	Failed    int    `json:"failed"`
-	Cancelled int    `json:"cancelled"`
+	Type               string  `json:"type"`
+	Admitted           int     `json:"admitted"`
+	Succeeded          int     `json:"succeeded"`
+	Failed             int     `json:"failed"`
+	Cancelled          int     `json:"cancelled"`
+	ElapsedSeconds     float64 `json:"elapsed_s"`
+	DocumentsPerSecond float64 `json:"successful_docs_s"`
+	P50MS              float64 `json:"p50_upper_ms"`
+	P95MS              float64 `json:"p95_upper_ms"`
+	P99MS              float64 `json:"p99_upper_ms"`
 }
 
 // Run retains at most two queued jobs and two queued results per worker.
@@ -32,6 +38,8 @@ type Summary struct {
 // emit fails. A malformed later line does not undo already published outputs.
 func Run(ctx context.Context, reader io.Reader, base string, workers, maxJobs int, signer Signer, emit func(Outcome) error) (Summary, error) {
 	summary := Summary{Type: "summary"}
+	started := time.Now()
+	var histogram Histogram
 	if workers < 1 || workers > 64 || maxJobs < 1 {
 		return summary, errors.New("workers must be 1..64 and max-jobs must be positive")
 	}
@@ -89,6 +97,7 @@ func Run(ctx context.Context, reader io.Reader, base string, workers, maxJobs in
 	go func() { wg.Wait(); close(results) }()
 	var emitErr error
 	for r := range results {
+		histogram.Add(r.Result.DurationMS)
 		summary.Admitted++
 		switch {
 		case r.Err == nil:
@@ -106,6 +115,11 @@ func Run(ctx context.Context, reader io.Reader, base string, workers, maxJobs in
 		}
 	}
 	err := errors.Join(<-producer, emitErr, ctx.Err())
+	summary.ElapsedSeconds = time.Since(started).Seconds()
+	summary.DocumentsPerSecond = float64(summary.Succeeded) / summary.ElapsedSeconds
+	summary.P50MS = histogram.Quantile(.5)
+	summary.P95MS = histogram.Quantile(.95)
+	summary.P99MS = histogram.Quantile(.99)
 	if summary.Failed > 0 {
 		err = errors.Join(err, fmt.Errorf("%d jobs failed", summary.Failed))
 	}
