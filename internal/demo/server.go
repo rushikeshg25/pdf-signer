@@ -55,6 +55,7 @@ func New() (*Server, error) {
 		_ = json.NewEncoder(w).Encode(map[string]any{"token": s.token, "fingerprint": s.fingerprint,
 			"expires": s.expires, "max_bytes": MaxUploadBytes, "identity": "pdf-signer DEMO ONLY"})
 	})
+	s.mux.HandleFunc("POST /api/sign", s.sign)
 	for path, file := range map[string]string{"/": "index.html", "/app.css": "app.css", "/app.js": "app.js", "/api/sample": "sample.pdf"} {
 		s.mux.HandleFunc("GET "+path, func(w http.ResponseWriter, r *http.Request) {
 			if r.URL.Path != path {
