@@ -16,6 +16,7 @@ func TestLocalBoundaries(t *testing.T) {
 		code               int
 	}{
 		{"localhost:8080", "", "/", 200}, {"127.0.0.1:8080", "", "/healthz", 200},
+		{"127.0.0.2:8080", "", "/healthz", 200}, {"[0:0:0:0:0:0:0:1]:8080", "", "/healthz", 200},
 		{"[::1]:8080", "", "/api/info", 200}, {"attacker.example", "", "/api/info", 403},
 		{"localhost:8080", "https://attacker.example", "/api/info", 403},
 		{"localhost:8080", "", "/missing", 404},

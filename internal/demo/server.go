@@ -83,7 +83,8 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if h, _, err := net.SplitHostPort(host); err == nil {
 		host = h
 	}
-	if host != "localhost" && host != "127.0.0.1" && host != "[::1]" && host != "::1" {
+	ip := net.ParseIP(strings.Trim(host, "[]"))
+	if host != "localhost" && (ip == nil || !ip.IsLoopback()) {
 		http.Error(w, "use a localhost address", http.StatusForbidden)
 		return
 	}
