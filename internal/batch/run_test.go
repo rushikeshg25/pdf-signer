@@ -74,3 +74,55 @@ func TestLateManifestErrorsPreserveAdmittedResults(t *testing.T) {
 		})
 	}
 }
+
+func TestCancellationDrainsBoundedAdmittedWork(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	started := make(chan struct{}, 4)
+	signer := signFunc(func(ctx context.Context, _, _ string) (signing.Result, error) {
+		select {
+		case started <- struct{}{}:
+		default:
+		}
+		<-ctx.Done()
+		return signing.Result{}, ctx.Err()
+	})
+	type result struct {
+		s   Summary
+		err error
+	}
+	done := make(chan result, 1)
+	go func() {
+		s, err := Run(ctx, strings.NewReader(jobs(10000)), ".", 4, 10000, signer, func(Outcome) error { return nil })
+		done <- result{s, err}
+	}()
+	for range 4 {
+		select {
+		case <-started:
+		case <-time.After(5 * time.Second):
+			t.Fatal("workers did not start")
+		}
+	}
+	cancel()
+	select {
+	case r := <-done:
+		if !errors.Is(r.err, context.Canceled) || r.s.Admitted > 13 || r.s.Cancelled != r.s.Admitted || r.s.Succeeded != 0 {
+			t.Fatalf("%+v %v", r.s, r.err)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("cancellation did not drain")
+	}
+}
+
+func TestBrokenResultPipeStopsAdmission(t *testing.T) {
+	var calls atomic.Int32
+	signer := signFunc(func(ctx context.Context, _, _ string) (signing.Result, error) {
+		calls.Add(1)
+		return signing.Result{}, ctx.Err()
+	})
+	writes := 0
+	s, err := Run(context.Background(), strings.NewReader(jobs(10000)), ".", 2, 10000, signer, func(Outcome) error { writes++; return errors.New("pipe closed") })
+	if err == nil || writes != 1 || s.Admitted >= 10000 || int(calls.Load()) != s.Admitted {
+		t.Fatalf("%+v calls=%d writes=%d err=%v", s, calls.Load(), writes, err)
+	}
+}

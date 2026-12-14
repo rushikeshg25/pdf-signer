@@ -76,7 +76,10 @@ func Run(ctx context.Context, args []string, out, diagnostic io.Writer) int {
 		if len(args) != 1 {
 			return 2
 		}
-		fmt.Fprintln(out, Version)
+		if _, err := fmt.Fprintln(out, Version); err != nil {
+			fmt.Fprintln(diagnostic, "write version:", err)
+			return 1
+		}
 		return 0
 	}
 	if args[0] != "sign" {

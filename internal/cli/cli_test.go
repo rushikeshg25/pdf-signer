@@ -41,6 +41,33 @@ type brokenWriter struct{}
 
 func (brokenWriter) Write([]byte) (int, error) { return 0, errors.New("broken result pipe") }
 
+func TestOutputFailureAndCancellationExitCodes(t *testing.T) {
+	var diag bytes.Buffer
+	if Run(context.Background(), []string{"version"}, brokenWriter{}, &diag) != 1 {
+		t.Fatal("ignored broken pipe")
+	}
+	key, cert := testutil.Identity(t, nil)
+	dir := t.TempDir()
+	input := filepath.Join(dir, "input.pdf")
+	if err := os.WriteFile(input, testutil.PDF("", ""), 0600); err != nil {
+		t.Fatal(err)
+	}
+	args := []string{"sign", "--key", key, "--cert", cert, "--input", input, "--output", filepath.Join(dir, "out.pdf")}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	var out bytes.Buffer
+	if Run(ctx, args, &out, &diag) != 130 {
+		t.Fatalf("cancelled: %s %s", &out, &diag)
+	}
+	if Run(context.Background(), args, brokenWriter{}, &diag) != 1 {
+		t.Fatal("ignored result write failure")
+	}
+	// A reporting failure cannot safely undo an already published valid file.
+	if _, err := os.Stat(filepath.Join(dir, "out.pdf")); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUsageAndHelp(t *testing.T) {
 	for _, args := range [][]string{{"unknown"}, {"sign"}, {"sign", "--max-bytes=-1"}, {"sign", "--input=a", "--output=b", "extra"}, {"sign", "--oops"}} {
 		var out, diag bytes.Buffer
