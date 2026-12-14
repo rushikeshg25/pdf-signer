@@ -1,0 +1,61 @@
+package identity
+
+import (
+	"crypto/x509"
+	"github.com/rushikeshg25/pdf-signer/internal/testutil"
+	"os"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestLoadAndPolicy(t *testing.T) {
+	k, c := testutil.Identity(t, nil)
+	id, err := Load(k, c, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(id.Fingerprint) != 64 || id.Key.N.BitLen() != 2048 {
+		t.Fatal("missing identity metadata")
+	}
+	if id.CheckTime(time.Now().Add(2*time.Hour)) == nil {
+		t.Fatal("expired identity reused")
+	}
+	_, other := testutil.Identity(t, nil)
+	if _, err = Load(k, other, time.Now()); err == nil {
+		t.Fatal("mismatched key accepted")
+	}
+	for _, tc := range []struct {
+		name   string
+		change func(*x509.Certificate)
+	}{
+		{"expired", func(c *x509.Certificate) {
+			c.NotBefore = time.Now().Add(-2 * time.Hour)
+			c.NotAfter = time.Now().Add(-time.Hour)
+		}},
+		{"future", func(c *x509.Certificate) { c.NotBefore = time.Now().Add(time.Minute) }},
+		{"wrong usage", func(c *x509.Certificate) { c.KeyUsage = x509.KeyUsageKeyEncipherment }},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			k, c := testutil.Identity(t, tc.change)
+			if _, err := Load(k, c, time.Now()); err == nil {
+				t.Fatal("invalid identity accepted")
+			}
+		})
+	}
+}
+
+func TestInvalidPEMNeverEchoesMaterial(t *testing.T) {
+	k, c := testutil.Identity(t, nil)
+	secret := "TEST-SENSITIVE-MATERIAL"
+	if err := os.WriteFile(k, []byte(secret), 0600); err != nil {
+		t.Fatal(err)
+	}
+	_, err := Load(k, c, time.Now())
+	if err == nil || strings.Contains(err.Error(), secret) {
+		t.Fatal("invalid key or unsafe diagnostic")
+	}
+	if _, err = Load(t.TempDir(), c, time.Now()); err == nil {
+		t.Fatal("directory accepted")
+	}
+}
