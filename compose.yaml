@@ -18,3 +18,9 @@ services:
     cpus: 2.0
     stop_grace_period: 10s
     restart: "no"
+    healthcheck:
+      test: ["CMD", "/pdf-signer", "healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

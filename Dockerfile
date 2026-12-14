@@ -21,5 +21,6 @@ COPY LICENSES/ /licenses/upstream/
 USER 65532:65532
 WORKDIR /tmp
 EXPOSE 8080
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 CMD ["/pdf-signer", "healthcheck"]
 ENTRYPOINT ["/pdf-signer"]
 CMD ["demo", "--listen", "0.0.0.0:8080"]
