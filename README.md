@@ -49,6 +49,9 @@ from AC to battery during that run. See the findings for validation and limits.
 
 ```text
 pdf-signer/
+├── cmd/pdf-signer/       # Local signing CLI
+├── internal/             # Signing, verification, publication, and batch execution
+├── scripts/              # Reproducible local release packaging
 ├── docs/
 │   ├── pdf-signing-explained.html
 │   └── PLAN.md
@@ -65,4 +68,6 @@ runners remain separate from the user-facing CLI.
 Only synthetic documents and a public test certificate are published. Generated
 private keys, runtime dependencies, and temporary files are excluded from Git.
 
-Original code is [MIT licensed](LICENSE); dependencies retain their own licenses.
+See [build and verification instructions](docs/BUILDING.md) for reproducible local
+archives. Original code is [MIT licensed](LICENSE); [dependency notices](THIRD_PARTY_NOTICES.md)
+are included with packaged binaries.

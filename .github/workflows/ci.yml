@@ -28,6 +28,11 @@ jobs:
       - run: go vet ./...
       - run: go test -race -count=1 ./...
       - run: go build -trimpath -o work/pdf-signer ./cmd/pdf-signer
+      - name: Verify reproducible release archives
+        run: |
+          python3 scripts/build-release.py --version ci --output work/release-a
+          python3 scripts/build-release.py --version ci --output work/release-b
+          cmp work/release-a/SHA256SUMS work/release-b/SHA256SUMS
       - run: go build ./...
         working-directory: benchmark/implementation/runner
   compatibility:
