@@ -15,6 +15,8 @@ import tempfile
 import time
 from pathlib import Path
 
+from checks import require
+
 import psutil
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes
@@ -104,8 +106,8 @@ def run(args):
             metrics=measure([binary,'batch','--key',args.keys.resolve()/'key.pem','--cert',args.keys.resolve()/'cert.pem',
                 '--manifest',manifest,'--workers',str(workers)],raw,args.affinity)
             records=[json.loads(line) for line in raw.read_text().splitlines()]
-            summary=records[-1];assert summary['succeeded']==args.cli_jobs and summary['failed']==0
-            assert len(records)==args.cli_jobs+1 and all(r['verified'] and r['published'] for r in records[:-1])
+            summary=records[-1];require(summary['succeeded']==args.cli_jobs and summary['failed']==0, "Validation failed: summary['succeeded']==args.cli_jobs and summary['failed']==0")
+            require(len(records)==args.cli_jobs+1 and all(r['verified'] and r['published'] for r in records[:-1]), "Validation failed: len(records)==args.cli_jobs+1 and all(r['verified'] and r['published'] for r in records[:-1])")
             checks=validate_folder(dest,cert_path=args.keys/'cert.pem')
             summary.update({'workers':workers,'all_outputs_independently_verified':len(checks),**metrics})
             cli.append(summary)
