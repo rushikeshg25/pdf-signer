@@ -49,7 +49,7 @@ func Load(keyPath, certPath string, now time.Time) (*Identity, error) {
 	if !bytes.HasPrefix(bytes.TrimSpace(raw), []byte("-----BEGIN ")) {
 		return nil, errors.New("expected PEM private key without leading data")
 	}
-	block, rest := pem.Decode(raw)
+	block, rest := decodeFirstPEM(raw)
 	if block == nil || len(bytes.TrimSpace(rest)) != 0 || len(block.Headers) != 0 {
 		return nil, errors.New("expected one unencrypted PEM private key")
 	}
@@ -86,7 +86,7 @@ func Load(keyPath, certPath string, now time.Time) (*Identity, error) {
 		if len(chain) >= 16 || !bytes.HasPrefix(bytes.TrimSpace(rawCert), []byte("-----BEGIN CERTIFICATE-----")) {
 			return nil, errors.New("expected at most 16 PEM certificates without leading data")
 		}
-		b, r := pem.Decode(rawCert)
+		b, r := decodeFirstPEM(rawCert)
 		if b == nil || b.Type != "CERTIFICATE" || len(b.Headers) != 0 {
 			return nil, errors.New("expected PEM certificate chain, leaf first")
 		}
@@ -123,6 +123,22 @@ func Load(keyPath, certPath string, now time.Time) (*Identity, error) {
 	}
 	sum := sha256.Sum256(chain[0].Raw)
 	return &Identity{Key: key, Certificate: chain[0], Chain: chain[1:], Fingerprint: hex.EncodeToString(sum[:])}, nil
+}
+
+// pem.Decode searches past malformed blocks. Identity files must instead fail
+// when the first block is malformed, even if a later block would decode.
+func decodeFirstPEM(raw []byte) (*pem.Block, []byte) {
+	raw = bytes.TrimSpace(raw)
+	block, rest := pem.Decode(raw)
+	if block == nil {
+		return nil, raw
+	}
+	consumed := raw[:len(raw)-len(rest)]
+	if !bytes.HasPrefix(consumed, []byte("-----BEGIN "+block.Type+"-----")) || bytes.Count(consumed, []byte("-----BEGIN ")) != 1 {
+		clear(block.Bytes)
+		return nil, raw
+	}
+	return block, rest
 }
 
 func (i *Identity) CheckTime(now time.Time) error {
