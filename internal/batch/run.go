@@ -22,6 +22,9 @@ type Outcome struct {
 }
 type Summary struct {
 	Type               string  `json:"type"`
+	Status             string  `json:"status"`
+	Error              string  `json:"error,omitempty"`
+	ManifestComplete   bool    `json:"manifest_complete"`
 	Admitted           int     `json:"admitted"`
 	Succeeded          int     `json:"succeeded"`
 	Failed             int     `json:"failed"`
@@ -37,36 +40,42 @@ type Summary struct {
 // It drains admitted work after cancellation and reports every outcome unless
 // emit fails. A malformed later line does not undo already published outputs.
 func Run(ctx context.Context, reader io.Reader, base string, workers, maxJobs int, signer Signer, emit func(Outcome) error) (Summary, error) {
-	summary := Summary{Type: "summary"}
+	summary := Summary{Type: "summary", Status: "error"}
+	parentCtx := ctx
 	started := time.Now()
 	var histogram Histogram
 	if workers < 1 || workers > 64 || maxJobs < 1 {
-		return summary, errors.New("workers must be 1..64 and max-jobs must be positive")
+		summary.Error = "workers must be 1..64 and max-jobs must be positive"
+		return summary, errors.New(summary.Error)
 	}
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	jobs := make(chan Job, 2*workers)
 	results := make(chan Outcome, 2*workers)
-	producer := make(chan error, 1)
+	type readResult struct {
+		err      error
+		complete bool
+	}
+	producer := make(chan readResult, 1)
 	go func() {
 		defer close(jobs)
 		manifest := NewManifest(reader)
 		for n := 0; ; n++ {
 			if err := ctx.Err(); err != nil {
-				producer <- err
+				producer <- readResult{err: err}
 				return
 			}
 			job, err := manifest.Next()
 			if err == io.EOF {
-				producer <- nil
+				producer <- readResult{complete: true}
 				return
 			}
 			if err != nil {
-				producer <- err
+				producer <- readResult{err: err}
 				return
 			}
 			if n >= maxJobs {
-				producer <- fmt.Errorf("manifest exceeds max-jobs (%d)", maxJobs)
+				producer <- readResult{err: fmt.Errorf("manifest exceeds max-jobs (%d)", maxJobs)}
 				return
 			}
 			if !filepath.IsAbs(job.Input) {
@@ -78,7 +87,7 @@ func Run(ctx context.Context, reader io.Reader, base string, workers, maxJobs in
 			select {
 			case jobs <- job:
 			case <-ctx.Done():
-				producer <- ctx.Err()
+				producer <- readResult{err: ctx.Err()}
 				return
 			}
 		}
@@ -114,7 +123,9 @@ func Run(ctx context.Context, reader io.Reader, base string, workers, maxJobs in
 			}
 		}
 	}
-	err := errors.Join(<-producer, emitErr, ctx.Err())
+	read := <-producer
+	summary.ManifestComplete = read.complete
+	err := errors.Join(read.err, emitErr, ctx.Err())
 	summary.ElapsedSeconds = time.Since(started).Seconds()
 	summary.DocumentsPerSecond = float64(summary.Succeeded) / summary.ElapsedSeconds
 	summary.P50MS = histogram.Quantile(.5)
@@ -122,6 +133,14 @@ func Run(ctx context.Context, reader io.Reader, base string, workers, maxJobs in
 	summary.P99MS = histogram.Quantile(.99)
 	if summary.Failed > 0 {
 		err = errors.Join(err, fmt.Errorf("%d jobs failed", summary.Failed))
+	}
+	summary.Status = "ok"
+	if err != nil {
+		summary.Status = "error"
+		summary.Error = err.Error()
+	}
+	if parentCtx.Err() != nil {
+		summary.Status = "cancelled"
 	}
 	return summary, err
 }

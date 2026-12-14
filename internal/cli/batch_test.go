@@ -47,3 +47,20 @@ func TestBatchCommand(t *testing.T) {
 		t.Fatal(s)
 	}
 }
+
+func TestMalformedManifestSummarySignalsIncompleteBatch(t *testing.T) {
+	k, c := testutil.Identity(t, nil)
+	manifest := filepath.Join(t.TempDir(), "jobs.jsonl")
+	if err := os.WriteFile(manifest, []byte("{broken}\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	var out, diag bytes.Buffer
+	code := Run(context.Background(), []string{"batch", "--key", k, "--cert", c, "--manifest", manifest}, &out, &diag)
+	var summary map[string]any
+	if err := json.Unmarshal(out.Bytes(), &summary); err != nil {
+		t.Fatal(err)
+	}
+	if code != 1 || summary["status"] != "error" || summary["manifest_complete"] != false || summary["error"] == nil {
+		t.Fatalf("exit=%d summary=%v", code, summary)
+	}
+}
