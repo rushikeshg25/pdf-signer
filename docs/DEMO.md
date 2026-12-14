@@ -47,7 +47,7 @@ is closed. Saved downloads remain on disk; clearing the queue does not delete th
 ## Limits and local access
 
 - Each PDF must be nonempty and no larger than 8 MiB. The browser queue holds at
-  most 12 PDFs; the server admits at most two active signing requests.
+  most 12 PDFs; signing and verification share a limit of two active requests.
 - Default binding is `127.0.0.1:8080`. Requests must use localhost or a loopback
   address. Origin checks and a process-specific request token protect signing
   requests from other web pages. The token is not a user-authentication system.
@@ -120,3 +120,28 @@ rasterize inline SVG icons. Scripts and network requests
 remain same-origin only; there is no inline script or eval allowance. PDF bytes
 and filenames are never inserted as HTML. The API's host, origin, token, upload,
 and verification checks remain in force.
+
+## Verify an already signed PDF
+
+Select **Verify PDF** beside the page heading, choose an existing PDF, then press
+**Verify PDF**. The verifier uses the certificate embedded in that file, so the
+signer does not need to match this demo's current identity. Switching tasks keeps
+the signing queue intact. Verification does not modify or retain the uploaded file.
+
+Results distinguish intact signatures, unsigned PDFs, failed verification,
+unsupported signatures, and later bytes not covered by a signature. Each signature
+shows its certificate subject, issuer, fingerprint, and current date validity.
+A successful result requires all inspected signatures to pass and at least one
+to cover the complete uploaded document. Earlier signatures can cover earlier
+revisions; this demo does not decide whether later changes were permitted.
+
+This is offline integrity verification, not a trust decision. Certificate trust,
+revocation, trusted timestamps, and complete PAdES policy compliance are not
+checked. Supported containers are `adbe.pkcs7.detached` and `ETSI.CAdES.detached`
+with RSA PKCS#1 v1.5 or ECDSA, SHA-256/384/512, and one CMS signer per field.
+Other profiles or algorithms (including RSA-PSS) are reported as unsupported.
+Signature fields that cannot be enumerated, including empty signature fields or
+fields without signature flags, produce an inspection error rather than an unsigned
+result. The limits are 8 MiB per PDF, 32 signature fields, and
+1 MiB per signature container. Use trusted local PDFs; these bounds do not make
+the PDF parser a sandbox.

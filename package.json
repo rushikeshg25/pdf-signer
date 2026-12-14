@@ -2,7 +2,7 @@
   "name": "pdf-signer-demo",
   "private": true,
   "scripts": {
-    "test:browser": "node scripts/check-demo-browser.mjs && node scripts/check-demo-fallback.mjs",
+    "test:browser": "node scripts/check-demo-browser.mjs && node scripts/check-demo-fallback.mjs && node scripts/check-demo-verify.mjs",
     "build:ui": "vite build ui --config ui/vite.config.ts",
     "check:ui": "tsc -p ui/tsconfig.json",
     "test:ui-source": "node scripts/check-ui-source.mjs"

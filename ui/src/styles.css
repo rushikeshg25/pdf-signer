@@ -132,3 +132,29 @@ footer span:first-child { display: flex; align-items: center; gap: 7px; }
   .top-actions { gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .dropzone { transition: none; } }
+.verify-selected { height: 100px; display: flex; gap: 12px; align-items: center; min-width: 0; }
+.verify-selected > svg { width: 25px; flex-shrink: 0; color: #526879; }
+.verify-selected > div { min-width: 0; }
+.verify-file-size { display: block; margin-top: 4px; font-size: 11px; color: #526879; }
+.verify-workbench .workspace { display: flex; flex-direction: column; }
+.verify-workbench .workspace .notice { margin-top: auto; }
+.verify-status { font-size: 16px; text-align: center; min-height: 48px; display: grid; align-items: center; }
+.verify-summary { height: 80px; overflow: auto; font-size: 12px; line-height: 1.6; text-align: center; margin: 8px 0; }
+.verify-count { font-size: 11px; color: #526879; font-variant-numeric: tabular-nums; }
+.signature-details { height: 190px; overflow: auto; scrollbar-gutter: stable; }
+.signature-detail { padding: 12px 0; border-bottom: 1px solid #b8cbd3; font-size: 11px; overflow-wrap: anywhere; }
+.signature-detail h3 { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; margin: 0 0 6px; }
+.signature-detail h3 span { font-weight: 400; }
+.signature-detail p { margin: 0 0 10px; line-height: 1.5; }
+.signature-detail dl { margin: 0; }
+.signature-detail dt { color: #526879; margin-top: 6px; }
+.signature-detail dd { margin: 1px 0 0; }
+.signature-detail details { margin-top: 12px; }
+.signature-detail summary { cursor: pointer; }
+.verify-placeholder { font-size: 12px; color: #526879; margin: 12px 0; }
+.verify-trust { font-size: 10px; line-height: 1.7; color: #526879; padding-top: 16px; }
+@media (max-width: 680px) {
+  .intro { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .verify-workbench .workspace { min-height: 580px; }
+  .verify-workbench .batch-actions { justify-items: stretch; }
+}

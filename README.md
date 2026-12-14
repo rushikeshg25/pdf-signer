@@ -13,6 +13,9 @@ work/pdf-signer demo
 
 Open **http://127.0.0.1:8080**, try the sample PDF, sign it, and download the
 verified result. The UI creates a disposable test identity; no key setup is needed.
+Select **Verify PDF** to upload an already signed file and check its signature
+integrity, document coverage, and certificate details. Certificate trust and
+revocation are not checked.
 Read the [demo guide](docs/DEMO.md) for limits and presentation steps.
 
 With Docker, run `docker compose up --build --wait` and open the same address.
