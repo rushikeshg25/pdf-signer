@@ -20,3 +20,12 @@ shipped in the CLI archive; their own upstream licensing still applies.
 The Go module checksums are in `go.sum`. Recheck this inventory whenever imported
 modules or the pinned Go toolchain change. Release packaging includes this file,
 the project LICENSE, and every file under LICENSES.
+
+## Liquid Glass UI
+
+The demo vendors unmodified Liquid Glass UI components by Bilal Abdullah Gürşen
+(MIT), from commit `ce60ac1563d41a28db965233eeb793e6608b7774` of
+https://github.com/bilalgursen/liquid-glass. The file hashes are recorded in
+`ui/liquid-glass.lock.json`; the license is in `LICENSES/liquid-glass/LICENSE`.
+React, React DOM, UI SDK, and Lucide are bundled in the demo. Their license
+notices are included in the generated `internal/demo/web/app.js` bundle.
