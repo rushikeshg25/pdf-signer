@@ -15,7 +15,7 @@ func TestManifest(t *testing.T) {
 	if _, err = m.Next(); err != io.EOF {
 		t.Fatal(err)
 	}
-	for _, s := range []string{`null`, `[]`, `{}`, `{"input":"a","output":"b","typo":1}`, `{"input":"a","output":"b"} {}`, strings.Repeat("x", 70000)} {
+	for _, s := range []string{`null`, `[]`, `{}`, `{"input":"a","input":"c","output":"b"}`, `{"Input":"a","output":"b"}`, `{"input":"a","output":"b","typo":1}`, `{"input":"a","output":"b"} {}`, strings.Repeat("x", 70000)} {
 		if _, err := NewManifest(strings.NewReader(s)).Next(); err == nil {
 			t.Fatal("invalid manifest accepted")
 		}

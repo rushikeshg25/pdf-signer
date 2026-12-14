@@ -35,8 +35,7 @@ func (m *Manifest) Next() (Job, error) {
 		}
 		var j Job
 		d := json.NewDecoder(strings.NewReader(line))
-		d.DisallowUnknownFields()
-		if err := d.Decode(&j); err != nil {
+		if err := decodeJob(d, &j); err != nil {
 			return j, fmt.Errorf("manifest line %d: invalid job object", m.line)
 		}
 		var extra any
@@ -53,4 +52,36 @@ func (m *Manifest) Next() (Job, error) {
 		return Job{}, errors.New("manifest read failed or line exceeds 64 KiB")
 	}
 	return Job{}, io.EOF
+}
+
+func decodeJob(d *json.Decoder, j *Job) error {
+	token, err := d.Token()
+	if err != nil || token != json.Delim('{') {
+		return errors.New("expected object")
+	}
+	seen := map[string]bool{}
+	for d.More() {
+		token, err = d.Token()
+		if err != nil {
+			return err
+		}
+		key, ok := token.(string)
+		if !ok || seen[key] {
+			return errors.New("duplicate or invalid key")
+		}
+		seen[key] = true
+		switch key {
+		case "input":
+			err = d.Decode(&j.Input)
+		case "output":
+			err = d.Decode(&j.Output)
+		default:
+			return errors.New("unknown key")
+		}
+		if err != nil {
+			return err
+		}
+	}
+	_, err = d.Token()
+	return err
 }

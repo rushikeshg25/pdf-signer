@@ -59,3 +59,32 @@ func TestInvalidPEMNeverEchoesMaterial(t *testing.T) {
 		t.Fatal("directory accepted")
 	}
 }
+
+func TestRejectLeadingPEMJunkAndExcessChain(t *testing.T) {
+	k, c := testutil.Identity(t, nil)
+	raw, err := os.ReadFile(k)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(k, append([]byte("ignored garbage\n"), raw...), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = Load(k, c, time.Now()); err == nil {
+		t.Fatal("leading key junk accepted")
+	}
+	if err = os.WriteFile(k, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	cert, err := os.ReadFile(c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, bad := range []string{"ignored garbage\n" + string(cert), strings.Repeat(string(cert), 17)} {
+		if err = os.WriteFile(c, []byte(bad), 0600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err = Load(k, c, time.Now()); err == nil {
+			t.Fatal("malformed or excessive chain accepted")
+		}
+	}
+}

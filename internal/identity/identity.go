@@ -53,6 +53,9 @@ func Load(keyPath, certPath string, now time.Time) (*Identity, error) {
 		return nil, fmt.Errorf("read signing key: %w", err)
 	}
 	defer clear(raw)
+	if !bytes.HasPrefix(bytes.TrimSpace(raw), []byte("-----BEGIN ")) {
+		return nil, errors.New("expected PEM private key without leading data")
+	}
 	block, rest := pem.Decode(raw)
 	if block == nil || len(bytes.TrimSpace(rest)) != 0 || len(block.Headers) != 0 {
 		return nil, errors.New("expected one unencrypted PEM private key")
@@ -87,6 +90,9 @@ func Load(keyPath, certPath string, now time.Time) (*Identity, error) {
 	}
 	var chain []*x509.Certificate
 	for len(bytes.TrimSpace(rawCert)) > 0 {
+		if len(chain) >= 16 || !bytes.HasPrefix(bytes.TrimSpace(rawCert), []byte("-----BEGIN CERTIFICATE-----")) {
+			return nil, errors.New("expected at most 16 PEM certificates without leading data")
+		}
 		b, r := pem.Decode(rawCert)
 		if b == nil || b.Type != "CERTIFICATE" || len(b.Headers) != 0 {
 			return nil, errors.New("expected PEM certificate chain, leaf first")

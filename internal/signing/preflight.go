@@ -47,17 +47,18 @@ func Open(input io.ReaderAt, size, maxBytes int64) (doc *pdf.Document, err error
 	if root.Err() != nil || root.Key("Type").Name() != "Catalog" {
 		return nil, errors.New("invalid PDF catalog")
 	}
-	if !root.Key("Perms").IsNull() {
+	if root.Key("Perms").Err() != nil || !root.Key("Perms").IsNull() {
 		return nil, errors.New("PDF certification restrictions are unsupported")
 	}
 	form := root.Key("AcroForm")
-	if form.Err() != nil {
+	if form.Err() != nil || (!form.IsNull() && form.Kind() != pdflib.Dict) {
 		return nil, errors.New("invalid form dictionary")
 	}
-	if !form.Key("XFA").IsNull() {
+	if form.Key("XFA").Err() != nil || !form.Key("XFA").IsNull() {
 		return nil, errors.New("XFA forms are unsupported")
 	}
-	if form.Key("SigFlags").Int64() != 0 {
+	sigFlags := form.Key("SigFlags")
+	if sigFlags.Err() != nil || (!sigFlags.IsNull() && sigFlags.Kind() != pdflib.Integer) || sigFlags.Int64() != 0 {
 		return nil, errors.New("existing signature structures are unsupported")
 	}
 	fields := form.Key("Fields")

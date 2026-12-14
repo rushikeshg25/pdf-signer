@@ -17,6 +17,8 @@ func TestPreflight(t *testing.T) {
 		{"nested signature", "/AcroForm << /Fields [<< /Kids [<< /FT /Sig >>] >>] >>", "", false},
 		{"restrictions", "/Perms << /DocMDP 4 0 R >>", "", false},
 		{"XFA", "/AcroForm << /XFA (unsupported) >>", "", false},
+		{"invalid form", "/AcroForm (invalid)", "", false},
+		{"invalid flags", "/AcroForm << /SigFlags (invalid) >>", "", false},
 		{"cyclic fields", "/AcroForm << /Fields [2 0 R] >>", "/Kids [2 0 R]", false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
