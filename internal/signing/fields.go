@@ -1,6 +1,7 @@
 package signing
 
 import (
+	"context"
 	"errors"
 	"io"
 
@@ -11,7 +12,7 @@ import (
 // inspectionSignatures reads fields independently of the optional /SigFlags.
 // Unlike the upstream iterator, it includes incomplete, nonempty signature values
 // so one damaged field cannot disappear beside another valid signature.
-func inspectionSignatures(doc *pdf.Document, file io.ReaderAt) ([]*pdf.Signature, error) {
+func inspectionSignatures(ctx context.Context, doc *pdf.Document, file io.ReaderAt) ([]*pdf.Signature, error) {
 	var result []*pdf.Signature
 	visited := make(map[pdflib.Ptr]bool)
 	nodes := 0
@@ -22,6 +23,9 @@ func inspectionSignatures(doc *pdf.Document, file io.ReaderAt) ([]*pdf.Signature
 		}
 		if fields.Kind() != pdflib.Array || depth > 64 {
 			return errors.New("invalid or overly nested PDF field tree")
+		}
+		if err := ctx.Err(); err != nil {
+			return err
 		}
 		for i := 0; i < fields.Len(); i++ {
 			nodes++

@@ -2,7 +2,9 @@ package signing
 
 import (
 	"bytes"
+	"context"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"github.com/rushikeshg25/pdf-signer/internal/identity"
 	"strings"
@@ -90,5 +92,34 @@ func TestInspectRejectsUnsafeFieldTrees(t *testing.T) {
 		if got, err := Inspect(bytes.NewReader(data), int64(len(data))); err == nil {
 			t.Fatalf("unsafe fields accepted: %+v", got)
 		}
+	}
+}
+
+type cancelInspectionReader struct {
+	data   *bytes.Reader
+	cancel context.CancelFunc
+	reads  int
+}
+
+func (r *cancelInspectionReader) ReadAt(p []byte, off int64) (int, error) {
+	r.reads++
+	if r.reads == 2 {
+		r.cancel()
+	}
+	return r.data.ReadAt(p, off)
+}
+func TestInspectCancellation(t *testing.T) {
+	data := inspectionPDF(t, "", "<< /FT /Sig SIGNATURE >>", 0)
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	reader := &cancelInspectionReader{data: bytes.NewReader(data), cancel: cancel}
+	if _, err := InspectContext(ctx, reader, int64(len(data))); !errors.Is(err, context.Canceled) || reader.reads != 0 {
+		t.Fatalf("pre-cancelled inspection: %v, reads=%d", err, reader.reads)
+	}
+	ctx, cancel = context.WithCancel(context.Background())
+	defer cancel()
+	reader = &cancelInspectionReader{data: bytes.NewReader(data), cancel: cancel}
+	if result, err := InspectContext(ctx, reader, int64(len(data))); !errors.Is(err, context.Canceled) || len(result.Signatures) != 0 {
+		t.Fatalf("cancelled read returned partial success: %+v %v", result, err)
 	}
 }

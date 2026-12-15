@@ -2,6 +2,7 @@ package demo
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -127,4 +128,19 @@ func TestVerifyUploadGuards(t *testing.T) {
 	}
 	<-s.slots
 	<-s.slots
+}
+
+func TestVerifyCancelledRequestReleasesCapacity(t *testing.T) {
+	s, err := New()
+	if err != nil {
+		t.Fatal(err)
+	}
+	sample, _ := assets.ReadFile("web/sample.pdf")
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	w := httptest.NewRecorder()
+	s.ServeHTTP(w, verifyRequest(s, sample).WithContext(ctx))
+	if w.Code != 408 || len(s.slots) != 0 {
+		t.Fatalf("status=%d active=%d", w.Code, len(s.slots))
+	}
 }

@@ -2,6 +2,7 @@ package signing
 
 import (
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/asn1"
 	"encoding/hex"
@@ -36,23 +37,39 @@ type Inspection struct {
 // Inspect checks detached PDF signatures offline, using their embedded signer
 // certificates. It does not establish PKI trust, timestamp trust, revocation,
 // or whether changes in later revisions were permitted by a certification policy.
-func Inspect(file io.ReaderAt, size int64) (result Inspection, err error) {
+func Inspect(file io.ReaderAt, size int64) (Inspection, error) {
+	return InspectContext(context.Background(), file, size)
+}
+
+// InspectContext checks cancellation at reads and between signatures. It cannot
+// interrupt a cryptographic operation or parser work already in progress.
+func InspectContext(ctx context.Context, file io.ReaderAt, size int64) (result Inspection, err error) {
 	defer func() {
 		if recover() != nil {
 			result = Inspection{}
 			err = errors.New("cannot inspect malformed PDF")
 		}
+		if ctx.Err() != nil {
+			result, err = Inspection{}, ctx.Err()
+		}
 	}()
+	if err := ctx.Err(); err != nil {
+		return Inspection{}, err
+	}
+	file = inspectionReader{ctx: ctx, file: file}
 	result = Inspection{Status: "unsigned", Signatures: []SignatureCheck{}, Trust: "not_checked", Revocation: "not_checked"}
 	doc, err := pdf.Open(file, size)
 	if err != nil {
 		return result, errors.New("cannot read PDF; encrypted or malformed files are not supported")
 	}
-	signatures, err := inspectionSignatures(doc, file)
+	signatures, err := inspectionSignatures(ctx, doc, file)
 	if err != nil {
 		return Inspection{}, err
 	}
 	for _, sig := range signatures {
+		if err := ctx.Err(); err != nil {
+			return Inspection{}, err
+		}
 		result.Signatures = append(result.Signatures, inspectSignature(file, size, sig))
 	}
 	if len(result.Signatures) == 0 {
@@ -197,4 +214,16 @@ func inspectSignature(file io.ReaderAt, size int64, sig *pdf.Signature) Signatur
 		result.Message = "Signed bytes verify, but later bytes are not covered by this signature."
 	}
 	return result
+}
+
+type inspectionReader struct {
+	ctx  context.Context
+	file io.ReaderAt
+}
+
+func (r inspectionReader) ReadAt(p []byte, offset int64) (int, error) {
+	if err := r.ctx.Err(); err != nil {
+		return 0, err
+	}
+	return r.file.ReadAt(p, offset)
 }

@@ -144,4 +144,6 @@ Empty signature fields are unsigned. Signature detection does not require `/SigF
 Malformed or cyclic field trees produce an inspection error; traversal is limited
 to 4096 field entries and 64 levels. The limits are 8 MiB per PDF, 32 signature fields, and
 1 MiB per signature container. Use trusted local PDFs; these bounds do not make
-the PDF parser a sandbox.
+the PDF parser a sandbox. Verification has a cooperative 30-second deadline: reads
+and work between signatures can stop, but an active parser or cryptographic operation
+cannot be forcibly interrupted.

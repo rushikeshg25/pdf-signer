@@ -2,12 +2,14 @@ package demo
 
 import (
 	"bytes"
+	"context"
 	"crypto/subtle"
 	"encoding/json"
 	"errors"
 	"io"
 	"mime"
 	"net/http"
+	"time"
 
 	"github.com/rushikeshg25/pdf-signer/internal/signing"
 )
@@ -48,7 +50,13 @@ func (s *Server) verify(w http.ResponseWriter, r *http.Request) {
 		fail(w, 408, "Verification cancelled.")
 		return
 	}
-	result, err := signing.Inspect(bytes.NewReader(data), int64(len(data)))
+	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
+	defer cancel()
+	result, err := signing.InspectContext(ctx, bytes.NewReader(data), int64(len(data)))
+	if ctx.Err() != nil {
+		fail(w, 408, "Verification cancelled or timed out. Try again.")
+		return
+	}
 	if err != nil {
 		fail(w, 422, err.Error())
 		return
