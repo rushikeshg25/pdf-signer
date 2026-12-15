@@ -22755,9 +22755,14 @@ function s0({ variant: e = "quiet", className: t = "", ...n }) {
 		...n
 	});
 }
+// ui/src/downloadJSON.ts
+function c0(e, t) {
+	let n = URL.createObjectURL(new Blob([JSON.stringify(e, null, 2)], { type: "application/json" })), r = document.createElement("a");
+	r.href = n, r.download = t, document.body.appendChild(r), r.click(), r.remove(), setTimeout(() => URL.revokeObjectURL(n), 1e3);
+}
 // ui/src/useSigner.ts
-var c0 = (e) => e < 1048576 ? `${(e / 1024).toFixed(1)} KiB` : `${(e / 1048576).toFixed(1)} MiB`, l0 = (e) => e instanceof Error ? e.message : "Request failed. Try again.";
-function u0() {
+var l0 = (e) => e < 1048576 ? `${(e / 1024).toFixed(1)} KiB` : `${(e / 1048576).toFixed(1)} MiB`, u0 = (e) => e instanceof Error ? e.message : "Request failed. Try again.";
+function d0() {
 	let [e, t] = (0, k.useState)(), [n, r] = (0, k.useState)("Connecting…"), [i, a] = (0, k.useState)([]), [o, s] = (0, k.useState)(""), [c, l] = (0, k.useState)(!1), [u, d] = (0, k.useState)(!1), f = (0, k.useRef)([]), p = (0, k.useRef)(!1), m = (0, k.useRef)(!1), h = (0, k.useRef)(!1), g = (0, k.useRef)(null), _ = (0, k.useRef)(0), v = () => a(f.current.map((e) => ({ ...e })));
 	(0, k.useEffect)(() => {
 		let e = new AbortController();
@@ -22766,7 +22771,7 @@ function u0() {
 			let n = await e.json();
 			t(n), r("Local signer ready");
 		}).catch((t) => {
-			e.signal.aborted || (r("Signer unavailable"), s(l0(t)));
+			e.signal.aborted || (r("Signer unavailable"), s(u0(t)));
 		}), () => {
 			e.abort(), g.current?.abort();
 			for (let e of f.current) e.url && URL.revokeObjectURL(e.url);
@@ -22796,7 +22801,7 @@ function u0() {
 				if (!e.ok) throw Error("Sample unavailable. Try again.");
 				y([new File([await e.blob()], "sample.pdf", { type: "application/pdf" })]);
 			} catch (e) {
-				s(l0(e));
+				s(u0(e));
 			} finally {
 				m.current = !1, d(!1);
 			}
@@ -22837,7 +22842,7 @@ function u0() {
 					let i = await t.blob();
 					n.url = URL.createObjectURL(i), n.bytes = i.size, n.ms = Number(t.headers.get("X-Signing-MS")) || 0, n.state = "success", n.message = void 0;
 				} catch (e) {
-					t = !0, n.state = r.signal.aborted ? "cancelled" : "error", n.message = r.signal.aborted ? "Cancelled. Retry when ready." : l0(e);
+					t = !0, n.state = r.signal.aborted ? "cancelled" : "error", n.message = r.signal.aborted ? "Cancelled. Retry when ready." : u0(e);
 				}
 				v();
 			}
@@ -22847,8 +22852,7 @@ function u0() {
 		if (h.current && s("Batch stopped. Finished downloads are still available."), t || h.current) throw Error("Some documents still need signing.");
 	}
 	function w() {
-		if (!e || p.current) return;
-		let t = {
+		e && !p.current && c0({
 			demo: !0,
 			certificate_sha256: e.fingerprint,
 			generated_at: (/* @__PURE__ */ new Date()).toISOString(),
@@ -22860,8 +22864,7 @@ function u0() {
 				signing_ms: e.ms,
 				error: e.message
 			}))
-		}, n = URL.createObjectURL(new Blob([JSON.stringify(t, null, 2)], { type: "application/json" })), r = document.createElement("a");
-		r.href = n, r.download = "pdf-signer-demo-results.json", r.click(), setTimeout(() => URL.revokeObjectURL(n), 1e3);
+		}, "pdf-signer-demo-results.json");
 	}
 	return {
 		info: e,
@@ -22878,35 +22881,72 @@ function u0() {
 		report: w
 	};
 }
+// ui/src/verification.ts
+var f0 = (e) => typeof e == "object" && !!e && !Array.isArray(e), p0 = (e) => typeof e == "string" && Number.isFinite(Date.parse(e));
+function m0(e) {
+	if (!f0(e) || typeof e.status != "string" || ![
+		"valid",
+		"invalid",
+		"unsupported"
+	].includes(e.status) || typeof e.message != "string" || typeof e.profile != "string" || typeof e.covers_current_document != "boolean") return !1;
+	for (let t of [
+		"subject",
+		"issuer",
+		"certificate_sha256"
+	]) if (e[t] !== void 0 && typeof e[t] != "string") return !1;
+	return e.valid_from !== void 0 && !p0(e.valid_from) || e.expires !== void 0 && !p0(e.expires) || e.certificate_sha256 !== void 0 && (typeof e.certificate_sha256 != "string" || !/^[a-f0-9]{64}$/.test(e.certificate_sha256) || typeof e.certificate_validity != "string" || ![
+		"within_dates",
+		"expired",
+		"not_yet_valid"
+	].includes(e.certificate_validity)) ? !1 : e.status !== "valid" || typeof e.certificate_sha256 == "string";
+}
+async function h0(e) {
+	let t = await e.json().catch(() => void 0);
+	if (!e.ok) {
+		let n = f0(t) && typeof t.error == "string" ? t.error : `Verification failed (${e.status}). Reload the demo and try again.`;
+		throw Error(n);
+	}
+	let n = () => /* @__PURE__ */ Error("Unexpected verification response. Reload the demo and try again.");
+	if (!f0(t) || typeof t.status != "string" || ![
+		"valid",
+		"invalid",
+		"unsigned",
+		"modified",
+		"unsupported"
+	].includes(t.status) || t.trust !== "not_checked" || t.revocation !== "not_checked" || !Array.isArray(t.signatures) || t.signatures.length > 32 || !t.signatures.every(m0)) throw n();
+	let r = t.signatures, i = r.length ? r.some((e) => e.status === "invalid") ? "invalid" : r.some((e) => e.status === "unsupported") ? "unsupported" : r.some((e) => e.covers_current_document) ? "valid" : "modified" : "unsigned";
+	if (t.status !== i) throw n();
+	return t;
+}
 // ui/src/VerifyPDF.tsx
-var d0 = {
+var g0 = {
 	valid: "Integrity verified",
 	invalid: "Verification failed",
 	unsigned: "No signatures found",
 	modified: "Later changes detected",
 	unsupported: "Not fully supported"
-}, f0 = {
+}, _0 = {
 	valid: "Signatures passed. A signature covers the complete uploaded file.",
 	invalid: "A signature or its signed bytes did not pass verification.",
 	unsigned: "This PDF has no embedded digital signatures.",
 	modified: "Signed bytes verify, but later bytes are not covered. Permitted changes were not assessed.",
 	unsupported: "At least one signature uses a profile or algorithm this demo cannot check."
 };
-function p0({ token: e, maxBytes: t }) {
-	let [n, r] = (0, k.useState)(), [i, a] = (0, k.useState)(), [o, s] = (0, k.useState)(""), [c, l] = (0, k.useState)(!1), [u, d] = (0, k.useState)(!1), f = (0, k.useRef)(null), p = (0, k.useRef)(null);
-	(0, k.useEffect)(() => () => p.current?.abort(), []);
-	let m = !e || c;
-	function h(e) {
-		if (m) return;
+function v0({ token: e, maxBytes: t }) {
+	let [n, r] = (0, k.useState)(), [i, a] = (0, k.useState)(), [o, s] = (0, k.useState)(), [c, l] = (0, k.useState)(""), [u, d] = (0, k.useState)(!1), [f, p] = (0, k.useState)(!1), m = (0, k.useRef)(null), h = (0, k.useRef)(null);
+	(0, k.useEffect)(() => () => h.current?.abort(), []);
+	let g = !e || u;
+	function _(e) {
+		if (g) return;
 		let n = e[0];
-		n && (a(void 0), r(void 0), e.length !== 1 || !/\.pdf$/i.test(n.name) || !n.size || n.size > (t || 8388608) ? s("Choose one nonempty PDF, up to 8 MiB.") : (r(n), s("")));
+		n && (e.length !== 1 || !/\.pdf$/i.test(n.name) || !n.size || n.size > (t || 8388608) ? l("Choose one nonempty PDF, up to 8 MiB.") : (r(n), a(void 0), s(void 0), l("")));
 	}
-	async function g() {
-		if (!n || !e || p.current) return;
+	async function v() {
+		if (!n || !e || h.current) return;
 		let t = new AbortController();
-		p.current = t, l(!0), a(void 0), s("");
+		h.current = t, d(!0), a(void 0), s(void 0), l("");
 		try {
-			let r = await fetch("/api/verify", {
+			let r = await h0(await fetch("/api/verify", {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/pdf",
@@ -22914,18 +22954,30 @@ function p0({ token: e, maxBytes: t }) {
 				},
 				body: n,
 				signal: t.signal
-			}), i = await r.json();
-			if (!r.ok) throw Error(i.error || "Cannot check this PDF. Try again.");
-			a(i);
+			}));
+			if (t.signal.aborted) throw new DOMException("Verification cancelled", "AbortError");
+			a(r), s((/* @__PURE__ */ new Date()).toISOString());
 		} catch (e) {
-			throw s(t.signal.aborted ? "Verification cancelled. You can retry." : e instanceof Error ? e.message : "Verification request failed."), e;
+			throw l(t.signal.aborted ? "Verification cancelled. You can retry." : e instanceof TypeError ? "Cannot reach the local demo. Start it and retry." : e instanceof Error ? e.message : "Verification request failed."), e;
 		} finally {
-			p.current = null, l(!1);
+			h.current = null, d(!1);
 		}
 	}
-	let _ = () => {
-		r(void 0), a(void 0), s("");
+	let y = () => {
+		r(void 0), a(void 0), s(void 0), l("");
 	};
+	function b() {
+		i && n && o && !u && c0({
+			schema_version: 1,
+			checked_at: o,
+			file: {
+				name: n.name,
+				bytes: n.size
+			},
+			inspection: i,
+			scope: "Offline signature integrity. Trust, revocation, timestamps, and permitted changes are not assessed."
+		}, "pdf-verification-report.json");
+	}
 	return /* @__PURE__ */ (0, X.jsxs)("div", {
 		className: "workbench verify-workbench",
 		children: [/* @__PURE__ */ (0, X.jsxs)("section", {
@@ -22945,15 +22997,15 @@ function p0({ token: e, maxBytes: t }) {
 					})]
 				}),
 				/* @__PURE__ */ (0, X.jsxs)("div", {
-					className: `dropzone ${u ? "dragging" : ""}`,
+					className: `dropzone ${f ? "dragging" : ""}`,
 					onDragOver: (e) => {
-						e.preventDefault(), m || d(!0);
+						e.preventDefault(), g || p(!0);
 					},
 					onDragLeave: (e) => {
-						e.currentTarget.contains(e.relatedTarget) || d(!1);
+						e.currentTarget.contains(e.relatedTarget) || p(!1);
 					},
 					onDrop: (e) => {
-						e.preventDefault(), d(!1), h(e.dataTransfer.files);
+						e.preventDefault(), p(!1), _(e.dataTransfer.files);
 					},
 					children: [
 						/* @__PURE__ */ (0, X.jsx)("div", {
@@ -22971,18 +23023,18 @@ function p0({ token: e, maxBytes: t }) {
 							material: "tinted",
 							className: "bg-white text-slate-800",
 							icon: /* @__PURE__ */ (0, X.jsx)(ie, {}),
-							disabled: m,
-							onClick: () => f.current?.click(),
+							disabled: g,
+							onClick: () => m.current?.click(),
 							children: "Choose signed PDF"
 						}),
 						/* @__PURE__ */ (0, X.jsx)("input", {
 							id: "verify-file",
-							ref: f,
+							ref: m,
 							type: "file",
 							accept: "application/pdf,.pdf",
 							hidden: !0,
 							onChange: (e) => {
-								h(e.target.files || []), e.target.value = "";
+								_(e.target.files || []), e.target.value = "";
 							}
 						})
 					]
@@ -22995,13 +23047,13 @@ function p0({ token: e, maxBytes: t }) {
 						children: n?.name || "No file selected"
 					}), /* @__PURE__ */ (0, X.jsx)("span", {
 						className: "verify-file-size",
-						children: n ? c0(n.size) : "The uploaded file stays unchanged."
+						children: n ? l0(n.size) : "The uploaded file stays unchanged."
 					})] })]
 				}),
 				/* @__PURE__ */ (0, X.jsx)("p", {
 					className: "notice",
 					role: "status",
-					children: o
+					children: c
 				}),
 				/* @__PURE__ */ (0, X.jsxs)("div", {
 					className: "batch-actions",
@@ -23011,9 +23063,9 @@ function p0({ token: e, maxBytes: t }) {
 							size: "lg",
 							material: "tinted",
 							className: "bg-teal-800 text-white w-full",
-							disabled: m || !n,
+							disabled: g || !n,
 							resetKey: n,
-							onAction: g,
+							onAction: v,
 							pendingLabel: "Checking…",
 							successLabel: "Checked",
 							resetAfter: 1500,
@@ -23024,15 +23076,15 @@ function p0({ token: e, maxBytes: t }) {
 						material: "tinted",
 						className: "bg-slate-100 text-slate-600",
 						icon: /* @__PURE__ */ (0, X.jsx)(ue, {}),
-						disabled: !n,
-						onClick: () => c ? p.current?.abort() : _(),
-						children: c ? "Cancel check" : "Clear file"
+						disabled: !n && !c && !i,
+						onClick: () => u ? h.current?.abort() : y(),
+						children: u ? "Cancel check" : "Clear file"
 					})]
 				}),
 				/* @__PURE__ */ (0, X.jsx)("p", {
 					className: "progress",
 					role: "status",
-					children: c ? "Checking embedded signatures…" : "Offline check. No document changes."
+					children: u ? "Checking embedded signatures…" : "Offline check. No document changes."
 				})
 			]
 		}), /* @__PURE__ */ (0, X.jsxs)("aside", {
@@ -23041,10 +23093,23 @@ function p0({ token: e, maxBytes: t }) {
 			children: [
 				/* @__PURE__ */ (0, X.jsxs)("div", {
 					className: "receipt-heading",
-					children: [/* @__PURE__ */ (0, X.jsx)(ae, {}), /* @__PURE__ */ (0, X.jsx)("h2", {
-						id: "verify-result-title",
-						children: "Verification result"
-					})]
+					children: [
+						/* @__PURE__ */ (0, X.jsx)(ae, {}),
+						/* @__PURE__ */ (0, X.jsx)("h2", {
+							id: "verify-result-title",
+							children: "Verification result"
+						}),
+						/* @__PURE__ */ (0, X.jsx)(Ap, {
+							size: "sm",
+							material: "tinted",
+							className: "ml-auto bg-white text-slate-800 w-8 !px-0",
+							icon: /* @__PURE__ */ (0, X.jsx)(F, {}),
+							"aria-label": "Export verification report",
+							title: "Export verification report",
+							disabled: !i || u,
+							onClick: b
+						})
+					]
 				}),
 				/* @__PURE__ */ (0, X.jsxs)("div", {
 					className: "receipt-scene",
@@ -23067,11 +23132,11 @@ function p0({ token: e, maxBytes: t }) {
 							/* @__PURE__ */ (0, X.jsx)("strong", {
 								className: "verify-status",
 								role: "status",
-								children: c ? "Checking signatures" : i ? d0[i.status] : "Ready to verify"
+								children: u ? "Checking signatures" : i ? g0[i.status] : c ? "Check not completed" : "Ready to verify"
 							}),
 							/* @__PURE__ */ (0, X.jsx)("p", {
 								className: "verify-summary",
-								children: i ? f0[i.status] : "Select an already signed PDF to check its integrity."
+								children: i ? _0[i.status] : c ? "Resolve the message beside the file, then try again." : "Select an already signed PDF to check its integrity."
 							}),
 							/* @__PURE__ */ (0, X.jsx)("span", {
 								className: "verify-count",
@@ -23094,17 +23159,28 @@ function p0({ token: e, maxBytes: t }) {
 								/* @__PURE__ */ (0, X.jsx)("span", { children: e.status === "valid" ? "Verified bytes" : e.status === "invalid" ? "Failed" : "Unsupported" })
 							] }),
 							/* @__PURE__ */ (0, X.jsx)("p", { children: e.message }),
-							e.subject && /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsxs)("dl", { children: [
+							e.certificate_sha256 && /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsxs)("dl", { children: [
 								/* @__PURE__ */ (0, X.jsx)("dt", { children: "Certificate subject" }),
-								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.subject }),
+								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.subject || "Not provided" }),
 								/* @__PURE__ */ (0, X.jsx)("dt", { children: "Issuer" }),
-								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.issuer }),
+								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.issuer || "Not provided" }),
 								/* @__PURE__ */ (0, X.jsx)("dt", { children: "Certificate dates" }),
 								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.certificate_validity === "within_dates" ? "Within validity period" : e.certificate_validity === "expired" ? "Expired" : "Not yet valid" })
-							] }), /* @__PURE__ */ (0, X.jsxs)("details", { children: [/* @__PURE__ */ (0, X.jsx)("summary", { children: "Certificate fingerprint" }), /* @__PURE__ */ (0, X.jsx)("code", {
-								className: "fingerprint",
-								children: e.certificate_sha256
-							})] })] })
+							] }), /* @__PURE__ */ (0, X.jsxs)("details", { children: [
+								/* @__PURE__ */ (0, X.jsx)("summary", { children: "Certificate details" }),
+								/* @__PURE__ */ (0, X.jsxs)("dl", { children: [
+									/* @__PURE__ */ (0, X.jsx)("dt", { children: "Valid from" }),
+									/* @__PURE__ */ (0, X.jsx)("dd", { children: e.valid_from ? new Date(e.valid_from).toISOString() : "Not provided" }),
+									/* @__PURE__ */ (0, X.jsx)("dt", { children: "Valid until" }),
+									/* @__PURE__ */ (0, X.jsx)("dd", { children: e.expires ? new Date(e.expires).toISOString() : "Not provided" }),
+									/* @__PURE__ */ (0, X.jsx)("dt", { children: "Signature profile" }),
+									/* @__PURE__ */ (0, X.jsx)("dd", { children: e.profile })
+								] }),
+								/* @__PURE__ */ (0, X.jsx)("code", {
+									className: "fingerprint",
+									children: e.certificate_sha256
+								})
+							] })] })
 						]
 					}, t)), !i?.signatures.length && /* @__PURE__ */ (0, X.jsx)("p", {
 						className: "verify-placeholder",
@@ -23124,7 +23200,7 @@ function p0({ token: e, maxBytes: t }) {
 	});
 }
 // ui/src/App.tsx
-function m0({ item: e, running: t, remove: n }) {
+function y0({ item: e, running: t, remove: n }) {
 	return /* @__PURE__ */ (0, X.jsxs)("li", {
 		className: "document-row",
 		children: [
@@ -23142,7 +23218,7 @@ function m0({ item: e, running: t, remove: n }) {
 				}), /* @__PURE__ */ (0, X.jsx)("span", {
 					className: `file-state ${e.state}`,
 					title: e.message,
-					children: e.state === "success" ? `Verified · ${e.ms?.toFixed(2)} ms · ${c0(e.bytes)} ` : e.message || `${c0(e.file.size)} · Ready`
+					children: e.state === "success" ? `Verified · ${e.ms?.toFixed(2)} ms · ${l0(e.bytes)} ` : e.message || `${l0(e.file.size)} · Ready`
 				})]
 			}),
 			/* @__PURE__ */ (0, X.jsxs)("div", {
@@ -23174,8 +23250,8 @@ function m0({ item: e, running: t, remove: n }) {
 		]
 	});
 }
-function h0() {
-	let e = u0(), [t, n] = (0, k.useState)("sign"), r = (0, k.useRef)(null), [i, a] = (0, k.useState)(!1), [o, s] = (0, k.useState)("all"), c = e.items.filter((e) => e.state === "success"), l = e.items.filter((e) => e.state === "error" || e.state === "cancelled"), u = e.items.filter((e) => o === "all" || (o === "signed" ? e.state === "success" : e.state !== "success")), d = !e.info || e.running || e.loadingSample, f = e.items.length > 0 && c.length === e.items.length, p = e.items.map((e) => e.id).join(",");
+function b0() {
+	let e = d0(), [t, n] = (0, k.useState)("sign"), r = (0, k.useRef)(null), [i, a] = (0, k.useState)(!1), [o, s] = (0, k.useState)("all"), c = e.items.filter((e) => e.state === "success"), l = e.items.filter((e) => e.state === "error" || e.state === "cancelled"), u = e.items.filter((e) => o === "all" || (o === "signed" ? e.state === "success" : e.state !== "success")), d = !e.info || e.running || e.loadingSample, f = e.items.length > 0 && c.length === e.items.length, p = e.items.map((e) => e.id).join(",");
 	return /* @__PURE__ */ (0, X.jsxs)("div", {
 		className: "app-shell",
 		children: [
@@ -23364,7 +23440,7 @@ function h0() {
 									children: u.length ? /* @__PURE__ */ (0, X.jsx)("ul", {
 										className: "queue",
 										"aria-label": "Document queue",
-										children: u.map((t) => /* @__PURE__ */ (0, X.jsx)(m0, {
+										children: u.map((t) => /* @__PURE__ */ (0, X.jsx)(y0, {
 											item: t,
 											running: e.running,
 											remove: () => e.remove(t.id)
@@ -23529,7 +23605,7 @@ function h0() {
 				}),
 				/* @__PURE__ */ (0, X.jsx)("div", {
 					hidden: t !== "verify",
-					children: /* @__PURE__ */ (0, X.jsx)(p0, {
+					children: /* @__PURE__ */ (0, X.jsx)(v0, {
 						token: e.info?.token,
 						maxBytes: e.info?.max_bytes
 					})
@@ -23540,4 +23616,4 @@ function h0() {
 	});
 }
 // ui/src/main.tsx
-(0, de.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, X.jsx)(h0, {}));
+(0, de.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, X.jsx)(b0, {}));

@@ -126,7 +126,10 @@ and verification checks remain in force.
 Select **Verify PDF** beside the page heading, choose an existing PDF, then press
 **Verify PDF**. The verifier uses the certificate embedded in that file, so the
 signer does not need to match this demo's current identity. Switching tasks keeps
-the signing queue intact. Verification does not modify or retain the uploaded file.
+the signing queue intact. Verification does not modify or retain the uploaded file. The download icon beside
+**Verification result** exports a JSON report with the filename, size, check time,
+signature results, and unchecked trust/revocation status. This report is not signed
+and is not a certificate of trust.
 
 Results distinguish intact signatures, unsigned PDFs, failed verification,
 unsupported signatures, and later bytes not covered by a signature. Each signature
@@ -140,8 +143,12 @@ revocation, trusted timestamps, and complete PAdES policy compliance are not
 checked. Supported containers are `adbe.pkcs7.detached` and `ETSI.CAdES.detached`
 with RSA PKCS#1 v1.5 or ECDSA, SHA-256/384/512, and one CMS signer per field.
 Other profiles or algorithms (including RSA-PSS) are reported as unsupported.
-Signature fields that cannot be enumerated, including empty signature fields or
-fields without signature flags, produce an inspection error rather than an unsigned
-result. The limits are 8 MiB per PDF, 32 signature fields, and
+Empty signature fields are unsigned. Signature detection does not require `/SigFlags`.
+Malformed or cyclic field trees produce an inspection error; traversal is limited
+to 4096 field/widget entries and 64 levels. A completed signature field may have
+widget children; nested child fields with their own entries are rejected instead
+of silently skipped. The limits are 8 MiB per PDF, 32 signature fields, and
 1 MiB per signature container. Use trusted local PDFs; these bounds do not make
-the PDF parser a sandbox.
+the PDF parser a sandbox. Verification has a cooperative 30-second deadline: reads
+and work between signatures can stop, but an active parser or cryptographic operation
+cannot be forcibly interrupted.

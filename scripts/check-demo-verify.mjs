@@ -31,6 +31,22 @@ try {
   }
   await check('already-signed.pdf', signed, 'Integrity verified');
   await page.getByText('Trust and revocation: not checked.', { exact: true }).waitFor();
+  const reportDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export verification report' }).click();
+  const reportFile = await reportDownload;
+  const report = JSON.parse(await readFile(await reportFile.path(), 'utf8'));
+  assert.equal(reportFile.suggestedFilename(), 'pdf-verification-report.json');
+  assert.equal(report.file.name, 'already-signed.pdf');
+  assert.equal(report.file.bytes, signed.length);
+  assert.equal(report.inspection.status, 'valid');
+  assert.equal(report.inspection.trust, 'not_checked');
+  assert.equal(report.inspection.revocation, 'not_checked');
+  assert.equal(report.inspection.signatures[0].certificate_sha256, info.fingerprint);
+  assert.ok(Number.isFinite(Date.parse(report.checked_at)));
+  await page.getByText('Certificate details', { exact: true }).click();
+  await page.getByText('Valid from', { exact: true }).waitFor();
+  await page.getByText('Valid until', { exact: true }).waitFor();
+  await page.getByText('Certificate details', { exact: true }).click();
   await page.getByText(`CN=pdf-signer DEMO ONLY`, { exact: true }).first().waitFor();
   await mkdir('work/browser', { recursive: true });
   await page.screenshot({ path: 'work/browser/demo-verify-desktop.png', fullPage: true });

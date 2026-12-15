@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-15",
+  "go": "go1.27.4",
+  "platform": "linux/amd64",
+  "benchmark_harness_commit": "1a1f37d",
+  "build_command": "go test -c -trimpath -buildvcs=false -o inspect.test ./internal/signing",
+  "run_command": "./inspect.test -test.run ^$ -test.bench BenchmarkInspectLarge -test.benchmem -test.count=3 -test.benchtime=300ms",
+  "runs": {
+    "before": {
+      "source_commit": "3e25a404198252122117eeb147bdb4c22d848d29",
+      "source_manifest_sha256": "f09d628262f8ca635cd158ec37a3a0ef03637f6351a8ccc21105b21a95026844",
+      "test_binary_sha256": "e51b124a8bb4b50f2e7b3bf0a76a4e8231cdd074fc89b16914c7e670410af1f7",
+      "output": "goos: linux\ngoarch: amd64\npkg: github.com/rushikeshg25/pdf-signer/internal/signing\ncpu: 13th Gen Intel(R) Core(TM) i7-1370P\nBenchmarkInspectLarge-20    \t      25\t  14710349 ns/op\t 286.29 MB/s\t10242341 B/op\t     567 allocs/op\nBenchmarkInspectLarge-20    \t      21\t  14767371 ns/op\t 285.19 MB/s\t10241290 B/op\t     566 allocs/op\nBenchmarkInspectLarge-20    \t      39\t   9953838 ns/op\t 423.10 MB/s\t10240176 B/op\t     565 allocs/op\nPASS\n"
+    },
+    "after": {
+      "source_commit": "1a1f37d39ce67ac8ff7039b63d57d7ec01aa5f3f",
+      "source_manifest_sha256": "3a6bb5a747bac9e3320017ddb82fe27782b133df91d078faee64afb7e369e7ee",
+      "test_binary_sha256": "14fbfbfc57473cb6f7d0d99cbed9debf71396856850de83a19cf59b451ab82e2",
+      "output": "goos: linux\ngoarch: amd64\npkg: github.com/rushikeshg25/pdf-signer/internal/signing\ncpu: 13th Gen Intel(R) Core(TM) i7-1370P\nBenchmarkInspectLarge-20    \t      40\t   8329409 ns/op\t 505.62 MB/s\t 4438159 B/op\t     535 allocs/op\nBenchmarkInspectLarge-20    \t      46\t   7756079 ns/op\t 542.99 MB/s\t 4438133 B/op\t     535 allocs/op\nBenchmarkInspectLarge-20    \t      45\t   7686030 ns/op\t 547.94 MB/s\t 4438394 B/op\t     535 allocs/op\nPASS\n"
+    }
+  }
+}

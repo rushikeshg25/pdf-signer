@@ -82,6 +82,22 @@ def check(base):
         signers.PdfSigner(signers.PdfSignatureMetadata(field_name='PSS', md_algorithm='sha256'), signer=signer).sign_pdf(
             IncrementalPdfFileWriter(io.BytesIO(source)), output=output)
         require(verify_upload(output.getvalue())['status'] == 'unsupported', 'RSA-PSS must not be reported as tampering')
+        for curve, digest in [('prime256v1', 'sha256'), ('secp384r1', 'sha384'), ('secp521r1', 'sha512')]:
+            subprocess.run(['openssl', 'req', '-x509', '-newkey', 'ec', '-pkeyopt', f'ec_paramgen_curve:{curve}',
+                            '-noenc', '-days', '1', '-keyout', str(key), '-out', str(certificate),
+                            '-subj', '/CN=External ECDSA TEST ONLY',
+                            '-addext', 'keyUsage=critical,digitalSignature,nonRepudiation'], check=True, capture_output=True)
+            ec_signer = signers.SimpleSigner.load(str(key), str(certificate))
+            require(ec_signer is not None, 'cannot load ECDSA test identity')
+            output = io.BytesIO()
+            signers.PdfSigner(signers.PdfSignatureMetadata(field_name=f'EC{curve}', md_algorithm=digest), signer=ec_signer).sign_pdf(
+                IncrementalPdfFileWriter(io.BytesIO(payload)), output=output)
+            verification = verify_upload(output.getvalue())
+            require(verification['status'] == 'valid' and len(verification['signatures']) == 4, 'mixed RSA/ECDSA signatures rejected')
+            ec_result = verification['signatures'][-1]
+            require(ec_result['certificate_validity'] == 'within_dates' and ec_result['valid_from'] < ec_result['expires'], 'certificate date metadata missing')
+            require(ec_result['covers_current_document'], 'ECDSA signature does not cover the current revision')
+
     changed = signed.replace(b'TEST DATA ONLY', b'ALTERED DATA!!', 1)
     require(changed != signed and not inspect(changed, vc)['intact'], 'tampering was accepted')
     require(verify_upload(changed)['status'] == 'invalid', 'uploaded tampering was accepted')
@@ -94,7 +110,7 @@ def check(base):
             require(error.code == code, 'unexpected error status')
         else:
             raise RuntimeError('invalid request was accepted')
-    print('HTTP demo passed: pyHanko, Poppler, coverage, identity, tamper rejection, request boundaries, external detached/PAdES integrity, and multiple signature revisions.')
+    print('HTTP demo passed: pyHanko, Poppler, coverage, identity, tamper rejection, request boundaries, external RSA/ECDSA detached/PAdES integrity, unsupported RSA-PSS, and multiple signature revisions.')
 
 
 def main():

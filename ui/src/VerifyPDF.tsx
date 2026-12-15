@@ -1,14 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { FileCheck2, FileText, Plus, ShieldCheck, X } from 'lucide-react';
+import { ArrowDownToLine, FileCheck2, FileText, Plus, ShieldCheck, X } from 'lucide-react';
 import { GlassActionButton, GlassButton, GlassCard } from '@/components/liquid-glass';
 import { size } from './useSigner';
+import { downloadJSON } from './downloadJSON';
 
-type SignatureCheck = {
-  status: string; message: string; profile: string; covers_current_document: boolean;
-  subject?: string; issuer?: string; certificate_sha256?: string;
-  certificate_validity?: string; expires?: string;
-};
-type Inspection = { status: 'valid' | 'invalid' | 'unsigned' | 'modified' | 'unsupported'; signatures: SignatureCheck[]; trust: string; revocation: string };
+import { readInspection, type Inspection } from './verification';
 const titles = { valid: 'Integrity verified', invalid: 'Verification failed', unsigned: 'No signatures found', modified: 'Later changes detected', unsupported: 'Not fully supported' };
 const descriptions = {
   valid: 'Signatures passed. A signature covers the complete uploaded file.',
@@ -21,6 +17,7 @@ const descriptions = {
 export default function VerifyPDF({ token, maxBytes }: { token?: string; maxBytes?: number }) {
   const [file, setFile] = useState<File>();
   const [result, setResult] = useState<Inspection>();
+  const [checkedAt, setCheckedAt] = useState<string>();
   const [error, setError] = useState('');
   const [running, setRunning] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -32,30 +29,34 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
     if (blocked) return;
     const next = files[0];
     if (!next) return;
-    setResult(undefined); setFile(undefined);
     if (files.length !== 1 || !/\.pdf$/i.test(next.name) || !next.size || next.size > (maxBytes || 8388608)) {
       setError('Choose one nonempty PDF, up to 8 MiB.'); return;
     }
-    setFile(next); setError('');
+    setFile(next); setResult(undefined); setCheckedAt(undefined); setError('');
   }
   async function verify() {
     if (!file || !token || request.current) return;
     const controller = new AbortController(); request.current = controller;
-    setRunning(true); setResult(undefined); setError('');
+    setRunning(true); setResult(undefined); setCheckedAt(undefined); setError('');
     try {
       const response = await fetch('/api/verify', {
         method: 'POST', headers: { 'Content-Type': 'application/pdf', 'X-Demo-Token': token },
         body: file, signal: controller.signal,
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Cannot check this PDF. Try again.');
-      setResult(data as Inspection);
+      const checked = await readInspection(response);
+      if (controller.signal.aborted) throw new DOMException('Verification cancelled', 'AbortError');
+      setResult(checked); setCheckedAt(new Date().toISOString());
     } catch (error) {
-      setError(controller.signal.aborted ? 'Verification cancelled. You can retry.' : error instanceof Error ? error.message : 'Verification request failed.');
+      setError(controller.signal.aborted ? 'Verification cancelled. You can retry.' : error instanceof TypeError ? 'Cannot reach the local demo. Start it and retry.' : error instanceof Error ? error.message : 'Verification request failed.');
       throw error;
     } finally { request.current = null; setRunning(false); }
   }
-  const reset = () => { setFile(undefined); setResult(undefined); setError(''); };
+  const reset = () => { setFile(undefined); setResult(undefined); setCheckedAt(undefined); setError(''); };
+  function exportReport() {
+    if (!result || !file || !checkedAt || running) return;
+    downloadJSON({ schema_version: 1, checked_at: checkedAt, file: { name: file.name, bytes: file.size },
+      inspection: result, scope: 'Offline signature integrity. Trust, revocation, timestamps, and permitted changes are not assessed.' }, 'pdf-verification-report.json');
+  }
   return <div className="workbench verify-workbench">
     <section id="verify-documents" className="workspace" aria-labelledby="verify-title" tabIndex={-1}>
       <div className="section-heading"><h2 id="verify-title">Verify an existing PDF</h2><FileCheck2 size={18} aria-hidden="true" /></div>
@@ -74,17 +75,17 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
       <p className="notice" role="status">{error}</p>
       <div className="batch-actions">
         <div className="sign-slot"><GlassActionButton size="lg" material="tinted" className="bg-teal-800 text-white w-full" disabled={blocked || !file} resetKey={file} onAction={verify} pendingLabel="Checking…" successLabel="Checked" resetAfter={1500}>Verify PDF</GlassActionButton></div>
-        <GlassButton size="lg" material="tinted" className="bg-slate-100 text-slate-600" icon={<X />} disabled={!file} onClick={() => running ? request.current?.abort() : reset()}>{running ? 'Cancel check' : 'Clear file'}</GlassButton>
+        <GlassButton size="lg" material="tinted" className="bg-slate-100 text-slate-600" icon={<X />} disabled={!file && !error && !result} onClick={() => running ? request.current?.abort() : reset()}>{running ? 'Cancel check' : 'Clear file'}</GlassButton>
       </div>
       <p className="progress" role="status">{running ? 'Checking embedded signatures…' : 'Offline check. No document changes.'}</p>
     </section>
     <aside className="receipt-panel verify-result" aria-labelledby="verify-result-title">
-      <div className="receipt-heading"><ShieldCheck /><h2 id="verify-result-title">Verification result</h2></div>
+      <div className="receipt-heading"><ShieldCheck /><h2 id="verify-result-title">Verification result</h2><GlassButton size="sm" material="tinted" className="ml-auto bg-white text-slate-800 w-8 !px-0" icon={<ArrowDownToLine />} aria-label="Export verification report" title="Export verification report" disabled={!result || running} onClick={exportReport} /></div>
       <div className="receipt-scene"><div className="seal-rings" aria-hidden="true"><span /><span /><span /></div>
         <GlassCard className="receipt-card p-6" tint={0.72}>
           <div className={`receipt-seal ${result && result.status !== 'valid' ? 'attention' : ''}`}><FileCheck2 aria-hidden="true" /></div>
-          <strong className="verify-status" role="status">{running ? 'Checking signatures' : result ? titles[result.status] : 'Ready to verify'}</strong>
-          <p className="verify-summary">{result ? descriptions[result.status] : 'Select an already signed PDF to check its integrity.'}</p>
+          <strong className="verify-status" role="status">{running ? 'Checking signatures' : result ? titles[result.status] : error ? 'Check not completed' : 'Ready to verify'}</strong>
+          <p className="verify-summary">{result ? descriptions[result.status] : error ? 'Resolve the message beside the file, then try again.' : 'Select an already signed PDF to check its integrity.'}</p>
           <span className="verify-count">{result ? `${result.signatures.length} signature${result.signatures.length === 1 ? '' : 's'} found` : '—'}</span>
         </GlassCard>
       </div>
@@ -92,8 +93,8 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
         {result?.signatures.map((sig, index) => <article key={index} className="signature-detail">
           <h3>Signature {index + 1} <span>{sig.status === 'valid' ? 'Verified bytes' : sig.status === 'invalid' ? 'Failed' : 'Unsupported'}</span></h3>
           <p>{sig.message}</p>
-          {sig.subject && <><dl><dt>Certificate subject</dt><dd>{sig.subject}</dd><dt>Issuer</dt><dd>{sig.issuer}</dd><dt>Certificate dates</dt><dd>{sig.certificate_validity === 'within_dates' ? 'Within validity period' : sig.certificate_validity === 'expired' ? 'Expired' : 'Not yet valid'}</dd></dl>
-            <details><summary>Certificate fingerprint</summary><code className="fingerprint">{sig.certificate_sha256}</code></details></>}
+          {sig.certificate_sha256 && <><dl><dt>Certificate subject</dt><dd>{sig.subject || 'Not provided'}</dd><dt>Issuer</dt><dd>{sig.issuer || 'Not provided'}</dd><dt>Certificate dates</dt><dd>{sig.certificate_validity === 'within_dates' ? 'Within validity period' : sig.certificate_validity === 'expired' ? 'Expired' : 'Not yet valid'}</dd></dl>
+            <details><summary>Certificate details</summary><dl><dt>Valid from</dt><dd>{sig.valid_from ? new Date(sig.valid_from).toISOString() : 'Not provided'}</dd><dt>Valid until</dt><dd>{sig.expires ? new Date(sig.expires).toISOString() : 'Not provided'}</dd><dt>Signature profile</dt><dd>{sig.profile}</dd></dl><code className="fingerprint">{sig.certificate_sha256}</code></details></>}
         </article>)}
         {!result?.signatures.length && <p className="verify-placeholder">Signature details appear here.</p>}
       </div>

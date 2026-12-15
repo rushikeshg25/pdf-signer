@@ -70,3 +70,24 @@ see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 The [Docker guide](DOCKER.md) describes the separate image build and container CI.
 The image includes the same embedded UI; frontend assets do not require a Node build.
+
+## Verify changes to the demo
+
+Run `go test -race ./...`, `go vet ./...`, and `npm run test:ui-source` before
+publishing changes. The source check verifies unchanged upstream Liquid Glass
+components, TypeScript types, and byte-for-byte regeneration of embedded assets.
+
+`python3 scripts/check-demo-http.py --binary work/pdf-signer` starts and stops a temporary
+localhost demo. It checks RSA and ECDSA signatures with pyHanko/Poppler, multiple
+revisions, unsupported RSA-PSS, tampering, and request boundaries. Use the Python
+environment from `benchmark/requirements.lock` and install Poppler/OpenSSL.
+
+For browser checks, start a temporary demo on `127.0.0.1:18765`, run
+`npm run test:browser`, then stop that process. `DEMO_URL` selects a different
+loopback test address. These checks cover signing, verification, report downloads,
+malformed API responses, selection recovery, cancellation, keyboard navigation,
+mobile layouts, and the WebGL/reduced-motion fallback.
+
+CI runs on pull requests, pushes to `main`, and manual dispatch. Feature-branch
+pushes do not start a second copy of the same PR checks. Both the signing and
+container workflows retain their complete validation steps.

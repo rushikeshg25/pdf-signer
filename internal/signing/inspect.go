@@ -2,6 +2,7 @@ package signing
 
 import (
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/asn1"
 	"encoding/hex"
@@ -15,15 +16,16 @@ import (
 )
 
 type SignatureCheck struct {
-	Status                string    `json:"status"`
-	Message               string    `json:"message"`
-	Profile               string    `json:"profile"`
-	CoversCurrentDocument bool      `json:"covers_current_document"`
-	Subject               string    `json:"subject,omitempty"`
-	Issuer                string    `json:"issuer,omitempty"`
-	CertificateSHA256     string    `json:"certificate_sha256,omitempty"`
-	CertificateValidity   string    `json:"certificate_validity,omitempty"`
-	Expires               time.Time `json:"expires"`
+	Status                string     `json:"status"`
+	Message               string     `json:"message"`
+	Profile               string     `json:"profile"`
+	CoversCurrentDocument bool       `json:"covers_current_document"`
+	Subject               string     `json:"subject,omitempty"`
+	Issuer                string     `json:"issuer,omitempty"`
+	CertificateSHA256     string     `json:"certificate_sha256,omitempty"`
+	CertificateValidity   string     `json:"certificate_validity,omitempty"`
+	ValidFrom             *time.Time `json:"valid_from,omitempty"`
+	Expires               *time.Time `json:"expires,omitempty"`
 }
 
 type Inspection struct {
@@ -36,35 +38,43 @@ type Inspection struct {
 // Inspect checks detached PDF signatures offline, using their embedded signer
 // certificates. It does not establish PKI trust, timestamp trust, revocation,
 // or whether changes in later revisions were permitted by a certification policy.
-func Inspect(file io.ReaderAt, size int64) (result Inspection, err error) {
+func Inspect(file io.ReaderAt, size int64) (Inspection, error) {
+	return InspectContext(context.Background(), file, size)
+}
+
+// InspectContext checks cancellation at reads and between signatures. It cannot
+// interrupt a cryptographic operation or parser work already in progress.
+func InspectContext(ctx context.Context, file io.ReaderAt, size int64) (result Inspection, err error) {
 	defer func() {
 		if recover() != nil {
 			result = Inspection{}
 			err = errors.New("cannot inspect malformed PDF")
 		}
+		if ctx.Err() != nil {
+			result, err = Inspection{}, ctx.Err()
+		}
 	}()
+	if err := ctx.Err(); err != nil {
+		return Inspection{}, err
+	}
+	file = inspectionReader{ctx: ctx, file: file}
 	result = Inspection{Status: "unsigned", Signatures: []SignatureCheck{}, Trust: "not_checked", Revocation: "not_checked"}
 	doc, err := pdf.Open(file, size)
 	if err != nil {
 		return result, errors.New("cannot read PDF; encrypted or malformed files are not supported")
 	}
-	for sig, parseErr := range doc.Signatures() {
-		if parseErr != nil {
-			return Inspection{}, errors.New("cannot read PDF signature fields")
+	signatures, err := inspectionSignatures(ctx, doc, file)
+	if err != nil {
+		return Inspection{}, err
+	}
+	now := time.Now()
+	for _, sig := range signatures {
+		if err := ctx.Err(); err != nil {
+			return Inspection{}, err
 		}
-		if len(result.Signatures) >= 32 {
-			return Inspection{}, errors.New("at most 32 signatures can be checked")
-		}
-		result.Signatures = append(result.Signatures, inspectSignature(file, size, sig))
+		result.Signatures = append(result.Signatures, inspectSignature(file, size, sig, now))
 	}
 	if len(result.Signatures) == 0 {
-		// The upstream iterator can skip fields when /SigFlags is absent or
-		// the signature dictionary is incomplete. Do not call those unsigned.
-		for _, field := range doc.FormFields() {
-			if field.Type == "Sig" {
-				return Inspection{}, errors.New("cannot inspect this PDF's signature fields")
-			}
-		}
 		return result, nil
 	}
 	result.Status = "modified"
@@ -86,7 +96,7 @@ func Inspect(file io.ReaderAt, size int64) (result Inspection, err error) {
 	return result, nil
 }
 
-func inspectSignature(file io.ReaderAt, size int64, sig *pdf.Signature) SignatureCheck {
+func inspectSignature(file io.ReaderAt, size int64, sig *pdf.Signature, now time.Time) SignatureCheck {
 	result := SignatureCheck{Status: "invalid", Profile: sig.SubFilter(), Message: "Invalid signature structure or byte coverage."}
 	if result.Profile != "adbe.pkcs7.detached" && result.Profile != "ETSI.CAdES.detached" {
 		result.Status, result.Message = "unsupported", "This signature profile is not supported."
@@ -149,11 +159,12 @@ func inspectSignature(file io.ReaderAt, size int64, sig *pdf.Signature) Signatur
 		return result
 	}
 	sum := sha256.Sum256(cert.Raw)
-	result.Subject, result.Issuer, result.CertificateSHA256, result.Expires = cert.Subject.String(), cert.Issuer.String(), hex.EncodeToString(sum[:]), cert.NotAfter
+	result.Subject, result.Issuer, result.CertificateSHA256, result.Expires = cert.Subject.String(), cert.Issuer.String(), hex.EncodeToString(sum[:]), &cert.NotAfter
+	result.ValidFrom = &cert.NotBefore
 	result.CertificateValidity = "within_dates"
-	if time.Now().Before(cert.NotBefore) {
+	if now.Before(cert.NotBefore) {
 		result.CertificateValidity = "not_yet_valid"
-	} else if time.Now().After(cert.NotAfter) {
+	} else if now.After(cert.NotAfter) {
 		result.CertificateValidity = "expired"
 	}
 	digest := cms.Signers[0].DigestAlgorithm.Algorithm.String()
@@ -191,8 +202,9 @@ func inspectSignature(file io.ReaderAt, size int64, sig *pdf.Signature) Signatur
 	if err != nil {
 		return result
 	}
-	cms.Content, err = io.ReadAll(io.LimitReader(data, size+1))
-	if err != nil || int64(len(cms.Content)) != br[1]+br[3] {
+	cms.Content = make([]byte, br[1]+br[3])
+	_, err = io.ReadFull(data, cms.Content)
+	if err != nil {
 		return result
 	}
 	if err := cms.Verify(); err != nil {
@@ -206,4 +218,16 @@ func inspectSignature(file io.ReaderAt, size int64, sig *pdf.Signature) Signatur
 		result.Message = "Signed bytes verify, but later bytes are not covered by this signature."
 	}
 	return result
+}
+
+type inspectionReader struct {
+	ctx  context.Context
+	file io.ReaderAt
+}
+
+func (r inspectionReader) ReadAt(p []byte, offset int64) (int, error) {
+	if err := r.ctx.Err(); err != nil {
+		return 0, err
+	}
+	return r.file.ReadAt(p, offset)
 }
