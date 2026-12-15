@@ -22878,21 +22878,58 @@ function u0() {
 		report: w
 	};
 }
+// ui/src/verification.ts
+var d0 = (e) => typeof e == "object" && !!e && !Array.isArray(e), f0 = (e) => typeof e == "string" && Number.isFinite(Date.parse(e));
+function p0(e) {
+	if (!d0(e) || ![
+		"valid",
+		"invalid",
+		"unsupported"
+	].includes(String(e.status)) || typeof e.message != "string" || typeof e.profile != "string" || typeof e.covers_current_document != "boolean") return !1;
+	for (let t of [
+		"subject",
+		"issuer",
+		"certificate_sha256"
+	]) if (e[t] !== void 0 && typeof e[t] != "string") return !1;
+	return e.valid_from !== void 0 && !f0(e.valid_from) || e.expires !== void 0 && !f0(e.expires) || e.certificate_sha256 !== void 0 && (!/^[a-f0-9]{64}$/.test(String(e.certificate_sha256)) || ![
+		"within_dates",
+		"expired",
+		"not_yet_valid"
+	].includes(String(e.certificate_validity))) ? !1 : e.status !== "valid" || typeof e.certificate_sha256 == "string";
+}
+async function m0(e) {
+	let t = await e.json().catch(() => void 0);
+	if (!e.ok) {
+		let n = d0(t) && typeof t.error == "string" ? t.error : `Verification failed (${e.status}). Reload the demo and try again.`;
+		throw Error(n);
+	}
+	let n = () => /* @__PURE__ */ Error("Unexpected verification response. Reload the demo and try again.");
+	if (!d0(t) || ![
+		"valid",
+		"invalid",
+		"unsigned",
+		"modified",
+		"unsupported"
+	].includes(String(t.status)) || t.trust !== "not_checked" || t.revocation !== "not_checked" || !Array.isArray(t.signatures) || t.signatures.length > 32 || !t.signatures.every(p0)) throw n();
+	let r = t.signatures, i = r.length ? r.some((e) => e.status === "invalid") ? "invalid" : r.some((e) => e.status === "unsupported") ? "unsupported" : r.some((e) => e.covers_current_document) ? "valid" : "modified" : "unsigned";
+	if (t.status !== i) throw n();
+	return t;
+}
 // ui/src/VerifyPDF.tsx
-var d0 = {
+var h0 = {
 	valid: "Integrity verified",
 	invalid: "Verification failed",
 	unsigned: "No signatures found",
 	modified: "Later changes detected",
 	unsupported: "Not fully supported"
-}, f0 = {
+}, g0 = {
 	valid: "Signatures passed. A signature covers the complete uploaded file.",
 	invalid: "A signature or its signed bytes did not pass verification.",
 	unsigned: "This PDF has no embedded digital signatures.",
 	modified: "Signed bytes verify, but later bytes are not covered. Permitted changes were not assessed.",
 	unsupported: "At least one signature uses a profile or algorithm this demo cannot check."
 };
-function p0({ token: e, maxBytes: t }) {
+function _0({ token: e, maxBytes: t }) {
 	let [n, r] = (0, k.useState)(), [i, a] = (0, k.useState)(), [o, s] = (0, k.useState)(""), [c, l] = (0, k.useState)(!1), [u, d] = (0, k.useState)(!1), f = (0, k.useRef)(null), p = (0, k.useRef)(null);
 	(0, k.useEffect)(() => () => p.current?.abort(), []);
 	let m = !e || c;
@@ -22914,11 +22951,10 @@ function p0({ token: e, maxBytes: t }) {
 				},
 				body: n,
 				signal: t.signal
-			}), i = await r.json();
-			if (!r.ok) throw Error(i.error || "Cannot check this PDF. Try again.");
-			a(i);
+			});
+			a(await m0(r));
 		} catch (e) {
-			throw s(t.signal.aborted ? "Verification cancelled. You can retry." : e instanceof Error ? e.message : "Verification request failed."), e;
+			throw s(t.signal.aborted ? "Verification cancelled. You can retry." : e instanceof TypeError ? "Cannot reach the local demo. Start it and retry." : e instanceof Error ? e.message : "Verification request failed."), e;
 		} finally {
 			p.current = null, l(!1);
 		}
@@ -23067,11 +23103,11 @@ function p0({ token: e, maxBytes: t }) {
 							/* @__PURE__ */ (0, X.jsx)("strong", {
 								className: "verify-status",
 								role: "status",
-								children: c ? "Checking signatures" : i ? d0[i.status] : "Ready to verify"
+								children: c ? "Checking signatures" : i ? h0[i.status] : "Ready to verify"
 							}),
 							/* @__PURE__ */ (0, X.jsx)("p", {
 								className: "verify-summary",
-								children: i ? f0[i.status] : "Select an already signed PDF to check its integrity."
+								children: i ? g0[i.status] : "Select an already signed PDF to check its integrity."
 							}),
 							/* @__PURE__ */ (0, X.jsx)("span", {
 								className: "verify-count",
@@ -23135,7 +23171,7 @@ function p0({ token: e, maxBytes: t }) {
 	});
 }
 // ui/src/App.tsx
-function m0({ item: e, running: t, remove: n }) {
+function v0({ item: e, running: t, remove: n }) {
 	return /* @__PURE__ */ (0, X.jsxs)("li", {
 		className: "document-row",
 		children: [
@@ -23185,7 +23221,7 @@ function m0({ item: e, running: t, remove: n }) {
 		]
 	});
 }
-function h0() {
+function y0() {
 	let e = u0(), [t, n] = (0, k.useState)("sign"), r = (0, k.useRef)(null), [i, a] = (0, k.useState)(!1), [o, s] = (0, k.useState)("all"), c = e.items.filter((e) => e.state === "success"), l = e.items.filter((e) => e.state === "error" || e.state === "cancelled"), u = e.items.filter((e) => o === "all" || (o === "signed" ? e.state === "success" : e.state !== "success")), d = !e.info || e.running || e.loadingSample, f = e.items.length > 0 && c.length === e.items.length, p = e.items.map((e) => e.id).join(",");
 	return /* @__PURE__ */ (0, X.jsxs)("div", {
 		className: "app-shell",
@@ -23375,7 +23411,7 @@ function h0() {
 									children: u.length ? /* @__PURE__ */ (0, X.jsx)("ul", {
 										className: "queue",
 										"aria-label": "Document queue",
-										children: u.map((t) => /* @__PURE__ */ (0, X.jsx)(m0, {
+										children: u.map((t) => /* @__PURE__ */ (0, X.jsx)(v0, {
 											item: t,
 											running: e.running,
 											remove: () => e.remove(t.id)
@@ -23540,7 +23576,7 @@ function h0() {
 				}),
 				/* @__PURE__ */ (0, X.jsx)("div", {
 					hidden: t !== "verify",
-					children: /* @__PURE__ */ (0, X.jsx)(p0, {
+					children: /* @__PURE__ */ (0, X.jsx)(_0, {
 						token: e.info?.token,
 						maxBytes: e.info?.max_bytes
 					})
@@ -23551,4 +23587,4 @@ function h0() {
 	});
 }
 // ui/src/main.tsx
-(0, de.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, X.jsx)(h0, {}));
+(0, de.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, X.jsx)(y0, {}));

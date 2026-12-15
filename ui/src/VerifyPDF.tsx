@@ -3,12 +3,7 @@ import { FileCheck2, FileText, Plus, ShieldCheck, X } from 'lucide-react';
 import { GlassActionButton, GlassButton, GlassCard } from '@/components/liquid-glass';
 import { size } from './useSigner';
 
-type SignatureCheck = {
-  status: string; message: string; profile: string; covers_current_document: boolean;
-  subject?: string; issuer?: string; certificate_sha256?: string;
-  certificate_validity?: string; valid_from?: string; expires?: string;
-};
-type Inspection = { status: 'valid' | 'invalid' | 'unsigned' | 'modified' | 'unsupported'; signatures: SignatureCheck[]; trust: string; revocation: string };
+import { readInspection, type Inspection } from './verification';
 const titles = { valid: 'Integrity verified', invalid: 'Verification failed', unsigned: 'No signatures found', modified: 'Later changes detected', unsupported: 'Not fully supported' };
 const descriptions = {
   valid: 'Signatures passed. A signature covers the complete uploaded file.',
@@ -47,11 +42,9 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
         method: 'POST', headers: { 'Content-Type': 'application/pdf', 'X-Demo-Token': token },
         body: file, signal: controller.signal,
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Cannot check this PDF. Try again.');
-      setResult(data as Inspection);
+      setResult(await readInspection(response));
     } catch (error) {
-      setError(controller.signal.aborted ? 'Verification cancelled. You can retry.' : error instanceof Error ? error.message : 'Verification request failed.');
+      setError(controller.signal.aborted ? 'Verification cancelled. You can retry.' : error instanceof TypeError ? 'Cannot reach the local demo. Start it and retry.' : error instanceof Error ? error.message : 'Verification request failed.');
       throw error;
     } finally { request.current = null; setRunning(false); }
   }
