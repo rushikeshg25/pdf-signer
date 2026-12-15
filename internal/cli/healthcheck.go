@@ -47,12 +47,22 @@ func runHealthcheck(ctx context.Context, args []string, diagnostic io.Writer) in
 		return 1
 	}
 	defer response.Body.Close()
-	var status struct {
-		Status string `json:"status"`
-	}
-	if response.StatusCode != 200 || json.NewDecoder(io.LimitReader(response.Body, 4096)).Decode(&status) != nil || status.Status != "ok" {
+	if response.StatusCode != 200 || !readyResponse(response.Body) {
 		fmt.Fprintln(diagnostic, "demo is not ready")
 		return 1
 	}
 	return 0
+}
+
+// Read the complete bounded response: decoding just the first JSON object would
+// accept a valid prefix followed by an error or an oversized response.
+func readyResponse(body io.Reader) bool {
+	data, err := io.ReadAll(io.LimitReader(body, 4097))
+	if err != nil || len(data) > 4096 {
+		return false
+	}
+	var status struct {
+		Status string `json:"status"`
+	}
+	return json.Unmarshal(data, &status) == nil && status.Status == "ok"
 }
