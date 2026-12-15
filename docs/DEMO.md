@@ -145,7 +145,9 @@ with RSA PKCS#1 v1.5 or ECDSA, SHA-256/384/512, and one CMS signer per field.
 Other profiles or algorithms (including RSA-PSS) are reported as unsupported.
 Empty signature fields are unsigned. Signature detection does not require `/SigFlags`.
 Malformed or cyclic field trees produce an inspection error; traversal is limited
-to 4096 field entries and 64 levels. The limits are 8 MiB per PDF, 32 signature fields, and
+to 4096 field/widget entries and 64 levels. A completed signature field may have
+widget children; nested child fields with their own entries are rejected instead
+of silently skipped. The limits are 8 MiB per PDF, 32 signature fields, and
 1 MiB per signature container. Use trusted local PDFs; these bounds do not make
 the PDF parser a sandbox. Verification has a cooperative 30-second deadline: reads
 and work between signatures can stop, but an active parser or cryptographic operation

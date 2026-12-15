@@ -22884,21 +22884,21 @@ function d0() {
 // ui/src/verification.ts
 var f0 = (e) => typeof e == "object" && !!e && !Array.isArray(e), p0 = (e) => typeof e == "string" && Number.isFinite(Date.parse(e));
 function m0(e) {
-	if (!f0(e) || ![
+	if (!f0(e) || typeof e.status != "string" || ![
 		"valid",
 		"invalid",
 		"unsupported"
-	].includes(String(e.status)) || typeof e.message != "string" || typeof e.profile != "string" || typeof e.covers_current_document != "boolean") return !1;
+	].includes(e.status) || typeof e.message != "string" || typeof e.profile != "string" || typeof e.covers_current_document != "boolean") return !1;
 	for (let t of [
 		"subject",
 		"issuer",
 		"certificate_sha256"
 	]) if (e[t] !== void 0 && typeof e[t] != "string") return !1;
-	return e.valid_from !== void 0 && !p0(e.valid_from) || e.expires !== void 0 && !p0(e.expires) || e.certificate_sha256 !== void 0 && (!/^[a-f0-9]{64}$/.test(String(e.certificate_sha256)) || ![
+	return e.valid_from !== void 0 && !p0(e.valid_from) || e.expires !== void 0 && !p0(e.expires) || e.certificate_sha256 !== void 0 && (typeof e.certificate_sha256 != "string" || !/^[a-f0-9]{64}$/.test(e.certificate_sha256) || typeof e.certificate_validity != "string" || ![
 		"within_dates",
 		"expired",
 		"not_yet_valid"
-	].includes(String(e.certificate_validity))) ? !1 : e.status !== "valid" || typeof e.certificate_sha256 == "string";
+	].includes(e.certificate_validity)) ? !1 : e.status !== "valid" || typeof e.certificate_sha256 == "string";
 }
 async function h0(e) {
 	let t = await e.json().catch(() => void 0);
@@ -22907,13 +22907,13 @@ async function h0(e) {
 		throw Error(n);
 	}
 	let n = () => /* @__PURE__ */ Error("Unexpected verification response. Reload the demo and try again.");
-	if (!f0(t) || ![
+	if (!f0(t) || typeof t.status != "string" || ![
 		"valid",
 		"invalid",
 		"unsigned",
 		"modified",
 		"unsupported"
-	].includes(String(t.status)) || t.trust !== "not_checked" || t.revocation !== "not_checked" || !Array.isArray(t.signatures) || t.signatures.length > 32 || !t.signatures.every(m0)) throw n();
+	].includes(t.status) || t.trust !== "not_checked" || t.revocation !== "not_checked" || !Array.isArray(t.signatures) || t.signatures.length > 32 || !t.signatures.every(m0)) throw n();
 	let r = t.signatures, i = r.length ? r.some((e) => e.status === "invalid") ? "invalid" : r.some((e) => e.status === "unsupported") ? "unsupported" : r.some((e) => e.covers_current_document) ? "valid" : "modified" : "unsigned";
 	if (t.status !== i) throw n();
 	return t;

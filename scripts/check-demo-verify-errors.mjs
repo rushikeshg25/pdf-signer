@@ -14,6 +14,7 @@ try {
   const invalid = 'Unexpected verification response. Reload the demo and try again.';
   for (const [payload, message, status] of [
     ['not JSON', invalid, 200],
+    [{ status: 'valid', signatures: [{ status: ['valid'], message: 'Malformed enum', profile: 'adbe.pkcs7.detached', covers_current_document: true }], trust: 'not_checked', revocation: 'not_checked' }, invalid, 200],
     [{ status: 'valid', signatures: null }, invalid, 200],
     [{ status: 'valid', signatures: [], trust: 'not_checked', revocation: 'not_checked' }, invalid, 200],
     [{ status: 'unknown', signatures: [], trust: 'not_checked', revocation: 'not_checked' }, invalid, 200],

@@ -10,13 +10,13 @@ export type Inspection = {
 const record = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const date = (value: unknown) => typeof value === 'string' && Number.isFinite(Date.parse(value));
 function signature(value: unknown): value is SignatureCheck {
-  if (!record(value) || !['valid', 'invalid', 'unsupported'].includes(String(value.status)) ||
+  if (!record(value) || typeof value.status !== 'string' || !['valid', 'invalid', 'unsupported'].includes(value.status) ||
       typeof value.message !== 'string' || typeof value.profile !== 'string' || typeof value.covers_current_document !== 'boolean') return false;
   for (const key of ['subject', 'issuer', 'certificate_sha256']) if (value[key] !== undefined && typeof value[key] !== 'string') return false;
   if (value.valid_from !== undefined && !date(value.valid_from)) return false;
   if (value.expires !== undefined && !date(value.expires)) return false;
-  if (value.certificate_sha256 !== undefined && (!/^[a-f0-9]{64}$/.test(String(value.certificate_sha256)) ||
-      !['within_dates', 'expired', 'not_yet_valid'].includes(String(value.certificate_validity)))) return false;
+  if (value.certificate_sha256 !== undefined && (typeof value.certificate_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(value.certificate_sha256) ||
+      typeof value.certificate_validity !== 'string' || !['within_dates', 'expired', 'not_yet_valid'].includes(value.certificate_validity))) return false;
   return value.status !== 'valid' || typeof value.certificate_sha256 === 'string';
 }
 
@@ -30,7 +30,7 @@ export async function readInspection(response: Response): Promise<Inspection> {
     throw new Error(message);
   }
   const invalid = () => new Error('Unexpected verification response. Reload the demo and try again.');
-  if (!record(data) || !['valid', 'invalid', 'unsigned', 'modified', 'unsupported'].includes(String(data.status)) ||
+  if (!record(data) || typeof data.status !== 'string' || !['valid', 'invalid', 'unsigned', 'modified', 'unsupported'].includes(data.status) ||
       data.trust !== 'not_checked' || data.revocation !== 'not_checked' || !Array.isArray(data.signatures) ||
       data.signatures.length > 32 || !data.signatures.every(signature)) throw invalid();
   const signatures = data.signatures as SignatureCheck[];

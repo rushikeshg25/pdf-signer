@@ -64,6 +64,7 @@ func TestInspectFieldDiscovery(t *testing.T) {
 	for _, tc := range []struct{ name, flags, fields, want string }{
 		{"no flags", "", "<< /FT /Sig SIGNATURE >>", "valid"},
 		{"nested inherited type", "", "<< /FT /Sig /Kids [<< SIGNATURE >>] >>", "valid"},
+		{"child widgets", "", "<< /FT /Sig SIGNATURE /Kids [<< /Subtype /Widget /Rect [0 0 0 0] >>] >>", "valid"},
 		{"mixed incomplete field", "/SigFlags 3", "<< /FT /Sig SIGNATURE >> << /FT /Sig /V << /Contents <> >> >>", "unsupported"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -201,5 +202,13 @@ func TestInspectSignatureCountLimit(t *testing.T) {
 	data := testutil.PDF("/AcroForm << /Fields ["+strings.Repeat("<< /FT /Sig /V << /Contents <> >> >> ", 33)+"] >>", "")
 	if got, err := Inspect(bytes.NewReader(data), int64(len(data))); err == nil || !strings.Contains(err.Error(), "32 signatures") {
 		t.Fatalf("count bound: %+v %v", got, err)
+	}
+}
+
+func TestInspectRejectsHiddenChildFields(t *testing.T) {
+	data := inspectionPDF(t, "", "<< /FT /Sig SIGNATURE /Kids [<< /T (Hidden) /V << /Contents <> >> >>] >>", 0)
+	got, err := Inspect(bytes.NewReader(data), int64(len(data)))
+	if err == nil {
+		t.Fatalf("nested field was silently ignored: %+v", got)
 	}
 }

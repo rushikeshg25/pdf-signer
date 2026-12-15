@@ -5,7 +5,8 @@
     "test:browser": "node scripts/check-demo-browser.mjs && node scripts/check-demo-fallback.mjs && node scripts/check-demo-verify.mjs && node scripts/check-demo-verify-errors.mjs",
     "build:ui": "vite build ui --config ui/vite.config.ts",
     "check:ui": "tsc -p ui/tsconfig.json",
-    "test:ui-source": "node scripts/check-ui-source.mjs"
+    "test:ui-source": "npm run test:verification-contract && node scripts/check-ui-source.mjs",
+    "test:verification-contract": "node --experimental-strip-types scripts/tests/verification.test.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",

@@ -43,3 +43,17 @@ BenchmarkInspectLarge-20    	      40	   9531110 ns/op	 441.87 MB/s	 4437829 B/o
 PASS
 ok  	github.com/rushikeshg25/pdf-signer/internal/signing	1.449s
 ```
+
+## Repeated run with captured build provenance
+
+The [repeated run](verified-run.json) records full source commit IDs, source-manifest
+SHA-256 hashes, test-binary SHA-256 hashes, build/run commands, and raw output.
+Both revisions use the identical benchmark harness from commit `1a1f37d`; the
+baseline adds that test file to `3e25a40`. This is a separate repeat of the initial
+samples above, not a claim that their temporary binaries were retained.
+
+The [before manifest](before-source.sha256) and [after manifest](after-source.sha256)
+cover `go.mod`, `go.sum`, and sorted `internal/**/*.go` paths. Binary hashes identify
+the measured builds; temporary keys, PDFs, and executables were removed after the run.
+The repeat confirms roughly 57% less allocation. The elapsed-time variation across
+runs is why no general speedup or service-throughput claim is made here.

@@ -14,8 +14,8 @@ work/pdf-signer demo
 Open **http://127.0.0.1:8080**, try the sample PDF, sign it, and download the
 verified result. The UI creates a disposable test identity; no key setup is needed.
 Select **Verify PDF** to upload an already signed file and check its signature
-integrity, document coverage, and certificate details. Certificate trust and
-revocation are not checked.
+integrity, document coverage, and certificate details, then export a JSON report.
+Certificate trust and revocation are not checked.
 Read the [demo guide](docs/DEMO.md) for limits and presentation steps.
 
 With Docker, run `docker compose up --build --wait` and open the same address.
@@ -88,6 +88,9 @@ slot outputs were not all independently checked. The short actual-CLI batches,
 durable mode, power trace, and source/binary hashes are reported separately in
 [the findings](benchmark/implementation/FINDINGS.md) and
 [reproduction instructions](benchmark/implementation/README.md).
+
+The [offline verification allocation check](benchmark/verification/README.md)
+measures the separate upload-verification path on a 4 MiB synthetic PDF.
 
 The [original four-engine comparison](benchmark/BENCHMARK.md) is historical
 evidence. Its Go/OpenPDF ranges overlapped and its output semantics differ from

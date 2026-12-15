@@ -59,8 +59,32 @@ func inspectionSignatures(ctx context.Context, doc *pdf.Document, file io.Reader
 				if len(result) >= 32 {
 					return errors.New("at most 32 signatures can be checked")
 				}
+				// A completed field can have widget children, but nested fields
+				// with their own entries must not disappear from verification.
+				kids := field.Key("Kids")
+				if !kids.IsNull() && kids.Kind() != pdflib.Array {
+					return errors.New("invalid signature widgets")
+				}
+				for j := 0; j < kids.Len(); j++ {
+					if err := ctx.Err(); err != nil {
+						return err
+					}
+					nodes++
+					if nodes > 4096 {
+						return errors.New("PDF field tree exceeds 4096 entries")
+					}
+					widget := kids.Index(j)
+					if widget.Kind() != pdflib.Dict {
+						return errors.New("invalid signature widget")
+					}
+					for _, key := range []string{"FT", "T", "V", "Kids"} {
+						if !widget.Key(key).IsNull() {
+							return errors.New("nested fields under a signed field are not supported")
+						}
+					}
+				}
 				result = append(result, &pdf.Signature{Obj: value, File: file})
-				continue // Child widgets inherit this same signature.
+				continue // Pure child widgets inherit this same signature.
 			}
 			if err := walk(field.Key("Kids"), typ, value, depth+1); err != nil {
 				return err
