@@ -140,8 +140,8 @@ revocation, trusted timestamps, and complete PAdES policy compliance are not
 checked. Supported containers are `adbe.pkcs7.detached` and `ETSI.CAdES.detached`
 with RSA PKCS#1 v1.5 or ECDSA, SHA-256/384/512, and one CMS signer per field.
 Other profiles or algorithms (including RSA-PSS) are reported as unsupported.
-Signature fields that cannot be enumerated, including empty signature fields or
-fields without signature flags, produce an inspection error rather than an unsigned
-result. The limits are 8 MiB per PDF, 32 signature fields, and
+Empty signature fields are unsigned. Signature detection does not require `/SigFlags`.
+Malformed or cyclic field trees produce an inspection error; traversal is limited
+to 4096 field entries and 64 levels. The limits are 8 MiB per PDF, 32 signature fields, and
 1 MiB per signature container. Use trusted local PDFs; these bounds do not make
 the PDF parser a sandbox.

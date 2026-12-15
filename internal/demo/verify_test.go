@@ -57,7 +57,7 @@ func TestVerifyUploadedDocuments(t *testing.T) {
 		{"later bytes", append(bytes.Clone(signed.Body.Bytes()), []byte("\n% after signing\n")...), "modified", 200},
 		{"unsupported profile", unsupported, "unsupported", 200},
 		{"malformed", []byte("not a PDF"), "", 422},
-		{"missing signature flags", missingFlags, "", 422},
+		{"missing signature flags", missingFlags, "invalid", 200},
 		{"invalid byte range", badRange, "invalid", 200},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

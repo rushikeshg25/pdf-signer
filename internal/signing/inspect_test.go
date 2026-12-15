@@ -1,0 +1,94 @@
+package signing
+
+import (
+	"bytes"
+	"encoding/hex"
+	"fmt"
+	"github.com/rushikeshg25/pdf-signer/internal/identity"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/digitorus/pkcs7"
+	"github.com/rushikeshg25/pdf-signer/internal/testutil"
+)
+
+// inspectionPDF signs a synthetic field dictionary without relying on the
+// production writer's field layout or optional signature flags.
+func inspectionPDF(t testing.TB, flags, fields string, padding int) []byte {
+	t.Helper()
+	key, cert := testutil.Identity(t, nil)
+	id, err := identity.Load(key, cert, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	reservation := strings.Repeat("0", 16384)
+	br := "[0000000000 0000000000 0000000000 0000000000]"
+	value := "/V << /Type /Sig /Filter /Adobe.PPKLite /SubFilter /adbe.pkcs7.detached /ByteRange " + br + " /Contents <" + reservation + "> >>"
+	fields = strings.ReplaceAll(fields, "SIGNATURE", value)
+	data := testutil.PDF("/AcroForm << "+flags+" /Fields ["+fields+"] >>", "")
+	data = append(data, []byte("\n%"+strings.Repeat("x", padding)+"\n")...)
+	start := bytes.Index(data, []byte("<"+reservation+">"))
+	end := start + len(reservation) + 2
+	if start < 0 {
+		t.Fatal("missing signature reservation")
+	}
+	ranges := fmt.Sprintf("[%010d %010d %010d %010d]", 0, start, end, len(data)-end)
+	data = bytes.Replace(data, []byte(br), []byte(ranges), 1)
+	content := append(bytes.Clone(data[:start]), data[end:]...)
+	cms, err := pkcs7.NewSignedData(content)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cms.SetDigestAlgorithm(pkcs7.OIDDigestAlgorithmSHA256)
+	if err = cms.AddSigner(id.Certificate, id.Key, pkcs7.SignerInfoConfig{}); err != nil {
+		t.Fatal(err)
+	}
+	cms.Detach()
+	der, err := cms.Finish()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if hex.EncodedLen(len(der)) > len(reservation) {
+		t.Fatal("signature reservation too small")
+	}
+	hex.Encode(data[start+1:], der)
+	return data
+}
+
+func TestInspectFieldDiscovery(t *testing.T) {
+	for _, tc := range []struct{ name, flags, fields, want string }{
+		{"no flags", "", "<< /FT /Sig SIGNATURE >>", "valid"},
+		{"nested inherited type", "", "<< /FT /Sig /Kids [<< SIGNATURE >>] >>", "valid"},
+		{"mixed incomplete field", "/SigFlags 3", "<< /FT /Sig SIGNATURE >> << /FT /Sig /V << /Contents <> >> >>", "unsupported"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			data := inspectionPDF(t, tc.flags, tc.fields, 0)
+			got, err := Inspect(bytes.NewReader(data), int64(len(data)))
+			if err != nil || got.Status != tc.want {
+				t.Fatalf("status=%s error=%v", got.Status, err)
+			}
+		})
+	}
+	for _, flags := range []string{"", "/SigFlags 3"} {
+		data := testutil.PDF("/AcroForm << "+flags+" /Fields [<< /FT /Sig /T (Empty) >>] >>", "")
+		got, err := Inspect(bytes.NewReader(data), int64(len(data)))
+		if err != nil || got.Status != "unsigned" {
+			t.Fatalf("empty field: %+v %v", got, err)
+		}
+	}
+}
+
+func TestInspectRejectsUnsafeFieldTrees(t *testing.T) {
+	for _, catalog := range []string{
+		"/FT /Sig /Kids [1 0 R] /AcroForm << /Fields [1 0 R] >>",
+		"/AcroForm << /Fields [" + strings.Repeat("<< /FT /Tx >> ", 4097) + "] >>",
+		"/AcroForm << /Fields [" + strings.Repeat("<< /Kids [", 66) + "<< /FT /Sig >>" + strings.Repeat("] >>", 66) + "] >>",
+		"/AcroForm << /Fields [<< /FT /Sig /V (broken) >>] >>",
+	} {
+		data := testutil.PDF(catalog, "")
+		if got, err := Inspect(bytes.NewReader(data), int64(len(data))); err == nil {
+			t.Fatalf("unsafe fields accepted: %+v", got)
+		}
+	}
+}

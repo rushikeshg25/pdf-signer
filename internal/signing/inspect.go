@@ -48,23 +48,14 @@ func Inspect(file io.ReaderAt, size int64) (result Inspection, err error) {
 	if err != nil {
 		return result, errors.New("cannot read PDF; encrypted or malformed files are not supported")
 	}
-	for sig, parseErr := range doc.Signatures() {
-		if parseErr != nil {
-			return Inspection{}, errors.New("cannot read PDF signature fields")
-		}
-		if len(result.Signatures) >= 32 {
-			return Inspection{}, errors.New("at most 32 signatures can be checked")
-		}
+	signatures, err := inspectionSignatures(doc, file)
+	if err != nil {
+		return Inspection{}, err
+	}
+	for _, sig := range signatures {
 		result.Signatures = append(result.Signatures, inspectSignature(file, size, sig))
 	}
 	if len(result.Signatures) == 0 {
-		// The upstream iterator can skip fields when /SigFlags is absent or
-		// the signature dictionary is incomplete. Do not call those unsigned.
-		for _, field := range doc.FormFields() {
-			if field.Type == "Sig" {
-				return Inspection{}, errors.New("cannot inspect this PDF's signature fields")
-			}
-		}
 		return result, nil
 	}
 	result.Status = "modified"
