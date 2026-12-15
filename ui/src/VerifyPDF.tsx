@@ -27,11 +27,10 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
     if (blocked) return;
     const next = files[0];
     if (!next) return;
-    setResult(undefined); setFile(undefined);
     if (files.length !== 1 || !/\.pdf$/i.test(next.name) || !next.size || next.size > (maxBytes || 8388608)) {
       setError('Choose one nonempty PDF, up to 8 MiB.'); return;
     }
-    setFile(next); setError('');
+    setFile(next); setResult(undefined); setError('');
   }
   async function verify() {
     if (!file || !token || request.current) return;
@@ -42,7 +41,9 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
         method: 'POST', headers: { 'Content-Type': 'application/pdf', 'X-Demo-Token': token },
         body: file, signal: controller.signal,
       });
-      setResult(await readInspection(response));
+      const checked = await readInspection(response);
+      if (controller.signal.aborted) throw new DOMException('Verification cancelled', 'AbortError');
+      setResult(checked);
     } catch (error) {
       setError(controller.signal.aborted ? 'Verification cancelled. You can retry.' : error instanceof TypeError ? 'Cannot reach the local demo. Start it and retry.' : error instanceof Error ? error.message : 'Verification request failed.');
       throw error;
@@ -67,7 +68,7 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
       <p className="notice" role="status">{error}</p>
       <div className="batch-actions">
         <div className="sign-slot"><GlassActionButton size="lg" material="tinted" className="bg-teal-800 text-white w-full" disabled={blocked || !file} resetKey={file} onAction={verify} pendingLabel="Checking…" successLabel="Checked" resetAfter={1500}>Verify PDF</GlassActionButton></div>
-        <GlassButton size="lg" material="tinted" className="bg-slate-100 text-slate-600" icon={<X />} disabled={!file} onClick={() => running ? request.current?.abort() : reset()}>{running ? 'Cancel check' : 'Clear file'}</GlassButton>
+        <GlassButton size="lg" material="tinted" className="bg-slate-100 text-slate-600" icon={<X />} disabled={!file && !error && !result} onClick={() => running ? request.current?.abort() : reset()}>{running ? 'Cancel check' : 'Clear file'}</GlassButton>
       </div>
       <p className="progress" role="status">{running ? 'Checking embedded signatures…' : 'Offline check. No document changes.'}</p>
     </section>
@@ -76,8 +77,8 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
       <div className="receipt-scene"><div className="seal-rings" aria-hidden="true"><span /><span /><span /></div>
         <GlassCard className="receipt-card p-6" tint={0.72}>
           <div className={`receipt-seal ${result && result.status !== 'valid' ? 'attention' : ''}`}><FileCheck2 aria-hidden="true" /></div>
-          <strong className="verify-status" role="status">{running ? 'Checking signatures' : result ? titles[result.status] : 'Ready to verify'}</strong>
-          <p className="verify-summary">{result ? descriptions[result.status] : 'Select an already signed PDF to check its integrity.'}</p>
+          <strong className="verify-status" role="status">{running ? 'Checking signatures' : result ? titles[result.status] : error ? 'Check not completed' : 'Ready to verify'}</strong>
+          <p className="verify-summary">{result ? descriptions[result.status] : error ? 'Resolve the message beside the file, then try again.' : 'Select an already signed PDF to check its integrity.'}</p>
           <span className="verify-count">{result ? `${result.signatures.length} signature${result.signatures.length === 1 ? '' : 's'} found` : '—'}</span>
         </GlassCard>
       </div>

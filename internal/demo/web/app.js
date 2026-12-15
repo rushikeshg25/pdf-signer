@@ -22936,14 +22936,14 @@ function _0({ token: e, maxBytes: t }) {
 	function h(e) {
 		if (m) return;
 		let n = e[0];
-		n && (a(void 0), r(void 0), e.length !== 1 || !/\.pdf$/i.test(n.name) || !n.size || n.size > (t || 8388608) ? s("Choose one nonempty PDF, up to 8 MiB.") : (r(n), s("")));
+		n && (e.length !== 1 || !/\.pdf$/i.test(n.name) || !n.size || n.size > (t || 8388608) ? s("Choose one nonempty PDF, up to 8 MiB.") : (r(n), a(void 0), s("")));
 	}
 	async function g() {
 		if (!n || !e || p.current) return;
 		let t = new AbortController();
 		p.current = t, l(!0), a(void 0), s("");
 		try {
-			let r = await fetch("/api/verify", {
+			let r = await m0(await fetch("/api/verify", {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/pdf",
@@ -22951,8 +22951,9 @@ function _0({ token: e, maxBytes: t }) {
 				},
 				body: n,
 				signal: t.signal
-			});
-			a(await m0(r));
+			}));
+			if (t.signal.aborted) throw new DOMException("Verification cancelled", "AbortError");
+			a(r);
 		} catch (e) {
 			throw s(t.signal.aborted ? "Verification cancelled. You can retry." : e instanceof TypeError ? "Cannot reach the local demo. Start it and retry." : e instanceof Error ? e.message : "Verification request failed."), e;
 		} finally {
@@ -23060,7 +23061,7 @@ function _0({ token: e, maxBytes: t }) {
 						material: "tinted",
 						className: "bg-slate-100 text-slate-600",
 						icon: /* @__PURE__ */ (0, X.jsx)(ue, {}),
-						disabled: !n,
+						disabled: !n && !o && !i,
 						onClick: () => c ? p.current?.abort() : _(),
 						children: c ? "Cancel check" : "Clear file"
 					})]
@@ -23103,11 +23104,11 @@ function _0({ token: e, maxBytes: t }) {
 							/* @__PURE__ */ (0, X.jsx)("strong", {
 								className: "verify-status",
 								role: "status",
-								children: c ? "Checking signatures" : i ? h0[i.status] : "Ready to verify"
+								children: c ? "Checking signatures" : i ? h0[i.status] : o ? "Check not completed" : "Ready to verify"
 							}),
 							/* @__PURE__ */ (0, X.jsx)("p", {
 								className: "verify-summary",
-								children: i ? g0[i.status] : "Select an already signed PDF to check its integrity."
+								children: i ? g0[i.status] : o ? "Resolve the message beside the file, then try again." : "Select an already signed PDF to check its integrity."
 							}),
 							/* @__PURE__ */ (0, X.jsx)("span", {
 								className: "verify-count",

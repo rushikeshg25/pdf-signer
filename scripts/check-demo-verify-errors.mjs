@@ -30,6 +30,17 @@ try {
   await page.locator('#verify-file').setInputFiles({ name: 'unsigned.pdf', mimeType: 'application/pdf', buffer: sample });
   await page.getByRole('button', { name: 'Verify PDF', exact: true }).click();
   await page.getByText('No signatures found', { exact: true }).waitFor();
+  // An invalid replacement must not discard the previous selection or report.
+  await page.locator('#verify-file').setInputFiles({ name: 'wrong.txt', mimeType: 'text/plain', buffer: Buffer.from('not PDF') });
+  await page.getByText('Choose one nonempty PDF, up to 8 MiB.', { exact: true }).waitFor();
+  await page.getByText('unsigned.pdf', { exact: true }).waitFor();
+  await page.getByText('No signatures found', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Clear file', exact: true }).click();
+  await page.getByText('Ready to verify', { exact: true }).waitFor();
+  await page.locator('#verify-file').setInputFiles({ name: 'empty.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(0) });
+  await page.getByText('Check not completed', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Clear file', exact: true }).click();
+  await page.getByText('Ready to verify', { exact: true }).waitFor();
   assert.deepEqual(errors, []);
   console.log('Verification error handling passed: malformed JSON/schema, inconsistent success, HTTP errors, and real retry.');
 } finally { await browser.close(); }
