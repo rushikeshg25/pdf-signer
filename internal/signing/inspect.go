@@ -199,8 +199,9 @@ func inspectSignature(file io.ReaderAt, size int64, sig *pdf.Signature) Signatur
 	if err != nil {
 		return result
 	}
-	cms.Content, err = io.ReadAll(io.LimitReader(data, size+1))
-	if err != nil || int64(len(cms.Content)) != br[1]+br[3] {
+	cms.Content = make([]byte, br[1]+br[3])
+	_, err = io.ReadFull(data, cms.Content)
+	if err != nil {
 		return result
 	}
 	if err := cms.Verify(); err != nil {

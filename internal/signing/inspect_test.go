@@ -123,3 +123,17 @@ func TestInspectCancellation(t *testing.T) {
 		t.Fatalf("cancelled read returned partial success: %+v %v", result, err)
 	}
 }
+
+func BenchmarkInspectLarge(b *testing.B) {
+	data := inspectionPDF(b, "", "<< /FT /Sig SIGNATURE >>", 4<<20)
+	reader := bytes.NewReader(data)
+	b.SetBytes(int64(len(data)))
+	b.ReportAllocs()
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		result, err := Inspect(reader, int64(len(data)))
+		if err != nil || result.Status != "valid" {
+			b.Fatalf("inspection: %s %v", result.Status, err)
+		}
+	}
+}
