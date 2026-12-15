@@ -3,6 +3,7 @@ package signing
 import (
 	"bytes"
 	"context"
+	"encoding/asn1"
 	"encoding/hex"
 	"errors"
 	"fmt"
@@ -161,5 +162,44 @@ func TestInspectCertificateDatesAreSeparateFromIntegrity(t *testing.T) {
 		if got.Status != "valid" || got.CertificateValidity != tc.want || got.ValidFrom == nil || got.Expires == nil || !got.ValidFrom.Before(*got.Expires) {
 			t.Fatalf("date result: %+v", got)
 		}
+	}
+}
+
+func TestInspectRejectsSignatureContainerTampering(t *testing.T) {
+	data := inspectionPDF(t, "", "<< /FT /Sig SIGNATURE >>", 0)
+	reader := bytes.NewReader(data)
+	doc, err := pdf.Open(reader, int64(len(data)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	signatures, err := inspectionSignatures(context.Background(), doc, reader)
+	if err != nil || len(signatures) != 1 {
+		t.Fatal(err)
+	}
+	sig := signatures[0]
+	var envelope asn1.RawValue
+	padding, err := asn1.Unmarshal(sig.Contents(), &envelope)
+	if err != nil || len(padding) == 0 {
+		t.Fatalf("fixture container: %v", err)
+	}
+	start := int(sig.ByteRange()[1]) + 1
+	for _, position := range []int{start + hex.EncodedLen(len(envelope.FullBytes)), start + hex.EncodedLen(len(envelope.FullBytes)) - 1} {
+		changed := bytes.Clone(data)
+		if changed[position] == '1' {
+			changed[position] = '2'
+		} else {
+			changed[position] = '1'
+		}
+		got, err := Inspect(bytes.NewReader(changed), int64(len(changed)))
+		if err != nil || got.Status != "invalid" {
+			t.Fatalf("container tampering accepted: %+v %v", got, err)
+		}
+	}
+}
+
+func TestInspectSignatureCountLimit(t *testing.T) {
+	data := testutil.PDF("/AcroForm << /Fields ["+strings.Repeat("<< /FT /Sig /V << /Contents <> >> >> ", 33)+"] >>", "")
+	if got, err := Inspect(bytes.NewReader(data), int64(len(data))); err == nil || !strings.Contains(err.Error(), "32 signatures") {
+		t.Fatalf("count bound: %+v %v", got, err)
 	}
 }
