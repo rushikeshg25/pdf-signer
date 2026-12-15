@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { FileCheck2, FileText, Plus, ShieldCheck, X } from 'lucide-react';
+import { ArrowDownToLine, FileCheck2, FileText, Plus, ShieldCheck, X } from 'lucide-react';
 import { GlassActionButton, GlassButton, GlassCard } from '@/components/liquid-glass';
 import { size } from './useSigner';
+import { downloadJSON } from './downloadJSON';
 
 import { readInspection, type Inspection } from './verification';
 const titles = { valid: 'Integrity verified', invalid: 'Verification failed', unsigned: 'No signatures found', modified: 'Later changes detected', unsupported: 'Not fully supported' };
@@ -16,6 +17,7 @@ const descriptions = {
 export default function VerifyPDF({ token, maxBytes }: { token?: string; maxBytes?: number }) {
   const [file, setFile] = useState<File>();
   const [result, setResult] = useState<Inspection>();
+  const [checkedAt, setCheckedAt] = useState<string>();
   const [error, setError] = useState('');
   const [running, setRunning] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -30,12 +32,12 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
     if (files.length !== 1 || !/\.pdf$/i.test(next.name) || !next.size || next.size > (maxBytes || 8388608)) {
       setError('Choose one nonempty PDF, up to 8 MiB.'); return;
     }
-    setFile(next); setResult(undefined); setError('');
+    setFile(next); setResult(undefined); setCheckedAt(undefined); setError('');
   }
   async function verify() {
     if (!file || !token || request.current) return;
     const controller = new AbortController(); request.current = controller;
-    setRunning(true); setResult(undefined); setError('');
+    setRunning(true); setResult(undefined); setCheckedAt(undefined); setError('');
     try {
       const response = await fetch('/api/verify', {
         method: 'POST', headers: { 'Content-Type': 'application/pdf', 'X-Demo-Token': token },
@@ -43,13 +45,18 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
       });
       const checked = await readInspection(response);
       if (controller.signal.aborted) throw new DOMException('Verification cancelled', 'AbortError');
-      setResult(checked);
+      setResult(checked); setCheckedAt(new Date().toISOString());
     } catch (error) {
       setError(controller.signal.aborted ? 'Verification cancelled. You can retry.' : error instanceof TypeError ? 'Cannot reach the local demo. Start it and retry.' : error instanceof Error ? error.message : 'Verification request failed.');
       throw error;
     } finally { request.current = null; setRunning(false); }
   }
-  const reset = () => { setFile(undefined); setResult(undefined); setError(''); };
+  const reset = () => { setFile(undefined); setResult(undefined); setCheckedAt(undefined); setError(''); };
+  function exportReport() {
+    if (!result || !file || !checkedAt || running) return;
+    downloadJSON({ schema_version: 1, checked_at: checkedAt, file: { name: file.name, bytes: file.size },
+      inspection: result, scope: 'Offline signature integrity. Trust, revocation, timestamps, and permitted changes are not assessed.' }, 'pdf-verification-report.json');
+  }
   return <div className="workbench verify-workbench">
     <section id="verify-documents" className="workspace" aria-labelledby="verify-title" tabIndex={-1}>
       <div className="section-heading"><h2 id="verify-title">Verify an existing PDF</h2><FileCheck2 size={18} aria-hidden="true" /></div>
@@ -73,7 +80,7 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
       <p className="progress" role="status">{running ? 'Checking embedded signatures…' : 'Offline check. No document changes.'}</p>
     </section>
     <aside className="receipt-panel verify-result" aria-labelledby="verify-result-title">
-      <div className="receipt-heading"><ShieldCheck /><h2 id="verify-result-title">Verification result</h2></div>
+      <div className="receipt-heading"><ShieldCheck /><h2 id="verify-result-title">Verification result</h2><GlassButton size="sm" material="tinted" className="ml-auto bg-white text-slate-800 w-8 !px-0" icon={<ArrowDownToLine />} aria-label="Export verification report" title="Export verification report" disabled={!result || running} onClick={exportReport} /></div>
       <div className="receipt-scene"><div className="seal-rings" aria-hidden="true"><span /><span /><span /></div>
         <GlassCard className="receipt-card p-6" tint={0.72}>
           <div className={`receipt-seal ${result && result.status !== 'valid' ? 'attention' : ''}`}><FileCheck2 aria-hidden="true" /></div>

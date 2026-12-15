@@ -126,7 +126,10 @@ and verification checks remain in force.
 Select **Verify PDF** beside the page heading, choose an existing PDF, then press
 **Verify PDF**. The verifier uses the certificate embedded in that file, so the
 signer does not need to match this demo's current identity. Switching tasks keeps
-the signing queue intact. Verification does not modify or retain the uploaded file.
+the signing queue intact. Verification does not modify or retain the uploaded file. The download icon beside
+**Verification result** exports a JSON report with the filename, size, check time,
+signature results, and unchecked trust/revocation status. This report is not signed
+and is not a certificate of trust.
 
 Results distinguish intact signatures, unsigned PDFs, failed verification,
 unsupported signatures, and later bytes not covered by a signature. Each signature

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { downloadJSON } from './downloadJSON';
 
 export type Item = {
   id: number; file: File; state: 'pending' | 'signing' | 'success' | 'error' | 'cancelled';
@@ -112,9 +113,7 @@ export function useSigner() {
       demo: true, certificate_sha256: info.fingerprint, generated_at: new Date().toISOString(),
       files: queue.current.map(item => ({ name: item.file.name, status: item.state, verified: item.state === 'success', bytes: item.bytes, signing_ms: item.ms, error: item.message })),
     };
-    const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }));
-    const link = document.createElement('a'); link.href = url; link.download = 'pdf-signer-demo-results.json'; link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadJSON(result, 'pdf-signer-demo-results.json');
   }
   return { info, connection, items, notice, running, loadingSample, add, sample, remove, cancel, sign, report };
 }
