@@ -23094,17 +23094,28 @@ function p0({ token: e, maxBytes: t }) {
 								/* @__PURE__ */ (0, X.jsx)("span", { children: e.status === "valid" ? "Verified bytes" : e.status === "invalid" ? "Failed" : "Unsupported" })
 							] }),
 							/* @__PURE__ */ (0, X.jsx)("p", { children: e.message }),
-							e.subject && /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsxs)("dl", { children: [
+							e.certificate_sha256 && /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsxs)("dl", { children: [
 								/* @__PURE__ */ (0, X.jsx)("dt", { children: "Certificate subject" }),
-								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.subject }),
+								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.subject || "Not provided" }),
 								/* @__PURE__ */ (0, X.jsx)("dt", { children: "Issuer" }),
-								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.issuer }),
+								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.issuer || "Not provided" }),
 								/* @__PURE__ */ (0, X.jsx)("dt", { children: "Certificate dates" }),
 								/* @__PURE__ */ (0, X.jsx)("dd", { children: e.certificate_validity === "within_dates" ? "Within validity period" : e.certificate_validity === "expired" ? "Expired" : "Not yet valid" })
-							] }), /* @__PURE__ */ (0, X.jsxs)("details", { children: [/* @__PURE__ */ (0, X.jsx)("summary", { children: "Certificate fingerprint" }), /* @__PURE__ */ (0, X.jsx)("code", {
-								className: "fingerprint",
-								children: e.certificate_sha256
-							})] })] })
+							] }), /* @__PURE__ */ (0, X.jsxs)("details", { children: [
+								/* @__PURE__ */ (0, X.jsx)("summary", { children: "Certificate details" }),
+								/* @__PURE__ */ (0, X.jsxs)("dl", { children: [
+									/* @__PURE__ */ (0, X.jsx)("dt", { children: "Valid from" }),
+									/* @__PURE__ */ (0, X.jsx)("dd", { children: e.valid_from ? new Date(e.valid_from).toISOString() : "Not provided" }),
+									/* @__PURE__ */ (0, X.jsx)("dt", { children: "Valid until" }),
+									/* @__PURE__ */ (0, X.jsx)("dd", { children: e.expires ? new Date(e.expires).toISOString() : "Not provided" }),
+									/* @__PURE__ */ (0, X.jsx)("dt", { children: "Signature profile" }),
+									/* @__PURE__ */ (0, X.jsx)("dd", { children: e.profile })
+								] }),
+								/* @__PURE__ */ (0, X.jsx)("code", {
+									className: "fingerprint",
+									children: e.certificate_sha256
+								})
+							] })] })
 						]
 					}, t)), !i?.signatures.length && /* @__PURE__ */ (0, X.jsx)("p", {
 						className: "verify-placeholder",

@@ -11,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	pdf "github.com/digitorus/pdfsign"
 	"github.com/digitorus/pkcs7"
 	"github.com/rushikeshg25/pdf-signer/internal/testutil"
 )
@@ -134,6 +135,31 @@ func BenchmarkInspectLarge(b *testing.B) {
 		result, err := Inspect(reader, int64(len(data)))
 		if err != nil || result.Status != "valid" {
 			b.Fatalf("inspection: %s %v", result.Status, err)
+		}
+	}
+}
+
+func TestInspectCertificateDatesAreSeparateFromIntegrity(t *testing.T) {
+	data := inspectionPDF(t, "", "<< /FT /Sig SIGNATURE >>", 0)
+	reader := bytes.NewReader(data)
+	doc, err := pdf.Open(reader, int64(len(data)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	signatures, err := inspectionSignatures(context.Background(), doc, reader)
+	if err != nil || len(signatures) != 1 {
+		t.Fatalf("signatures: %v", err)
+	}
+	now := time.Now()
+	for _, tc := range []struct {
+		now  time.Time
+		want string
+	}{
+		{now, "within_dates"}, {now.Add(2 * time.Hour), "expired"}, {now.Add(-2 * time.Hour), "not_yet_valid"},
+	} {
+		got := inspectSignature(reader, int64(len(data)), signatures[0], tc.now)
+		if got.Status != "valid" || got.CertificateValidity != tc.want || got.ValidFrom == nil || got.Expires == nil || !got.ValidFrom.Before(*got.Expires) {
+			t.Fatalf("date result: %+v", got)
 		}
 	}
 }

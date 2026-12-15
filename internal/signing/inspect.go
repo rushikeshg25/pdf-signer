@@ -16,15 +16,16 @@ import (
 )
 
 type SignatureCheck struct {
-	Status                string    `json:"status"`
-	Message               string    `json:"message"`
-	Profile               string    `json:"profile"`
-	CoversCurrentDocument bool      `json:"covers_current_document"`
-	Subject               string    `json:"subject,omitempty"`
-	Issuer                string    `json:"issuer,omitempty"`
-	CertificateSHA256     string    `json:"certificate_sha256,omitempty"`
-	CertificateValidity   string    `json:"certificate_validity,omitempty"`
-	Expires               time.Time `json:"expires"`
+	Status                string     `json:"status"`
+	Message               string     `json:"message"`
+	Profile               string     `json:"profile"`
+	CoversCurrentDocument bool       `json:"covers_current_document"`
+	Subject               string     `json:"subject,omitempty"`
+	Issuer                string     `json:"issuer,omitempty"`
+	CertificateSHA256     string     `json:"certificate_sha256,omitempty"`
+	CertificateValidity   string     `json:"certificate_validity,omitempty"`
+	ValidFrom             *time.Time `json:"valid_from,omitempty"`
+	Expires               *time.Time `json:"expires,omitempty"`
 }
 
 type Inspection struct {
@@ -66,11 +67,12 @@ func InspectContext(ctx context.Context, file io.ReaderAt, size int64) (result I
 	if err != nil {
 		return Inspection{}, err
 	}
+	now := time.Now()
 	for _, sig := range signatures {
 		if err := ctx.Err(); err != nil {
 			return Inspection{}, err
 		}
-		result.Signatures = append(result.Signatures, inspectSignature(file, size, sig))
+		result.Signatures = append(result.Signatures, inspectSignature(file, size, sig, now))
 	}
 	if len(result.Signatures) == 0 {
 		return result, nil
@@ -94,7 +96,7 @@ func InspectContext(ctx context.Context, file io.ReaderAt, size int64) (result I
 	return result, nil
 }
 
-func inspectSignature(file io.ReaderAt, size int64, sig *pdf.Signature) SignatureCheck {
+func inspectSignature(file io.ReaderAt, size int64, sig *pdf.Signature, now time.Time) SignatureCheck {
 	result := SignatureCheck{Status: "invalid", Profile: sig.SubFilter(), Message: "Invalid signature structure or byte coverage."}
 	if result.Profile != "adbe.pkcs7.detached" && result.Profile != "ETSI.CAdES.detached" {
 		result.Status, result.Message = "unsupported", "This signature profile is not supported."
@@ -157,11 +159,12 @@ func inspectSignature(file io.ReaderAt, size int64, sig *pdf.Signature) Signatur
 		return result
 	}
 	sum := sha256.Sum256(cert.Raw)
-	result.Subject, result.Issuer, result.CertificateSHA256, result.Expires = cert.Subject.String(), cert.Issuer.String(), hex.EncodeToString(sum[:]), cert.NotAfter
+	result.Subject, result.Issuer, result.CertificateSHA256, result.Expires = cert.Subject.String(), cert.Issuer.String(), hex.EncodeToString(sum[:]), &cert.NotAfter
+	result.ValidFrom = &cert.NotBefore
 	result.CertificateValidity = "within_dates"
-	if time.Now().Before(cert.NotBefore) {
+	if now.Before(cert.NotBefore) {
 		result.CertificateValidity = "not_yet_valid"
-	} else if time.Now().After(cert.NotAfter) {
+	} else if now.After(cert.NotAfter) {
 		result.CertificateValidity = "expired"
 	}
 	digest := cms.Signers[0].DigestAlgorithm.Algorithm.String()

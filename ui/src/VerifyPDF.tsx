@@ -6,7 +6,7 @@ import { size } from './useSigner';
 type SignatureCheck = {
   status: string; message: string; profile: string; covers_current_document: boolean;
   subject?: string; issuer?: string; certificate_sha256?: string;
-  certificate_validity?: string; expires?: string;
+  certificate_validity?: string; valid_from?: string; expires?: string;
 };
 type Inspection = { status: 'valid' | 'invalid' | 'unsigned' | 'modified' | 'unsupported'; signatures: SignatureCheck[]; trust: string; revocation: string };
 const titles = { valid: 'Integrity verified', invalid: 'Verification failed', unsigned: 'No signatures found', modified: 'Later changes detected', unsupported: 'Not fully supported' };
@@ -92,8 +92,8 @@ export default function VerifyPDF({ token, maxBytes }: { token?: string; maxByte
         {result?.signatures.map((sig, index) => <article key={index} className="signature-detail">
           <h3>Signature {index + 1} <span>{sig.status === 'valid' ? 'Verified bytes' : sig.status === 'invalid' ? 'Failed' : 'Unsupported'}</span></h3>
           <p>{sig.message}</p>
-          {sig.subject && <><dl><dt>Certificate subject</dt><dd>{sig.subject}</dd><dt>Issuer</dt><dd>{sig.issuer}</dd><dt>Certificate dates</dt><dd>{sig.certificate_validity === 'within_dates' ? 'Within validity period' : sig.certificate_validity === 'expired' ? 'Expired' : 'Not yet valid'}</dd></dl>
-            <details><summary>Certificate fingerprint</summary><code className="fingerprint">{sig.certificate_sha256}</code></details></>}
+          {sig.certificate_sha256 && <><dl><dt>Certificate subject</dt><dd>{sig.subject || 'Not provided'}</dd><dt>Issuer</dt><dd>{sig.issuer || 'Not provided'}</dd><dt>Certificate dates</dt><dd>{sig.certificate_validity === 'within_dates' ? 'Within validity period' : sig.certificate_validity === 'expired' ? 'Expired' : 'Not yet valid'}</dd></dl>
+            <details><summary>Certificate details</summary><dl><dt>Valid from</dt><dd>{sig.valid_from ? new Date(sig.valid_from).toISOString() : 'Not provided'}</dd><dt>Valid until</dt><dd>{sig.expires ? new Date(sig.expires).toISOString() : 'Not provided'}</dd><dt>Signature profile</dt><dd>{sig.profile}</dd></dl><code className="fingerprint">{sig.certificate_sha256}</code></details></>}
         </article>)}
         {!result?.signatures.length && <p className="verify-placeholder">Signature details appear here.</p>}
       </div>
